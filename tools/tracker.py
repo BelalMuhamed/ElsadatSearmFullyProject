@@ -9,6 +9,7 @@ Usage (run from the repo root; on Windows use `py -3` instead of `python3`):
   python3 tools/tracker.py session F1-S2 --status جاري --start today
   python3 tools/tracker.py session F1-S2 --status خلص --end today --commit abc1234 --notes "build ناجح ..."
   python3 tools/tracker.py remove F2-S2            # a cancelled session; keep its story in the README
+  python3 tools/tracker.py add F14-S1 --sheet M13 --before M13-S1 --part "F14 · ..." --type باك --goal "..." --outputs "..." --depends F10-S1
   python3 tools/tracker.py decision D20 --status اتقرر --choice "(ج) ..." --date today --session F1-S2 --impact "Program.cs"
 
 Requires: pip install openpyxl
@@ -30,7 +31,8 @@ NON_SESSION_SHEETS = ("الملخص", "القرارات")
 DECISIONS_SHEET = "القرارات"
 
 # Session sheets: one row per session (columns are 1-based).
-S_CODE, S_STATUS, S_START, S_END, S_COMMIT, S_NOTES = 1, 7, 8, 9, 10, 12
+S_CODE, S_PART, S_TYPE, S_GOAL, S_OUTPUTS, S_DEPENDS = 1, 2, 3, 4, 5, 6
+S_STATUS, S_START, S_END, S_COMMIT, S_README, S_NOTES = 7, 8, 9, 10, 11, 12
 S_HEADERS = ("الكود", "الجزء", "النوع", "الهدف", "المخرجات", "بيعتمد على",
              "الحالة", "البداية", "الخلاص", "Commit", "README", "ملاحظات")
 # Decisions sheet.
@@ -129,6 +131,39 @@ def cmd_remove(wb, args) -> bool:
     return True
 
 
+def cmd_add(wb, args) -> bool:
+    """Inserts a new «لم يبدأ» session row, styled like its neighbour, before another session or at the sheet's end."""
+    if any(ws.cell(r, S_CODE).value == args.code for ws in session_sheets(wb) for r in range(2, ws.max_row + 1)):
+        sys.exit(f"session {args.code} already exists")
+    sheets = [ws for ws in session_sheets(wb) if ws.title.startswith(args.sheet)]
+    if len(sheets) != 1:
+        sys.exit(f"--sheet {args.sheet} must match exactly one sheet: {[ws.title for ws in session_sheets(wb)]}")
+    ws = sheets[0]
+    if args.before:
+        row = next((r for r in range(2, ws.max_row + 1) if ws.cell(r, S_CODE).value == args.before), None)
+        if row is None:
+            sys.exit(f"session {args.before} not found in sheet {ws.title}")
+        ws.insert_rows(row)
+        model = row + 1
+    else:
+        row = ws.max_row + 1
+        model = row - 1
+    for col in range(1, len(S_HEADERS) + 1):  # the new row looks like its neighbour
+        ws.cell(row, col)._style = ws.cell(model, col)._style
+    if ws.row_dimensions[model].height:
+        ws.row_dimensions[row].height = ws.row_dimensions[model].height
+    for col, value in ((S_CODE, args.code), (S_PART, args.part), (S_TYPE, args.type), (S_GOAL, args.goal),
+                       (S_OUTPUTS, args.outputs), (S_DEPENDS, args.depends), (S_STATUS, SESSION_STATUSES[0]),
+                       (S_README, f"README › {args.code}")):
+        ws.cell(row, col).value = value
+    if ws.auto_filter.ref:  # the filter covers the new last row
+        first, last = ws.auto_filter.ref.split(":")
+        column = "".join(ch for ch in last if ch.isalpha())
+        ws.auto_filter.ref = f"{first}:{column}{ws.max_row}"
+    print_session(ws, row)
+    return True
+
+
 def cmd_decision(wb, args) -> bool:
     ws = wb[DECISIONS_SHEET]
     target = next((r for r in range(2, ws.max_row + 1) if ws.cell(r, D_CODE).value == args.code), None)
@@ -168,6 +203,15 @@ def main() -> None:
     p.add_argument("--notes", help="replaces the notes cell")
     p = sub.add_parser("remove", help="remove a cancelled session row")
     p.add_argument("code")
+    p = sub.add_parser("add", help="add a new session row (status «لم يبدأ»)")
+    p.add_argument("code")
+    p.add_argument("--sheet", required=True, help="start of the sheet title, e.g. M13")
+    p.add_argument("--before", help="insert before this session (default: end of the sheet)")
+    p.add_argument("--part", required=True)
+    p.add_argument("--type", required=True, help="باك / فرونت / تفصيص")
+    p.add_argument("--goal", required=True)
+    p.add_argument("--outputs", required=True)
+    p.add_argument("--depends", required=True)
     p = sub.add_parser("decision", help="add or update a decision row")
     p.add_argument("code")
     p.add_argument("--title")
@@ -180,7 +224,7 @@ def main() -> None:
 
     wb = openpyxl.load_workbook(TRACKER)
     changed = {"next": cmd_next, "show": cmd_show, "session": cmd_session, "remove": cmd_remove,
-               "decision": cmd_decision}[args.cmd](wb, args)
+               "add": cmd_add, "decision": cmd_decision}[args.cmd](wb, args)
     if changed:
         wb.save(TRACKER)
 
