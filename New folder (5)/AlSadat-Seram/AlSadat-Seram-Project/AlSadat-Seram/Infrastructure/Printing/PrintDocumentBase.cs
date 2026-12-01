@@ -45,6 +45,9 @@ public abstract class PrintDocumentBase : IDocument
     /// <summary>True on A4 paper.</summary>
     protected bool IsA4 => Context.PaperSize == PaperSize.A4;
 
+    /// <summary>True to turn the page sideways (wide tables); portrait by default.</summary>
+    protected virtual bool Landscape => false;
+
     /// <inheritdoc />
     public DocumentMetadata GetMetadata() => new()
     {
@@ -61,7 +64,8 @@ public abstract class PrintDocumentBase : IDocument
     {
         container.Page(page =>
         {
-            page.Size(IsA4 ? PageSizes.A4 : PageSizes.A5);
+            var size = IsA4 ? PageSizes.A4 : PageSizes.A5;
+            page.Size(Landscape ? size.Landscape() : size);
             page.Margin(IsA4 ? A4MarginMm : A5MarginMm, Unit.Millimetre);
             page.PageColor(Colors.White);
             page.DefaultTextStyle(style => style

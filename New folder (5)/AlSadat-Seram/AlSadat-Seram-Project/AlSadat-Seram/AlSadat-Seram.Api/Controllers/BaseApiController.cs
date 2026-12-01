@@ -1,4 +1,5 @@
-﻿using Application.Services.contract.CurrentUserService;
+﻿using Application.DTOs.Files;
+using Application.Services.contract.CurrentUserService;
 using Application.Services.contract.LocalizationService;
 using Domain.Common;
 using Microsoft.AspNetCore.Mvc;
@@ -51,5 +52,14 @@ namespace AlSadat_Seram.Api.Controllers
 
             return StatusCode((int)result.StatusCode, result);
         }
+
+        /// <summary>
+        /// Sends a file (export, print, attachment) on success; a failure goes through
+        /// <see cref="HandleResult{T}"/> like any other endpoint.
+        /// </summary>
+        protected IActionResult HandleFile(Result<FileDownload> result)
+            => result is { IsSuccess: true, Data: { } file }
+                ? File(file.Content, file.ContentType, file.FileName)
+                : HandleResult(result);
     }
 }

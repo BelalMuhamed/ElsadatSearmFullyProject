@@ -1,3 +1,4 @@
+using Application.DTOs.Files;
 using Application.Services.contract.LocalizationService;
 using Application.Services.contract.Printing;
 using Domain.Enums;
@@ -13,22 +14,17 @@ namespace Infrastructure.Printing;
 /// <param name="PaperSize">A4 or A5.</param>
 public sealed record PrintJob(PrintTemplate Template, DocumentType DocumentType, int DocumentId, string DocumentNumber, PaperSize PaperSize);
 
-/// <summary>A generated PDF.</summary>
-/// <param name="Content">The PDF bytes.</param>
-/// <param name="FileName">A download name, e.g. <c>INV-1040-A4.pdf</c>.</param>
-public sealed record PrintedFile(byte[] Content, string FileName);
-
 /// <summary>Prints a document with the shared header and footer and records it in the print history (F12).</summary>
 public interface IDocumentPrinter
 {
     /// <summary>
     /// Builds the context, lets <paramref name="compose"/> create the form's document, renders the
-    /// PDF, and logs the print for the current user.
+    /// PDF, and logs the print for the current user. The file is named like <c>INV-1040-A4.pdf</c>.
     /// </summary>
     /// <param name="job">The form, document and paper.</param>
     /// <param name="compose">Creates the form's document from the shared context.</param>
     /// <param name="cancellationToken">Cancels the reads and the log.</param>
-    Task<PrintedFile> PrintAsync(PrintJob job, Func<PrintContext, PrintDocumentBase> compose,
+    Task<FileDownload> PrintAsync(PrintJob job, Func<PrintContext, PrintDocumentBase> compose,
         CancellationToken cancellationToken = default);
 }
 
@@ -45,14 +41,15 @@ public sealed class DocumentPrinter(
     public static string TitleKey(PrintTemplate template) => $"Print.Template.{template}";
 
     /// <inheritdoc />
-    public async Task<PrintedFile> PrintAsync(PrintJob job, Func<PrintContext, PrintDocumentBase> compose,
+    public async Task<FileDownload> PrintAsync(PrintJob job, Func<PrintContext, PrintDocumentBase> compose,
         CancellationToken cancellationToken = default)
     {
         var title = localization.Resolve(TitleKey(job.Template));
-        var context = await contextFactory.CreateAsync(title, job.DocumentNumber, job.PaperSize, cancellationToken);
+        var context = await contextFactory.CreateAsync(title, job.DocumentNumber, job.PaperSize,
+            cancellationToken: cancellationToken);
         var content = compose(context).GeneratePdf();
 
         await printLog.LogAsync(job.Template, job.DocumentType, job.DocumentId, job.PaperSize, cancellationToken);
-        return new PrintedFile(content, $"{job.DocumentNumber}-{job.PaperSize}{PdfExtension}");
+        return new FileDownload(content, $"{job.DocumentNumber}-{job.PaperSize}{PdfExtension}", FileDownload.PdfContentType);
     }
 }

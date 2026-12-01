@@ -18,9 +18,13 @@ public interface IPrintContextFactory
     /// <param name="title">The form's title, already in the request's language.</param>
     /// <param name="documentNumber">The document number from the database; null for a report.</param>
     /// <param name="paperSize">A4 or A5.</param>
+    /// <param name="byLineKey">
+    /// The footer's message key with {0} = name and {1} = time: <see cref="PrintContextFactory.PrintedByKey"/>
+    /// for prints, <see cref="PrintContextFactory.ExportedByKey"/> for exports.
+    /// </param>
     /// <param name="cancellationToken">Cancels the reads.</param>
     Task<PrintContext> CreateAsync(string title, string? documentNumber, PaperSize paperSize,
-        CancellationToken cancellationToken = default);
+        string byLineKey = PrintContextFactory.PrintedByKey, CancellationToken cancellationToken = default);
 }
 
 /// <inheritdoc />
@@ -31,15 +35,18 @@ public sealed class PrintContextFactory(
     AppDbContext context,
     TimeProvider timeProvider) : IPrintContextFactory
 {
-    /// <summary>The company's local time, used for «طبعها … · التاريخ».</summary>
-    private const string CompanyTimeZoneId = "Egypt Standard Time";
-    private const string PrintedAtFormat = "dd / MM / yyyy HH:mm";
+    /// <summary>«طبعها {0} · {1}».</summary>
+    public const string PrintedByKey = "Print.PrintedBy";
 
-    private static readonly TimeZoneInfo CompanyTimeZone = TimeZoneInfo.FindSystemTimeZoneById(CompanyTimeZoneId);
+    /// <summary>«صدّره {0} · {1}».</summary>
+    public const string ExportedByKey = "Export.ExportedBy";
+
+    /// <summary>The date and time in the footer, in company-local time.</summary>
+    private const string PrintedAtFormat = "dd / MM / yyyy HH:mm";
 
     /// <inheritdoc />
     public async Task<PrintContext> CreateAsync(string title, string? documentNumber, PaperSize paperSize,
-        CancellationToken cancellationToken = default)
+        string byLineKey = PrintedByKey, CancellationToken cancellationToken = default)
     {
         var userId = currentUser.RequireUserId();
         var company = await companyProfile.GetAsync(cancellationToken);
@@ -49,8 +56,7 @@ public sealed class PrintContextFactory(
             .FirstOrDefaultAsync(cancellationToken);
 
         var language = localization.CurrentLanguage;
-        var printedAt = TimeZoneInfo.ConvertTime(timeProvider.GetUtcNow(), CompanyTimeZone)
-            .ToString(PrintedAtFormat, CultureInfo.InvariantCulture);
+        var printedAt = CompanyClock.Now(timeProvider).ToString(PrintedAtFormat, CultureInfo.InvariantCulture);
         var printer = string.IsNullOrWhiteSpace(userName) ? localization.Resolve("Notification.Someone") : userName;
 
         var draft = new PrintContext(company, paperSize, title, documentNumber, language,
@@ -59,6 +65,6 @@ public sealed class PrintContextFactory(
             CommercialRegisterLabel: localization.Resolve("Print.CommercialRegister"),
             TaxCardLabel: localization.Resolve("Print.TaxCard"));
 
-        return draft with { PrintedByLine = localization.Resolve("Print.PrintedBy", printer, draft.Digits(printedAt)) };
+        return draft with { PrintedByLine = localization.Resolve(byLineKey, printer, draft.Digits(printedAt)) };
     }
 }

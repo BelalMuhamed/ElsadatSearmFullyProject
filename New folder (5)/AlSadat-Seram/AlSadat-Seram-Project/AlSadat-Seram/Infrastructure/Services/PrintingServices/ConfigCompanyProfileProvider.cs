@@ -1,5 +1,6 @@
 using Application.DTOs.Printing;
 using Application.Services.contract.Printing;
+using Infrastructure.Printing;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
 
@@ -40,7 +41,8 @@ public sealed class CompanyProfileOptions
 }
 
 /// <summary>
-/// Reads the company header from configuration and the logo from its file once (F12). Registered
+/// Reads the company header from configuration and the logo from its file once, shrunk with
+/// <see cref="LogoImage"/> (F12). Registered
 /// as a singleton; M2 replaces it with a provider over the <c>CompanyProfile</c> table.
 /// </summary>
 public sealed class ConfigCompanyProfileProvider : ICompanyProfileProvider
@@ -61,7 +63,7 @@ public sealed class ConfigCompanyProfileProvider : ICompanyProfileProvider
         {
             var path = Path.Combine(environment.ContentRootPath, value.LogoPath);
             logo = File.Exists(path)
-                ? File.ReadAllBytes(path)
+                ? LogoImage.Shrink(File.ReadAllBytes(path))
                 : throw new InvalidOperationException($"Company logo not found at {path}.");
         }
 

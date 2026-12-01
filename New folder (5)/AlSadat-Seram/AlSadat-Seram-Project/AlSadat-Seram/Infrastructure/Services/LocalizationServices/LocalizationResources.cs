@@ -115,6 +115,10 @@ namespace Infrastructure.Services.LocalizationServices
             ["Print.TaxCard"] = ("بطاقة ضريبية {0}", "Tax card {0}"),
             ["Print.Template.CustomerInvoice"] = ("فاتورة بيع", "Sales invoice"),
             ["Print.Template.WarehouseIssueNote"] = ("إذن صرف مخزن", "Warehouse issue note"),
+            // Export (F10)
+            ["Export.TooManyRows"] = ("التصدير ممكن لحد ٥٠٠٠ صف بس. ضيّق الفلاتر وجرّب تاني", "Exports are limited to 5,000 rows. Narrow the filters and try again"),
+            ["Export.ExportedBy"] = ("صدّره {0} · {1}", "Exported by {0} · {1}"),
+            ["Export.Total"] = ("الإجمالي", "Total"),
             // ---- Example: Supplier module (add the rest as you migrate it) ----
             // ["Supplier.DuplicatePhone"] = ("رقم الهاتف مستخدم بالفعل", "Phone number already in use"),
         };
