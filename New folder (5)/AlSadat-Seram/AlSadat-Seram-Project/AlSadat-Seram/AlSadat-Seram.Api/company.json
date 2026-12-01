@@ -2,12 +2,12 @@
   "Company": {
     "NameAr": "السادات سيرم للأدوات الصحية",
     "NameEn": "Sadat Searm",
-    "CommercialRegister": "",
-    "TaxCard": "",
-    "Address": "",
-    "Phone": "",
+    "CommercialRegister": "85854184181",
+    "TaxCard": "14",
+    "Address": "مدينة  السادات المنطقة الصناعية التالته ",
+    "Phone": "+201008319684",
     "Phone2": "",
-    "InvoiceFooter": "",
+    "InvoiceFooter": "ثقة مدي الحياة ضمان 50 عام ",
     "LogoPath": "Assets/Images/logo.png"
   }
 }
