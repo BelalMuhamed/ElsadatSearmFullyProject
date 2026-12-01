@@ -13,6 +13,7 @@ using Application.Services.contract.Finance;
 using Application.Services.contract.Numbering;
 using Application.Services.contract.Printing;
 using Application.Services.contract.Export;
+using Application.Services.contract.Files;
 using Application.Services.contract.JwtService;
 using Application.Services.contract.LocalizationService;
 using Domain.Common;
@@ -31,6 +32,7 @@ using Infrastructure.Services.ApprovalServices;
 using Infrastructure.Services.NotificationServices;
 using Infrastructure.Services.PrintingServices;
 using Infrastructure.Services.ExportServices;
+using Infrastructure.Services.FileServices;
 using Infrastructure.Printing;
 using Microsoft.Extensions.Configuration.Json;
 using Infrastructure.Services.FinanceService;
@@ -91,6 +93,9 @@ internal class Program
         builder.Services.AddScoped<IPrintContextFactory, PrintContextFactory>();
         builder.Services.AddScoped<IDocumentPrinter, DocumentPrinter>();
         builder.Services.AddScoped<IExportService, ExportService>();
+        builder.Services.Configure<FileStorageOptions>(builder.Configuration.GetSection(FileStorageOptions.SectionName));
+        builder.Services.AddSingleton<IFileStorage, LocalFileStorage>();
+        builder.Services.AddScoped<IAttachmentService, AttachmentService>();
 
 
         builder.Services.AddCors(options =>

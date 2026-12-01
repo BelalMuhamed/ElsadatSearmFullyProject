@@ -8,6 +8,7 @@ using Domain.Entities.copounModel;
 using Domain.Entities.Finance;
 using Domain.Entities.Numbering;
 using Domain.Entities.Printing;
+using Domain.Entities.Files;
 using Domain.Entities.HR;
 using Domain.Entities.Invoices;
 using Domain.Entities.Transactions;
@@ -86,6 +87,7 @@ namespace Infrastructure.Data
         public DbSet<ApprovalRequest> ApprovalRequests { get; set; }
         public DbSet<DocumentSequence> DocumentSequences { get; set; }
         public DbSet<PrintLog> PrintLogs { get; set; }
+        public DbSet<Attachment> Attachments { get; set; }
 
         public DbSet<SalesInvoiceItemStoresQuantities> SalesInvoiceItemStoresQuantities { get; set; }
 
@@ -442,6 +444,7 @@ namespace Infrastructure.Data
             ConfigureApprovals(builder);
             ConfigureNotifications(builder);
             ConfigurePrintLogs(builder);
+            ConfigureAttachments(builder);
 
             // Keep last: it must see every relationship configured above.
             DisableDatabaseCascades(builder);
@@ -469,6 +472,28 @@ namespace Infrastructure.Data
         /// document, and the reversal link. A filtered unique index on <c>ReversalOfEntryId</c> makes
         /// a second reversal of the same entry impossible even when two requests race.
         /// </summary>
+        /// <summary>
+        /// Stored files (F11, D8): read by owner, newest first. No foreign key to the owner (any table can own
+        /// files); the owning module checks the owner before every call.
+        /// </summary>
+        private static void ConfigureAttachments(ModelBuilder builder)
+        {
+            builder.Entity<Attachment>(attachment =>
+            {
+                attachment.Property(a => a.Id).ValueGeneratedNever();
+                attachment.Property(a => a.OwnerType).HasMaxLength(Attachment.OwnerTypeMaxLength).IsRequired();
+                attachment.Property(a => a.OwnerId).HasMaxLength(Attachment.OwnerIdMaxLength).IsRequired();
+                attachment.Property(a => a.FileName).HasMaxLength(Attachment.FileNameMaxLength).IsRequired();
+                attachment.Property(a => a.ContentType).HasMaxLength(Attachment.ContentTypeMaxLength).IsRequired();
+                attachment.Property(a => a.StorageKey).HasMaxLength(Attachment.StorageKeyMaxLength).IsRequired();
+                attachment.Property(a => a.CreatedBy).HasMaxLength(450);
+                attachment.Property(a => a.UpdatedBy).HasMaxLength(450);
+
+                attachment.HasIndex(a => new { a.OwnerType, a.OwnerId, a.CreatedAt });
+                attachment.HasIndex(a => a.StorageKey).IsUnique();
+            });
+        }
+
         /// <summary>
         /// Print history (F12): «آخر طباعة» reads by document, the last paper size by (user, form).
         /// </summary>

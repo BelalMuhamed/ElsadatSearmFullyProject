@@ -18,3 +18,6 @@ TestResults/
 /AlSadat-Seram-Project/AlSadat-Seram/AlSadat-Seram.Api/appsettings.json
 /AlSadat-Seram-Project/AlSadat-Seram/AlSadat-Seram.Api/appsettings.json
 
+
+# Uploaded files in development (F11, FileStorage:LocalRoot)
+/AlSadat-Seram-Project/AlSadat-Seram/AlSadat-Seram.Api/App_Data/

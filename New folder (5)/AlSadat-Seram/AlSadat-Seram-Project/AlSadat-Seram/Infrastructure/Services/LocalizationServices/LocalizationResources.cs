@@ -119,6 +119,11 @@ namespace Infrastructure.Services.LocalizationServices
             ["Export.TooManyRows"] = ("التصدير ممكن لحد ٥٠٠٠ صف بس. ضيّق الفلاتر وجرّب تاني", "Exports are limited to 5,000 rows. Narrow the filters and try again"),
             ["Export.ExportedBy"] = ("صدّره {0} · {1}", "Exported by {0} · {1}"),
             ["Export.Total"] = ("الإجمالي", "Total"),
+            // Files (F11)
+            ["File.Empty"] = ("الملف فاضي", "The file is empty"),
+            ["File.TooLarge"] = ("الملف أكبر من ١٠ ميجا", "The file is larger than 10 MB"),
+            ["File.TypeNotAllowed"] = ("نوع الملف ده مش مسموح هنا", "This file type isn't allowed here"),
+            ["File.NotFound"] = ("الملف ده مش موجود", "File not found"),
             // ---- Example: Supplier module (add the rest as you migrate it) ----
             // ["Supplier.DuplicatePhone"] = ("رقم الهاتف مستخدم بالفعل", "Phone number already in use"),
         };
