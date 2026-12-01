@@ -2,13 +2,13 @@
 _Last updated: 2026-12-01 (F10-S1 in progress) · Read this first in any new session · Update it with `/handoff` at the end of every session._
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
-- **Step:** FE-S1 — new Angular project (latest stable, standalone + signals + OnPush), feature folders, tokens in both themes, RTL/LTR, fonts. Not started.
-- **Done in this step:** nothing yet.
-- **In progress / next part:** `/start` → read the FE-S1 row (`python tools/tracker.py show FE-S1`), `Docs/docs/ui/README.md`, `Docs/docs/ui/sr-tokens.css`, `Docs/design/preview/` (fonts in `assets/fonts`); decide where the new app lives (the old `New folder (6)/AlsadatUi` is dropped) and the Angular version; explain business + plan + decisions and wait for OK.
-- **State on Belal's PC:** user secrets `ConnectionStrings:con` → `.\SQLEXPRESS` / `SadatSearmErp`. Throwaway-DB checks: .NET 10 file-based harness with `#:project` the API + `#:package Microsoft.AspNetCore.Mvc.Testing@10.0.15`, `WebApplicationFactory<NotificationsHub>`, env `ConnectionStrings__con` + `ASPNETCORE_TEST_CONTENTROOT_ALSADAT-SERAM_API`; set `IHttpContextAccessor.HttpContext` **before** creating the scope (`CurrentUserService` reads claims when built); drop the DB after. Close `TRACKER.xlsx` in Excel before `tracker.py` writes. A running API locks `bin/Debug` → build/ef with `-c Release`.
-- **Uncommitted changes:** none. Debug build 0 errors (257 legacy warnings on a full build), 139/139 tests (2026-12-01).
-- **Decisions taken in this step:** none yet.
-- **Open questions:** draft vs confirm numbering — decide in M6/M7. Real company data still empty in `AlSadat-Seram.Api/company.json` (Belal fills it, or M2).
+- **Step:** FE-S1 — new Angular project: Angular 22.3, standalone, zoneless, signals, OnPush, SCSS, Vitest, npm; tokens (dark + light), fonts, theme/language/digits services, dev page `/dev/tokens`.
+- **Done in this step:** [x] decisions D47a D48c D49a recorded. [x] Belal's company data committed (`16789b9`; `TaxCard` = "14" looks like the VAT rate — asked).
+- **In progress / next part:** part 1 — `ng new` into `Frontend/sadat-erp/` (`@angular/cli@22.3.0`, `--style=scss --routing --ssr=false --skip-git --package-manager=npm`), folders `core/ shared/ layout/ features/`, OnPush by default in `angular.json` schematics, ESLint + no `any`; `@angular/localize` with source `ar`, `en` translation (`src/locale/messages.en.xlf`), `i18nMissingTranslation: error`. Then part 2 tokens + fonts, part 3 theme/lang/digits services, part 4 `/dev/tokens` + screenshots.
+- **State on Belal's PC:** Node 26.13.1, npm 11.14.1. Backend notes unchanged (see the F10-S1 session log line).
+- **Uncommitted changes:** docs only (README, tracker, this file, CLAUDE.md).
+- **Decisions taken in this step (2026-12-01):** D47 (a) `Frontend/sadat-erp/` · D48 (c) `@angular/localize`, one build per language, switch = reload (changes screen 3's «من غير reload») · D49 (a) own components + Angular CDK.
+- **Open questions:** `company.json` `TaxCard` = "14" — real tax-card number? Draft vs confirm numbering — decide in M6/M7.
 
 ## Overview
 ERP for Sadat Searm (sanitary-ware / plumbing products manufacturer & distributor): sales/purchase invoices, stock & warehouses,
@@ -115,6 +115,9 @@ Plan: `Docs/docs/refactor/PLAN.md` (online original: https://claude.ai/artifact/
 | 2026-12-01 | **D8** `IFileStorage` with a local-disk implementation now; Azure Blob implementation in the deploy session | no untested Azure code | both now |
 | 2026-12-01 | **D45** Export limit 5000 rows (more → 400 «narrow the filters»); background export comes with F14 (D6) before M13 | session stays small | in-memory queue now |
 | 2026-12-01 | **D46** QuestPDF Community license (company revenue < $1M) | free | Professional; PdfSharp |
+| 2026-12-01 | **D47** Frontend lives in `Frontend/sadat-erp/` at the repo root (same branch/PRs as the backend) | clear path, no spaces/brackets | inside `New folder (5)`; separate repo |
+| 2026-12-01 | **D48** Translations with Angular's built-in i18n (`@angular/localize`): one build per language (`ar` source, `en` translation), switching language reloads into the other build — screen 3's «من غير reload» no longer holds | Belal's choice: fastest at runtime, official tooling | own typed signal service; Transloco |
+| 2026-12-01 | **D49** Own components on the tokens + Angular CDK (overlay, focus trap, bidi, virtual scroll); no Material/PrimeNG | the design is custom (espresso + gold) | Angular Material; PrimeNG |
 
 ## Pending decisions (decide when their module comes)
 D6 BackgroundService jobs · D10 tax · D11 wallet+ledger · D12 HR questions · D13 loyalty cash expense account · D14 warranty duration · D15 purchases before sales.

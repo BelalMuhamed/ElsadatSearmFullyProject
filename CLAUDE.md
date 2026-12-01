@@ -15,6 +15,7 @@ ERP for a sanitary-ware manufacturer: sales/purchases, multi-warehouse inventory
 | UI contract (visual) | `Docs/design/screenshots/<Name>.png` (you can view these), `Docs/design/preview/index.html` (open in a browser) |
 | Design tokens | `Docs/docs/ui/sr-tokens.css` (same as `Docs/design/sr.css`) |
 | Requirements | `Docs/docs/requirements/` and `Docs/docs/inputs/` (customer stories PDF, `BACKEND_MODULE_ANALYSIS.md` — older analysis, the plan supersedes it) |
+| **Frontend** (`FRONTEND`) | `Frontend/sadat-erp/` (new Angular app, D47) |
 | Old Angular app | `New folder (6)/AlsadatUi` — **dropped**, never use it to infer behaviour |
 
 Inside the docs, a path written as `docs/...` means `Docs/docs/...`, and code paths like `Infrastructure/...` are relative to `BACKEND`.
@@ -92,6 +93,7 @@ Secrets (JWT key, connection string `ConnectionStrings:con`, seed password) come
 - **D39–D42** Approvals go through one `ApprovalRequests` table: a module submits with `IApprovalService.SubmitAsync`; each type has an `IApprovalHandler` (decide permission, card built live in one batch per type, approve inside the same transaction, reject needs a reason). At most one pending request per (type, subject). Nobody decides their own request except `super_admin`. Bulk approve = one transaction per request, per-item results. Real types come with their modules.
 - **D5, D43, D44** Notifications go only through `INotificationPublisher` (to users or to a permission's holders), saved in the caller's transaction and pushed on SignalR (`/hubs/notifications`) only after commit. The text is a message key + args rendered in the reader's language; the push carries `{ id, unreadCount }` and the client reads the item. A type the user muted is not created; approval requests can't be muted.
 - **D7, D8, D45, D46** New Excel code uses ClosedXML only (EPPlus/ExcelDataReader go in M9). Files go through `IFileStorage` (local disk now, Azure Blob at deploy) + `Attachments`. Exports stop at 5000 rows (400) until background jobs (F14). QuestPDF Community license. Prints/exports go through `IDocumentPrinter` / `IExportService` on `PrintDocumentBase`; files only through `IAttachmentService` (owner-scoped, no public endpoint); two-language names through `ILocalizedName` + `LocalizedNames`.
+- **D47–D49** Frontend in `Frontend/sadat-erp/` (Angular 22, standalone, zoneless, signals, OnPush). Translations with `@angular/localize`: one build per language (`ar` source, `en` XLF), switching language reloads into the other build; missing translations fail the build. Own components on the design tokens + Angular CDK — no Material/PrimeNG.
 - **Hosting** Azure (Azure Managed Redis in prod). Dev: API + Redis on the same machine (Redis in Docker/WSL).
 
 ## Mandatory coding rules (every touched method complies — no grandfathering)

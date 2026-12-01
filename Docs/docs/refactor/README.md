@@ -826,3 +826,24 @@
 - اتضافت بيه session اسمها `F14-S1` (الشغل في الخلفية، D6)، ومكانها في شيت M13 قبل `M13-S1`. commit `0f2156f`.
 
 **التأكيد:** بلال أكّد يوم 2026-12-01. الـ build في Debug طلع 0 errors، والـ tests 139 من 139.
+
+### FE-S1 — مشروع Angular الجديد · جاري · 2026-12-01
+
+**الـ business:**
+- الـ session دي محدش من اليوزرز هيشوف منها شاشة. هي الأساس اللي الـ 78 شاشة هتتبني عليه.
+- الثيم: غامق، أو فاتح، أو حسب الجهاز.
+- اللغة: عربي RTL، أو إنجليزي LTR.
+- الأرقام: هندي (٠١٢٣) أو لاتيني (0123). أرقام المستندات زي `INV-1040` بتفضل لاتيني بخط Mono.
+
+**الوضع قبلها:** مفيش أي فرونت في الـ repo. الـ Angular القديم (`New folder (6)`) متساب، ومش موجود على الديسك أصلًا. التصميم موجود في `Docs/docs/ui/`: الـ tokens الغامقة في `sr-tokens.css`، والفاتحة جوه `DashboardLight.dc.html`.
+
+**القرارات (2026-12-01):**
+- **D47 (أ):** المشروع في `Frontend/sadat-erp/`.
+- **D48 (ج):** الترجمة بـ `@angular/localize`. فيه build لكل لغة: العربي هو الـ source، والإنجليزي في ملف XLF. تغيير اللغة بيعمل reload على الـ build التاني. وده معناه إن نص شاشة 3 «بتتغير فورًا من غير reload» مبقاش صح، وبلال اختار كده وهو عارف. أي ترجمة ناقصة بتوقف الـ build.
+- **D49 (أ):** مكونات بتاعتنا على الـ tokens، ومعاها Angular CDK.
+
+**المخطط (4 أجزاء):**
+1. `ng new` بـ Angular 22.3 (standalone، zoneless، OnPush، SCSS، Vitest)، والفولدرات `core/ shared/ layout/ features/`، وESLint، و`@angular/localize`.
+2. `styles/_tokens.scss` بالثيمين، و`_base.scss` (logical properties علشان RTL وLTR)، والخطوط من `@fontsource`.
+3. `ThemeService`، و`LanguageService` (اللغة من الـ build، والتبديل بالتنقل لـ `/ar/` أو `/en/`)، وتفضيل الأرقام، وpipes للأرقام والفلوس والتاريخ.
+4. صفحة `/dev/tokens` للتأكيد، ومعاها screenshots.
