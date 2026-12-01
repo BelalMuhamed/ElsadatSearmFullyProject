@@ -11,6 +11,7 @@ using Application.Services.contract.Approvals;
 using Application.Services.contract.Notifications;
 using Application.Services.contract.Finance;
 using Application.Services.contract.Numbering;
+using Application.Services.contract.Printing;
 using Application.Services.contract.JwtService;
 using Application.Services.contract.LocalizationService;
 using Domain.Common;
@@ -27,6 +28,9 @@ using Infrastructure.Services.JwtServices;
 using Infrastructure.Services.LocalizationServices;
 using Infrastructure.Services.ApprovalServices;
 using Infrastructure.Services.NotificationServices;
+using Infrastructure.Services.PrintingServices;
+using Infrastructure.Printing;
+using Microsoft.Extensions.Configuration.Json;
 using Infrastructure.Services.FinanceService;
 using Infrastructure.Services.NumberingServices;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -76,6 +80,14 @@ internal class Program
         builder.Services.AddScoped<IApprovalService, ApprovalService>();
         builder.Services.AddScoped<INotificationPublisher, NotificationPublisher>();
         builder.Services.AddScoped<INotificationService, NotificationService>();
+        // Printed company header (F12) until M2 moves it to the CompanyProfile table. company.json is tracked
+        // (appsettings.json is not) and added first, so appsettings or environment variables still override it.
+        builder.Configuration.Sources.Insert(0, new JsonConfigurationSource { Path = "company.json", Optional = false });
+        builder.Services.Configure<CompanyProfileOptions>(builder.Configuration.GetSection(CompanyProfileOptions.SectionName));
+        builder.Services.AddSingleton<ICompanyProfileProvider, ConfigCompanyProfileProvider>();
+        builder.Services.AddScoped<IPrintLogService, PrintLogService>();
+        builder.Services.AddScoped<IPrintContextFactory, PrintContextFactory>();
+        builder.Services.AddScoped<IDocumentPrinter, DocumentPrinter>();
 
 
         builder.Services.AddCors(options =>

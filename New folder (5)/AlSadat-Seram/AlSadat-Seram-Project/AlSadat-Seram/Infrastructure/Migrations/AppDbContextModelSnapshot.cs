@@ -2039,6 +2039,47 @@ namespace Infrastructure.Migrations
                     b.ToTable("Previews");
                 });
 
+            modelBuilder.Entity("Domain.Entities.Printing.PrintLog", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<int>("DocumentId")
+                        .HasColumnType("int");
+
+                    b.Property<byte>("DocumentType")
+                        .HasColumnType("tinyint");
+
+                    b.Property<byte>("PaperSize")
+                        .HasColumnType("tinyint");
+
+                    b.Property<DateTime>("PrintedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("PrintedBy")
+                        .IsRequired()
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("PrintedByName")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<byte>("Template")
+                        .HasColumnType("tinyint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DocumentType", "DocumentId", "PrintedAt");
+
+                    b.HasIndex("PrintedBy", "Template", "PrintedAt");
+
+                    b.ToTable("PrintLogs");
+                });
+
             modelBuilder.Entity("Domain.Entities.Products", b =>
                 {
                     b.Property<int>("Id")
@@ -3356,6 +3397,15 @@ namespace Infrastructure.Migrations
                     b.Navigation("Plumber");
 
                     b.Navigation("Representative");
+                });
+
+            modelBuilder.Entity("Domain.Entities.Printing.PrintLog", b =>
+                {
+                    b.HasOne("Domain.Entities.Users.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("PrintedBy")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Domain.Entities.SpecialRepresentiveCity", b =>

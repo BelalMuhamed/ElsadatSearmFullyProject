@@ -23,7 +23,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Assets\Images\" />
+    <!-- Company logo for printed headers (F12, Company:LogoPath) — shipped with the published API. -->
+    <None Update="Assets\**" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

@@ -7,6 +7,7 @@ using Domain.Entities.Authorization;
 using Domain.Entities.copounModel;
 using Domain.Entities.Finance;
 using Domain.Entities.Numbering;
+using Domain.Entities.Printing;
 using Domain.Entities.HR;
 using Domain.Entities.Invoices;
 using Domain.Entities.Transactions;
@@ -84,6 +85,7 @@ namespace Infrastructure.Data
         public DbSet<AuditEntry> AuditEntries { get; set; }
         public DbSet<ApprovalRequest> ApprovalRequests { get; set; }
         public DbSet<DocumentSequence> DocumentSequences { get; set; }
+        public DbSet<PrintLog> PrintLogs { get; set; }
 
         public DbSet<SalesInvoiceItemStoresQuantities> SalesInvoiceItemStoresQuantities { get; set; }
 
@@ -439,6 +441,7 @@ namespace Infrastructure.Data
             ConfigureJournalPosting(builder);
             ConfigureApprovals(builder);
             ConfigureNotifications(builder);
+            ConfigurePrintLogs(builder);
 
             // Keep last: it must see every relationship configured above.
             DisableDatabaseCascades(builder);
@@ -466,6 +469,29 @@ namespace Infrastructure.Data
         /// document, and the reversal link. A filtered unique index on <c>ReversalOfEntryId</c> makes
         /// a second reversal of the same entry impossible even when two requests race.
         /// </summary>
+        /// <summary>
+        /// Print history (F12): «آخر طباعة» reads by document, the last paper size by (user, form).
+        /// </summary>
+        private static void ConfigurePrintLogs(ModelBuilder builder)
+        {
+            builder.Entity<PrintLog>(log =>
+            {
+                log.Property(p => p.Template).HasConversion<byte>();
+                log.Property(p => p.DocumentType).HasConversion<byte>();
+                log.Property(p => p.PaperSize).HasConversion<byte>();
+                log.Property(p => p.PrintedBy).HasMaxLength(450).IsRequired();
+                log.Property(p => p.PrintedByName).HasMaxLength(PrintLog.UserNameMaxLength);
+
+                log.HasOne<ApplicationUser>()
+                    .WithMany()
+                    .HasForeignKey(p => p.PrintedBy)
+                    .OnDelete(DeleteBehavior.NoAction);
+
+                log.HasIndex(p => new { p.DocumentType, p.DocumentId, p.PrintedAt });
+                log.HasIndex(p => new { p.PrintedBy, p.Template, p.PrintedAt });
+            });
+        }
+
         /// <summary>
         /// Notifications (F8, D5, D43, D44): the bell reads a user's newest first and counts the unread
         /// ones (filtered index); a mute is one row per (user, type).

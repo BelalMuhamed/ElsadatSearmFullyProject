@@ -35,6 +35,12 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- Print font (F12): embedded so printing never depends on the server's installed fonts. -->
+    <EmbeddedResource Include="Printing\Fonts\*.ttf" />
+    <None Include="Printing\Fonts\OFL.txt" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\Application\Application.csproj" />
     <ProjectReference Include="..\Domain\Domain.csproj" />
   </ItemGroup>

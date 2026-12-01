@@ -108,6 +108,13 @@ namespace Infrastructure.Services.LocalizationServices
             ["Notification.ApprovalApproved"] = ("{0} وافق على طلبك: {1}", "{0} approved your request: {1}"),
             ["Notification.ApprovalRejected"] = ("{0} رفض طلبك: {1} · السبب: {2}", "{0} rejected your request: {1} · Reason: {2}"),
             ["Notification.Someone"] = ("حد", "Someone"),
+            // Printing (F12)
+            ["Print.PrintedBy"] = ("طبعها {0} · {1}", "Printed by {0} · {1}"),
+            ["Print.PageOf"] = ("صفحة {0} من {1}", "Page {0} of {1}"),
+            ["Print.CommercialRegister"] = ("س.ت {0}", "C.R. {0}"),
+            ["Print.TaxCard"] = ("بطاقة ضريبية {0}", "Tax card {0}"),
+            ["Print.Template.CustomerInvoice"] = ("فاتورة بيع", "Sales invoice"),
+            ["Print.Template.WarehouseIssueNote"] = ("إذن صرف مخزن", "Warehouse issue note"),
             // ---- Example: Supplier module (add the rest as you migrate it) ----
             // ["Supplier.DuplicatePhone"] = ("رقم الهاتف مستخدم بالفعل", "Phone number already in use"),
         };
