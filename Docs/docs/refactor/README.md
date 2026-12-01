@@ -726,7 +726,7 @@
 
 **التأكيد:** بلال أكّد يوم 2026-11-27، ووافق على تصليح الـ rate limiter.
 
-### F10-S1 — الهياكل المشتركة (التصدير، الملفات، الطباعة، الأسماء باللغتين) · جاري · 2026-12-01
+### F10-S1 — الهياكل المشتركة (التصدير، الملفات، الطباعة، الأسماء باللغتين) · اتنفذت، مستنية تأكيد بلال · 2026-12-01
 
 **الـ business:**
 - **التصدير:** زرار «تصدير Excel / PDF» في كل جدول. الملف فيه اللوجو، والفلاتر، ومين صدّر وإمتى، وأرقام حقيقية، واتجاه RTL.
@@ -735,22 +735,88 @@
 - **الأسماء باللغتين:** اسم عربي إجباري، وإنجليزي اختياري بيرجع للعربي لو فاضي.
 
 **الوضع قبلها:**
-- Excel بـ 3 مكتبات: ClosedXML في 6 services، وEPPlus 8 في تصدير الرواتب (من غير license، فغالبًا بيقع)، وExcelDataReader في استيراد الحضور.
-- QuestPDF لفاتورتين بس، واللوجو من `Assets/Images/logo.png`، والـ watermark بـ `System.Drawing` (مبيشتغلش على Linux).
-- مفيش تخزين ملفات، والأسماء كلها `Name` واحد.
+- Excel كان بـ 3 مكتبات: ClosedXML في 6 services، وEPPlus 8 في تصدير الرواتب (من غير license، فغالبًا بيقع)، وExcelDataReader في استيراد الحضور.
+- QuestPDF كان شغال لفاتورتين بس، واللوجو جاي من `Assets/Images/logo.png`، والـ watermark معمول بـ `System.Drawing`، وده مبيشتغلش على Linux.
+- مكانش فيه تخزين ملفات، والأسماء كلها كانت `Name` واحد.
 
 **القرارات (2026-12-01):**
-- **D7 (أ):** الكود الجديد بـ ClosedXML بس. EPPlus وExcelDataReader يتشالوا في M9.
+- **D7 (أ):** الكود الجديد بـ ClosedXML بس، وEPPlus وExcelDataReader يتشالوا في M9.
 - **D8 (أ):** `IFileStorage` بتنفيذ local دلوقتي، وAzure Blob في session الـ deploy.
-- **D45 (أ):** التصدير حده 5000 صف، وأكتر من كده يرجع 400 «ضيّق الفلاتر». التصدير في الخلفية مع F14 (D6) قبل M13.
-- **D46 (أ):** الإيراد أقل من مليون دولار، فـ QuestPDF Community.
-- بلال وافق على تحميل خط IBM Plex Sans Arabic (TTF) لو الـ `woff2` مانفعش.
+- **D45 (أ):** التصدير حده 5000 صف، وأكتر من كده يرجع 400. التصدير في الخلفية بييجي مع F14 (D6) قبل M13.
+- **D46 (أ):** QuestPDF Community، لأن الإيراد أقل من مليون دولار.
+- بلال وافق على تحميل خط IBM Plex Sans Arabic (TTF، license OFL).
 
-**المخطط (5 أجزاء):**
-1. أساس الطباعة: `PrintDocumentBase` (A4/A5، RTL، الخط، الراس، الذيل)، التفقيط بالعربي، `PrintLogs`، و`ICompanyProfileProvider` من الإعدادات لحد M2. من غير watermark (الشاشات أبيض وأسود).
-2. `IExportService`: xlsx بـ ClosedXML (RTL، أرقام حقيقية، النص متنسق `@`، حماية من formula injection) وPDF جدول.
-3. `IFileStorage` + `LocalFileStorage` + جدول `Attachments` (النوع من أول bytes، حد 10 MB، اسم GUID برّه `wwwroot`).
-4. `ILocalizedName` (`NameAr`/`NameEn`) واختيار الاسم جوه `.Select()`.
-5. التجربة: unit tests وharness.
+**اللي اتعمل:**
+1. **أساس الطباعة** (commit `729fec4`):
+   - `Infrastructure/Printing/PrintDocumentBase.cs`، وفيه:
+     - A4 أو A5، وRTL في العربي.
+     - أبيض وأسود، ومفيش خط أصغر من 9pt، ومن غير watermark.
+     - الراس: اللوجو والاسم والعنوان والسجل والبطاقة والتليفون في A4، والاسم والتليفون بس في A5.
+     - الذيل: «طبعها … · التاريخ» و«صفحة x من y» بالأرقام العربي.
+   - `PrintContext`: فيه `Digits()` للأرقام العربي، و`Ltr()` بيمنع التليفون والكود إنهم يتقلبوا جوه السطر العربي.
+   - `PrintContextFactory`: بيجيب اسم اليوزر من الـ DB، والوقت بتوقيت مصر (`CompanyClock`).
+   - `DocumentPrinter.PrintAsync`: بيطبع ويسجل في `PrintLogs`، والملف بيطلع باسم زي `INV-1041-A4.pdf`.
+   - الخط `Infrastructure/Printing/Fonts/*.ttf` متخزن جوه الـ DLL، ومعاه `OFL.txt`.
+   - `Application/Common/ArabicAmountInWords.cs`: التفقيط، مع `ArabicDigits`.
+   - `Domain/Entities/Printing/PrintLog.cs` و`PrintLogService`:
+     - آخر طباعة لكل شكل في المستند.
+     - آخر مقاس لكل يوزر في كل شكل.
+     - الـ migration: `AddPrintLogs`.
+   - بيانات الشركة من `ICompanyProfileProvider`، وتنفيذه `ConfigCompanyProfileProvider`، وده بيقرا ملف جديد متسجل في git هو `AlSadat-Seram.Api/company.json`. ده لأن `appsettings.json` متجاهل في git. والـ provider ده هيتشال في M2.
+2. **التصدير** (commit `2e41921`):
+   - `IExportService.ExportAsync(ExportTable, ExportFormat)`، والـ `ExportTable` فيه العنوان، والأعمدة بنوعها، والصفوف، والفلاتر.
+   - ملف xlsx (`ExcelExportWriter`)، وفيه:
+     - شيت RTL.
+     - سطر العنوان، وسطر الشركة و«صدّره … · التاريخ»، وسطر الفلاتر.
+     - header ثابت وعليه autofilter.
+     - أرقام وتواريخ حقيقية، وإجمالي بـ `SUM`.
+     - أعمدة النص متنسقة `@` قبل الكتابة.
+     - النص اللي بيبدأ بـ `= + - @` بيتكتب بـ quote prefix، فمش بيتنفذ كـ formula.
+   - ملف PDF (`ExportPdfDocument`): الـ header بيتكرر في كل صفحة، والصفحة بتبقى بالعرض لو الأعمدة أكتر من 6.
+   - أكتر من 5000 صف بيرجع 400 `Export.TooManyRows`.
+   - `LogoImage.Shrink` بيصغّر اللوجو مرة واحدة، من 1.5 MB لـ 39 KB، فملف الـ Excel نزل من 1.5 MB لـ 48 KB.
+   - `FileDownload`، ومعاه `BaseApiController.HandleFile`.
+3. **الملفات** (commit `be3231d`):
+   - `IFileStorage`، وتنفيذه `LocalFileStorage`، وده بيستعمل فولدر `FileStorage:LocalRoot`، والـ default هو `App_Data/files` (متجاهل في git). وفيه كمان:
+     - الـ key لازم يطابق `yyyy/MM/<guid>.<ext>`.
+     - مينفعش الـ path يخرج برّه الفولدر.
+     - الكتابة بتحصل في ملف مؤقت الأول، وبعدين بيتنقل لمكانه.
+   - `Attachment`، وفيه صاحب الملف (نوع + id)، والاسم، والنوع، والحجم، والـ key، والـ `IAuditedEntity`. والـ migration: `AddAttachments`.
+   - `IAttachmentService`، وفيه:
+     - نوع الملف بيتعرف من أول bytes (PNG، JPEG، WEBP، PDF).
+     - أقصى حجم 10 MB، ومش بيعتمد على `Content-Length` اللي جاي من الكلاينت.
+     - الاسم بيتنضف.
+     - كل عملية مربوطة بصاحب الملف، فلو جالك id ملف تبع record تاني، بيرجع 404.
+     - مفيش endpoint عام.
+4. **الأسماء باللغتين** (commit `915963a`):
+   - `Domain/Common/ILocalizedName.cs`، و`Application/Common/LocalizedNames.cs`، وفيه:
+     - الاسم بيتختار جوه الـ SQL (`COALESCE(NameEn, NameAr)`).
+     - `OrderByName` للترتيب.
+     - `WhereNameContains` بيدوّر في الاسمين.
+     - `Apply` بيعمل trim، والإنجليزي الفاضي بيتحفظ null.
+   - الـ entities نفسها بتتغير في موديولاتها.
+5. **التجربة:**
+   - 139 unit test ناجحة. الجديد منهم: التفقيط والأرقام، وقواعد الملفات، والأسماء.
+   - harness على الـ API الحقيقي وDB مؤقتة، واتمسحت بعدها: 30 check ناجحة. منهم:
+     - الـ migrations اتطبقت.
+     - `company.json` اتقرا.
+     - «آخر طباعة» وآخر مقاس.
+     - الطباعة واسم اليوزر في الذيل.
+     - التصدير بيقول مين صدّر.
+     - الملفات: الرفض، والـ owner، والتحميل، والمسح.
+     - الـ traversal اترفض.
+     - اختيار الاسم بيحصل في SQL.
 
-**مش فيها:** الاستيراد الموحد (شاشة 74)، والتصدير في الخلفية (F14)، ونقل الفاتورتين القديمتين (M6/M7).
+**مش فيها:**
+- الاستيراد الموحد (شاشة 74)، وده مع أول موديول بيستورد.
+- التصدير في الخلفية (F14).
+- نقل الفاتورتين القديمتين، و`System.Drawing.Common` بيتشال وقتها (M6/M7).
+- endpoints، لأن كل موديول بيعمل بتاعته.
+
+**إزاي بلال يتأكد:**
+1. من `BACKEND`:
+   - `dotnet build AlSadat-Seram.slnx`: لازم يطلع 0 errors.
+   - `dotnet test AlSadat-Seram.slnx`: لازم 139 ينجحوا.
+2. شغّل الـ API مرة واحدة. الـ migrations `AddPrintLogs` و`AddAttachments` بتتطبق لوحدها. افتح SSMS، وهتلاقي الجدولين `PrintLogs` و`Attachments`.
+3. افتح `AlSadat-Seram.Api/company.json`، واملا السجل التجاري والبطاقة والعنوان والتليفون والسطر اللي في آخر الفاتورة بالبيانات الحقيقية.
+4. أول موديول هيستعمل الحاجات دي هو M2: المناطق، وبيانات الشركة (شاشة 75).
