@@ -1,14 +1,14 @@
 # Sadat Searm ERP — Project Context
-_Last updated: 2026-11-27 (F8-S1 done; next F10-S1) · Read this first in any new session · Update it with `/handoff` at the end of every session._
+_Last updated: 2026-12-01 (F10-S1 in progress) · Read this first in any new session · Update it with `/handoff` at the end of every session._
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
-- **Step:** F10-S1 — shared structures (F10–F14): `IExportService` (Excel/PDF), `IFileStorage` (local) + `Attachments`, QuestPDF print base, `NameAr`/`NameEn` pattern. Open decisions: D7 (ClosedXML only, recommended), D8 (`IFileStorage` local dev / Azure Blob prod, recommended). Not started.
-- **Done in this step:** nothing yet.
-- **In progress / next part:** `/start` → read PLAN.md rows F10–F14 and the decisions D6/D7/D8; read the current Excel code (3 libraries: ClosedXML, EPPlus 8, ExcelDataReader — `IExcelReaderService`, the 4 imports), the QuestPDF documents (`SalesInvoicePdfDocument`, `ConfirmedSalesInvoicePdfDocument`, logo file), and how images/files are stored today. Large exports notify through `INotificationPublisher` (`NotificationType.ExportReady`, F8). Explain business + changes + D7/D8 and wait for OK.
-- **State on Belal's PC:** user secrets `ConnectionStrings:con` → `SadatSearmErp`. Throwaway-DB checks: .NET 10 file-based harness (`#:project` + `#:property PublishAot=false`, run with `dotnet run -c Release`), dropped afterwards; test users need `PhoneNumber` and must exist (AuditEntries FK). End-to-end through the real host: `WebApplicationFactory<NotificationsHub>` + env `ConnectionStrings__con` + `ASPNETCORE_TEST_CONTENTROOT_ALSADAT-SERAM_API`. Close `TRACKER.xlsx` in Excel before `tracker.py` writes. A running API locks `bin/Debug` → build/ef with `-c Release`; restart the API to apply `AddApprovalRequests` + `RebuildNotifications`.
-- **Uncommitted changes:** none after the handoff commit. Release build 0 errors, 75/75 tests (2026-11-27).
-- **Decisions taken in this step:** none yet.
-- **Open questions:** draft vs confirm numbering — decide in M6/M7, recommended: follow the UI.
+- **Step:** F10-S1 — shared structures: print base (F12), `IExportService` (F10), `IFileStorage` + `Attachments` (F11), `NameAr`/`NameEn` (F13). Decisions taken; implementing.
+- **Done in this step:** [x] decisions D7a D8a D45a D46a recorded (tracker, README «مخطط», this file, CLAUDE.md).
+- **In progress / next part:** part 1 — print base: `Infrastructure/Printing/` (`PrintDocumentBase` A4/A5, RTL, IBM Plex Sans Arabic font, header from `ICompanyProfileProvider` (config section `Company` until M2), footer «طبعها … · date · صفحة x من y», no watermark), `Application/Common/ArabicAmountInWords.cs` + tests, `Domain/Entities/Printing/PrintLog.cs` + `IPrintLogService` + migration `AddPrintLogs`. Then part 2 export, 3 files, 4 names, 5 harness.
+- **State on Belal's PC:** user secrets `ConnectionStrings:con` → `SadatSearmErp`. Throwaway-DB checks: .NET 10 file-based harness (`#:project` + `#:property PublishAot=false`, run with `dotnet run -c Release`), dropped afterwards; test users need `PhoneNumber` and must exist (AuditEntries FK). Close `TRACKER.xlsx` in Excel before `tracker.py` writes. A running API locks `bin/Debug` → build/ef with `-c Release`.
+- **Uncommitted changes:** docs only (README, tracker, PROJECT_CONTEXT, CLAUDE.md). Release build 0 errors (2026-12-01).
+- **Decisions taken in this step (2026-12-01):** D7 (a) ClosedXML only for new code, EPPlus/ExcelDataReader removed in M9 · D8 (a) `IFileStorage` local now, Azure Blob at deploy · D45 (a) export max 5000 rows → 400, background export with F14 before M13 · D46 (a) QuestPDF Community (revenue < $1M) · font download (IBM Plex TTF, OFL) allowed.
+- **Open questions:** draft vs confirm numbering — decide in M6/M7. A tracker session for F14 (background jobs, D6) must be added before M13 (`tracker.py` has no add command).
 
 ## Overview
 ERP for Sadat Searm (sanitary-ware / plumbing products manufacturer & distributor): sales/purchase invoices, stock & warehouses,
@@ -111,9 +111,13 @@ Plan: `Docs/docs/refactor/PLAN.md` (online original: https://claude.ai/artifact/
 | 2026-11-27 | **D5** Live notifications with SignalR from the start: one hub `/hubs/notifications`, JWT read from `access_token` on that path only | M13 messages need it anyway | polling every 30 s |
 | 2026-11-27 | **D43** The push carries only `{ id, unreadCount }`; the client reads the notification with `GET /api/notifications/{id}` (text in the request's language, `canAct` computed then) | one place renders text | full translated item in the push |
 | 2026-11-27 | **D44** A type the user turned off is not created at all; approval requests can't be turned off | matches screen 7 «جوه السيستم / لأ» | saved without push/badge |
+| 2026-12-01 | **D7** New code uses ClosedXML only; EPPlus and ExcelDataReader are removed in M9 with payroll export / attendance import | one library, no paid license | move payroll export now |
+| 2026-12-01 | **D8** `IFileStorage` with a local-disk implementation now; Azure Blob implementation in the deploy session | no untested Azure code | both now |
+| 2026-12-01 | **D45** Export limit 5000 rows (more → 400 «narrow the filters»); background export comes with F14 (D6) before M13 | session stays small | in-memory queue now |
+| 2026-12-01 | **D46** QuestPDF Community license (company revenue < $1M) | free | Professional; PdfSharp |
 
 ## Pending decisions (decide when their module comes)
-D6 BackgroundService jobs · D7 ClosedXML only · D8 `IFileStorage` (local dev / Azure Blob prod — recommended) · D10 tax · D11 wallet+ledger · D12 HR questions · D13 loyalty cash expense account · D14 warranty duration · D15 purchases before sales.
+D6 BackgroundService jobs · D10 tax · D11 wallet+ledger · D12 HR questions · D13 loyalty cash expense account · D14 warranty duration · D15 purchases before sales.
 
 ## Refactor status
 Detailed per-session status: `Docs/docs/refactor/TRACKER.xlsx` (110 sessions). Change explanations: `Docs/docs/refactor/README.md`.
