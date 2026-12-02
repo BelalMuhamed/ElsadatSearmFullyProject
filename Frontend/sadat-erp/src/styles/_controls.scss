@@ -97,3 +97,72 @@ select.sr-inp {
     }
   }
 }
+
+// List filters (FE-S4, `.filter` / `.filter.on`): the buttons of `sr-filter-select` and
+// `sr-filter-toggle`. Gold-edged while the filter is set.
+.sr-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  block-size: 36px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--sr-control-border);
+  background: transparent;
+  color: var(--sr-text-soft);
+  font: 600 12.5px var(--sr-font);
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--sr-control-border-hover);
+  }
+
+  &.on {
+    border-color: var(--sr-gold-border);
+    background: var(--sr-gold-bg);
+    color: var(--sr-gold);
+  }
+}
+
+// A CDK menu (`cdkMenu`) opened from a button: filter lists now, row actions «⋯» later.
+// It opens in the overlay at the end of <body>, so its look is global.
+.sr-menu {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 180px;
+  max-block-size: 320px;
+  overflow: auto;
+  margin-block-start: 6px;
+  padding: 6px;
+  border-radius: var(--sr-radius-control);
+  border: 1px solid var(--sr-pop-border);
+  background: var(--sr-pop);
+  box-shadow: var(--sr-pop-shadow);
+
+  > button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--sr-text-soft);
+    font: 500 13px var(--sr-font);
+    text-align: start;
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+      outline: none;
+      background: var(--sr-control-bg);
+      color: var(--sr-text);
+    }
+
+    &[aria-checked='true'] {
+      color: var(--sr-gold);
+      font-weight: 700;
+    }
+  }
+}

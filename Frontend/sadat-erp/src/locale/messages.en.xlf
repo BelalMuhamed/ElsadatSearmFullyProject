@@ -1616,5 +1616,14 @@
         <target>Select row <ph id="0" equiv="key" disp="key"/></target>
       </segment>
     </unit>
+    <unit id="filter.all">
+      <notes>
+        <note category="location">src/app/shared/ui/filters/filters.ts:195</note>
+      </notes>
+      <segment>
+        <source>الكل</source>
+        <target>All</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

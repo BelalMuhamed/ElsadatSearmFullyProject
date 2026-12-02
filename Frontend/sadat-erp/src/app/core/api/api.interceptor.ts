@@ -106,7 +106,8 @@ function offlineMessage(): string {
   return $localize`:@@api.offline:مفيش اتصال بالسيرفر. اتأكد من النت وجرّب تاني.`;
 }
 
-function generalMessage(status: number): string {
+/** The message for a failure the server did not explain, by HTTP status (also used for client bugs). */
+export function generalMessage(status: number): string {
   if (status === 401) {
     return $localize`:@@api.unauthorized:لازم تسجّل الدخول تاني.`;
   }

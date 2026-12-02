@@ -59,7 +59,7 @@
     </unit>
     <unit id="api.unauthorized">
       <notes>
-        <note category="location">src/app/core/api/api.interceptor.ts:111</note>
+        <note category="location">src/app/core/api/api.interceptor.ts:112</note>
       </notes>
       <segment>
         <source>لازم تسجّل الدخول تاني.</source>
@@ -67,7 +67,7 @@
     </unit>
     <unit id="api.forbidden">
       <notes>
-        <note category="location">src/app/core/api/api.interceptor.ts:114</note>
+        <note category="location">src/app/core/api/api.interceptor.ts:115</note>
       </notes>
       <segment>
         <source>مش معاك صلاحية للعملية دي.</source>
@@ -75,7 +75,7 @@
     </unit>
     <unit id="api.notFound">
       <notes>
-        <note category="location">src/app/core/api/api.interceptor.ts:117</note>
+        <note category="location">src/app/core/api/api.interceptor.ts:118</note>
       </notes>
       <segment>
         <source>الحاجة اللي بتدور عليها مش موجودة.</source>
@@ -83,7 +83,7 @@
     </unit>
     <unit id="api.serverError">
       <notes>
-        <note category="location">src/app/core/api/api.interceptor.ts:120</note>
+        <note category="location">src/app/core/api/api.interceptor.ts:121</note>
       </notes>
       <segment>
         <source>حصلت مشكلة في السيرفر. جرّب تاني بعد شوية.</source>
@@ -91,7 +91,7 @@
     </unit>
     <unit id="api.badRequest">
       <notes>
-        <note category="location">src/app/core/api/api.interceptor.ts:122</note>
+        <note category="location">src/app/core/api/api.interceptor.ts:123</note>
       </notes>
       <segment>
         <source>الطلب ده مينفعش يتنفذ.</source>
@@ -1267,6 +1267,14 @@
       </notes>
       <segment>
         <source>اقفل</source>
+      </segment>
+    </unit>
+    <unit id="filter.all">
+      <notes>
+        <note category="location">src/app/shared/ui/filters/filters.ts:195</note>
+      </notes>
+      <segment>
+        <source>الكل</source>
       </segment>
     </unit>
     <unit id="state.loading">

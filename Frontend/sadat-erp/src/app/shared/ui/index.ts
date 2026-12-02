@@ -19,3 +19,4 @@ export * from './table/table.models';
 export * from './table/cell';
 export * from './table/pager';
 export * from './table/table';
+export * from './filters/filters';
