@@ -2,12 +2,12 @@
 _Last updated: 2026-12-01 (F10-S1 in progress) · Read this first in any new session · Update it with `/handoff` at the end of every session._
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
-- **Step:** FE-S2 — the shell: Sidebar (11 groups by permission), Topbar, routing, interceptor that reads the unified response (`Result<T>`, D22/D23) and refreshes the token. Not started.
-- **Done in this step:** nothing yet.
-- **In progress / next part:** `/start` → `python tools/tracker.py show FE-S2`; read `Docs/docs/ui/screens/Sidebar.dc.html` + `Topbar.dc.html` (+ screenshots), the auth endpoints (`AuthController`: login, refresh, logout; JWT + refresh-token sessions, D3, `must_change_password` claim D17) and the error envelope (`code`, `traceId`, D22); decide how permissions reach the sidebar before M1 (`GET /me/permissions` comes in M1, D3) and where tokens are kept; explain business + plan + decisions and wait for OK.
-- **State on Belal's PC:** Node 26.13.1, npm 11.14.1; port 4200 is taken by another program (PID 67660 on 2026-12-02) → dev server on 4210 (`npx ng serve --port 4210`), English on 4201 (`--configuration=en`). Chrome extension not connected → screenshots with headless Chrome over the DevTools protocol (Node WebSocket, no packages; no `captureBeyondViewport` on RTL). Backend notes: see the F10-S1 session-log line.
-- **Uncommitted changes:** none. Frontend build (ar + en) OK, 18/18 tests, lint clean; backend unchanged since F10-S1 (0 errors, 139/139).
-- **Decisions taken in this step:** none yet.
+- **Step:** FE-S2 — the shell (login, Sidebar, Topbar, routing, API layer). Decisions taken; implementation starting.
+- **Done in this step:** [x] decisions D50–D52 recorded (tracker, README «مخطط», CLAUDE.md).
+- **In progress / next part:** part 1 of 5 — API layer in `Frontend/sadat-erp/src/app/core/api/`: types `ApiResult<T>`, `PagedResult<T>`, `ApiError` (`code`, `message`, `traceId`, field errors); `apiInterceptor` (adds `Authorization` + `Accept-Language` from `LanguageService.acceptLanguage`, maps failures to `ApiError`, status 0 → offline); dev proxy `/api` → `http://localhost:5036` (`proxy.conf.json` + `angular.json` serve option). Then: 2 AuthService/TokenStore/single-flight refresh/guards · 3 login screen (screen 1) · 4 shell (Sidebar 11 groups/49 items from `Sidebar.dc.html`, Topbar counts from `GET /api/approvals/summary` + `GET /api/notifications/unread-count`, search disabled until M14, messages hidden until M13, drawer on small screens) · 5 routes for all 49 items with a «لسه بتتبني» placeholder, 404, tests, screenshots.
+- **State on Belal's PC:** Node 26.13.1, npm 11.14.1; port 4200 is taken by another program (PID 67660 on 2026-12-02) → dev server on 4210 (`npx ng serve --port 4210`), English on 4201 (`--configuration=en`). Chrome extension not connected → screenshots with headless Chrome over the DevTools protocol (Node WebSocket, no packages; no `captureBeyondViewport` on RTL). API on `http://localhost:5036`.
+- **Uncommitted changes:** none after the decisions commit.
+- **Decisions taken in this step (2026-12-02):** D50 (a) now: access token in memory only, refresh token in `localStorage` when «افتكرني» is ticked else `sessionStorage`; **switch to (b) in M1**: refresh token in an HttpOnly cookie. D51 (a) optional `permission` per Sidebar item, empty = shown to everyone until its module adds the code. D52 (a) real login screen (screen 1) now on the current `POST /api/auth/login`.
 - **Open questions:** `company.json` `TaxCard` = "14" (VAT rate?) — Belal to correct. Draft vs confirm numbering — decide in M6/M7.
 
 ## Overview
@@ -118,6 +118,9 @@ Plan: `Docs/docs/refactor/PLAN.md` (online original: https://claude.ai/artifact/
 | 2026-12-01 | **D47** Frontend lives in `Frontend/sadat-erp/` at the repo root (same branch/PRs as the backend) | clear path, no spaces/brackets | inside `New folder (5)`; separate repo |
 | 2026-12-01 | **D48** Translations with Angular's built-in i18n (`@angular/localize`): one build per language (`ar` source, `en` translation), switching language reloads into the other build — screen 3's «من غير reload» no longer holds | Belal's choice: fastest at runtime, official tooling | own typed signal service; Transloco |
 | 2026-12-01 | **D49** Own components on the tokens + Angular CDK (overlay, focus trap, bidi, virtual scroll); no Material/PrimeNG | the design is custom (espresso + gold) | Angular Material; PrimeNG |
+| 2026-12-02 | **D50** Tokens: access token in memory only; refresh token in `localStorage` when «افتكرني» is ticked, otherwise `sessionStorage` — **now**. **In M1 switch to (b):** refresh token in an HttpOnly `Secure` `SameSite` cookie set by the API (refresh/logout read it; CORS with credentials; the frontend stops storing it) | no backend change before M1; M1 rewrites auth anyway | (b) cookie now; both tokens in storage |
+| 2026-12-02 | **D51** Sidebar items carry an optional `permission`; empty = shown to everyone until the module adds its code (the API still enforces) | don't invent permission codes before each module (rule 4) | hide items without a code; invent codes now |
+| 2026-12-02 | **D52** The real login screen (screen 1) is built now on the current `POST /api/auth/login`; small changes in M1 | the shell needs a real session to test against | temporary dev login |
 
 ## Pending decisions (decide when their module comes)
 D6 BackgroundService jobs · D10 tax · D11 wallet+ledger · D12 HR questions · D13 loyalty cash expense account · D14 warranty duration · D15 purchases before sales.
