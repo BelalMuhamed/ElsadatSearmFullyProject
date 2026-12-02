@@ -2,12 +2,12 @@
 _Last updated: 2026-12-01 (F10-S1 in progress) · Read this first in any new session · Update it with `/handoff` at the end of every session._
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
-- **Step:** FE-S2 — the shell. All 5 parts done and pushed (`ef5a6cf`, `f171d2f`, `04b61a4`, `e576d7f`, `4f10d7d`, `19d9da9`); waiting for Belal to confirm build/tests on his side, then `/handoff`.
-- **Done in this step:** [x] D50–D52 · [x] 1 API layer (`core/api/`) · [x] 2 session (`core/auth/`) · [x] 3 login screen + temporary change-password + placeholder · [x] 4 shell (`layout/`: nav items, Sidebar, Topbar, `TopCounts`, drawer) · [x] 5 a route per item, `/forbidden` (names the page) + 404 inside the shell, `SrTitleStrategy` «<page> — Sadat Searm», routing tests. README section «اتنفذت»; screenshots ar/en, dark/light, 1440/390 px against the real API.
-- **In progress / next part:** Belal's confirmation → `/handoff` (tracker FE-S2 «خلص» with commit `19d9da9`, session log, checkpoint → FE-S3: `sr-*` components on the tokens + CDK).
+- **Step:** FE-S3 — basic UI components (`shared/ui/*`): button, chip, card, kpi, field, note, drawer, modal + the four states (loading, empty, error, forbidden). Not started; FE-S2 closed 2026-12-02.
+- **Done in this step:** nothing yet.
+- **In progress / next part:** `/start` FE-S3: read `Docs/docs/ui/README.md` (components), the `.dc.html` screens that use each component, `src/styles/_tokens.scss`; write the FE-S3 «مخطط» section in `Docs/docs/refactor/README.md`, explain + decisions, wait for OK. Replace the placeholder/status pages' ad-hoc markup with the new components once they exist.
 - **State on Belal's PC:** Node 26.13.1, npm 11.14.1; port 4200 is taken by another program (PID 67660 on 2026-12-02) → dev server on 4210 (`npx ng serve --port 4210`), English on 4201 (`--configuration=en`). Chrome extension not connected → screenshots with headless Chrome over the DevTools protocol (Node WebSocket, no packages; no `captureBeyondViewport` on RTL). API on `http://localhost:5036`.
-- **Uncommitted changes:** none. Frontend build ar+en OK, 49/49 tests, lint clean; backend unchanged.
-- **Decisions taken in this step (2026-12-02):** D50 (a) now: access token in memory only, refresh token in `localStorage` when «افتكرني» is ticked else `sessionStorage`; **switch to (b) in M1**: refresh token in an HttpOnly cookie. D51 (a) optional `permission` per Sidebar item, empty = shown to everyone until its module adds the code. D52 (a) real login screen (screen 1) now on the current `POST /api/auth/login`.
+- **Uncommitted changes:** `Frontend/sadat-erp/angular.json` `"analytics": false` (not Claude's — left as is). Frontend build ar+en OK, 49/49 tests, lint clean; backend build OK, 139/139 tests.
+- **Decisions taken in this step:** none yet (D50–D52 from FE-S2 are in the Decisions table).
 - **Found (fix in M1):** a failed login returns the Arabic text as its `code` and in every language (`AuthenticationService` uses literal Arabic strings as message keys, e.g. «بيانات الدخول غير صحيحة»); refresh failures use English literals. The login screen shows the server message as-is.
 - **Open questions:** `company.json` `TaxCard` = "14" (VAT rate?) — Belal to correct. Draft vs confirm numbering — decide in M6/M7.
 
@@ -143,13 +143,14 @@ Order: F0 → F1 → F2+F3 → F4+F5+F6 → F7+F8 → (F9 in M1; F10–F15 wired
 - [x] **F10-S1 — shared structures (print base, export, files, NameAr/NameEn)** (2026-12-01)
 - [ ] F14-S1 (background jobs, D6) — in the M13 sheet, before M13-S1
 - [x] **FE-S1 — new Angular project (`Frontend/sadat-erp`)** (2026-12-02)
-- [ ] **FE-S2 — the shell (sidebar, topbar, routing, interceptors)** ← next
+- [x] **FE-S2 — the shell (login, sidebar, topbar, routing, interceptors)** (2026-12-02)
+- [ ] **FE-S3 — basic UI components (`shared/ui/*`)** ← next
 
 ## Modules / features status
 | Module | Backend | Frontend | Notes |
 |---|---|---|---|
 | Auth & permissions | phases 0–6 committed; admin revoke-sessions was in progress (uncommitted on 2026-10-21) | old UI | permissions model changes in M1 (D3) |
-| Frontend foundation | — | FE-S1 done: Angular 22 workspace, tokens, theme/language/digits, pipes | shell next (FE-S2) |
+| Frontend foundation | — | FE-S1 + FE-S2 done: workspace, tokens, API client, session (D50 a), login screen, shell (Sidebar 11 groups / 53 items, Topbar), routes | components next (FE-S3) |
 | Everything else | exists, to be refactored per plan | old UI, redesign pending | |
 
 ## Current work
@@ -210,3 +211,4 @@ Order: F0 → F1 → F2+F3 → F4+F5+F6 → F7+F8 → (F9 in M1; F10–F15 wired
 - 2026-11-27 (Claude Code) — F8-S1 done and confirmed: D5, D43, D44; `Notification` rebuilt + `NotificationMute` (`Domain/Enums/NotificationType.cs`, `Domain/Entities/Notifications`, migration `RebuildNotifications`), old empty notification service/dispatcher/DTO deleted, `INotificationPublisher` + after-commit `NotificationPushInterceptor`/queue/worker, `NotificationService` + `NotificationsController`, `NotificationsHub` `/hubs/notifications` (JWT `access_token` there only), approvals notify deciders/requester; also fixed the global rate limiter on requests without an IP (`Program.cs`). 33 in-process + 14 end-to-end (real host + SignalR client) checks, F7's 40 re-run; Release build 0 errors, 75/75. Note: `3aa68e6` was pushed with deletions only (broken build) and completed by `f979d85`. Left: modules send their own types; backplane if scaled out; cleanup job in F14. Next: F10-S1.
 - 2026-12-01 (Claude Code) — F10-S1 done and confirmed: D7, D8, D45, D46 + IBM Plex Sans Arabic TTF; print base (`Infrastructure/Printing/`: `PrintDocumentBase`, `PrintContext`, `PrintContextFactory`, `DocumentPrinter`, `PrintFonts`, `CompanyClock`, `LogoImage`), `ArabicAmountInWords`/`ArabicDigits`, `PrintLog` + `PrintLogService` (migration `AddPrintLogs`), `ConfigCompanyProfileProvider` + tracked `company.json`; `IExportService` (`ExcelExportWriter`, `ExportPdfDocument`) + `FileDownload` + `BaseApiController.HandleFile`; `IFileStorage`/`LocalFileStorage` + `Attachment` + `AttachmentService` + `FileRules` (migration `AddAttachments`); `ILocalizedName` + `LocalizedNames`; `tools/tracker.py add` + F14-S1 row. 30 end-to-end checks on a throwaway DB; build 0 errors, 139/139. Left: endpoints per module, background export (F14-S1), old PDFs in M6/M7. Next: FE-S1.
 - 2026-12-02 (Claude Code) — FE-S1 done and confirmed: D47 (a) `Frontend/sadat-erp/`, D48 (c) `@angular/localize` one build per language, D49 (a) own components + CDK; Angular 22.3 workspace (zoneless, OnPush, prefix `sr`, ESLint), `src/styles/_tokens.scss` (dark + light) + `_base.scss` + @fontsource fonts, `core/theme/ThemeService`, `core/i18n/LanguageService`, `core/storage/PreferenceStore`, `shared/pipes/format.pipes.ts`, dev page `/dev/tokens`, 27 texts translated; also Belal's `company.json` data (`16789b9`). Build ar+en, 18/18, lint clean, headless-Chrome screenshots in 5 states. Left: shell (FE-S2), components (FE-S3), table/export/import (FE-S4). Next: FE-S2.
+- 2026-12-02 (Claude Code) — FE-S2 done and confirmed: D50 (a now, b in M1), D51 (a), D52 (a); `core/api/` (`ApiClient`, `ApiError`, `apiInterceptor`, proxy to 5036), `core/auth/` (`TokenStore`, `AuthService`, shared 401 refresh, guards, `safeReturnUrl`), `features/auth/login-page` (screen 1) + temporary change-password page, `layout/` (nav items 11 groups / 53 items, Sidebar, Topbar counts, drawer), a placeholder route per item, `/forbidden` + 404, `SrTitleStrategy`; commits `ef5a6cf` `f171d2f` `04b61a4` `e576d7f` `4f10d7d` `19d9da9` `ba563f3`. Build ar+en, 49/49, lint clean, tried against the real API. Found: auth messages are literal strings (fix in M1-S3). Next: FE-S3.
