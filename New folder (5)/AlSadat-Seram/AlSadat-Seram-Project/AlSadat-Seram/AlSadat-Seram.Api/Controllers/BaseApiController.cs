@@ -40,7 +40,7 @@ namespace AlSadat_Seram.Api.Controllers
         protected IActionResult HandleResult<T>(Result<T> result)
         {
             if (!string.IsNullOrWhiteSpace(result.MessageKey))
-                result.Message = Localization.Resolve(result.MessageKey);
+                result.Message = Localization.Resolve(result.MessageKey, result.MessageArgs ?? []);
 
             if (!result.IsSuccess)
             {

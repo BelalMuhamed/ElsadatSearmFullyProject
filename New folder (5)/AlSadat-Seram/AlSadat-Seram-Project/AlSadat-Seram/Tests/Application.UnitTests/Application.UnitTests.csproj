@@ -17,6 +17,8 @@
   <ItemGroup>
     <ProjectReference Include="..\..\Application\Application.csproj" />
     <ProjectReference Include="..\..\Domain\Domain.csproj" />
+    <!-- The import engine (FE-S4) is tested through Infrastructure's ImportService with a fake definition. -->
+    <ProjectReference Include="..\..\Infrastructure\Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

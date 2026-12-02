@@ -188,7 +188,7 @@ internal static class ExcelExportWriter
     }
 
     /// <summary>Writes text; text Excel could read as a formula keeps a quote prefix so it stays text when edited.</summary>
-    private static void SetText(IXLCell cell, string text)
+    internal static void SetText(IXLCell cell, string text)
     {
         cell.Value = text;
         if (text.Length > 0 && Array.IndexOf(FormulaStarts, text[0]) >= 0)
@@ -206,7 +206,7 @@ internal static class ExcelExportWriter
         picture.MoveTo(sheet.Cell(TitleRow, lastColumn + 1)).WithSize(width, LogoHeightPx);
     }
 
-    private static string SheetName(string title)
+    internal static string SheetName(string title)
     {
         var clean = new string(title.Where(c => Array.IndexOf(InvalidSheetNameChars, c) < 0).ToArray()).Trim();
         if (clean.Length == 0)

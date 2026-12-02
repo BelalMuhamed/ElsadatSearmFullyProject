@@ -44,7 +44,10 @@ export interface ImportPreview {
 export interface ImportResult {
   /** Rows added. */
   readonly added: number;
-  /** Rows that were valid at review but not any more (a phone registered meanwhile), with why. */
+  /**
+   * Rows not added: they had errors when the file was sent again (D61), with why — the review's
+   * invalid rows plus any that broke meanwhile (a phone registered by someone else).
+   */
   readonly skipped: readonly ImportRow[];
 }
 

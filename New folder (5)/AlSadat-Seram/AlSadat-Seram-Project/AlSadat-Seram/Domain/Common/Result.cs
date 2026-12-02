@@ -29,6 +29,10 @@ namespace Domain.Common
         [JsonIgnore]
         public string? MessageKey { get; set; }
 
+        /// <summary>Values for the placeholders of <see cref="MessageKey"/> (e.g. the missing columns). Not serialized.</summary>
+        [JsonIgnore]
+        public object[]? MessageArgs { get; set; }
+
         /// <summary>
         /// Stable error code for the client (D22): the message key, or the general code of the
         /// status when the failure only has a literal message. Null on success.
@@ -69,6 +73,10 @@ namespace Domain.Common
         /// </summary>
         public static Result<T> FailureKey(string messageKey, HttpStatusCode statusCode = HttpStatusCode.BadRequest)
             => new() { IsSuccess = false, MessageKey = messageKey, StatusCode = statusCode };
+
+        /// <summary>Localized failure whose text has placeholders, e.g. «الملف ناقصه أعمدة: {0}».</summary>
+        public static Result<T> FailureKey(string messageKey, HttpStatusCode statusCode, params object[] args)
+            => new() { IsSuccess = false, MessageKey = messageKey, MessageArgs = args, StatusCode = statusCode };
 
         public static Result<T> ValidationFailure(IDictionary<string, string[]> errors, string? messageKey = ErrorCodes.ValidationFailed)
             => new()

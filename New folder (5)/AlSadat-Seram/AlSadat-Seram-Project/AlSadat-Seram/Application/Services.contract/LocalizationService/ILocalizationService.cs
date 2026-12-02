@@ -12,5 +12,11 @@
 
         /// <summary>Resolves a key. If not found in the dictionary, returns <paramref name="keyOrLiteral"/> as-is.</summary>
         string Resolve(string keyOrLiteral, params object[] args);
+
+        /// <summary>
+        /// The key's text in every language (Arabic, then English), e.g. to match an Excel header the
+        /// user wrote in either. Not a known key: <paramref name="keyOrLiteral"/> alone, like <see cref="Resolve"/>.
+        /// </summary>
+        IReadOnlyList<string> AllTexts(string keyOrLiteral);
     }
 }

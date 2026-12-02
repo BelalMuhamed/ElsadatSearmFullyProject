@@ -124,6 +124,20 @@ namespace Infrastructure.Services.LocalizationServices
             ["File.TooLarge"] = ("الملف أكبر من ١٠ ميجا", "The file is larger than 10 MB"),
             ["File.TypeNotAllowed"] = ("نوع الملف ده مش مسموح هنا", "This file type isn't allowed here"),
             ["File.NotFound"] = ("الملف ده مش موجود", "File not found"),
+            // Import (FE-S4)
+            ["Import.NotExcel"] = ("الملف لازم يكون Excel بصيغة xlsx", "The file must be an Excel workbook (.xlsx)"),
+            ["Import.MissingColumns"] = ("الملف ناقصه أعمدة: {0}. نزّل النموذج واستخدمه", "The file is missing columns: {0}. Download the template and use it"),
+            ["Import.NoRows"] = ("الملف مفيهوش صفوف", "The file has no rows"),
+            ["Import.TooManyRows"] = ("الملف فيه أكتر من ٥٠٠٠ صف. قسّمه على كذا ملف", "The file has more than 5,000 rows. Split it into several files"),
+            ["Import.NothingValid"] = ("مفيش ولا صف سليم يتضاف", "There are no valid rows to add"),
+            ["Import.NoErrors"] = ("الملف مفيهوش أخطاء", "The file has no errors"),
+            ["Import.Required"] = ("{0} إجباري", "{0} is required"),
+            ["Import.TooLong"] = ("أطول من {0} حرف", "Longer than {0} characters"),
+            ["Import.NotANumber"] = ("لازم يكون رقم", "Must be a number"),
+            ["Import.NotAWholeNumber"] = ("لازم يكون رقم صحيح من غير كسور", "Must be a whole number"),
+            ["Import.OutOfRange"] = ("لازم بين {0} و{1}", "Must be between {0} and {1}"),
+            ["Import.DuplicateInFile"] = ("متكرر في الملف (زي صف {0})", "Repeated in the file (same as row {0})"),
+            ["Import.ErrorsHeader"] = ("الأخطاء", "Errors"),
             // ---- Example: Supplier module (add the rest as you migrate it) ----
             // ["Supplier.DuplicatePhone"] = ("رقم الهاتف مستخدم بالفعل", "Phone number already in use"),
         };

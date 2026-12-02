@@ -31,6 +31,9 @@ namespace Infrastructure.Services.LocalizationServices
             return args is { Length: > 0 } ? string.Format(template, args) : template;
         }
 
+        public IReadOnlyList<string> AllTexts(string keyOrLiteral)
+            => LocalizationResources.Messages.TryGetValue(keyOrLiteral, out var pair) ? [pair.Ar, pair.En] : [keyOrLiteral];
+
         private string ResolveLanguage()
         {
             var header = _httpContextAccessor.HttpContext?.Request.Headers["Accept-Language"].ToString();
