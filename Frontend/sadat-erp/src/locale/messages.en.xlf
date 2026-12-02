@@ -246,5 +246,59 @@
         <target>Draft</target>
       </segment>
     </unit>
+    <unit id="api.offline">
+      <notes>
+        <note category="location">src/app/core/api/api.interceptor.ts:106</note>
+      </notes>
+      <segment>
+        <source>مفيش اتصال بالسيرفر. اتأكد من النت وجرّب تاني.</source>
+        <target>No connection to the server. Check your network and try again.</target>
+      </segment>
+    </unit>
+    <unit id="api.unauthorized">
+      <notes>
+        <note category="location">src/app/core/api/api.interceptor.ts:111</note>
+      </notes>
+      <segment>
+        <source>لازم تسجّل الدخول تاني.</source>
+        <target>Please sign in again.</target>
+      </segment>
+    </unit>
+    <unit id="api.forbidden">
+      <notes>
+        <note category="location">src/app/core/api/api.interceptor.ts:114</note>
+      </notes>
+      <segment>
+        <source>مش معاك صلاحية للعملية دي.</source>
+        <target>You don&apos;t have permission for this action.</target>
+      </segment>
+    </unit>
+    <unit id="api.notFound">
+      <notes>
+        <note category="location">src/app/core/api/api.interceptor.ts:117</note>
+      </notes>
+      <segment>
+        <source>الحاجة اللي بتدور عليها مش موجودة.</source>
+        <target>What you&apos;re looking for doesn&apos;t exist.</target>
+      </segment>
+    </unit>
+    <unit id="api.serverError">
+      <notes>
+        <note category="location">src/app/core/api/api.interceptor.ts:120</note>
+      </notes>
+      <segment>
+        <source>حصلت مشكلة في السيرفر. جرّب تاني بعد شوية.</source>
+        <target>Something went wrong on the server. Try again in a moment.</target>
+      </segment>
+    </unit>
+    <unit id="api.badRequest">
+      <notes>
+        <note category="location">src/app/core/api/api.interceptor.ts:122</note>
+      </notes>
+      <segment>
+        <source>الطلب ده مينفعش يتنفذ.</source>
+        <target>This request can&apos;t be carried out.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>
