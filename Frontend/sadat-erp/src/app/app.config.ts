@@ -3,6 +3,8 @@ import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/
 import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';
 import { apiInterceptor } from './core/api/api.interceptor';
+import { authInterceptor } from './core/auth/auth.interceptor';
+import { AuthService } from './core/auth/auth.service';
 import { ThemeService } from './core/theme/theme.service';
 
 export const appConfig: ApplicationConfig = {
@@ -10,10 +12,12 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
     // apiInterceptor first (outermost): the auth interceptor added after it still sees the raw 401.
-    provideHttpClient(withFetch(), withInterceptors([apiInterceptor])),
+    provideHttpClient(withFetch(), withInterceptors([apiInterceptor, authInterceptor])),
     // Apply the stored theme before the first screen renders (no flash of the wrong theme).
     provideAppInitializer(() => {
       inject(ThemeService);
     }),
+    // Bring back a remembered session before the first route is guarded.
+    provideAppInitializer(() => inject(AuthService).restore()),
   ],
 };
