@@ -63,6 +63,11 @@
     white-space: nowrap;
   }
 
+  // Dates and codes stay on one line («١٤ أكتوبر», INV-1038); the table scrolls instead.
+  .keep {
+    white-space: nowrap;
+  }
+
   .pick {
     inline-size: 1%;
     padding-inline-end: 0;

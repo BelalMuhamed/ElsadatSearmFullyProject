@@ -62,12 +62,12 @@ export interface ExportRequest {
         <label class="choice">
           <input type="radio" name="export-scope" value="page" [checked]="scope() === 'page'" (change)="scope.set('page')" />
           <span i18n="@@export.scopePage">الصفحة الحالية</span>
-          <span class="count">· {{ number(data.pageCount) }}</span>
+          <span class="count">({{ number(data.pageCount) }})</span>
         </label>
         <label class="choice">
           <input type="radio" name="export-scope" value="all" [checked]="scope() === 'all'" (change)="scope.set('all')" />
           <span i18n="@@export.scopeAll">كل النتايج بالفلاتر دي</span>
-          <span class="count">· {{ number(data.total) }}</span>
+          <span class="count">({{ number(data.total) }})</span>
         </label>
         <label class="choice" [class.off]="!data.selection.length">
           <input
@@ -81,9 +81,9 @@ export interface ExportRequest {
           <span i18n="@@export.scopeSelected">المحددين بس</span>
           <span class="count">
             @if (data.selection.length) {
-              · {{ number(data.selection.length) }}
+              ({{ number(data.selection.length) }})
             } @else {
-              · <ng-container i18n="@@export.noneSelected">محددتش حاجة</ng-container>
+              (<ng-container i18n="@@export.noneSelected">محددتش حاجة</ng-container>)
             }
           </span>
         </label>
@@ -224,8 +224,8 @@ export class ExportDialog {
   protected readonly action = computed(() => {
     const count = this.number(this.rows());
     return this.format() === 'pdf'
-      ? $localize`:@@export.actionPdf:صدّر PDF · ${count}:count:`
-      : $localize`:@@export.actionExcel:صدّر Excel · ${count}:count:`;
+      ? $localize`:@@export.actionPdf:صدّر PDF (${count}:count:)`
+      : $localize`:@@export.actionExcel:صدّر Excel (${count}:count:)`;
   });
 
   /** The name the server will give (`ExportService`: prefix-yyyyMMdd-HHmm), from the time the dialog opened. */

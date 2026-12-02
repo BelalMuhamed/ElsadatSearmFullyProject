@@ -1,0 +1,117 @@
+<main class="page">
+  <header class="head">
+    <div>
+      <h1 class="h1">فواتير البيع</h1>
+      <p class="sub">صفحة للتطوير بس (FE-S4): الجدول والفلاتر والتصدير والاستيراد. قارنها بـ SalesInvoices وImportReview وNotifications.</p>
+    </div>
+    <div class="row">
+      <sr-seg ariaLabel="حالة الجدول" [options]="states" [value]="state()" (valueChange)="showState($event)" />
+      <sr-export-button
+        title="فواتير البيع"
+        path="dev/sales-invoices/export"
+        fileNamePrefix="sales-invoices"
+        [columns]="columns"
+        [list]="list"
+        [selection]="selection()"
+      />
+    </div>
+  </header>
+
+  <sr-filter-bar label="فلاتر فواتير البيع">
+    <sr-search label="رقم الفاتورة أو العميل" placeholder="رقم الفاتورة أو اسم العميل" [value]="list.filter('search')" (searched)="list.setFilter('search', $event)" />
+    <sr-filter-select label="الحالة" [options]="statuses" [value]="list.filter('status') || null" (valueChange)="list.setFilter('status', $event)" />
+    <sr-filter-toggle label="بتوعي بس" [(on)]="onlyMine" />
+  </sr-filter-bar>
+
+  <sr-table
+    caption="فواتير البيع"
+    [columns]="columns"
+    [rows]="list.items()"
+    [loading]="list.loading()"
+    [error]="list.error()"
+    (retry)="showState('data')"
+    errorHeading="مقدرناش نجيب فواتير البيع"
+    emptyHeading="مفيش فواتير بالفلاتر دي"
+    emptyMessage="غيّر الفترة أو العميل."
+    [page]="list.page()"
+    [pageSize]="list.pageSize()"
+    [total]="list.total()"
+    (pageChange)="list.setPage($event)"
+    (pageSizeChange)="list.setPageSize($event)"
+    selectable
+    [(selection)]="selection"
+  >
+    <ng-template srCell="customer" [srCellOf]="list.items()" let-row>
+      <span class="two-lines">
+        <b>{{ row.customer }}</b>
+        <small>{{ row.customerSub }}</small>
+      </span>
+    </ng-template>
+    <ng-template srCell="points" [srCellOf]="list.items()" let-row>
+      <span class="pts" [class.faint]="row.status === 'draft'">{{ row.points === null ? '—' : (row.points | srNumber) }}</span>
+    </ng-template>
+    <ng-template srCell="status" [srCellOf]="list.items()" let-row>
+      <sr-chip [tone]="status[row.status].tone">{{ status[row.status].label }}</sr-chip>
+    </ng-template>
+    <ng-template srCell="updatedBy" [srCellOf]="list.items()" let-row>
+      <small class="dim">{{ row.updatedBy }}</small>
+    </ng-template>
+    <ng-template srCell="actions" [srCellOf]="list.items()" let-row>
+      <span class="row nowrap">
+        @switch (row.status) {
+          @case ('draft') {
+            <button srButton variant="primary" size="sm" type="button">تأكيد</button>
+          }
+          @case ('cancelRequest') {
+            <button srButton size="sm" type="button">راجع الطلب</button>
+          }
+          @case ('confirmed') {
+            <button srButton size="sm" type="button">اطبع A4</button>
+          }
+          @default {
+            <button srButton size="sm" type="button">القيد العكسي</button>
+          }
+        }
+      </span>
+    </ng-template>
+    <span srTableNote>الصافي بالجنيه · النقاط الرمادي لسه متنزلتش لأن الفاتورة مش مؤكدة</span>
+  </sr-table>
+
+  <section class="import">
+    <div class="head">
+      <div>
+        <h2 class="h1">استيراد عملاء من Excel</h2>
+        @if (preview(); as file) {
+          <p class="sub"><bdi>{{ file.fileName }}</bdi> · {{ file.rows.length | srNumber }} صف</p>
+        }
+      </div>
+      <sr-stepper [steps]="['رفع', 'مراجعة', 'تأكيد']" [current]="step()" />
+    </div>
+
+    @switch (step()) {
+      @case (1) {
+        <sr-import-upload [busy]="reading()" (picked)="read($event)" (template)="info('نموذج العملاء نزل')" />
+        <div class="row"><button srButton variant="text" type="button" (click)="sample()">افتح ملف تجربة</button></div>
+      }
+      @case (2) {
+        @if (preview(); as file) {
+          <sr-import-review
+            [preview]="file"
+            [adding]="adding()"
+            [reading]="reading()"
+            (add)="add()"
+            (downloadErrors)="info('ملف الأخطاء نزل')"
+            (uploadFixed)="read($event)"
+          />
+        }
+      }
+      @default {
+        <div class="row">
+          <span>اتضاف ١١٤ عميل.</span>
+          <button srButton type="button" (click)="step.set(1); preview.set(null)">استيراد ملف تاني</button>
+        </div>
+      }
+    }
+  </section>
+</main>
+<sr-toasts />

@@ -131,7 +131,7 @@ const SKELETON_ROWS = 5;
                   </td>
                 }
                 @for (column of columns(); track column.key) {
-                  <td [class]="column.cellClass?.(row) ?? ''" [class.num]="numeric(column)">
+                  <td [class]="column.cellClass?.(row) ?? ''" [class.num]="numeric(column)" [class.keep]="column.kind === 'date' || column.kind === 'code'">
                     @if (templates().get(column.key) ?? templates().get('*'); as cell) {
                       <ng-container *ngTemplateOutlet="cell; context: { $implicit: row, index: index, key: column.key }" />
                     } @else if (column.kind === 'code') {

@@ -75,7 +75,7 @@ describe('Export (screen 65, D59)', () => {
     expect(labels).toEqual(['الرقم', 'العميل', 'الصافي']);
     expect(dialog.querySelector<HTMLInputElement>('input[value=all]')!.checked).toBe(true);
     expect(dialog.querySelector<HTMLInputElement>('input[value=selected]')!.disabled).toBe(true);
-    expect(primary().textContent!.trim()).toBe('صدّر Excel · ١٤٢');
+    expect(primary().textContent!.trim()).toBe('صدّر Excel (١٤٢)');
     expect(dialog.querySelector('.file bdi')!.textContent).toMatch(/^sales-invoices-\d{8}-\d{4}\.xlsx$/);
   });
 
@@ -86,7 +86,7 @@ describe('Export (screen 65, D59)', () => {
     dialog.querySelectorAll<HTMLInputElement>('.columns input')[1].click(); // untick «العميل»
     dialog.querySelectorAll<HTMLButtonElement>('sr-seg button')[1].click(); // PDF
     await stable();
-    expect(primary().textContent!.trim()).toBe('صدّر PDF · ٢');
+    expect(primary().textContent!.trim()).toBe('صدّر PDF (٢)');
 
     primary().click();
     const sent = http.expectOne((r) => r.url === '/api/sales/invoices/export');

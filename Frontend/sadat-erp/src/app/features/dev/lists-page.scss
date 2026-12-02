@@ -1,0 +1,35 @@
+// FE-S4 sample page: the cells the list screens draw themselves (screen 15).
+.two-lines {
+  display: flex;
+  flex-direction: column;
+
+  small {
+    color: var(--sr-text-muted);
+    font-size: var(--sr-fs-sm);
+  }
+}
+
+.pts {
+  color: var(--sr-pts);
+  font-variant-numeric: tabular-nums;
+
+  &.faint {
+    color: var(--sr-text-faint);
+  }
+}
+
+.dim {
+  color: var(--sr-text-dim);
+}
+
+.nowrap {
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+}
+
+.import {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-block-start: 24px;
+}

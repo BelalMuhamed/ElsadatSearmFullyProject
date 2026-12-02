@@ -1625,5 +1625,375 @@
         <target>All</target>
       </segment>
     </unit>
+    <unit id="export.button">
+      <notes>
+        <note category="location">src/app/shared/export/export-button.ts:22,23</note>
+      </notes>
+      <segment>
+        <source>تصدير Excel / PDF</source>
+        <target>Export Excel / PDF</target>
+      </segment>
+    </unit>
+    <unit id="export.waiting">
+      <notes>
+        <note category="location">src/app/shared/export/export-button.ts:48</note>
+      </notes>
+      <segment>
+        <source>استنى لما القايمة تحمّل.</source>
+        <target>Wait until the list loads.</target>
+      </segment>
+    </unit>
+    <unit id="export.format">
+      <notes>
+        <note category="location">src/app/shared/export/export-dialog.ts:56,57</note>
+        <note category="location">src/app/shared/export/export-dialog.ts:57</note>
+      </notes>
+      <segment>
+        <source>الشكل</source>
+        <target>Format</target>
+      </segment>
+    </unit>
+    <unit id="export.scope">
+      <notes>
+        <note category="location">src/app/shared/export/export-dialog.ts:61,62</note>
+      </notes>
+      <segment>
+        <source>إيه اللي يتصدّر</source>
+        <target>What to export</target>
+      </segment>
+    </unit>
+    <unit id="export.scopePage">
+      <notes>
+        <note category="location">src/app/shared/export/export-dialog.ts:64,65</note>
+      </notes>
+      <segment>
+        <source>الصفحة الحالية</source>
+        <target>Current page</target>
+      </segment>
+    </unit>
+    <unit id="export.scopeAll">
+      <notes>
+        <note category="location">src/app/shared/export/export-dialog.ts:69,70</note>
+      </notes>
+      <segment>
+        <source>كل النتايج بالفلاتر دي</source>
+        <target>All results with these filters</target>
+      </segment>
+    </unit>
+    <unit id="export.scopeSelected">
+      <notes>
+        <note category="location">src/app/shared/export/export-dialog.ts:81,82</note>
+      </notes>
+      <segment>
+        <source>المحددين بس</source>
+        <target>Selected only</target>
+      </segment>
+    </unit>
+    <unit id="export.noneSelected">
+      <notes>
+        <note category="location">src/app/shared/export/export-dialog.ts:86,88</note>
+      </notes>
+      <segment>
+        <source>محددتش حاجة</source>
+        <target>nothing selected</target>
+      </segment>
+    </unit>
+    <unit id="export.columns">
+      <notes>
+        <note category="location">src/app/shared/export/export-dialog.ts:93,94</note>
+      </notes>
+      <segment>
+        <source>الأعمدة</source>
+        <target>Columns</target>
+      </segment>
+    </unit>
+    <unit id="export.fileName">
+      <notes>
+        <note category="location">src/app/shared/export/export-dialog.ts:105</note>
+      </notes>
+      <segment>
+        <source>اسم الملف:</source>
+        <target>File name:</target>
+      </segment>
+    </unit>
+    <unit id="export.fileHas">
+      <notes>
+        <note category="location">src/app/shared/export/export-dialog.ts:106,109</note>
+      </notes>
+      <segment>
+        <source>فيه اللوجو، والفلاتر المستخدمة، ومين صدّره وإمتى.</source>
+        <target>It has the logo, the filters used, and who exported it and when.</target>
+      </segment>
+    </unit>
+    <unit id="export.cancel">
+      <notes>
+        <note category="location">src/app/shared/export/export-dialog.ts:117,118</note>
+      </notes>
+      <segment>
+        <source>إلغاء</source>
+        <target>Cancel</target>
+      </segment>
+    </unit>
+    <unit id="export.title">
+      <notes>
+        <note category="location">src/app/shared/export/export-dialog.ts:185</note>
+      </notes>
+      <segment>
+        <source>تصدير <ph id="0" equiv="title" disp="this.data.title"/></source>
+        <target>Export <ph id="0" equiv="title" disp="this.data.title"/></target>
+      </segment>
+    </unit>
+    <unit id="export.tooMany">
+      <notes>
+        <note category="location">src/app/shared/export/export-dialog.ts:213</note>
+      </notes>
+      <segment>
+        <source>أكتر من <ph id="0" equiv="max" disp="max"/> صف. ضيّق الفلاتر وجرّب تاني.</source>
+        <target>More than <ph id="0" equiv="max" disp="max"/> rows. Narrow the filters and try again.</target>
+      </segment>
+    </unit>
+    <unit id="export.nothing">
+      <notes>
+        <note category="location">src/app/shared/export/export-dialog.ts:216</note>
+      </notes>
+      <segment>
+        <source>مفيش صفوف تتصدّر.</source>
+        <target>There are no rows to export.</target>
+      </segment>
+    </unit>
+    <unit id="export.noColumns">
+      <notes>
+        <note category="location">src/app/shared/export/export-dialog.ts:219</note>
+      </notes>
+      <segment>
+        <source>اختار عمود واحد على الأقل.</source>
+        <target>Pick at least one column.</target>
+      </segment>
+    </unit>
+    <unit id="export.actionPdf">
+      <notes>
+        <note category="location">src/app/shared/export/export-dialog.ts:227</note>
+      </notes>
+      <segment>
+        <source>صدّر PDF · <ph id="0" equiv="count" disp="count"/></source>
+        <target>Export PDF (<ph id="0" equiv="count" disp="count"/>)</target>
+      </segment>
+    </unit>
+    <unit id="export.actionExcel">
+      <notes>
+        <note category="location">src/app/shared/export/export-dialog.ts:228</note>
+      </notes>
+      <segment>
+        <source>صدّر Excel · <ph id="0" equiv="count" disp="count"/></source>
+        <target>Export Excel (<ph id="0" equiv="count" disp="count"/>)</target>
+      </segment>
+    </unit>
+    <unit id="export.done">
+      <notes>
+        <note category="location">src/app/shared/export/export-dialog.ts:274</note>
+      </notes>
+      <segment>
+        <source>الملف نزل: <ph id="0" equiv="fileName" disp="file.fileName"/></source>
+        <target>File downloaded: <ph id="0" equiv="fileName" disp="file.fileName"/></target>
+      </segment>
+    </unit>
+    <unit id="import.valid">
+      <notes>
+        <note category="location">src/app/shared/import/import-review.ts:32</note>
+      </notes>
+      <segment>
+        <source>سليم وجاهز</source>
+        <target>Valid and ready</target>
+      </segment>
+    </unit>
+    <unit id="import.invalid">
+      <notes>
+        <note category="location">src/app/shared/import/import-review.ts:33,34</note>
+      </notes>
+      <segment>
+        <source>فيهم أخطاء</source>
+        <target>With errors</target>
+      </segment>
+    </unit>
+    <unit id="import.noErrors">
+      <notes>
+        <note category="location">src/app/shared/import/import-review.ts:51,53</note>
+      </notes>
+      <segment>
+        <source>مفيش أخطاء في الملف</source>
+        <target>No errors in the file</target>
+      </segment>
+    </unit>
+    <unit id="import.tabs">
+      <notes>
+        <note category="location">src/app/shared/import/import-review.ts:54</note>
+      </notes>
+      <segment>
+        <source>صفوف الملف</source>
+        <target>File rows</target>
+      </segment>
+    </unit>
+    <unit id="import.blank">
+      <notes>
+        <note category="location">src/app/shared/import/import-review.ts:65,66</note>
+      </notes>
+      <segment>
+        <source>فاضي</source>
+        <target>Empty</target>
+      </segment>
+    </unit>
+    <unit id="import.downloadErrors">
+      <notes>
+        <note category="location">src/app/shared/import/import-review.ts:89,91</note>
+      </notes>
+      <segment>
+        <source>حمّل ملف الأخطاء</source>
+        <target>Download the errors file</target>
+      </segment>
+    </unit>
+    <unit id="import.tabErrors">
+      <notes>
+        <note category="location">src/app/shared/import/import-review.ts:186</note>
+      </notes>
+      <segment>
+        <source>فيها أخطاء</source>
+        <target>With errors</target>
+      </segment>
+    </unit>
+    <unit id="import.tabAll">
+      <notes>
+        <note category="location">src/app/shared/import/import-review.ts:187</note>
+      </notes>
+      <segment>
+        <source>الكل</source>
+        <target>All</target>
+      </segment>
+    </unit>
+    <unit id="import.row">
+      <notes>
+        <note category="location">src/app/shared/import/import-review.ts:191</note>
+      </notes>
+      <segment>
+        <source>الصف</source>
+        <target>Row</target>
+      </segment>
+    </unit>
+    <unit id="import.rowError">
+      <notes>
+        <note category="location">src/app/shared/import/import-review.ts:213</note>
+      </notes>
+      <segment>
+        <source>صف <ph id="0" equiv="row" disp="number"/>: <ph id="1" equiv="message" disp="error.message"/></source>
+        <target>Row <ph id="0" equiv="row" disp="number"/>: <ph id="1" equiv="message" disp="error.message"/></target>
+      </segment>
+    </unit>
+    <unit id="import.advice">
+      <notes>
+        <note category="location">src/app/shared/import/import-review.ts:221</note>
+      </notes>
+      <segment>
+        <source>تقدر تضيف السليمين دلوقتي وتصلّح الـ <ph id="0" equiv="count" disp="invalid"/> بعدين، أو تصلّح الملف كله وترفعه تاني.</source>
+        <target>You can add the valid rows now and fix the <ph id="0" equiv="count" disp="invalid"/> later, or fix the whole file and upload it again.</target>
+      </segment>
+    </unit>
+    <unit id="import.allValid">
+      <notes>
+        <note category="location">src/app/shared/import/import-review.ts:222</note>
+      </notes>
+      <segment>
+        <source>كل الصفوف سليمة وجاهزة تتضاف.</source>
+        <target>All rows are valid and ready to add.</target>
+      </segment>
+    </unit>
+    <unit id="import.add">
+      <notes>
+        <note category="location">src/app/shared/import/import-review.ts:227</note>
+      </notes>
+      <segment>
+        <source>ضيف الـ <ph id="0" equiv="count" disp="valid"/> السليمين</source>
+        <target>Add the <ph id="0" equiv="count" disp="valid"/> valid rows</target>
+      </segment>
+    </unit>
+    <unit id="import.nothingValid">
+      <notes>
+        <note category="location">src/app/shared/import/import-review.ts:231</note>
+      </notes>
+      <segment>
+        <source>مفيش صفوف سليمة تتضاف. صلّح الملف وارفعه تاني.</source>
+        <target>No valid rows to add. Fix the file and upload it again.</target>
+      </segment>
+    </unit>
+    <unit id="import.dropTitle">
+      <notes>
+        <note category="location">src/app/shared/import/import-upload.ts:27,28</note>
+      </notes>
+      <segment>
+        <source>اسحب ملف Excel هنا</source>
+        <target>Drop an Excel file here</target>
+      </segment>
+    </unit>
+    <unit id="import.rules">
+      <notes>
+        <note category="location">src/app/shared/import/import-upload.ts:28,29</note>
+      </notes>
+      <segment>
+        <source>ملف .xlsx بس · <ph id="0" equiv="INTERPOLATION" disp="{{ maxMb() }}"/> ميجا بالكتير · <ph id="1" equiv="INTERPOLATION_1" disp="{{ maxRows() }}"/> صف بالكتير</source>
+        <target>.xlsx only · up to <ph id="0" equiv="INTERPOLATION" disp="{{ maxMb() }}"/> MB · up to <ph id="1" equiv="INTERPOLATION_1" disp="{{ maxRows() }}"/> rows</target>
+      </segment>
+    </unit>
+    <unit id="import.pick">
+      <notes>
+        <note category="location">src/app/shared/import/import-upload.ts:31,32</note>
+      </notes>
+      <segment>
+        <source> اختار ملف </source>
+        <target>Choose a file</target>
+      </segment>
+    </unit>
+    <unit id="import.template">
+      <notes>
+        <note category="location">src/app/shared/import/import-upload.ts:33,35</note>
+      </notes>
+      <segment>
+        <source>حمّل نموذج الملف</source>
+        <target>Download the template</target>
+      </segment>
+    </unit>
+    <unit id="import.uploadFixed">
+      <notes>
+        <note category="location">src/app/shared/import/import-upload.ts:112</note>
+      </notes>
+      <segment>
+        <source>ارفع ملف متصلّح</source>
+        <target>Upload a fixed file</target>
+      </segment>
+    </unit>
+    <unit id="import.notXlsx">
+      <notes>
+        <note category="location">src/app/shared/import/import-upload.ts:142</note>
+      </notes>
+      <segment>
+        <source>الملف لازم يكون Excel بامتداد .xlsx.</source>
+        <target>The file must be an Excel .xlsx file.</target>
+      </segment>
+    </unit>
+    <unit id="import.tooBig">
+      <notes>
+        <note category="location">src/app/shared/import/import-upload.ts:147</note>
+      </notes>
+      <segment>
+        <source>الملف أكبر من <ph id="0" equiv="max" disp="max"/> ميجا. قسّمه على أكتر من ملف.</source>
+        <target>The file is larger than <ph id="0" equiv="max" disp="max"/> MB. Split it into several files.</target>
+      </segment>
+    </unit>
+    <unit id="stepper.done">
+      <notes>
+        <note category="location">src/app/shared/ui/stepper/stepper.ts:29,31</note>
+      </notes>
+      <segment>
+        <source>(خلصت)</source>
+        <target>(done)</target>
+      </segment>
+    </unit>
   </file>
 </xliff>
