@@ -1,0 +1,118 @@
+// .btn from Docs/docs/ui/sr-tokens.css on the tokens (FE-S3).
+:host {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  block-size: 40px;
+  padding: 0 16px;
+  border-radius: var(--sr-radius-control);
+  border: 1px solid var(--sr-control-border);
+  background: var(--sr-btn-bg);
+  color: var(--sr-text-control);
+  font: 600 13px var(--sr-font);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+:host(:hover) {
+  border-color: var(--sr-control-border-hover);
+}
+
+:host(.primary) {
+  border: 0;
+  background: var(--sr-gold-grad);
+  color: var(--sr-gold-ink);
+  font-weight: 700;
+  box-shadow: var(--sr-btn-primary-shadow);
+}
+
+:host(.danger) {
+  border-color: var(--sr-btn-danger-border);
+  background: var(--sr-btn-danger-bg);
+  color: var(--sr-bad);
+  font-weight: 700;
+}
+
+:host(.ghost) {
+  background: transparent;
+}
+
+:host(.text) {
+  padding: 0 8px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--sr-gold);
+}
+
+:host(.sm) {
+  block-size: 32px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 12.5px;
+}
+
+:host(.lg) {
+  block-size: 50px;
+  border-radius: 14px;
+  font-size: 15px;
+}
+
+:host(.block) {
+  inline-size: 100%;
+}
+
+// Locked (a reason, loading or the native disabled attribute): dashed and quiet, never hidden.
+:host(:disabled),
+:host(.locked:not(.ghost):not(.text)) {
+  border: 1px dashed var(--sr-btn-off-border);
+  background: var(--sr-btn-off-bg);
+  color: var(--sr-btn-off-text);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+:host(.ghost:disabled),
+:host(.ghost.locked),
+:host(.text:disabled),
+:host(.text.locked) {
+  border-color: var(--sr-btn-off-ghost-border);
+  color: var(--sr-text-faint);
+  cursor: not-allowed;
+}
+
+// While loading the look stays (it is not "not allowed"), only the spinner shows.
+:host([aria-busy='true']) {
+  cursor: progress;
+}
+
+.spinner {
+  inline-size: 14px;
+  block-size: 14px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-inline-end-color: transparent;
+  animation: spin 0.7s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 2s;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// Rendered right after the button (outside it).
+.reason {
+  margin-inline-start: 10px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--sr-text-muted);
+}

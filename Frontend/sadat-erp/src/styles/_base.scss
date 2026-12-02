@@ -94,3 +94,10 @@ a {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+// A row of KPI cards (FE-S3, `.kpis` in the mockups): as many 180px+ columns as fit.
+.sr-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}

@@ -98,6 +98,29 @@
   --sr-count-text: #1a1408;
   --sr-alert-dot: #ef6461;
   --sr-topbar-bg: rgba(16, 13, 9, 0.72);
+
+  // Buttons (FE-S3) — a locked button keeps a dashed outline and says why next to it
+  --sr-btn-bg: rgba(255, 240, 210, 0.05);
+  --sr-btn-primary-shadow: 0 6px 18px rgba(224, 180, 58, 0.2);
+  --sr-btn-danger-border: rgba(239, 100, 97, 0.5);
+  --sr-btn-danger-bg: rgba(239, 100, 97, 0.12);
+  --sr-btn-off-border: rgba(240, 200, 80, 0.3);
+  --sr-btn-off-bg: rgba(224, 180, 58, 0.04);
+  --sr-btn-off-text: #8f7f55;
+  --sr-btn-off-ghost-border: rgba(255, 232, 190, 0.12);
+
+  // Notes (FE-S3): text tinted towards the tone, readable on the tinted background
+  --sr-note-ok-text: #d2f3e3;
+  --sr-note-warn-text: #f7dcc2;
+  --sr-note-bad-text: #f6d6d5;
+  --sr-note-info-text: #d6e8fb;
+  --sr-note-neu-text: #cfc5b2;
+  --sr-note-neu-bg: rgba(255, 240, 210, 0.04);
+  --sr-note-neu-border: rgba(255, 232, 190, 0.08);
+
+  // KPI cards
+  --sr-kpi-gold-bg: rgba(224, 180, 58, 0.08);
+  --sr-kpi-gold-border: rgba(240, 200, 80, 0.3);
 }
 
 [data-theme='light'] {
@@ -171,4 +194,27 @@
   --sr-count-text: #ffffff;
   --sr-alert-dot: #ef6461;
   --sr-topbar-bg: rgba(255, 255, 255, 0.86);
+
+  // Buttons (FE-S3) — derived from the light palette (not in the mockups)
+  --sr-btn-bg: #ffffff;
+  --sr-btn-primary-shadow: 0 6px 16px rgba(200, 150, 28, 0.22);
+  --sr-btn-danger-border: #e59a96;
+  --sr-btn-danger-bg: #fdebea;
+  --sr-btn-off-border: #dcc58a;
+  --sr-btn-off-bg: #fffbef;
+  --sr-btn-off-text: #7d6a3c;
+  --sr-btn-off-ghost-border: #e4daca;
+
+  // Notes (FE-S3) — derived: dark text on the tone's light background
+  --sr-note-ok-text: #0f5a39;
+  --sr-note-warn-text: #7a3a06;
+  --sr-note-bad-text: #8f2420;
+  --sr-note-info-text: #154c87;
+  --sr-note-neu-text: #2a2418;
+  --sr-note-neu-bg: #f8f5ee;
+  --sr-note-neu-border: #e4daca;
+
+  // KPI cards
+  --sr-kpi-gold-bg: #fffbef;
+  --sr-kpi-gold-border: #e8d59a;
 }
