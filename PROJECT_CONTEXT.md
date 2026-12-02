@@ -2,13 +2,13 @@
 _Last updated: 2026-12-01 (F10-S1 in progress) · Read this first in any new session · Update it with `/handoff` at the end of every session._
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
-- **Step:** FE-S1 — new Angular project: Angular 22.3, standalone, zoneless, signals, OnPush, SCSS, Vitest, npm; tokens (dark + light), fonts, theme/language/digits services, dev page `/dev/tokens`.
-- **Done in this step:** [x] D47a D48c D49a (`0e8f163`); Belal's company data (`16789b9`). [x] part 1 workspace `Frontend/sadat-erp` (`1e25bdc`): Angular 22.3, zoneless, prefix `sr`, OnPush schematic, `@angular/localize` (ar source, `src/locale/messages.en.xlf`, `i18nMissingTranslation: error`, builds `/ar/` + `/en/` with lang/dir set by the build), CDK, `@fontsource`, angular-eslint (no any, OnPush, signals). [x] part 2 (`f5e2b74`): `src/styles/_tokens.scss` (dark + light semantic vars), `_base.scss`, fonts in `angular.json`. [x] part 3 (`ac4d9c5`): `core/theme/ThemeService`, `core/i18n/LanguageService` (digits, `urlFor` switch), `core/storage/PreferenceStore`, `shared/pipes/format.pipes.ts` (srNumber/srMoney/srDate), app initializer; 18 tests, lint clean. [x] part 4 (`fa9ed49`): `features/dev/tokens-page` (dev-only `/dev/tokens`), 27 i18n texts + English; headless-Chrome screenshots ar/en × dark/light (+ Latin digits) all correct; README section rewritten.
-- **In progress / next part:** FE-S1 implemented; waiting for Belal to confirm `npm run build` / `npm test` / `npm run lint` on his side, then `/handoff` (tracker → خلص, next FE-S2: shell, sidebar, topbar, routing, interceptors). Screenshots: `claude-reply/fe-s1/*.png` (git-ignored). Headless screenshot script approach: Chrome `--remote-debugging-port` + Node WebSocket (no extra packages); don't use `captureBeyondViewport` on RTL pages. Port 4200 is taken on Belal's PC — use 4210.
-- **State on Belal's PC:** Node 26.13.1, npm 11.14.1. Backend notes unchanged (see the F10-S1 session log line).
-- **Uncommitted changes:** none (all pushed). Frontend: `npx ng build` both locales OK, `ng test` 18/18, `ng lint` clean.
-- **Decisions taken in this step (2026-12-01):** D47 (a) `Frontend/sadat-erp/` · D48 (c) `@angular/localize`, one build per language, switch = reload (changes screen 3's «من غير reload») · D49 (a) own components + Angular CDK.
-- **Open questions:** `company.json` `TaxCard` = "14" — real tax-card number? Draft vs confirm numbering — decide in M6/M7.
+- **Step:** FE-S2 — the shell: Sidebar (11 groups by permission), Topbar, routing, interceptor that reads the unified response (`Result<T>`, D22/D23) and refreshes the token. Not started.
+- **Done in this step:** nothing yet.
+- **In progress / next part:** `/start` → `python tools/tracker.py show FE-S2`; read `Docs/docs/ui/screens/Sidebar.dc.html` + `Topbar.dc.html` (+ screenshots), the auth endpoints (`AuthController`: login, refresh, logout; JWT + refresh-token sessions, D3, `must_change_password` claim D17) and the error envelope (`code`, `traceId`, D22); decide how permissions reach the sidebar before M1 (`GET /me/permissions` comes in M1, D3) and where tokens are kept; explain business + plan + decisions and wait for OK.
+- **State on Belal's PC:** Node 26.13.1, npm 11.14.1; port 4200 is taken by another program (PID 67660 on 2026-12-02) → dev server on 4210 (`npx ng serve --port 4210`), English on 4201 (`--configuration=en`). Chrome extension not connected → screenshots with headless Chrome over the DevTools protocol (Node WebSocket, no packages; no `captureBeyondViewport` on RTL). Backend notes: see the F10-S1 session-log line.
+- **Uncommitted changes:** none. Frontend build (ar + en) OK, 18/18 tests, lint clean; backend unchanged since F10-S1 (0 errors, 139/139).
+- **Decisions taken in this step:** none yet.
+- **Open questions:** `company.json` `TaxCard` = "14" (VAT rate?) — Belal to correct. Draft vs confirm numbering — decide in M6/M7.
 
 ## Overview
 ERP for Sadat Searm (sanitary-ware / plumbing products manufacturer & distributor): sales/purchase invoices, stock & warehouses,
@@ -138,12 +138,14 @@ Order: F0 → F1 → F2+F3 → F4+F5+F6 → F7+F8 → (F9 in M1; F10–F15 wired
 - [x] **F8-S1 — notifications** (2026-11-27)
 - [x] **F10-S1 — shared structures (print base, export, files, NameAr/NameEn)** (2026-12-01)
 - [ ] F14-S1 (background jobs, D6) — in the M13 sheet, before M13-S1
-- [ ] **FE-S1 — new Angular project** ← next
+- [x] **FE-S1 — new Angular project (`Frontend/sadat-erp`)** (2026-12-02)
+- [ ] **FE-S2 — the shell (sidebar, topbar, routing, interceptors)** ← next
 
 ## Modules / features status
 | Module | Backend | Frontend | Notes |
 |---|---|---|---|
 | Auth & permissions | phases 0–6 committed; admin revoke-sessions was in progress (uncommitted on 2026-10-21) | old UI | permissions model changes in M1 (D3) |
+| Frontend foundation | — | FE-S1 done: Angular 22 workspace, tokens, theme/language/digits, pipes | shell next (FE-S2) |
 | Everything else | exists, to be refactored per plan | old UI, redesign pending | |
 
 ## Current work
@@ -184,6 +186,8 @@ Order: F0 → F1 → F2+F3 → F4+F5+F6 → F7+F8 → (F9 in M1; F10–F15 wired
 - Full list of critical issues C1–C16 and where each is fixed: `Docs/docs/refactor/PLAN.md` ("مشاكل حرجة").
 - `Infrastructure/Services/GoogleAuthServices/GoogleAuthService.cs` still exists although Google login was removed — verify and delete (F0).
 
+- FE-S1: D48 (one build per language) means switching language reloads, contrary to screen 3's text; in development each language runs on its own server, so the switch button only works between `/ar/` and `/en/` in a production build. Three light-theme colours (confirmed/cancelled chip fills, faint text) were derived, not taken from the mockup. The dev page chunk is emitted in production but unreachable (route only in dev mode).
+
 ## Session log
 - 2026-10-21 — Created this file; read repo layout, `Docs/` handoff, and the uncommitted revoke-sessions diff; solution builds with 0 errors.
 - 2026-10-21/22 (claude.ai) — Full backend review vs new UI; refactor plan; decisions D0–D4, D9, hosting.
@@ -201,3 +205,4 @@ Order: F0 → F1 → F2+F3 → F4+F5+F6 → F7+F8 → (F9 in M1; F10–F15 wired
 - 2026-11-27 (Claude Code) — F7-S1 done and confirmed: D39–D42; `ApprovalRequests` (`Domain/Enums/ApprovalType.cs`, `Domain/Entities/Approvals/ApprovalRequest.cs`, migration `AddApprovalRequests`), `IApprovalHandler`/`IApprovalService` + `ApprovalDtos` + `ApprovalRules` (11 tests), `ApprovalService` (claim → handler → one transaction, 409s, bulk per item), `ApprovalErrorCodes` + `Approval.*` keys, `ApprovalsController`. 40 checks on a throwaway DB; Release build 0 errors, 64/64. Left: real types per module (M1 first), reject notification in F8, permission check moves to the cache in M1. Next: F8-S1.
 - 2026-11-27 (Claude Code) — F8-S1 done and confirmed: D5, D43, D44; `Notification` rebuilt + `NotificationMute` (`Domain/Enums/NotificationType.cs`, `Domain/Entities/Notifications`, migration `RebuildNotifications`), old empty notification service/dispatcher/DTO deleted, `INotificationPublisher` + after-commit `NotificationPushInterceptor`/queue/worker, `NotificationService` + `NotificationsController`, `NotificationsHub` `/hubs/notifications` (JWT `access_token` there only), approvals notify deciders/requester; also fixed the global rate limiter on requests without an IP (`Program.cs`). 33 in-process + 14 end-to-end (real host + SignalR client) checks, F7's 40 re-run; Release build 0 errors, 75/75. Note: `3aa68e6` was pushed with deletions only (broken build) and completed by `f979d85`. Left: modules send their own types; backplane if scaled out; cleanup job in F14. Next: F10-S1.
 - 2026-12-01 (Claude Code) — F10-S1 done and confirmed: D7, D8, D45, D46 + IBM Plex Sans Arabic TTF; print base (`Infrastructure/Printing/`: `PrintDocumentBase`, `PrintContext`, `PrintContextFactory`, `DocumentPrinter`, `PrintFonts`, `CompanyClock`, `LogoImage`), `ArabicAmountInWords`/`ArabicDigits`, `PrintLog` + `PrintLogService` (migration `AddPrintLogs`), `ConfigCompanyProfileProvider` + tracked `company.json`; `IExportService` (`ExcelExportWriter`, `ExportPdfDocument`) + `FileDownload` + `BaseApiController.HandleFile`; `IFileStorage`/`LocalFileStorage` + `Attachment` + `AttachmentService` + `FileRules` (migration `AddAttachments`); `ILocalizedName` + `LocalizedNames`; `tools/tracker.py add` + F14-S1 row. 30 end-to-end checks on a throwaway DB; build 0 errors, 139/139. Left: endpoints per module, background export (F14-S1), old PDFs in M6/M7. Next: FE-S1.
+- 2026-12-02 (Claude Code) — FE-S1 done and confirmed: D47 (a) `Frontend/sadat-erp/`, D48 (c) `@angular/localize` one build per language, D49 (a) own components + CDK; Angular 22.3 workspace (zoneless, OnPush, prefix `sr`, ESLint), `src/styles/_tokens.scss` (dark + light) + `_base.scss` + @fontsource fonts, `core/theme/ThemeService`, `core/i18n/LanguageService`, `core/storage/PreferenceStore`, `shared/pipes/format.pipes.ts`, dev page `/dev/tokens`, 27 texts translated; also Belal's `company.json` data (`16789b9`). Build ar+en, 18/18, lint clean, headless-Chrome screenshots in 5 states. Left: shell (FE-S2), components (FE-S3), table/export/import (FE-S4). Next: FE-S2.
