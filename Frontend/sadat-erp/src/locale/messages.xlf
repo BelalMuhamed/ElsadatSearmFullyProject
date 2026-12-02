@@ -3,7 +3,7 @@
   <file id="ngi18n" original="ng.template">
     <unit id="route.login">
       <notes>
-        <note category="location">src/app/app.routes.ts:35</note>
+        <note category="location">src/app/app.routes.ts:36</note>
       </notes>
       <segment>
         <source>تسجيل الدخول</source>
@@ -11,7 +11,7 @@
     </unit>
     <unit id="route.changePassword">
       <notes>
-        <note category="location">src/app/app.routes.ts:41</note>
+        <note category="location">src/app/app.routes.ts:42</note>
       </notes>
       <segment>
         <source>تغيير كلمة المرور</source>
@@ -19,7 +19,7 @@
     </unit>
     <unit id="route.approvals">
       <notes>
-        <note category="location">src/app/app.routes.ts:53</note>
+        <note category="location">src/app/app.routes.ts:54</note>
       </notes>
       <segment>
         <source>مركز الموافقات</source>
@@ -27,7 +27,7 @@
     </unit>
     <unit id="route.notifications">
       <notes>
-        <note category="location">src/app/app.routes.ts:54</note>
+        <note category="location">src/app/app.routes.ts:55</note>
       </notes>
       <segment>
         <source>الإشعارات</source>
@@ -35,7 +35,7 @@
     </unit>
     <unit id="route.forbidden">
       <notes>
-        <note category="location">src/app/app.routes.ts:57</note>
+        <note category="location">src/app/app.routes.ts:58</note>
       </notes>
       <segment>
         <source>مش معاك صلاحية</source>
@@ -43,7 +43,7 @@
     </unit>
     <unit id="route.notFound">
       <notes>
-        <note category="location">src/app/app.routes.ts:61</note>
+        <note category="location">src/app/app.routes.ts:62</note>
       </notes>
       <segment>
         <source>الصفحة مش موجودة</source>
@@ -147,7 +147,7 @@
     </unit>
     <unit id="login.heroText">
       <notes>
-        <note category="location">src/app/features/auth/login-page.html:20,22</note>
+        <note category="location">src/app/features/auth/login-page.html:20,23</note>
       </notes>
       <segment>
         <source>كل فاتورة وكل حركة مخزن وكل نقطة سبّاك متسجلة في مكان واحد.</source>
@@ -251,7 +251,7 @@
     </unit>
     <unit id="login.capsLock">
       <notes>
-        <note category="location">src/app/features/auth/login-page.html:127,128</note>
+        <note category="location">src/app/features/auth/login-page.html:127,129</note>
       </notes>
       <segment>
         <source>الـ Caps Lock شغّال</source>
@@ -267,7 +267,7 @@
     </unit>
     <unit id="login.sending">
       <notes>
-        <note category="location">src/app/features/auth/login-page.html:139,140</note>
+        <note category="location">src/app/features/auth/login-page.html:139,141</note>
       </notes>
       <segment>
         <source>بيدخل…</source>
@@ -1235,6 +1235,46 @@
       </notes>
       <segment>
         <source>الإشعارات</source>
+      </segment>
+    </unit>
+    <unit id="confirm.cancel">
+      <notes>
+        <note category="location">src/app/shared/ui/dialog/confirm.ts:93</note>
+      </notes>
+      <segment>
+        <source>رجوع</source>
+      </segment>
+    </unit>
+    <unit id="confirm.reason">
+      <notes>
+        <note category="location">src/app/shared/ui/dialog/confirm.ts:94</note>
+      </notes>
+      <segment>
+        <source>السبب</source>
+      </segment>
+    </unit>
+    <unit id="confirm.reasonRequired">
+      <notes>
+        <note category="location">src/app/shared/ui/dialog/confirm.ts:95</note>
+      </notes>
+      <segment>
+        <source>اكتب السبب الأول</source>
+      </segment>
+    </unit>
+    <unit id="dialog.close">
+      <notes>
+        <note category="location">src/app/shared/ui/dialog/dialog-parts.ts:16,17</note>
+      </notes>
+      <segment>
+        <source>اقفل</source>
+      </segment>
+    </unit>
+    <unit id="state.loading">
+      <notes>
+        <note category="location">src/app/shared/ui/skeleton/skeleton.ts:18,19</note>
+      </notes>
+      <segment>
+        <source>بيحمّل…</source>
       </segment>
     </unit>
     <unit id="state.doneTitle">

@@ -960,7 +960,7 @@
    - اكتب عنوان مش موجود (زي `/xyz`)، المفروض تظهر 404.
 3. الإنجليزي: `npx ng serve --configuration=en --port 4201`، وافتح `http://localhost:4201`.
 
-### FE-S3 — مكونات الـ UI الأساسية · مخطط · 2026-12-02
+### FE-S3 — مكونات الـ UI الأساسية · مستنية تأكيد بلال · 2026-12-02
 
 **الـ business:**
 - اليوزر مش هيشوف شاشة جديدة. دي «القطع الجاهزة» اللي الـ 78 شاشة هتتبني منها: الزرار، والـ chip، والكارت، والـ KPI، والخانة، والرسالة، والـ drawer، والـ modal، والـ toast، والحالات الأربعة.
@@ -969,19 +969,62 @@
 
 **الوضع قبلها:**
 - مفيش `shared/ui`. كل صفحة كاتبة الـ CSS بتاعها: `features/auth/login-page.scss` (أكبر من الـ budget بـ 1.56 kB)، و`features/status/status-page.ts`، و`features/placeholder/coming-soon-page.ts`.
-- `src/styles/_tokens.scss` ناقصه: نص الـ note لكل حالة، والـ skeleton، والـ drawer والـ modal، والزرار المقفول، والـ toast.
 
 **القرارات (2026-12-02):**
 - **D53 (ب):** الـ drawer والـ modal بيتفتحوا من service فوق CDK `Dialog`. كل drawer أو modal بيبقى component لوحده، والشاشة بتبعتله الداتا وتستنى النتيجة. ومعاهم `ConfirmService` جاهز لسؤال «متأكد؟».
-- **D54 (أ):** `ToastService` و`sr-toast` في الـ session دي، ومكانه واحد في الـ shell.
+- **D54 (أ):** `ToastService` و`sr-toasts` في الـ session دي، ومكانه واحد في الـ shell.
 - **D55 (أ):** `sr-field` بياخد `error` كنص من الشاشة، ومبيعتمدش على مكتبة فورمز. طريقة الفورمز بتتقرر مع أول فورم حقيقي (M1، المستخدمين).
-- **D56 (أ):** `seg` و`tabs` و`switch` بيتعملوا هنا كمان (موجودين في 13 و5 و2 شاشة).
+- **D56 (أ):** `seg` و`tabs` و`switch` اتعملوا هنا كمان (موجودين في 13 و5 و2 شاشة).
 
-**المخطط** (كل المسارات تحت `Frontend/sadat-erp/src/`، وcommit بعد كل جزء):
-1. الـ tokens الناقصة، و`button[srButton]` (الأنواع، والأحجام، و`loading`، و`disabledReason` بـ `aria-disabled` و`aria-describedby`)، و`sr-chip`، و`sr-card`، و`sr-kpi`، و`sr-note`.
-2. `sr-field` و`srInput` (الـ label، والنجمة، والـ hint، والغلط، والـ aria)، و`sr-seg`، و`sr-tabs`، و`sr-switch`.
-3. `DrawerService` و`ModalService` و`ConfirmService` فوق CDK `Dialog` (Esc، والضغط برّه، وحبس الـ focus ورجوعه، وقفل الـ scroll)، وأجزاء الـ header والـ body والـ footer، و`ToastService` و`sr-toast`.
-4. `sr-skeleton` و`sr-state` (`empty`، و`error` من `ApiError`، و`forbidden`، و`notFound`). وصفحة «ممنوع» و«لسه بتتبني» وشاشة الدخول هيستعملوهم.
-5. `/dev/components` (في الـ development بس)، والصور بالثيمين واللغتين، والترجمة الإنجليزي، والـ README، والـ tracker.
+**اللي اتعمل** (كل المسارات تحت `Frontend/sadat-erp/src/`):
+1. **الزراير والعرض** (commit `7241e71`):
+   - `app/shared/ui/button/`: `button[srButton]` و`a[srButton]` على الزرار الحقيقي.
+     - الأنواع: `primary` و`secondary` و`danger` و`ghost` و`text`. والأحجام: `sm` و`md` و`lg`، و`block`.
+     - `loading`: بيظهر spinner، والضغط التاني بيتمنع.
+     - `disabledReason`: الزرار بيفضل يتوصله بالكيبورد (`aria-disabled`)، والضغط بيتمنع، والسبب بيتكتب جنبه ومربوط بـ `aria-describedby` (القاعدة 5).
+   - `sr-chip` (7 ألوان)، و`sr-card` (`heading`، و`highlight`، و`flush`، ومكان للإجراءات `[srCardActions]`)، و`sr-kpi` (ولينك اختياري)، و`.sr-kpis` للصف، و`sr-note` (5 ألوان وأيقونة لكل لون).
+2. **الخانات** (commit `7f49e07`):
+   - `sr-field`: العنوان فوق، والنجمة الحمرا، والـ hint، والغلط تحت، وكلهم مربوطين بالـ aria. وفيه مكان لزرار جنب العنوان `[srFieldAction]` (زي «نسيت كلمة المرور؟»).
+   - `srInput` على `input` و`select` و`textarea`: `ltr` للأكواد والموبايل، و`invalid` لخانة من غير field، و`readonly` بإطار منقّط.
+   - `sr-seg` (radio group)، و`sr-tabs` (tablist، ومعاه `tabId` و`panelId` للشاشة)، و`sr-switch` (ومعاه `locked` لحاجة مينفعش تتقفل، زي طلبات الموافقة D44). الأسهم بتمشي صح في العربي.
+3. **الـ drawer والـ modal والـ toast** (commit `ec02822`):
+   - `DrawerService.open(Component, { data })`: لوحة 460px من الجنب الشمال في العربي (اليمين في الإنجليزي)، وبعرض الشاشة على الموبايل.
+   - `ModalService.open(...)`: شباك 500px في النص.
+   - الاتنين: Esc والضغط برّه بيقفلوا (إلا لو `dismissible: false`)، والـ focus بيفضل جوه ويرجع للزرار اللي فتح، والصفحة مبتعملش scroll، والعنوان هو اسم الـ dialog لقارئ الشاشة.
+   - `sr-dialog-header` و`sr-dialog-body` و`sr-dialog-footer`.
+   - `ConfirmService.ask(...)` بيرجّع `true` أو `false`، و`askReason(...)` بيرجّع السبب أو `null`. بيعرض النتيجة سطر سطر (القاعدة 4)، و«رجوع» عليه الـ focus الأول.
+   - `ToastService.success/error(...)` و`sr-toasts` في `layout/shell/shell.html`: بيفضل 4 ثواني، وبيستنى لو الماوس أو الكيبورد عليه، و3 بالكتير.
+4. **الحالات** (commit `2505b12`):
+   - `sr-skeleton`: خطوط أو بلوك بيلمع، والحركة بتقف مع `prefers-reduced-motion`، وبيقول «بيحمّل…» لقارئ الشاشة.
+   - `sr-state`: `empty` و`done` و`error` و`forbidden` و`notFound`، كل واحدة بأيقونة ولون.
+     - `error` بياخد `ApiError`. لو السيرفر مردّش بيقول إن البيانات سليمة، وبيعرض `ERR-<status> · الوقت` (أو `ERR-OFFLINE`) والـ `traceId`، و«حاول تاني» بيطلع `retry`.
+   - صفحة «ممنوع» و404 و«لسه بتتبني» بقت على `sr-state`.
+   - شاشة الدخول بقت على `srButton` و`sr-field` و`sr-note`، والـ CSS بتاعها نزل تحت الـ budget (الـ warning راح).
+   - `.sr-toggle-group` في `styles/_controls.scss` لزراير بتشتغل على طول (اللغة والثيم في شاشة الدخول).
+5. **صفحة التجربة** (commit الجزء الخامس):
+   - `app/features/dev/components-page` على `/dev/components`، في الـ development بس.
+   - فيها كل مكون بكل أشكاله، وزراير بتفتح drawer وmodal و«متأكد؟» وtoast. نصوص الأمثلة مش مترجمة لأنها داتا تجربة.
+- الـ tokens الجديدة للثيمين في `styles/_tokens.scss`: `--sr-btn-*`، و`--sr-note-*-text`، و`--sr-input-*`، و`--sr-switch-*`، و`--sr-drawer-*`، و`--sr-modal-*`، و`--sr-toast-*`. ألوان الفاتح متاخدة من نفس الألوان، لأن الـ mockups مفيهاش.
+- `styles/_controls.scss` (`.sr-inp`) و`styles/_dialogs.scss` (إطار الـ drawer والـ modal).
+- كل النصوص الجديدة ليها ترجمة إنجليزي، والـ tests بقت 76 (كانت 49).
 
-**مش فيها:** `sr-table`، والفلاتر، والـ pagination، والتصدير، والاستيراد. دول FE-S4.
+**اتجرب** (Chrome headless):
+- `/dev/components` عربي غامق، وعربي فاتح، وإنجليزي غامق، و390px: من غير scroll بالعرض.
+- الـ drawer اتفتح من الشمال في العربي ومن اليمين في الإنجليزي، والـ focus راح لأول خانة، وEsc قفله.
+- «متأكد؟»: الـ focus على «رجوع». و«متأكد مع السبب» من غير سبب بيقول «اكتب السبب الأول».
+- شاشة الدخول: عربي غامق بالأخطاء تحت الخانات، وإنجليزي فاتح.
+
+**مش فيها:** `sr-table`، والفلاتر، والـ pagination، والتصدير، والاستيراد (FE-S4). و«اطلب الصلاحية» في صفحة ممنوع (M1).
+
+**إزاي بلال يتأكد** (من `Frontend/sadat-erp`):
+1. `npm ci`، وبعدين:
+   - `npm run build`: لازم يطلع النسختين من غير errors ولا warnings.
+   - `npm test`: لازم 76 من 76.
+   - `npm run lint`: لازم نضيف.
+2. شغّل `npx ng serve --port 4210`، وافتح `http://localhost:4210/dev/components`:
+   - جرّب الثيمات من فوق، واضغط «افتح drawer» و«افتح modal» و«متأكد؟» و«toast نجاح».
+   - جرّب Esc، والضغط برّه، والتنقل بالـ Tab جوه الـ drawer.
+   - قارنها بـ `Docs/design/screenshots/DesignSystem.png` و`States.png` و`Products.png` و`Users.png`.
+3. افتح `http://localhost:4210/login` واضغط «دخول» والخانات فاضية: الأخطاء لازم تظهر تحت الخانتين.
+4. الإنجليزي: `npx ng serve --configuration=en --port 4201`، وافتح `http://localhost:4201/dev/components`.
+   - لو ظهرلك error «Failed to resolve import ./chunk-…»، اقفل الـ server وشغّله تاني. ده cache قديم من Vite.

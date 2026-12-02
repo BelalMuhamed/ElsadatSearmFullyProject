@@ -1,0 +1,146 @@
+<main class="page">
+  <header class="head">
+    <div>
+      <h1 class="h1">المكونات</h1>
+      <p class="sub">صفحة للتطوير بس (FE-S3): كل مكون بكل أشكاله. قارنها بـ DesignSystem وStates.</p>
+    </div>
+    <div class="row">
+      <sr-seg ariaLabel="الثيم" [options]="themes" [value]="theme.preference()" (valueChange)="theme.set($event!)" />
+      <button srButton type="button" (click)="switchLanguage()">{{ language.language === 'ar' ? 'English' : 'العربية' }}</button>
+    </div>
+  </header>
+
+  <sr-card heading="الزراير">
+    <div class="row">
+      <button srButton variant="primary" type="button" [loading]="loading()" (click)="save()">أكّد الفاتورة</button>
+      <button srButton type="button">احفظ كمسودة</button>
+      <button srButton variant="danger" type="button">اطلب إلغاء</button>
+      <button srButton variant="ghost" type="button">تصدير</button>
+      <button srButton variant="text" type="button">شوف الكل</button>
+    </div>
+    <div class="row">
+      <button srButton variant="primary" type="button" disabledReason="فيه سطر كميته صفر">رحّل القيد</button>
+    </div>
+    <div class="row">
+      <button srButton variant="primary" size="sm" type="button">صغير</button>
+      <button srButton size="sm" type="button">صغير</button>
+      <button srButton variant="primary" size="lg" type="button">كبير</button>
+      <button srButton variant="ghost" type="button" disabled>معطّل</button>
+    </div>
+    <button srButton variant="primary" size="lg" block type="button">بعرض الكارت</button>
+  </sr-card>
+
+  <sr-card heading="الـ chips">
+    <div class="row">
+      <sr-chip tone="neu">مسودة</sr-chip>
+      <sr-chip tone="ok">مؤكدة</sr-chip>
+      <sr-chip tone="warn">مستنية موافقة</sr-chip>
+      <sr-chip tone="bad">ملغاة</sr-chip>
+      <sr-chip tone="info">مجدولة</sr-chip>
+      <sr-chip tone="pts">٢٨٨ نقطة</sr-chip>
+      <sr-chip tone="gold">مميز</sr-chip>
+      <span class="mono">INV-1042</span>
+    </div>
+  </sr-card>
+
+  <div class="sr-kpis">
+    <sr-kpi label="مبيعات الشهر" sub="١٤٢ فاتورة مؤكدة" link="/dev/tokens">١٫٢٨ مليون ج.م</sr-kpi>
+    <sr-kpi label="مستني موافقتك" sub="منهم ٢ طلب إلغاء" gold>٧</sr-kpi>
+    <sr-kpi label="رصيد النقاط" sub="عند ٤١٢ سبّاك"><span class="pts">٤٨٬٢٠٠</span></sr-kpi>
+    <sr-kpi label="المصروفات">٢١٣٬٥٠٠ ج.م</sr-kpi>
+  </div>
+
+  <div class="grid">
+    <sr-card heading="الرسايل">
+      <sr-note tone="warn">التأكيد ما بيترجعش غير بقيد عكسي. لو اكتشفت غلط بعد كده هتحتاج <b>«طلب إلغاء»</b> وموافقة.</sr-note>
+      <sr-note tone="bad">سطر واحد محتاج تصليح: كمية «سيفون مدفون» صفر.</sr-note>
+      <sr-note tone="ok">كل السطور اتسحبت من المخازن.</sr-note>
+      <sr-note tone="info">النقاط والكوبونات بتنزل في رصيد العميل لما الفاتورة تتأكد بس.</sr-note>
+      <sr-note>الصافي بالجنيه.</sr-note>
+    </sr-card>
+
+    <sr-card heading="الخانات">
+      <div class="two">
+        <sr-field label="العميل"><input srInput value="مؤسسة النور للأدوات الصحية" /></sr-field>
+        <sr-field label="الكمية"><input srInput value="٢٤" /></sr-field>
+        <sr-field label="سعر الوحدة" required error="السعر لازم يبقى أكبر من صفر"><input srInput value="٠" /></sr-field>
+        <sr-field label="اسم المستخدم" hint="للعرض بس — بيتغير من الإدارة"><input srInput ltr readonly value="hesham.adel" /></sr-field>
+        <sr-field label="الموبايل" required><input srInput ltr inputmode="tel" value="01001234567" /></sr-field>
+        <sr-field label="المخزن">
+          <select srInput><option>مخزن المصنع · السادات</option><option>مخزن القاهرة</option></select>
+        </sr-field>
+      </div>
+      <sr-field label="الخصم التاني" hint="المصدر: خصم العميل">
+        <button srFieldAction srButton variant="text" size="sm" type="button">رجّع للأصلي</button>
+        <input srInput value="٢" />
+      </sr-field>
+      <sr-field label="ملاحظات"><textarea srInput placeholder="اكتب أي ملاحظة للمخزن"></textarea></sr-field>
+      <label class="row dim">كمية من غير field: <input srInput invalid class="small" aria-label="الكمية" [value]="quantity()" /></label>
+    </sr-card>
+  </div>
+
+  <sr-card heading="الاختيار والتبويبات والمفتاح">
+    <div class="row">
+      <span class="dim">اطبع بعد التأكيد</span>
+      <sr-seg ariaLabel="مقاس الطباعة" [options]="printSizes" [(value)]="printSize" />
+      <span class="mono">{{ printSize() }}</span>
+    </div>
+    <sr-card flush>
+      <sr-tabs #tabs ariaLabel="ملف العميل" [tabs]="sections" [(selected)]="section" />
+      <section class="panel" role="tabpanel" [id]="tabs.panelId(section())" [attr.aria-labelledby]="tabs.tabId(section())">
+        التبويب المفتوح: <span class="mono">{{ section() }}</span>
+      </section>
+    </sr-card>
+    <div class="row">
+      <sr-switch [(checked)]="invoiceAlerts">الفواتير المستنية تأكيد</sr-switch>
+      <sr-switch [checked]="true" locked>طلبات الموافقة (مينفعش تتقفل)</sr-switch>
+    </div>
+  </sr-card>
+
+  <sr-card heading="الـ drawer والـ modal والـ toast">
+    <div class="row">
+      <button srButton type="button" (click)="openDrawer()">افتح drawer «منتج جديد»</button>
+      <button srButton type="button" (click)="openModal()">افتح modal «مخزن جديد»</button>
+      <button srButton variant="danger" type="button" (click)="askCancel()">متأكد؟ (طلب إلغاء)</button>
+      <button srButton variant="danger" type="button" (click)="askSuspend()">متأكد مع السبب (توقيف حساب)</button>
+    </div>
+    <div class="row">
+      <button srButton type="button" (click)="save()">toast نجاح</button>
+      <button srButton type="button" (click)="toastError()">toast غلط</button>
+      @if (lastResult()) {
+        <span class="dim">النتيجة: <span class="mono">{{ lastResult() }}</span></span>
+      }
+    </div>
+  </sr-card>
+
+  <div class="grid">
+    <sr-card heading="خطأ · السيرفر مردّش">
+      <sr-state kind="error" heading="مقدرناش نجيب فواتير البيع" [error]="offline" />
+    </sr-card>
+    <sr-card heading="خطأ · من السيرفر">
+      <sr-state kind="error" [error]="serverDown" />
+    </sr-card>
+    <sr-card heading="ممنوع">
+      <sr-state kind="forbidden" page="فواتير الشراء · عرض">
+        <button srButton type="button">رجوع للرئيسية</button>
+      </sr-state>
+    </sr-card>
+    <sr-card heading="فاضي · مفيش حاجة مستنياك">
+      <sr-state kind="done" message="كل الطلبات اتردّ عليها. أي طلب جديد هيظهر هنا وفي الإشعارات.">
+        <button srButton variant="text" type="button">شوف اللي اتردّ عليه النهارده</button>
+      </sr-state>
+    </sr-card>
+    <sr-card heading="فاضي">
+      <sr-state kind="empty" heading="مفيش فواتير بالفلاتر دي" message="غيّر الفترة أو العميل." />
+    </sr-card>
+    <sr-card heading="مش موجودة">
+      <sr-state kind="notFound" />
+    </sr-card>
+  </div>
+
+  <sr-card heading="تحميل">
+    <sr-skeleton [lines]="4" />
+    <sr-skeleton height="80px" />
+  </sr-card>
+</main>
+<sr-toasts />

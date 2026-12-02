@@ -3,9 +3,10 @@ import { Route, Routes } from '@angular/router';
 import { authGuard, guestGuard, permissionGuard } from './core/auth/auth.guards';
 import { navGroups } from './layout/nav/nav-items';
 
-/** Development-only pages (FE-S1): not present in production builds. */
+/** Development-only pages (FE-S1 tokens, FE-S3 components): not present in production builds. */
 const devRoutes: Routes = [
   { path: 'dev/tokens', loadComponent: () => import('./features/dev/tokens-page').then((m) => m.TokensPage) },
+  { path: 'dev/components', loadComponent: () => import('./features/dev/components-page').then((m) => m.ComponentsPage) },
 ];
 
 const statusPage = () => import('./features/status/status-page').then((m) => m.StatusPage);
