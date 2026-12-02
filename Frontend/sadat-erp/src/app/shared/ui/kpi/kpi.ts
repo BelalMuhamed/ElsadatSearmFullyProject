@@ -67,8 +67,21 @@ import { RouterLink } from '@angular/router';
       font-size: var(--sr-fs-sm);
       color: var(--sr-text-muted);
     }
+    /* A count that is good or bad news (screen 74: «سليم وجاهز» / «فيهم أخطاء»). */
+    :host(.ok) .box {
+      border-color: var(--sr-ok-border);
+    }
+    :host(.ok) .value {
+      color: var(--sr-ok);
+    }
+    :host(.bad) .box {
+      border-color: var(--sr-bad-border);
+    }
+    :host(.bad) .value {
+      color: var(--sr-bad);
+    }
   `,
-  host: { '[class.gold]': 'gold()' },
+  host: { '[class.gold]': 'gold()', '[class.ok]': "tone() === 'ok'", '[class.bad]': "tone() === 'bad'" },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Kpi {
@@ -79,4 +92,6 @@ export class Kpi {
   readonly link = input('');
   /** The highlighted (gold) KPI. */
   readonly gold = input(false, { transform: booleanAttribute });
+  /** Colours the value and the edge: `ok` good news, `bad` a problem; '' neutral. */
+  readonly tone = input<'ok' | 'bad' | ''>('');
 }

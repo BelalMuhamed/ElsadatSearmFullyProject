@@ -20,3 +20,4 @@ export * from './table/cell';
 export * from './table/pager';
 export * from './table/table';
 export * from './filters/filters';
+export * from './stepper/stepper';

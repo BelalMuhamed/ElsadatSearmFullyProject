@@ -32,6 +32,8 @@ export interface TableColumn<T> {
   readonly hideHeader?: boolean;
   /** False keeps the column out of the export dialog (actions, check boxes). */
   readonly exportable?: boolean;
+  /** Extra classes on a row's cell, e.g. `cell-err` for a cell with an error (import review). */
+  readonly cellClass?: (row: T) => string;
 }
 
 /** A row's background: `err` a row with an error, `sel` picked, `grp` a group heading row. */

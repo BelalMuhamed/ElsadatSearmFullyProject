@@ -33,7 +33,10 @@ const SKELETON_ROWS = 5;
  * The filter row sits above the table, outside it (`sr-filter-bar`).
  *
  * Paging is shown when `total` is set (a server list). Without it the table shows all `rows`
- * (an import preview, invoice lines).
+ * (invoice lines). A screen that pages its own rows passes them sliced, with `total`.
+ *
+ * `srCell="*"` draws every column that has no template of its own (columns known only at run
+ * time, like an import file's). `[srTableHead]` content goes above the rows (tabs).
  *
  * ```html
  * <sr-table i18n-caption caption="فواتير البيع" [columns]="columns" [rows]="list.items()"
@@ -50,6 +53,7 @@ const SKELETON_ROWS = 5;
   selector: 'sr-table',
   imports: [NgTemplateOutlet, Pager, State],
   template: `
+    <ng-content select="[srTableHead]" />
     <div
       class="sr-tbl-wrap"
       role="region"
@@ -127,8 +131,8 @@ const SKELETON_ROWS = 5;
                   </td>
                 }
                 @for (column of columns(); track column.key) {
-                  <td [class.num]="numeric(column)">
-                    @if (templates().get(column.key); as cell) {
+                  <td [class]="column.cellClass?.(row) ?? ''" [class.num]="numeric(column)">
+                    @if (templates().get(column.key) ?? templates().get('*'); as cell) {
                       <ng-container *ngTemplateOutlet="cell; context: { $implicit: row, index: index, key: column.key }" />
                     } @else if (column.kind === 'code') {
                       <bdi class="mono">{{ text(column, row) }}</bdi>

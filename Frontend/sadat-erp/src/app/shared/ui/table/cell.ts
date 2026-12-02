@@ -9,7 +9,7 @@ export interface CellContext<T> {
 
 /**
  * A cell drawn by the screen instead of the table's formatting (a chip, a name on two lines, the
- * action buttons). The name is the column's `key`. `srCellOf` takes the rows only so the template
+ * action buttons). The name is the column's `key`; `*` draws the columns without their own. `srCellOf` takes the rows only so the template
  * knows the row's type.
  *
  * ```html
@@ -35,6 +35,10 @@ export class CellDef<T> {
     return true;
   }
 }
+
+/** Content above the rows inside the table's card (tabs: «فيها أخطاء · ٦ / الكل · ١٢٠»). */
+@Directive({ selector: '[srTableHead]' })
+export class TableHead {}
 
 /**
  * Content shown next to the count under the table («الصافي بالجنيه · النقاط الرمادي لسه متنزلتش»).
