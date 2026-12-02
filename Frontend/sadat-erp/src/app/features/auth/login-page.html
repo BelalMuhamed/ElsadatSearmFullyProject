@@ -1,0 +1,169 @@
+<div class="page">
+  <section class="brand" aria-label="Sadat Searm">
+    <div class="brand-top">
+      <div class="brand-name">
+        <img src="logo.svg" alt="" width="40" height="30" />
+        <div class="brand-text">
+          <span dir="ltr" class="brand-title">Sadat Searm</span>
+          <span class="brand-sub" i18n="@@login.internalWeb">الويب الداخلي</span>
+        </div>
+      </div>
+      <span class="brand-version" i18n="@@login.version">الإصدار ٢٫٠</span>
+    </div>
+
+    <div class="brand-hero">
+      <div class="emblem" aria-hidden="true">
+        <div class="emblem-inner"><img src="logo.svg" alt="" width="150" height="112" /></div>
+      </div>
+      <div class="brand-copy">
+        <h1 i18n="@@login.heroTitle">من المصنع لحد التركيب</h1>
+        <p i18n="@@login.heroText">كل فاتورة وكل حركة مخزن وكل نقطة سبّاك متسجلة في مكان واحد.</p>
+      </div>
+    </div>
+
+    <ul class="brand-areas">
+      <li i18n="@@login.areaSales">المبيعات</li>
+      <li i18n="@@login.areaStock">المخازن</li>
+      <li i18n="@@login.areaLoyalty">المعاينات والولاء</li>
+      <li i18n="@@login.areaAccounts">الحسابات</li>
+      <li i18n="@@login.areaHr">الموارد البشرية</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <div class="panel-top">
+      <div class="seg" role="group" aria-label="لغة الواجهة" i18n-aria-label="@@login.languageGroup">
+        @for (option of languages; track option.id) {
+          <button
+            type="button"
+            [attr.aria-pressed]="language.language === option.id"
+            [attr.lang]="option.id"
+            (click)="language.switchTo(option.id)"
+          >
+            {{ option.label }}
+          </button>
+        }
+      </div>
+      <div class="seg" role="group" aria-label="الثيم" i18n-aria-label="@@login.themeGroup">
+        @for (option of themes; track option.id) {
+          <button type="button" [attr.aria-pressed]="theme.theme() === option.id" (click)="theme.set(option.id)">
+            {{ option.label }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="form-wrap">
+      <div class="mobile-brand" aria-hidden="true">
+        <img src="logo.svg" alt="" width="40" height="30" />
+        <span dir="ltr">Sadat Searm</span>
+      </div>
+
+      <div class="heading">
+        <h2 i18n="@@login.title">تسجيل الدخول</h2>
+        <p i18n="@@login.subtitle">ادخل بالحساب اللي اداهولك مسؤول النظام.</p>
+      </div>
+
+      <form novalidate (submit)="submit($event)">
+        @if (error(); as failure) {
+          <div class="alert" role="alert">
+            <span>{{ failure.message }}</span>
+            @if (failure.traceId) {
+              <span class="trace" dir="ltr">{{ failure.traceId }}</span>
+            }
+          </div>
+        }
+
+        <div class="field">
+          <label for="identifier" i18n="@@login.identifier">اسم المستخدم أو الموبايل</label>
+          <input
+            id="identifier"
+            name="identifier"
+            type="text"
+            dir="ltr"
+            autocomplete="username"
+            autocapitalize="off"
+            spellcheck="false"
+            [value]="identifier()"
+            (input)="identifier.set(read($event))"
+            [attr.aria-invalid]="identifierMissing()"
+            [attr.aria-describedby]="identifierMissing() ? 'identifier-error' : null"
+          />
+          @if (identifierMissing()) {
+            <span id="identifier-error" class="field-error" i18n="@@login.identifierRequired">اكتب اسم المستخدم أو الموبايل.</span>
+          }
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="password" i18n="@@login.password">كلمة المرور</label>
+            <button type="button" class="link" (click)="forgotHint.set(!forgotHint())" [attr.aria-expanded]="forgotHint()" i18n="@@login.forgot">نسيت كلمة المرور؟</button>
+          </div>
+          @if (forgotHint()) {
+            <p class="hint" i18n="@@login.forgotHint">كلّم مسؤول النظام في شركتك، وهو هيعملك كلمة مرور مؤقتة تغيّرها أول ما تدخل.</p>
+          }
+          <div class="password">
+            <input
+              id="password"
+              name="password"
+              dir="ltr"
+              autocomplete="current-password"
+              [type]="showPassword() ? 'text' : 'password'"
+              [value]="password()"
+              (input)="password.set(read($event))"
+              (keydown)="checkCapsLock($event)"
+              (keyup)="checkCapsLock($event)"
+              (blur)="capsLock.set(false)"
+              [attr.aria-invalid]="passwordMissing()"
+              [attr.aria-describedby]="passwordMissing() ? 'password-error' : null"
+            />
+            <button
+              type="button"
+              class="eye"
+              [attr.aria-pressed]="showPassword()"
+              (click)="showPassword.set(!showPassword())"
+              [attr.aria-label]="showPassword() ? hideLabel : showLabel"
+              [attr.title]="showPassword() ? hideLabel : showLabel"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6z" />
+                @if (showPassword()) {
+                  <path d="M4 4l16 16" />
+                }
+              </svg>
+            </button>
+          </div>
+          @if (passwordMissing()) {
+            <span id="password-error" class="field-error" i18n="@@login.passwordRequired">اكتب كلمة المرور.</span>
+          }
+          @if (capsLock()) {
+            <span class="caps" role="status">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 4 13h4v7h8v-7h4z" /></svg>
+              <span i18n="@@login.capsLock">الـ Caps Lock شغّال</span>
+            </span>
+          }
+        </div>
+
+        <label class="remember">
+          <input type="checkbox" name="remember" [checked]="remember()" (change)="remember.set(checked($event))" />
+          <span i18n="@@login.remember">افتكرني على الجهاز ده</span>
+        </label>
+
+        <button type="submit" class="submit" [disabled]="sending()" [attr.aria-busy]="sending()">
+          @if (sending()) {
+            <span i18n="@@login.sending">بيدخل…</span>
+          } @else {
+            <span i18n="@@login.submit">دخول</span>
+          }
+        </button>
+      </form>
+
+      <p class="note" i18n="@@login.lockNote">بعد ٥ محاولات غلط الحساب بيتقفل ١٥ دقيقة. لو محتاج مساعدة، كلّم مسؤول النظام في شركتك.</p>
+    </div>
+
+    <div class="panel-foot">
+      <span>© {{ year() }} <span dir="ltr">Sadat Searm</span></span>
+      <span i18n="@@login.secure">الاتصال آمن</span>
+    </div>
+  </section>
+</div>

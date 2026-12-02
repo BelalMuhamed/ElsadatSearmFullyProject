@@ -1,6 +1,30 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <xliff version="2.0" xmlns="urn:oasis:names:tc:xliff:document:2.0" srcLang="ar">
   <file id="ngi18n" original="ng.template">
+    <unit id="route.login">
+      <notes>
+        <note category="location">src/app/app.routes.ts:13</note>
+      </notes>
+      <segment>
+        <source>تسجيل الدخول</source>
+      </segment>
+    </unit>
+    <unit id="route.changePassword">
+      <notes>
+        <note category="location">src/app/app.routes.ts:19</note>
+      </notes>
+      <segment>
+        <source>تغيير كلمة المرور</source>
+      </segment>
+    </unit>
+    <unit id="route.home">
+      <notes>
+        <note category="location">src/app/app.routes.ts:28</note>
+      </notes>
+      <segment>
+        <source>الرئيسية</source>
+      </segment>
+    </unit>
     <unit id="api.offline">
       <notes>
         <note category="location">src/app/core/api/api.interceptor.ts:106</note>
@@ -47,6 +71,262 @@
       </notes>
       <segment>
         <source>الطلب ده مينفعش يتنفذ.</source>
+      </segment>
+    </unit>
+    <unit id="changePassword.title">
+      <notes>
+        <note category="location">src/app/features/auth/change-password-page.ts:14,15</note>
+      </notes>
+      <segment>
+        <source>لازم تغيّر كلمة المرور الأول</source>
+      </segment>
+    </unit>
+    <unit id="changePassword.text">
+      <notes>
+        <note category="location">src/app/features/auth/change-password-page.ts:16,18</note>
+      </notes>
+      <segment>
+        <source> دي كلمة مرور مؤقتة. شاشة تغيير كلمة المرور لسه بتتبني، فكلّم مسؤول النظام في شركتك يغيّرها معاك. </source>
+      </segment>
+    </unit>
+    <unit id="changePassword.logout">
+      <notes>
+        <note category="location">src/app/features/auth/change-password-page.ts:19,22</note>
+      </notes>
+      <segment>
+        <source> تسجيل الخروج </source>
+      </segment>
+    </unit>
+    <unit id="login.internalWeb">
+      <notes>
+        <note category="location">src/app/features/auth/login-page.html:8,10</note>
+      </notes>
+      <segment>
+        <source>الويب الداخلي</source>
+      </segment>
+    </unit>
+    <unit id="login.version">
+      <notes>
+        <note category="location">src/app/features/auth/login-page.html:11,14</note>
+      </notes>
+      <segment>
+        <source>الإصدار ٢٫٠</source>
+      </segment>
+    </unit>
+    <unit id="login.heroTitle">
+      <notes>
+        <note category="location">src/app/features/auth/login-page.html:19,20</note>
+      </notes>
+      <segment>
+        <source>من المصنع لحد التركيب</source>
+      </segment>
+    </unit>
+    <unit id="login.heroText">
+      <notes>
+        <note category="location">src/app/features/auth/login-page.html:20,23</note>
+      </notes>
+      <segment>
+        <source>كل فاتورة وكل حركة مخزن وكل نقطة سبّاك متسجلة في مكان واحد.</source>
+      </segment>
+    </unit>
+    <unit id="login.areaSales">
+      <notes>
+        <note category="location">src/app/features/auth/login-page.html:25,26</note>
+      </notes>
+      <segment>
+        <source>المبيعات</source>
+      </segment>
+    </unit>
+    <unit id="login.areaStock">
+      <notes>
+        <note category="location">src/app/features/auth/login-page.html:26,27</note>
+      </notes>
+      <segment>
+        <source>المخازن</source>
+      </segment>
+    </unit>
+    <unit id="login.areaLoyalty">
+      <notes>
+        <note category="location">src/app/features/auth/login-page.html:27,28</note>
+      </notes>
+      <segment>
+        <source>المعاينات والولاء</source>
+      </segment>
+    </unit>
+    <unit id="login.areaAccounts">
+      <notes>
+        <note category="location">src/app/features/auth/login-page.html:28,29</note>
+      </notes>
+      <segment>
+        <source>الحسابات</source>
+      </segment>
+    </unit>
+    <unit id="login.areaHr">
+      <notes>
+        <note category="location">src/app/features/auth/login-page.html:29,31</note>
+      </notes>
+      <segment>
+        <source>الموارد البشرية</source>
+      </segment>
+    </unit>
+    <unit id="login.languageGroup">
+      <notes>
+        <note category="location">src/app/features/auth/login-page.html:35</note>
+      </notes>
+      <segment>
+        <source>لغة الواجهة</source>
+      </segment>
+    </unit>
+    <unit id="login.themeGroup">
+      <notes>
+        <note category="location">src/app/features/auth/login-page.html:47</note>
+      </notes>
+      <segment>
+        <source>الثيم</source>
+      </segment>
+    </unit>
+    <unit id="login.title">
+      <notes>
+        <note category="location">src/app/features/auth/login-page.html:63,64</note>
+      </notes>
+      <segment>
+        <source>تسجيل الدخول</source>
+      </segment>
+    </unit>
+    <unit id="login.subtitle">
+      <notes>
+        <note category="location">src/app/features/auth/login-page.html:64,67</note>
+      </notes>
+      <segment>
+        <source>ادخل بالحساب اللي اداهولك مسؤول النظام.</source>
+      </segment>
+    </unit>
+    <unit id="login.identifier">
+      <notes>
+        <note category="location">src/app/features/auth/login-page.html:78,80</note>
+      </notes>
+      <segment>
+        <source>اسم المستخدم أو الموبايل</source>
+      </segment>
+    </unit>
+    <unit id="login.identifierRequired">
+      <notes>
+        <note category="location">src/app/features/auth/login-page.html:93,97</note>
+      </notes>
+      <segment>
+        <source>اكتب اسم المستخدم أو الموبايل.</source>
+      </segment>
+    </unit>
+    <unit id="login.password">
+      <notes>
+        <note category="location">src/app/features/auth/login-page.html:99,100</note>
+      </notes>
+      <segment>
+        <source>كلمة المرور</source>
+      </segment>
+    </unit>
+    <unit id="login.forgot">
+      <notes>
+        <note category="location">src/app/features/auth/login-page.html:100,102</note>
+      </notes>
+      <segment>
+        <source>نسيت كلمة المرور؟</source>
+      </segment>
+    </unit>
+    <unit id="login.forgotHint">
+      <notes>
+        <note category="location">src/app/features/auth/login-page.html:103,105</note>
+      </notes>
+      <segment>
+        <source>كلّم مسؤول النظام في شركتك، وهو هيعملك كلمة مرور مؤقتة تغيّرها أول ما تدخل.</source>
+      </segment>
+    </unit>
+    <unit id="login.passwordRequired">
+      <notes>
+        <note category="location">src/app/features/auth/login-page.html:137,139</note>
+      </notes>
+      <segment>
+        <source>اكتب كلمة المرور.</source>
+      </segment>
+    </unit>
+    <unit id="login.capsLock">
+      <notes>
+        <note category="location">src/app/features/auth/login-page.html:142,144</note>
+      </notes>
+      <segment>
+        <source>الـ Caps Lock شغّال</source>
+      </segment>
+    </unit>
+    <unit id="login.remember">
+      <notes>
+        <note category="location">src/app/features/auth/login-page.html:149,152</note>
+      </notes>
+      <segment>
+        <source>افتكرني على الجهاز ده</source>
+      </segment>
+    </unit>
+    <unit id="login.sending">
+      <notes>
+        <note category="location">src/app/features/auth/login-page.html:154,156</note>
+      </notes>
+      <segment>
+        <source>بيدخل…</source>
+      </segment>
+    </unit>
+    <unit id="login.submit">
+      <notes>
+        <note category="location">src/app/features/auth/login-page.html:156,158</note>
+      </notes>
+      <segment>
+        <source>دخول</source>
+      </segment>
+    </unit>
+    <unit id="login.lockNote">
+      <notes>
+        <note category="location">src/app/features/auth/login-page.html:161,164</note>
+      </notes>
+      <segment>
+        <source>بعد ٥ محاولات غلط الحساب بيتقفل ١٥ دقيقة. لو محتاج مساعدة، كلّم مسؤول النظام في شركتك.</source>
+      </segment>
+    </unit>
+    <unit id="login.secure">
+      <notes>
+        <note category="location">src/app/features/auth/login-page.html:166,168</note>
+      </notes>
+      <segment>
+        <source>الاتصال آمن</source>
+      </segment>
+    </unit>
+    <unit id="login.themeDark">
+      <notes>
+        <note category="location">src/app/features/auth/login-page.ts:45</note>
+      </notes>
+      <segment>
+        <source>داكن</source>
+      </segment>
+    </unit>
+    <unit id="login.themeLight">
+      <notes>
+        <note category="location">src/app/features/auth/login-page.ts:46</note>
+      </notes>
+      <segment>
+        <source>فاتح</source>
+      </segment>
+    </unit>
+    <unit id="login.showPassword">
+      <notes>
+        <note category="location">src/app/features/auth/login-page.ts:49</note>
+      </notes>
+      <segment>
+        <source>إظهار كلمة المرور</source>
+      </segment>
+    </unit>
+    <unit id="login.hidePassword">
+      <notes>
+        <note category="location">src/app/features/auth/login-page.ts:50</note>
+      </notes>
+      <segment>
+        <source>إخفاء كلمة المرور</source>
       </segment>
     </unit>
     <unit id="devTokens.title">
@@ -265,6 +545,14 @@
       </notes>
       <segment>
         <source>مسودة</source>
+      </segment>
+    </unit>
+    <unit id="comingSoon.text">
+      <notes>
+        <note category="location">src/app/features/placeholder/coming-soon-page.ts:17,20</note>
+      </notes>
+      <segment>
+        <source>الشاشة دي لسه بتتبني.</source>
       </segment>
     </unit>
   </file>
