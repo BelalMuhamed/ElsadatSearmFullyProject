@@ -1,0 +1,96 @@
+// Base styles (FE-S1): reset, typography and focus, built on the tokens.
+// Layout uses logical properties (margin-inline, padding-inline-start, text-align: start) so the same
+// CSS works right-to-left (Arabic build) and left-to-right (English build) without overrides.
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--sr-font);
+  font-size: var(--sr-fs-body);
+  line-height: 1.6;
+  color: var(--sr-text);
+  background: var(--sr-bg);
+  background-image: var(--sr-bg-image);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--sr-gold);
+}
+
+// One focus ring everywhere (3px, 2px offset) — gold in dark, blue in light.
+:focus-visible {
+  outline: 3px solid var(--sr-focus);
+  outline-offset: 2px;
+}
+
+.h1 {
+  margin: 0;
+  font-size: var(--sr-fs-h1);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.h2 {
+  margin: 0;
+  font-size: var(--sr-fs-h2);
+  font-weight: 700;
+}
+
+.sub {
+  margin: 0;
+  color: var(--sr-text-dim);
+}
+
+.soft { color: var(--sr-text-soft); }
+.dim { color: var(--sr-text-dim); }
+.muted { color: var(--sr-text-muted); }
+.faint { color: var(--sr-text-faint); }
+.ok { color: var(--sr-ok); }
+.warn { color: var(--sr-warn); }
+.bad { color: var(--sr-bad); }
+.info { color: var(--sr-info); }
+.pts { color: var(--sr-pts); }
+.gold { color: var(--sr-gold); }
+
+// Codes and document numbers (INV-1040) stay Latin in the mono font, isolated from the Arabic line.
+.mono {
+  font-family: var(--sr-font-mono);
+  font-size: 12.5px;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+// Numbers sit on the end side of their column.
+.num {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

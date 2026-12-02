@@ -1,0 +1,145 @@
+// Design tokens (FE-S1) — the single source of colours, fonts and radii for every component.
+// Dark values come from Docs/docs/ui/sr-tokens.css, light values from screens/DashboardLight.dc.html.
+// Components use only these variables (never a raw colour), so both themes stay in step.
+// The theme is chosen by ThemeService through <html data-theme="dark|light">.
+
+:root {
+  --sr-font: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --sr-font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --sr-fs-h1: 22px;
+  --sr-fs-h2: 15px;
+  --sr-fs-body: 13.5px;
+  --sr-fs-sm: 12px;
+
+  --sr-radius-card: 20px;
+  --sr-radius-control: 12px;
+  --sr-radius-chip: 999px;
+
+  --sr-gold-grad: linear-gradient(135deg, #f3d35a, #e0b43a 45%, #c8961c);
+  --sr-gold-ink: #1a1408;
+}
+
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  // Page and surfaces
+  --sr-bg: #0f0c08;
+  --sr-bg-image: radial-gradient(1000px 560px at 70% -10%, rgba(224, 180, 58, 0.08), transparent 60%),
+    linear-gradient(160deg, #17130d 0%, #0e0b08 100%);
+  --sr-bg-side: #100d09;
+  --sr-surface: linear-gradient(127deg, rgba(42, 35, 25, 0.9) 0%, rgba(22, 19, 14, 0.85) 100%);
+  --sr-surface-border: rgba(255, 232, 190, 0.08);
+  --sr-surface-shadow: none;
+  --sr-surface-hi: linear-gradient(127deg, rgba(48, 40, 28, 0.96), rgba(24, 20, 14, 0.92));
+  --sr-surface-hi-border: rgba(240, 200, 80, 0.22);
+  --sr-pop: linear-gradient(180deg, #221d15, #17130d);
+  --sr-pop-border: rgba(255, 232, 190, 0.12);
+  --sr-pop-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  --sr-overlay: rgba(8, 6, 4, 0.62);
+
+  // Text
+  --sr-text: #f6f1e7;
+  --sr-text-soft: #cfc5b2;
+  --sr-text-dim: #bdb29e;
+  --sr-text-muted: #978c78;
+  --sr-text-faint: #6e6556;
+  --sr-text-control: #ede5d6;
+
+  // Lines and controls
+  --sr-line: rgba(255, 232, 190, 0.07);
+  --sr-line-strong: rgba(255, 232, 190, 0.14);
+  --sr-control-bg: rgba(255, 240, 210, 0.04);
+  --sr-control-border: rgba(255, 232, 190, 0.14);
+  --sr-control-border-hover: rgba(255, 232, 190, 0.26);
+  --sr-seg-bg: rgba(255, 240, 210, 0.05);
+  --sr-seg-active-bg: #f6f1e7;
+  --sr-seg-active-text: #1a1408;
+  --sr-bar-track: rgba(255, 240, 210, 0.06);
+
+  // Gold: only the one primary action and the active nav item
+  --sr-gold: #f0c850;
+  --sr-gold-bg: rgba(224, 180, 58, 0.12);
+  --sr-gold-border: rgba(240, 200, 80, 0.4);
+  --sr-focus: #f3d35a;
+
+  // Status (pending is always orange; points/coupons always teal)
+  --sr-ok: #5fd9a2;
+  --sr-ok-bg: rgba(60, 201, 138, 0.12);
+  --sr-ok-border: rgba(60, 201, 138, 0.35);
+  --sr-warn: #f5a862;
+  --sr-warn-bg: rgba(242, 153, 74, 0.12);
+  --sr-warn-border: rgba(242, 153, 74, 0.4);
+  --sr-bad: #f28683;
+  --sr-bad-bg: rgba(239, 100, 97, 0.1);
+  --sr-bad-border: rgba(239, 100, 97, 0.35);
+  --sr-info: #7dbbf4;
+  --sr-info-bg: rgba(90, 169, 240, 0.12);
+  --sr-info-border: rgba(90, 169, 240, 0.38);
+  --sr-pts: #5ed3d0;
+  --sr-pts-bg: rgba(57, 195, 192, 0.12);
+  --sr-pts-border: rgba(57, 195, 192, 0.38);
+  --sr-neu: #cfc5b2;
+  --sr-neu-bg: rgba(200, 190, 170, 0.08);
+  --sr-neu-border: rgba(200, 190, 170, 0.25);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+
+  --sr-bg: #f6f2e9;
+  --sr-bg-image: radial-gradient(1000px 560px at 70% -10%, rgba(224, 180, 58, 0.1), transparent 60%),
+    linear-gradient(160deg, #fbf8f1 0%, #f2ede2 100%);
+  --sr-bg-side: #ffffff;
+  --sr-surface: #ffffff;
+  --sr-surface-border: #ece4d4;
+  --sr-surface-shadow: 0 1px 2px rgba(60, 45, 20, 0.04), 0 8px 24px rgba(60, 45, 20, 0.05);
+  --sr-surface-hi: radial-gradient(360px 220px at 80% 0%, rgba(224, 180, 58, 0.2), transparent 70%), #fffdf7;
+  --sr-surface-hi-border: #e8d59a;
+  --sr-pop: #ffffff;
+  --sr-pop-border: #e4daca;
+  --sr-pop-shadow: 0 24px 60px rgba(60, 45, 20, 0.18);
+  --sr-overlay: rgba(30, 26, 18, 0.35);
+
+  --sr-text: #1e1a12;
+  --sr-text-soft: #2a2418;
+  --sr-text-dim: #5e5544;
+  --sr-text-muted: #6f6553;
+  --sr-text-faint: #8c826f;
+  --sr-text-control: #2a2418;
+
+  --sr-line: #efe8da;
+  --sr-line-strong: #e4daca;
+  --sr-control-bg: #ffffff;
+  --sr-control-border: #e4daca;
+  --sr-control-border-hover: #cfc2aa;
+  --sr-seg-bg: #f2ecdf;
+  --sr-seg-active-bg: #2a2418;
+  --sr-seg-active-text: #ffffff;
+  --sr-bar-track: #f0ebe0;
+
+  --sr-gold: #8a6510;
+  --sr-gold-bg: #fbf0cf;
+  --sr-gold-border: #e8d59a;
+  --sr-focus: #0060d1;
+
+  --sr-ok: #157a4e;
+  --sr-ok-bg: #e5f5ec;
+  --sr-ok-border: #a8dcc2;
+  --sr-warn: #9a4a08;
+  --sr-warn-bg: #fff1e2;
+  --sr-warn-border: #f2c59a;
+  --sr-bad: #b42f2a;
+  --sr-bad-bg: #fdebea;
+  --sr-bad-border: #f2b5b2;
+  --sr-info: #1a5fa8;
+  --sr-info-bg: #e6f1fc;
+  --sr-info-border: #a9cdf1;
+  --sr-pts: #0e6e6b;
+  --sr-pts-bg: #e3f6f5;
+  --sr-pts-border: #a6dedc;
+  --sr-neu: #5e5544;
+  --sr-neu-bg: #f3eee4;
+  --sr-neu-border: #ddd3c1;
+}
