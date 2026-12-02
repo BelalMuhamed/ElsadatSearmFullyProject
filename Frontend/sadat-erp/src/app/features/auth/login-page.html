@@ -32,7 +32,7 @@
 
   <section class="panel">
     <div class="panel-top">
-      <div class="seg" role="group" aria-label="لغة الواجهة" i18n-aria-label="@@login.languageGroup">
+      <div class="sr-toggle-group" role="group" aria-label="لغة الواجهة" i18n-aria-label="@@login.languageGroup">
         @for (option of languages; track option.id) {
           <button
             type="button"
@@ -44,7 +44,7 @@
           </button>
         }
       </div>
-      <div class="seg" role="group" aria-label="الثيم" i18n-aria-label="@@login.themeGroup">
+      <div class="sr-toggle-group" role="group" aria-label="الثيم" i18n-aria-label="@@login.themeGroup">
         @for (option of themes; track option.id) {
           <button type="button" [attr.aria-pressed]="theme.theme() === option.id" (click)="theme.set(option.id)">
             {{ option.label }}
@@ -66,47 +66,37 @@
 
       <form novalidate (submit)="submit($event)">
         @if (error(); as failure) {
-          <div class="alert" role="alert">
+          <sr-note class="alert" tone="bad" role="alert">
             <span>{{ failure.message }}</span>
             @if (failure.traceId) {
-              <span class="trace" dir="ltr">{{ failure.traceId }}</span>
+              <bdi class="trace mono">{{ failure.traceId }}</bdi>
             }
-          </div>
+          </sr-note>
         }
 
-        <div class="field">
-          <label for="identifier" i18n="@@login.identifier">اسم المستخدم أو الموبايل</label>
+        <sr-field i18n-label="@@login.identifier" label="اسم المستخدم أو الموبايل" [error]="identifierMissing() ? identifierRequired : ''">
           <input
             id="identifier"
+            srInput
+            ltr
             name="identifier"
             type="text"
-            dir="ltr"
             autocomplete="username"
             autocapitalize="off"
             spellcheck="false"
             [value]="identifier()"
             (input)="identifier.set(read($event))"
-            [attr.aria-invalid]="identifierMissing()"
-            [attr.aria-describedby]="identifierMissing() ? 'identifier-error' : null"
           />
-          @if (identifierMissing()) {
-            <span id="identifier-error" class="field-error" i18n="@@login.identifierRequired">اكتب اسم المستخدم أو الموبايل.</span>
-          }
-        </div>
+        </sr-field>
 
-        <div class="field">
-          <div class="label-row">
-            <label for="password" i18n="@@login.password">كلمة المرور</label>
-            <button type="button" class="link" (click)="forgotHint.set(!forgotHint())" [attr.aria-expanded]="forgotHint()" i18n="@@login.forgot">نسيت كلمة المرور؟</button>
-          </div>
-          @if (forgotHint()) {
-            <p class="hint" i18n="@@login.forgotHint">كلّم مسؤول النظام في شركتك، وهو هيعملك كلمة مرور مؤقتة تغيّرها أول ما تدخل.</p>
-          }
+        <sr-field i18n-label="@@login.password" label="كلمة المرور" [hint]="forgotHint() ? forgotText : ''" [error]="passwordMissing() ? passwordRequired : ''">
+          <button srFieldAction type="button" class="link" (click)="forgotHint.set(!forgotHint())" [attr.aria-expanded]="forgotHint()" i18n="@@login.forgot">نسيت كلمة المرور؟</button>
           <div class="password">
             <input
               id="password"
+              srInput
+              ltr
               name="password"
-              dir="ltr"
               autocomplete="current-password"
               [type]="showPassword() ? 'text' : 'password'"
               [value]="password()"
@@ -114,8 +104,6 @@
               (keydown)="checkCapsLock($event)"
               (keyup)="checkCapsLock($event)"
               (blur)="capsLock.set(false)"
-              [attr.aria-invalid]="passwordMissing()"
-              [attr.aria-describedby]="passwordMissing() ? 'password-error' : null"
             />
             <button
               type="button"
@@ -133,23 +121,20 @@
               </svg>
             </button>
           </div>
-          @if (passwordMissing()) {
-            <span id="password-error" class="field-error" i18n="@@login.passwordRequired">اكتب كلمة المرور.</span>
-          }
           @if (capsLock()) {
             <span class="caps" role="status">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 4 13h4v7h8v-7h4z" /></svg>
               <span i18n="@@login.capsLock">الـ Caps Lock شغّال</span>
             </span>
           }
-        </div>
+        </sr-field>
 
         <label class="remember">
           <input type="checkbox" name="remember" [checked]="remember()" (change)="remember.set(checked($event))" />
           <span i18n="@@login.remember">افتكرني على الجهاز ده</span>
         </label>
 
-        <button type="submit" class="submit" [disabled]="sending()" [attr.aria-busy]="sending()">
+        <button srButton type="submit" class="submit" variant="primary" size="lg" block [loading]="sending()">
           @if (sending()) {
             <span i18n="@@login.sending">بيدخل…</span>
           } @else {

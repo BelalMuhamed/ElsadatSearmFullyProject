@@ -157,30 +157,6 @@
   gap: 12px;
 }
 
-.seg {
-  display: flex;
-  padding: 3px;
-  border-radius: var(--sr-radius-control);
-  background: var(--sr-seg-bg);
-  border: 1px solid var(--sr-control-border);
-
-  button {
-    block-size: 34px;
-    padding-inline: 16px;
-    border: 0;
-    border-radius: 9px;
-    background: transparent;
-    color: var(--sr-text-dim);
-    font: 600 13px var(--sr-font);
-    cursor: pointer;
-
-    &[aria-pressed='true'] {
-      background: var(--sr-seg-active-bg);
-      color: var(--sr-seg-active-text);
-    }
-  }
-}
-
 .form-wrap {
   flex: 1;
   display: flex;
@@ -222,72 +198,17 @@ form {
   gap: 18px;
 }
 
-.alert {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 12px 14px;
-  border-radius: var(--sr-radius-control);
-  background: var(--sr-bad-bg);
-  border: 1px solid var(--sr-bad-border);
-  color: var(--sr-bad);
-  font-size: 13.5px;
-  line-height: 1.6;
-}
-
 .trace {
-  font: 400 11px var(--sr-font-mono);
+  display: block;
+  font-size: 11px;
   color: var(--sr-text-muted);
-  text-align: start;
 }
 
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-
-  label {
-    font-size: 12.5px;
-    font-weight: 600;
-    color: var(--sr-text-soft);
-  }
-
-  input {
-    inline-size: 100%;
-    block-size: 48px;
-    box-sizing: border-box;
-    padding-inline: 16px;
-    border-radius: var(--sr-radius-control);
-    border: 1px solid var(--sr-control-border);
-    background: var(--sr-control-bg);
-    color: var(--sr-text);
-    font: 500 15px var(--sr-font);
-    // Typed in Latin (dir=ltr) but aligned with the labels of the interface language.
-    text-align: start;
-
-    &:hover {
-      border-color: var(--sr-control-border-hover);
-    }
-
-    &:focus {
-      border-color: var(--sr-gold);
-      box-shadow: 0 0 0 3px var(--sr-gold-bg);
-    }
-
-    &[aria-invalid='true'] {
-      border-color: var(--sr-bad-border);
-    }
-  }
-}
-
-:host-context([dir='rtl']) .field input {
-  text-align: right;
-}
-
-.label-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
+// Screen 1 has taller fields than the rest of the system (Main.dc.html).
+.sr-inp {
+  block-size: 48px;
+  padding-inline: 16px;
+  font-size: 15px;
 }
 
 .link {
@@ -303,18 +224,10 @@ form {
   }
 }
 
-.hint {
-  margin: 0;
-  font-size: 12.5px;
-  line-height: 1.7;
-  color: var(--sr-text-dim);
-}
-
 .password {
   position: relative;
 
-  input {
-    font-family: var(--sr-font-mono);
+  .sr-inp {
     padding-inline-end: 52px;
   }
 }
@@ -336,13 +249,8 @@ form {
 }
 
 // dir=ltr on the input flips its padding: keep the eye on the interface's end side.
-:host-context([dir='rtl']) .password input {
+:host-context([dir='rtl']) .password .sr-inp {
   padding-inline: 52px 16px;
-}
-
-.field-error {
-  font-size: 12.5px;
-  color: var(--sr-bad);
 }
 
 .caps {
@@ -366,22 +274,6 @@ form {
     block-size: 18px;
     margin: 0;
     accent-color: var(--sr-gold);
-  }
-}
-
-.submit {
-  block-size: 50px;
-  border: 0;
-  border-radius: var(--sr-radius-control);
-  background: var(--sr-gold-grad);
-  color: var(--sr-gold-ink);
-  font: 700 16px var(--sr-font);
-  box-shadow: 0 8px 24px var(--sr-gold-bg);
-  cursor: pointer;
-
-  &:disabled {
-    opacity: 0.7;
-    cursor: progress;
   }
 }
 

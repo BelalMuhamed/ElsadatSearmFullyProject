@@ -48,7 +48,7 @@ describe('LoginPage (screen 1)', () => {
   it('flags empty fields and sends nothing', async () => {
     const { element, submit } = create();
     await submit();
-    expect(element.querySelectorAll('.field-error').length).toBe(2);
+    expect(element.querySelectorAll('.errt').length).toBe(2);
     backend.expectNone('/api/auth/login');
   });
 
@@ -65,7 +65,7 @@ describe('LoginPage (screen 1)', () => {
     expect(element.querySelector('.alert')?.textContent).toContain('بيانات الدخول غير صحيحة');
     expect(element.querySelector('.trace')?.textContent).toContain('00-t');
     expect(element.querySelector<HTMLInputElement>('#password')!.value).toBe('');
-    expect(element.querySelectorAll('.field-error').length).toBe(0);
+    expect(element.querySelectorAll('.errt').length).toBe(0);
   });
 
   it('returns to the asked page after sign-in', async () => {

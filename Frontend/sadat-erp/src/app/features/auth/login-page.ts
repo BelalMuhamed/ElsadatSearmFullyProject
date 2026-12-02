@@ -4,6 +4,9 @@ import { ApiError } from '../../core/api/api.models';
 import { AuthService, authPaths, safeReturnUrl } from '../../core/auth/auth.service';
 import { Language, LanguageService } from '../../core/i18n/language.service';
 import { Theme, ThemeService } from '../../core/theme/theme.service';
+import { Button } from '../../shared/ui/button/button';
+import { Field, InputControl } from '../../shared/ui/field/field';
+import { Note } from '../../shared/ui/note/note';
 
 /**
  * Screen 1 — sign-in (FE-S2, D52). Username, email or phone + password on today's
@@ -12,6 +15,7 @@ import { Theme, ThemeService } from '../../core/theme/theme.service';
  */
 @Component({
   selector: 'sr-login-page',
+  imports: [Button, Field, InputControl, Note],
   templateUrl: './login-page.html',
   styleUrl: './login-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -48,6 +52,9 @@ export class LoginPage {
 
   protected readonly showLabel = $localize`:@@login.showPassword:إظهار كلمة المرور`;
   protected readonly hideLabel = $localize`:@@login.hidePassword:إخفاء كلمة المرور`;
+  protected readonly identifierRequired = $localize`:@@login.identifierRequired:اكتب اسم المستخدم أو الموبايل.`;
+  protected readonly passwordRequired = $localize`:@@login.passwordRequired:اكتب كلمة المرور.`;
+  protected readonly forgotText = $localize`:@@login.forgotHint:كلّم مسؤول النظام في شركتك، وهو هيعملك كلمة مرور مؤقتة تغيّرها أول ما تدخل.`;
 
   /** The current year in the chosen digits, without grouping (٢٠٢٦, not ٢٬٠٢٦). */
   protected readonly year = computed(() =>

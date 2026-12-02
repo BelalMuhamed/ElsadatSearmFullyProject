@@ -46,11 +46,16 @@
     cursor: not-allowed;
   }
 
-  // Codes, phone numbers, user names: Latin, mono, on the end side.
+  // Codes, phone numbers, user names: typed left-to-right in mono, but lined up with the labels
+  // of the interface (right in Arabic, left in English).
   &.ltr {
     direction: ltr;
-    text-align: end;
+    text-align: left;
     font-family: var(--sr-font-mono);
+  }
+
+  [dir='rtl'] &.ltr {
+    text-align: right;
   }
 }
 
@@ -64,4 +69,31 @@ textarea.sr-inp {
 
 select.sr-inp {
   cursor: pointer;
+}
+
+// A row of buttons that act at once (aria-pressed), with the segmented look of `sr-seg`:
+// e.g. the language and theme switches on the sign-in screen. For choosing a value inside a form,
+// use `sr-seg` (a radio group) instead.
+.sr-toggle-group {
+  display: flex;
+  padding: 3px;
+  border-radius: var(--sr-radius-control);
+  border: 1px solid var(--sr-control-border);
+  background: var(--sr-seg-bg);
+
+  button {
+    block-size: 34px;
+    padding-inline: 16px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--sr-text-dim);
+    font: 600 13px var(--sr-font);
+    cursor: pointer;
+
+    &[aria-pressed='true'] {
+      background: var(--sr-seg-active-bg);
+      color: var(--sr-seg-active-text);
+    }
+  }
 }

@@ -1,11 +1,12 @@
-import { ChangeDetectionStrategy, Component, Directive, ElementRef, booleanAttribute, computed, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Directive, ElementRef, booleanAttribute, computed, inject, input, signal } from '@angular/core';
 
 let nextFieldId = 0;
 
 /**
  * A labelled form field (README §2.4 rule 3): the label above, a red `*` when required, a hint and
  * the error under the control in words. The screen passes the error text (D55); the field wires
- * the ids and ARIA onto the `srInput` control inside it.
+ * the ids and ARIA onto the `srInput` control inside it. Something marked `srFieldAction` sits on
+ * the label's row, on the end side (e.g. «نسيت كلمة المرور؟», «رجّع للأصلي»).
  *
  * ```html
  * <sr-field label="سعر الوحدة" required [error]="priceError()">
@@ -16,18 +17,21 @@ let nextFieldId = 0;
 @Component({
   selector: 'sr-field',
   template: `
-    <label class="lbl" [for]="controlId">
-      {{ label() }}
-      @if (required()) {
-        <span class="req" aria-hidden="true">*</span>
-      }
-    </label>
+    <div class="top">
+      <label class="lbl" [for]="controlId()">
+        {{ label() }}
+        @if (required()) {
+          <span class="req" aria-hidden="true">*</span>
+        }
+      </label>
+      <ng-content select="[srFieldAction]" />
+    </div>
     <ng-content />
     @if (hint()) {
-      <span class="hint" [id]="hintId">{{ hint() }}</span>
+      <span class="hint" [id]="hintId()">{{ hint() }}</span>
     }
     @if (error()) {
-      <span class="errt" [id]="errorId">{{ error() }}</span>
+      <span class="errt" [id]="errorId()">{{ error() }}</span>
     }
   `,
   styles: `
@@ -36,6 +40,12 @@ let nextFieldId = 0;
       flex-direction: column;
       gap: 6px;
       min-inline-size: 0;
+    }
+    .top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
     }
     .lbl {
       font-size: 12.5px;
@@ -65,24 +75,34 @@ export class Field {
   /** The error in words; empty = valid. */
   readonly error = input<string | null | undefined>('');
 
-  private readonly id = nextFieldId++;
-  /** Id given to the `srInput` control. */
-  readonly controlId = `sr-field-${this.id}`;
-  protected readonly hintId = `${this.controlId}-hint`;
-  protected readonly errorId = `${this.controlId}-error`;
+  private readonly generatedId = `sr-field-${nextFieldId++}`;
+  private readonly ownId = signal<string | null>(null);
+  /** The control's id: its own when it has one, else a generated one. */
+  readonly controlId = computed(() => this.ownId() ?? this.generatedId);
+  protected readonly hintId = computed(() => `${this.controlId()}-hint`);
+  protected readonly errorId = computed(() => `${this.controlId()}-error`);
 
   /** Ids the control is described by: the hint, then the error. */
   readonly describedBy = computed(() => {
-    const ids = [this.hint() ? this.hintId : '', this.error() ? this.errorId : ''].filter(Boolean);
+    const ids = [this.hint() ? this.hintId() : '', this.error() ? this.errorId() : ''].filter(Boolean);
     return ids.length ? ids.join(' ') : null;
   });
+
+  /**
+   * Called by the `srInput` inside: keeps the control's own id (pages and tests may rely on it),
+   * or returns the generated one for it to use.
+   */
+  connect(controlId: string): string {
+    if (controlId) this.ownId.set(controlId);
+    return this.controlId();
+  }
 }
 
 /**
  * The design's `.inp` on a native input, select or textarea. Inside an `sr-field` it also takes the
  * field's id, description, required and invalid state.
  *
- * Inside a field its id is the field's (so the label points at it); outside one it keeps its own.
+ * It keeps its own id; inside a field without one it takes a generated id so the label points at it.
  *
  * `ltr` is for codes, phone numbers and user names (Latin, mono). `invalid` marks it red when it
  * is used without a field (e.g. a quantity inside a table row with its own error text).
@@ -106,6 +126,7 @@ export class InputControl {
   protected readonly isInvalid = computed(() => this.invalid() || !!this.field?.error());
 
   constructor() {
-    if (this.field) inject<ElementRef<HTMLElement>>(ElementRef).nativeElement.id = this.field.controlId;
+    const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+    if (this.field) host.id = this.field.connect(host.id);
   }
 }

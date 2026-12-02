@@ -1391,7 +1391,7 @@
         <target>Page not found</target>
       </segment>
     </unit>
-    <unit id="status.forbiddenTitle">
+    <unit id="state.forbiddenTitle">
       <notes>
         <note category="location">src/app/features/status/status-page.ts:28,30</note>
       </notes>
@@ -1400,7 +1400,7 @@
         <target>This page needs a permission</target>
       </segment>
     </unit>
-    <unit id="status.forbiddenText">
+    <unit id="state.forbiddenText">
       <notes>
         <note category="location">src/app/features/status/status-page.ts:30,32</note>
       </notes>
@@ -1409,7 +1409,7 @@
         <target>You don&apos;t have this permission. If you need it for your work, contact your company&apos;s system administrator.</target>
       </segment>
     </unit>
-    <unit id="status.notFoundTitle">
+    <unit id="state.notFoundTitle">
       <notes>
         <note category="location">src/app/features/status/status-page.ts:32,33</note>
       </notes>
@@ -1418,7 +1418,7 @@
         <target>This page doesn&apos;t exist</target>
       </segment>
     </unit>
-    <unit id="status.notFoundText">
+    <unit id="state.notFoundText">
       <notes>
         <note category="location">src/app/features/status/status-page.ts:33,35</note>
       </notes>
@@ -1436,7 +1436,7 @@
         <target>Back to home</target>
       </segment>
     </unit>
-    <unit id="status.forbiddenPageTitle">
+    <unit id="state.forbiddenPageTitle">
       <notes>
         <note category="location">src/app/features/status/status-page.ts:26,27</note>
       </notes>
@@ -1488,6 +1488,69 @@
       <segment>
         <source>اكتب السبب الأول</source>
         <target>Write the reason first</target>
+      </segment>
+    </unit>
+    <unit id="state.loading">
+      <notes>
+        <note category="location">src/app/shared/ui/skeleton/skeleton.ts</note>
+      </notes>
+      <segment>
+        <source>بيحمّل…</source>
+        <target>Loading…</target>
+      </segment>
+    </unit>
+    <unit id="state.doneTitle">
+      <notes>
+        <note category="location">src/app/shared/ui/state/state.ts</note>
+      </notes>
+      <segment>
+        <source>مفيش حاجة مستنياك</source>
+        <target>Nothing is waiting for you</target>
+      </segment>
+    </unit>
+    <unit id="state.emptyTitle">
+      <notes>
+        <note category="location">src/app/shared/ui/state/state.ts</note>
+      </notes>
+      <segment>
+        <source>مفيش حاجة هنا لسه</source>
+        <target>Nothing here yet</target>
+      </segment>
+    </unit>
+    <unit id="state.errorTitle">
+      <notes>
+        <note category="location">src/app/shared/ui/state/state.ts</note>
+      </notes>
+      <segment>
+        <source>مقدرناش نجيب البيانات</source>
+        <target>We couldn’t load the data</target>
+      </segment>
+    </unit>
+    <unit id="state.offlineText">
+      <notes>
+        <note category="location">src/app/shared/ui/state/state.ts</note>
+      </notes>
+      <segment>
+        <source>البيانات بتاعتك سليمة — الاتصال بالسيرفر وقع. جرّب تاني.</source>
+        <target>Your data is safe — the connection to the server dropped. Try again.</target>
+      </segment>
+    </unit>
+    <unit id="state.retry">
+      <notes>
+        <note category="location">src/app/shared/ui/state/state.ts</note>
+      </notes>
+      <segment>
+        <source>حاول تاني</source>
+        <target>Try again</target>
+      </segment>
+    </unit>
+    <unit id="state.errorCodeHint">
+      <notes>
+        <note category="location">src/app/shared/ui/state/state.ts</note>
+      </notes>
+      <segment>
+        <source>لو اتكررت، ابعت الكود ده لمسؤول النظام:</source>
+        <target>If it happens again, send this code to your system administrator:</target>
       </segment>
     </unit>
   </file>

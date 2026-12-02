@@ -147,7 +147,7 @@
     </unit>
     <unit id="login.heroText">
       <notes>
-        <note category="location">src/app/features/auth/login-page.html:20,23</note>
+        <note category="location">src/app/features/auth/login-page.html:20,22</note>
       </notes>
       <segment>
         <source>كل فاتورة وكل حركة مخزن وكل نقطة سبّاك متسجلة في مكان واحد.</source>
@@ -227,23 +227,15 @@
     </unit>
     <unit id="login.identifier">
       <notes>
-        <note category="location">src/app/features/auth/login-page.html:78,80</note>
+        <note category="location">src/app/features/auth/login-page.html:77</note>
       </notes>
       <segment>
         <source>اسم المستخدم أو الموبايل</source>
       </segment>
     </unit>
-    <unit id="login.identifierRequired">
-      <notes>
-        <note category="location">src/app/features/auth/login-page.html:93,97</note>
-      </notes>
-      <segment>
-        <source>اكتب اسم المستخدم أو الموبايل.</source>
-      </segment>
-    </unit>
     <unit id="login.password">
       <notes>
-        <note category="location">src/app/features/auth/login-page.html:99,100</note>
+        <note category="location">src/app/features/auth/login-page.html:92</note>
       </notes>
       <segment>
         <source>كلمة المرور</source>
@@ -251,31 +243,15 @@
     </unit>
     <unit id="login.forgot">
       <notes>
-        <note category="location">src/app/features/auth/login-page.html:100,102</note>
+        <note category="location">src/app/features/auth/login-page.html:93,94</note>
       </notes>
       <segment>
         <source>نسيت كلمة المرور؟</source>
       </segment>
     </unit>
-    <unit id="login.forgotHint">
-      <notes>
-        <note category="location">src/app/features/auth/login-page.html:103,105</note>
-      </notes>
-      <segment>
-        <source>كلّم مسؤول النظام في شركتك، وهو هيعملك كلمة مرور مؤقتة تغيّرها أول ما تدخل.</source>
-      </segment>
-    </unit>
-    <unit id="login.passwordRequired">
-      <notes>
-        <note category="location">src/app/features/auth/login-page.html:137,139</note>
-      </notes>
-      <segment>
-        <source>اكتب كلمة المرور.</source>
-      </segment>
-    </unit>
     <unit id="login.capsLock">
       <notes>
-        <note category="location">src/app/features/auth/login-page.html:142,144</note>
+        <note category="location">src/app/features/auth/login-page.html:127,128</note>
       </notes>
       <segment>
         <source>الـ Caps Lock شغّال</source>
@@ -283,7 +259,7 @@
     </unit>
     <unit id="login.remember">
       <notes>
-        <note category="location">src/app/features/auth/login-page.html:149,152</note>
+        <note category="location">src/app/features/auth/login-page.html:134,137</note>
       </notes>
       <segment>
         <source>افتكرني على الجهاز ده</source>
@@ -291,7 +267,7 @@
     </unit>
     <unit id="login.sending">
       <notes>
-        <note category="location">src/app/features/auth/login-page.html:154,156</note>
+        <note category="location">src/app/features/auth/login-page.html:139,140</note>
       </notes>
       <segment>
         <source>بيدخل…</source>
@@ -299,7 +275,7 @@
     </unit>
     <unit id="login.submit">
       <notes>
-        <note category="location">src/app/features/auth/login-page.html:156,158</note>
+        <note category="location">src/app/features/auth/login-page.html:141,143</note>
       </notes>
       <segment>
         <source>دخول</source>
@@ -307,7 +283,7 @@
     </unit>
     <unit id="login.lockNote">
       <notes>
-        <note category="location">src/app/features/auth/login-page.html:161,164</note>
+        <note category="location">src/app/features/auth/login-page.html:146,149</note>
       </notes>
       <segment>
         <source>بعد ٥ محاولات غلط الحساب بيتقفل ١٥ دقيقة. لو محتاج مساعدة، كلّم مسؤول النظام في شركتك.</source>
@@ -315,7 +291,7 @@
     </unit>
     <unit id="login.secure">
       <notes>
-        <note category="location">src/app/features/auth/login-page.html:166,168</note>
+        <note category="location">src/app/features/auth/login-page.html:151,153</note>
       </notes>
       <segment>
         <source>الاتصال آمن</source>
@@ -323,7 +299,7 @@
     </unit>
     <unit id="login.themeDark">
       <notes>
-        <note category="location">src/app/features/auth/login-page.ts:45</note>
+        <note category="location">src/app/features/auth/login-page.ts:49</note>
       </notes>
       <segment>
         <source>داكن</source>
@@ -331,7 +307,7 @@
     </unit>
     <unit id="login.themeLight">
       <notes>
-        <note category="location">src/app/features/auth/login-page.ts:46</note>
+        <note category="location">src/app/features/auth/login-page.ts:50</note>
       </notes>
       <segment>
         <source>فاتح</source>
@@ -339,7 +315,7 @@
     </unit>
     <unit id="login.showPassword">
       <notes>
-        <note category="location">src/app/features/auth/login-page.ts:49</note>
+        <note category="location">src/app/features/auth/login-page.ts:53</note>
       </notes>
       <segment>
         <source>إظهار كلمة المرور</source>
@@ -347,10 +323,34 @@
     </unit>
     <unit id="login.hidePassword">
       <notes>
-        <note category="location">src/app/features/auth/login-page.ts:50</note>
+        <note category="location">src/app/features/auth/login-page.ts:54</note>
       </notes>
       <segment>
         <source>إخفاء كلمة المرور</source>
+      </segment>
+    </unit>
+    <unit id="login.identifierRequired">
+      <notes>
+        <note category="location">src/app/features/auth/login-page.ts:55</note>
+      </notes>
+      <segment>
+        <source>اكتب اسم المستخدم أو الموبايل.</source>
+      </segment>
+    </unit>
+    <unit id="login.passwordRequired">
+      <notes>
+        <note category="location">src/app/features/auth/login-page.ts:56</note>
+      </notes>
+      <segment>
+        <source>اكتب كلمة المرور.</source>
+      </segment>
+    </unit>
+    <unit id="login.forgotHint">
+      <notes>
+        <note category="location">src/app/features/auth/login-page.ts:57</note>
+      </notes>
+      <segment>
+        <source>كلّم مسؤول النظام في شركتك، وهو هيعملك كلمة مرور مؤقتة تغيّرها أول ما تدخل.</source>
       </segment>
     </unit>
     <unit id="devTokens.title">
@@ -573,55 +573,15 @@
     </unit>
     <unit id="comingSoon.text">
       <notes>
-        <note category="location">src/app/features/placeholder/coming-soon-page.ts:17,20</note>
+        <note category="location">src/app/features/placeholder/coming-soon-page.ts:25</note>
       </notes>
       <segment>
         <source>الشاشة دي لسه بتتبني.</source>
       </segment>
     </unit>
-    <unit id="status.forbiddenPageTitle">
-      <notes>
-        <note category="location">src/app/features/status/status-page.ts:26,27</note>
-      </notes>
-      <segment>
-        <source>الصفحة دي محتاجة صلاحية «<ph id="0" equiv="INTERPOLATION" disp="{{ page() }}"/>»</source>
-      </segment>
-    </unit>
-    <unit id="status.forbiddenTitle">
-      <notes>
-        <note category="location">src/app/features/status/status-page.ts:28,30</note>
-      </notes>
-      <segment>
-        <source>الصفحة دي محتاجة صلاحية</source>
-      </segment>
-    </unit>
-    <unit id="status.forbiddenText">
-      <notes>
-        <note category="location">src/app/features/status/status-page.ts:30,32</note>
-      </notes>
-      <segment>
-        <source>مش معاك الصلاحية دي. لو محتاجها في شغلك، كلّم مسؤول النظام في شركتك.</source>
-      </segment>
-    </unit>
-    <unit id="status.notFoundTitle">
-      <notes>
-        <note category="location">src/app/features/status/status-page.ts:32,33</note>
-      </notes>
-      <segment>
-        <source>الصفحة دي مش موجودة</source>
-      </segment>
-    </unit>
-    <unit id="status.notFoundText">
-      <notes>
-        <note category="location">src/app/features/status/status-page.ts:33,35</note>
-      </notes>
-      <segment>
-        <source>يمكن اللينك اتكتب غلط أو الصفحة اتنقلت. ابدأ من الرئيسية أو من القائمة.</source>
-      </segment>
-    </unit>
     <unit id="status.home">
       <notes>
-        <note category="location">src/app/features/status/status-page.ts:35,38</note>
+        <note category="location">src/app/features/status/status-page.ts:22,24</note>
       </notes>
       <segment>
         <source>رجوع للرئيسية</source>
@@ -1275,6 +1235,94 @@
       </notes>
       <segment>
         <source>الإشعارات</source>
+      </segment>
+    </unit>
+    <unit id="state.doneTitle">
+      <notes>
+        <note category="location">src/app/shared/ui/state/state.ts:66,68</note>
+      </notes>
+      <segment>
+        <source>مفيش حاجة مستنياك</source>
+      </segment>
+    </unit>
+    <unit id="state.errorTitle">
+      <notes>
+        <note category="location">src/app/shared/ui/state/state.ts:69,71</note>
+      </notes>
+      <segment>
+        <source>مقدرناش نجيب البيانات</source>
+      </segment>
+    </unit>
+    <unit id="state.forbiddenPageTitle">
+      <notes>
+        <note category="location">src/app/shared/ui/state/state.ts:73,74</note>
+      </notes>
+      <segment>
+        <source>الصفحة دي محتاجة صلاحية «<ph id="0" equiv="INTERPOLATION" disp="{{ page() }}"/>»</source>
+      </segment>
+    </unit>
+    <unit id="state.forbiddenTitle">
+      <notes>
+        <note category="location">src/app/shared/ui/state/state.ts:75,77</note>
+      </notes>
+      <segment>
+        <source>الصفحة دي محتاجة صلاحية</source>
+      </segment>
+    </unit>
+    <unit id="state.notFoundTitle">
+      <notes>
+        <note category="location">src/app/shared/ui/state/state.ts:79,81</note>
+      </notes>
+      <segment>
+        <source>الصفحة دي مش موجودة</source>
+      </segment>
+    </unit>
+    <unit id="state.emptyTitle">
+      <notes>
+        <note category="location">src/app/shared/ui/state/state.ts:82,84</note>
+      </notes>
+      <segment>
+        <source>مفيش حاجة هنا لسه</source>
+      </segment>
+    </unit>
+    <unit id="state.offlineText">
+      <notes>
+        <note category="location">src/app/shared/ui/state/state.ts:94,95</note>
+      </notes>
+      <segment>
+        <source>البيانات بتاعتك سليمة — الاتصال بالسيرفر وقع. جرّب تاني.</source>
+      </segment>
+    </unit>
+    <unit id="state.forbiddenText">
+      <notes>
+        <note category="location">src/app/shared/ui/state/state.ts:100,102</note>
+      </notes>
+      <segment>
+        <source>مش معاك الصلاحية دي. لو محتاجها في شغلك، كلّم مسؤول النظام في شركتك.</source>
+      </segment>
+    </unit>
+    <unit id="state.notFoundText">
+      <notes>
+        <note category="location">src/app/shared/ui/state/state.ts:103,108</note>
+      </notes>
+      <segment>
+        <source>يمكن اللينك اتكتب غلط أو الصفحة اتنقلت. ابدأ من الرئيسية أو من القائمة.</source>
+      </segment>
+    </unit>
+    <unit id="state.retry">
+      <notes>
+        <note category="location">src/app/shared/ui/state/state.ts:109,111</note>
+      </notes>
+      <segment>
+        <source>حاول تاني</source>
+      </segment>
+    </unit>
+    <unit id="state.errorCodeHint">
+      <notes>
+        <note category="location">src/app/shared/ui/state/state.ts:115,116</note>
+      </notes>
+      <segment>
+        <source>لو اتكررت، ابعت الكود ده لمسؤول النظام:</source>
       </segment>
     </unit>
     <unit id="toast.close">
