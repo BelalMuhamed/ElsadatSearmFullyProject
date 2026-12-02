@@ -1445,5 +1445,50 @@
         <target>This page needs the “<ph id="0" equiv="INTERPOLATION" disp="{{ page() }}"/>” permission</target>
       </segment>
     </unit>
+    <unit id="toast.close">
+      <notes>
+        <note category="location">src/app/shared/ui/toast/toast.ts:93</note>
+      </notes>
+      <segment>
+        <source>اقفل الرسالة</source>
+        <target>Close the message</target>
+      </segment>
+    </unit>
+    <unit id="dialog.close">
+      <notes>
+        <note category="location">src/app/shared/ui/dialog/dialog-parts.ts</note>
+      </notes>
+      <segment>
+        <source>اقفل</source>
+        <target>Close</target>
+      </segment>
+    </unit>
+    <unit id="confirm.cancel">
+      <notes>
+        <note category="location">src/app/shared/ui/dialog/confirm.ts</note>
+      </notes>
+      <segment>
+        <source>رجوع</source>
+        <target>Back</target>
+      </segment>
+    </unit>
+    <unit id="confirm.reason">
+      <notes>
+        <note category="location">src/app/shared/ui/dialog/confirm.ts</note>
+      </notes>
+      <segment>
+        <source>السبب</source>
+        <target>Reason</target>
+      </segment>
+    </unit>
+    <unit id="confirm.reasonRequired">
+      <notes>
+        <note category="location">src/app/shared/ui/dialog/confirm.ts</note>
+      </notes>
+      <segment>
+        <source>اكتب السبب الأول</source>
+        <target>Write the reason first</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

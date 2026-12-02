@@ -1,0 +1,42 @@
+// Drawers and modals (FE-S3, D53). They open in the CDK overlay at the end of <body>, outside every
+// component, so their frame is styled here by the panel classes DrawerService / ModalService set.
+
+.sr-backdrop {
+  background: var(--sr-overlay);
+}
+
+.sr-drawer-panel .cdk-dialog-container,
+.sr-modal-panel .cdk-dialog-container {
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+  max-block-size: 100%;
+  overflow: hidden;
+  color: var(--sr-text);
+  outline: none;
+}
+
+// The drawer comes in from the end side (left in Arabic, as in Products.dc.html).
+.sr-drawer-panel .cdk-dialog-container {
+  block-size: 100%;
+  background: var(--sr-drawer-bg);
+  border-inline-end: 0;
+  border-inline-start: 1px solid var(--sr-dialog-border);
+  box-shadow: var(--sr-drawer-shadow);
+}
+
+.sr-modal-panel .cdk-dialog-container {
+  border-radius: 22px;
+  border: 1px solid var(--sr-dialog-border);
+  background: var(--sr-modal-bg);
+  box-shadow: var(--sr-modal-shadow);
+}
+
+// The dialog's component fills the frame so header / body / footer can stack.
+.sr-drawer-panel .cdk-dialog-container > :not(.cdk-visually-hidden),
+.sr-modal-panel .cdk-dialog-container > :not(.cdk-visually-hidden) {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-block-size: 0;
+}

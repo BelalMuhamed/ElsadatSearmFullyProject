@@ -5,6 +5,7 @@ import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { PreferenceStore } from '../../core/storage/preference-store';
+import { Toasts } from '../../shared/ui/toast/toast';
 import { Sidebar } from '../sidebar/sidebar';
 import { TopCounts } from '../topbar/top-counts.service';
 import { Topbar } from '../topbar/topbar';
@@ -16,11 +17,12 @@ const collapsedKey = 'nav.collapsed';
 /**
  * The frame around every signed-in page (FE-S2): Sidebar at the start side, Topbar, and the page.
  * On wide screens the Sidebar can collapse to icons (remembered); on tablets and phones it is a
- * drawer that traps focus, closes on Escape, on the backdrop and after navigating.
+ * drawer that traps focus, closes on Escape, on the backdrop and after navigating. Toasts (D54)
+ * show at the bottom of every signed-in page.
  */
 @Component({
   selector: 'sr-shell',
-  imports: [RouterOutlet, Sidebar, Topbar, CdkTrapFocus],
+  imports: [RouterOutlet, Sidebar, Topbar, CdkTrapFocus, Toasts],
   providers: [TopCounts],
   templateUrl: './shell.html',
   styleUrl: './shell.scss',

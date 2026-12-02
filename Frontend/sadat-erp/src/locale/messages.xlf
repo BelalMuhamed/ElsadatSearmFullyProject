@@ -1277,5 +1277,13 @@
         <source>الإشعارات</source>
       </segment>
     </unit>
+    <unit id="toast.close">
+      <notes>
+        <note category="location">src/app/shared/ui/toast/toast.ts:93</note>
+      </notes>
+      <segment>
+        <source>اقفل الرسالة</source>
+      </segment>
+    </unit>
   </file>
 </xliff>

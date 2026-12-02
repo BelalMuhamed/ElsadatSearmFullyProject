@@ -9,3 +9,7 @@ export * from './field/field';
 export * from './seg/seg';
 export * from './tabs/tabs';
 export * from './switch/switch';
+export * from './dialog/dialog.service';
+export * from './dialog/dialog-parts';
+export * from './dialog/confirm';
+export * from './toast/toast';
