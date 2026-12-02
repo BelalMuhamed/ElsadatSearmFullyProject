@@ -1272,6 +1272,7 @@
     <unit id="state.loading">
       <notes>
         <note category="location">src/app/shared/ui/skeleton/skeleton.ts:18,19</note>
+        <note category="location">src/app/shared/ui/table/table.ts:100,102</note>
       </notes>
       <segment>
         <source>بيحمّل…</source>
@@ -1363,6 +1364,62 @@
       </notes>
       <segment>
         <source>لو اتكررت، ابعت الكود ده لمسؤول النظام:</source>
+      </segment>
+    </unit>
+    <unit id="pager.range">
+      <notes>
+        <note category="location">src/app/shared/ui/table/pager.ts:20,22</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="INTERPOLATION" disp="{{ from() }}"/>–<ph id="1" equiv="INTERPOLATION_1" disp="{{ to() }}"/> من <ph id="2" equiv="INTERPOLATION_2" disp="{{ totalText() }}"/></source>
+      </segment>
+    </unit>
+    <unit id="pager.pageSize">
+      <notes>
+        <note category="location">src/app/shared/ui/table/pager.ts:24,25</note>
+      </notes>
+      <segment>
+        <source>في الصفحة</source>
+      </segment>
+    </unit>
+    <unit id="pager.previous">
+      <notes>
+        <note category="location">src/app/shared/ui/table/pager.ts:42,44</note>
+      </notes>
+      <segment>
+        <source>الصفحة اللي قبلها</source>
+      </segment>
+    </unit>
+    <unit id="pager.next">
+      <notes>
+        <note category="location">src/app/shared/ui/table/pager.ts:54,56</note>
+      </notes>
+      <segment>
+        <source>الصفحة اللي بعدها</source>
+      </segment>
+    </unit>
+    <unit id="table.selectPage">
+      <notes>
+        <note category="location">src/app/shared/ui/table/table.ts:75,77</note>
+      </notes>
+      <segment>
+        <source>حدد كل الصفوف في الصفحة دي</source>
+      </segment>
+    </unit>
+    <unit id="table.totals">
+      <notes>
+        <note category="location">src/app/shared/ui/table/table.ts:226</note>
+      </notes>
+      <segment>
+        <source>الإجمالي</source>
+      </segment>
+    </unit>
+    <unit id="table.selectRow">
+      <notes>
+        <note category="location">src/app/shared/ui/table/table.ts:280</note>
+      </notes>
+      <segment>
+        <source>حدد الصف <ph id="0" equiv="key" disp="key"/></source>
       </segment>
     </unit>
     <unit id="toast.close">

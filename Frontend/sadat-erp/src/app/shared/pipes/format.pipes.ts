@@ -27,6 +27,23 @@ function dateFormat(locale: string, options: Intl.DateTimeFormatOptions): Intl.D
   return format;
 }
 
+/** `value` grouped in `locale`'s digits, at most `maxFractionDigits` decimals; '' for no value. */
+export function formatNumber(locale: string, value: number | null | undefined, maxFractionDigits = 2): string {
+  if (value === null || value === undefined || Number.isNaN(value)) {
+    return '';
+  }
+  return numberFormat(locale, { maximumFractionDigits: maxFractionDigits }).format(value);
+}
+
+/** A money amount without the currency word: no decimals when whole, two otherwise; '' for no value. */
+export function formatMoney(locale: string, value: number | null | undefined): string {
+  if (value === null || value === undefined || Number.isNaN(value)) {
+    return '';
+  }
+  const decimals = Number.isInteger(value) ? 0 : 2;
+  return numberFormat(locale, { minimumFractionDigits: decimals, maximumFractionDigits: decimals }).format(value);
+}
+
 /**
  * A grouped number in the user's digits: `121859 | srNumber` → «١٢١٬٨٥٩» or «121,859».
  * Impure so a digits change on the profile screen shows at once; the formatter itself is cached.
@@ -37,10 +54,7 @@ export class SrNumberPipe implements PipeTransform {
 
   /** @param maxFractionDigits decimals shown at most (default 2, trailing zeros dropped). */
   transform(value: number | null | undefined, maxFractionDigits = 2): string {
-    if (value === null || value === undefined || Number.isNaN(value)) {
-      return '';
-    }
-    return numberFormat(this.language.intlLocale(), { maximumFractionDigits: maxFractionDigits }).format(value);
+    return formatNumber(this.language.intlLocale(), value, maxFractionDigits);
   }
 }
 
@@ -53,14 +67,7 @@ export class SrMoneyPipe implements PipeTransform {
   private readonly language = inject(LanguageService);
 
   transform(value: number | null | undefined): string {
-    if (value === null || value === undefined || Number.isNaN(value)) {
-      return '';
-    }
-    const decimals = Number.isInteger(value) ? 0 : 2;
-    return numberFormat(this.language.intlLocale(), {
-      minimumFractionDigits: decimals,
-      maximumFractionDigits: decimals,
-    }).format(value);
+    return formatMoney(this.language.intlLocale(), value);
   }
 }
 
@@ -74,6 +81,18 @@ const dateStyles: Record<SrDateStyle, Intl.DateTimeFormatOptions> = {
   time: { hour: 'numeric', minute: '2-digit' }, // ١١:٤٠ ص
 };
 
+/** A date from the API (UTC ISO string or Date) in Cairo time and `locale`; '' for no or a bad value. */
+export function formatDate(locale: string, value: string | Date | null | undefined, style: SrDateStyle = 'date'): string {
+  if (value === null || value === undefined || value === '') {
+    return '';
+  }
+  const date = value instanceof Date ? value : new Date(value);
+  if (Number.isNaN(date.getTime())) {
+    return '';
+  }
+  return dateFormat(locale, dateStyles[style]).format(date);
+}
+
 /**
  * A date or time from the API (UTC ISO string or Date) in Cairo time, the interface language
  * and the user's digits: `'2026-10-18T09:05:00Z' | srDate:'dateTime'` → «١٨ أكتوبر ٢٠٢٦، ١٢:٠٥ م».
@@ -83,13 +102,6 @@ export class SrDatePipe implements PipeTransform {
   private readonly language = inject(LanguageService);
 
   transform(value: string | Date | null | undefined, style: SrDateStyle = 'date'): string {
-    if (value === null || value === undefined || value === '') {
-      return '';
-    }
-    const date = value instanceof Date ? value : new Date(value);
-    if (Number.isNaN(date.getTime())) {
-      return '';
-    }
-    return dateFormat(this.language.intlLocale(), dateStyles[style]).format(date);
+    return formatDate(this.language.intlLocale(), value, style);
   }
 }

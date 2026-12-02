@@ -15,3 +15,7 @@ export * from './dialog/confirm';
 export * from './toast/toast';
 export * from './skeleton/skeleton';
 export * from './state/state';
+export * from './table/table.models';
+export * from './table/cell';
+export * from './table/pager';
+export * from './table/table';

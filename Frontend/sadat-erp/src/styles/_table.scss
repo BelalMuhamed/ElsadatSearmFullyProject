@@ -1,0 +1,160 @@
+// Tables (FE-S4): `.tbl-wrap`, `.tbl`, `.tfoot` from Docs/docs/ui/sr-tokens.css. Global on purpose
+// (D57): `sr-table` uses them, and an odd table (the stock matrix, the permissions grid) writes its
+// own `<table class="sr-tbl">` inside `.sr-tbl-wrap` and looks the same.
+
+// The rows scroll inside the card so the header can stay in view while the table also scrolls
+// sideways on a narrow screen (a sticky header does not stick to the page from inside a sideways
+// scroll box).
+.sr-tbl-wrap {
+  overflow: auto;
+  max-block-size: var(--sr-tbl-max-h, max(360px, calc(100dvh - 240px)));
+  overscroll-behavior-inline: contain;
+
+  &:focus-visible {
+    outline: 3px solid var(--sr-focus);
+    outline-offset: -3px;
+  }
+}
+
+.sr-tbl {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--sr-fs-body);
+
+  th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+    padding: 14px 12px 10px;
+    background: var(--sr-tbl-head-bg);
+    border-block-end: 1px solid var(--sr-line);
+    color: var(--sr-text-muted);
+    font-size: var(--sr-fs-sm);
+    font-weight: 600;
+    text-align: start;
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 13px 12px;
+    border-block-start: 1px solid var(--sr-line);
+    vertical-align: middle;
+  }
+
+  tbody tr:first-child td {
+    border-block-start: 0;
+  }
+
+  th:first-child,
+  td:first-child {
+    padding-inline-start: 20px;
+  }
+
+  th:last-child,
+  td:last-child {
+    padding-inline-end: 20px;
+  }
+
+  // Numbers and money line up on the end side with digits of equal width (`.num`).
+  .num {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .pick {
+    inline-size: 1%;
+    padding-inline-end: 0;
+  }
+
+  tbody tr:not(.state, .skel):hover td {
+    background: var(--sr-tbl-row-hover);
+  }
+
+  tr.sel td {
+    background: var(--sr-tbl-row-sel);
+  }
+
+  tr.err td {
+    background: var(--sr-tbl-row-err);
+  }
+
+  tr.grp td {
+    background: var(--sr-tbl-row-grp);
+    font-weight: 700;
+  }
+
+  tfoot td {
+    position: sticky;
+    inset-block-end: 0;
+    border-block-start: 1px solid var(--sr-line-strong);
+    background: var(--sr-tbl-foot-bg);
+    font-weight: 700;
+  }
+
+  // Reloading with rows on screen: keep them, dimmed, until the new page comes.
+  &.busy tbody {
+    opacity: 0.55;
+    transition: opacity 0.15s;
+  }
+}
+
+// A cell with an error under its value (the import review, rule 3: in text, not only in colour).
+.sr-tbl td.cell-err {
+  outline: 1px solid var(--sr-input-err-border);
+  outline-offset: -4px;
+  border-radius: 10px;
+  background: var(--sr-input-err-bg);
+}
+
+.sr-tbl-bar {
+  display: block;
+  inline-size: 70%;
+  block-size: 12px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--sr-bar-track) 0%, var(--sr-line-strong) 50%, var(--sr-bar-track) 100%);
+  background-size: 200% 100%;
+  animation: sr-tbl-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes sr-tbl-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sr-tbl-bar {
+    animation: none;
+  }
+}
+
+// Under the table: the note on the start side, the count and pages on the end side.
+.sr-tfoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 20px 14px;
+  border-block-start: 1px solid var(--sr-line);
+  color: var(--sr-text-muted);
+  font-size: 12.5px;
+}
+
+// Row check boxes: native, in the gold of the selection.
+.sr-check {
+  inline-size: 16px;
+  block-size: 16px;
+  margin: 0;
+  accent-color: var(--sr-switch-on);
+  cursor: pointer;
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
