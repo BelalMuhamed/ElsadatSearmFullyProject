@@ -893,35 +893,67 @@
 
 **التأكيد:** بلال أكّد يوم 2026-12-02. الـ build للنسختين (ar وen) نجح، والـ tests 18 من 18، والـ lint نضيف.
 
-### FE-S2 — الـ shell (الدخول، والـ Sidebar، والـ Topbar، والـ API) · مخطط · 2026-12-02
+### FE-S2 — الـ shell (الدخول، والـ Sidebar، والـ Topbar، والـ API) · اتنفذت، مستنية تأكيد بلال · 2026-12-02
 
 **الـ business:**
 - ده الإطار اللي كل شاشة هتتعرض جواه. مثال: محمد (محاسب مبيعات) بيفتح السيستم، فبتظهرله شاشة الدخول (شاشة 1).
 - بيكتب اسمه أو الموبايل وكلمة السر، ويعلّم على «افتكرني»، ويدخل على «الرئيسية».
 - على اليمين الـ Sidebar بالمجموعات اللي ليه صلاحية فيها. وفوق: «مستني موافقتك» بالعدد، والجرس بالعدد، والثيم، واللغة.
-- الـ access token عمره 5 دقايق. لما يخلص، الـ interceptor بيجدده لوحده.
-- أي خطأ من السيرفر بيظهر برسالته و`code` و`traceId` (D22).
+- الـ access token عمره 5 دقايق. لما يخلص، بيتجدد لوحده من غير ما محمد يحس.
 
-**الوضع قبلها:**
-- الفرونت: الـ routes فيها `/dev/tokens` بس.
-- الباك هيتستعمل زي ما هو:
-  - `POST /api/auth/login` بياخد `{ email, password }`، والـ `email` بيقبل اسم المستخدم أو الموبايل. بيرجّع `accessToken` و`refreshToken` و`permissions[]` و`role` و`mustChangePassword`.
-  - `POST /api/auth/refresh` و`POST /api/auth/logout`: الـ refresh token في الـ body.
-  - `GET /api/approvals/summary` و`GET /api/notifications/unread-count` للعدادات.
-- مش موجود لسه: `GET /me/permissions` (M1)، وأكواد صلاحيات لأغلب الشاشات، والبحث الشامل (M14)، والرسايل (M13).
+**الوضع قبلها:** الفرونت كان فيه `/dev/tokens` بس. الباك اتستعمل زي ما هو: `POST /api/auth/login|refresh|logout`، و`GET /api/approvals/summary`، و`GET /api/notifications/unread-count`. مفيش تعديل في الباك.
 
 **القرارات (2026-12-02):**
 - **D50:** تخزين الـ tokens.
   - **(أ) دلوقتي:** الـ access token في الذاكرة بس. الـ refresh token في `localStorage` لو «افتكرني» متعلّم، وإلا في `sessionStorage`.
-  - **(ب) في M1:** الـ refresh token يتحول لـ HttpOnly cookie بيحطها الـ API، والـ refresh والـ logout بيقروها منها، والفرونت يبطل يخزنه.
-- **D51 (أ):** كل عنصر في الـ Sidebar ليه `permission` اختياري. لو فاضي، العنصر بيظهر للكل لحد ما موديوله يعمل الكود بتاعه، والسيرفر لسه بيمنع.
-- **D52 (أ):** شاشة الدخول الحقيقية (شاشة 1) دلوقتي على الـ API الحالي، وتعديلات صغيرة في M1.
+  - **(ب) في M1:** الـ refresh token يتحول لـ HttpOnly cookie بيحطها الـ API، والفرونت يبطل يخزنه. اتكتبت كملاحظة على `M1-S3`.
+- **D51 (أ):** كل عنصر في الـ Sidebar ليه `permission` اختياري. لو فاضي، بيظهر للكل لحد ما موديوله يعمل الكود. السيرفر لسه بيمنع.
+- **D52 (أ):** شاشة الدخول الحقيقية دلوقتي على الـ API الحالي.
 
-**التعديلات المخططة (5 أجزاء، كل جزء commit):**
-1. **الـ API:** `core/api/` (`ApiResult<T>`، `PagedResult<T>`، `ApiError`)، و`apiInterceptor` (`Authorization`، `Accept-Language`، تحويل الأخطاء، حالة offline)، وproxy في الـ development لـ `http://localhost:5036`.
-2. **الدخول والـ session:** `core/auth/` (`AuthService` بـ signals، `TokenStore`، تجديد واحد بس لما يرجع 401 والـ requests التانية مستنياه)، والـ guards (داخل، صلاحية، تغيير كلمة السر).
-3. **شاشة الدخول** (شاشة 1): الفورم، و«افتكرني»، وتنبيه Caps Lock، ورسالة الخطأ. «نسيت كلمة المرور» بتبان بس لحد M1.
-4. **الـ Shell:** Sidebar بالـ 11 مجموعة والـ 49 عنصر من `Sidebar.dc.html` (بيتصغّر لأيقونات، وdrawer على الشاشات الصغيرة)، وTopbar (العدادين، والثيم، واللغة، والبحث disabled لحد M14، والرسايل مخفية لحد M13).
-5. **الـ routing:** route لكل عنصر وصفحة «الشاشة دي لسه بتتبني»، وعنوان التاب باللغتين، و404، وtests، وتجربة على الباك الحقيقي بـ screenshots.
+**اللي اتعمل** (كل المسارات تحت `Frontend/sadat-erp/`):
+1. **الـ API** (commit `f171d2f`):
+   - `src/app/core/api/`: `ApiClient` بيرجّع الـ `data`، و`ApiError` (الرسالة، و`code`، و`traceId`، وأخطاء الـ fields، و`offline`).
+   - `apiInterceptor`: بيبعت `Accept-Language`، وبيحوّل أي فشل لـ `ApiError`، حتى لو الـ body كان Blob (التصدير والطباعة)، أو صفحة مش JSON.
+   - `proxy.conf.json`: الـ `/api` بيروح لـ `http://localhost:5036` في الـ development.
+2. **الـ session** (commit `04b61a4`):
+   - `src/app/core/auth/`: `TokenStore` (D50 أ)، و`AuthService` (اليوزر، والصلاحيات، والدخول، والخروج، ورجوع الـ session بعد الـ reload).
+   - `authInterceptor`: بيحط الـ token. ولو رجع 401، بيعمل تجديد واحد بس لكل الـ calls اللي مستنية، وبعدين يعيدها. لو السيرفر رفض التجديد، بيرجّع اليوزر لشاشة الدخول ومعاه الصفحة اللي كان فيها. لو السيرفر مردّش، الـ session بتفضل.
+   - الـ guards: `authGuard` (ومعاه تغيير كلمة السر، D17)، و`permissionGuard`، و`guestGuard`.
+   - `safeReturnUrl`: الرجوع بعد الدخول لصفحات من جوه السيستم بس.
+3. **شاشة الدخول** (commit `e576d7f`):
+   - `src/app/features/auth/login-page`: شاشة 1 زي `Main.dc.html`، وفيها اللغة والثيم، و«افتكرني»، وإظهار كلمة السر، وتنبيه Caps Lock، ورسالة السيرفر مع الـ `traceId`.
+   - «نسيت كلمة المرور؟» بتعرض «كلّم مسؤول النظام» لحد M1.
+   - `change-password-page`: صفحة مؤقتة لحد M1.
+   - `public/logo.svg`.
+4. **الـ Shell** (commit `4f10d7d`):
+   - `src/app/layout/nav/nav-items.ts`: 11 مجموعة، و53 عنصر، والرئيسية، من `Sidebar.dc.html`.
+     - 3 بس ليهم كود صلاحية موجود: `HR.Employees.View`، و`GeneralSettings.Coupons.View`، و`GeneralSettings.Governorates.View`.
+   - `sidebar/`: بيفلتر بالصلاحية، والمجموعة الحالية بتفتح لوحدها، وبيتصغّر لأيقونات، واسم اليوزر والخروج ثابتين تحت.
+   - `topbar/`: العددين من الـ API وبيتحدّثوا مع كل تنقل، والبحث disabled لحد M14، والرسايل مخفية لحد M13.
+   - `shell/`: drawer تحت 1024px، بيتقفل بـ Esc، أو بالضغط برّه، أو باختيار عنصر.
+   - tokens جديدة للـ Sidebar والـ Topbar في `src/styles/_tokens.scss`.
+5. **الـ routing** (commit `19d9da9`):
+   - route لكل عنصر، بيعرض «الشاشة دي لسه بتتبني» باسمه، و`/approvals` و`/notifications`.
+   - صفحة «ممنوع» بتقول اسم الصفحة، وصفحة 404.
+   - عنوان التاب: «اسم الصفحة — Sadat Searm».
+- كل النصوص الجديدة ليها ترجمة إنجليزي، والـ tests بقت 49.
 
-**مش فيها:** أرقام مجموعات الـ Sidebar (مع كل موديول)، والإشعارات اللحظية بـ SignalR (M13-S5)، ومكونات `sr-*` (FE-S3).
+**اتجرب على الباك الحقيقي** (Chrome headless، بالأدمن بتاع الـ seed):
+- الدخول الغلط بيظهر رسالة السيرفر والـ `traceId`، والدخول الصح بيوديك للرئيسية.
+- الـ reload بيرجّع الـ session. والـ access token مش متخزن في أي storage.
+- الغامق والفاتح، والعربي والإنجليزي، و1440px و390px، من غير scroll بالعرض.
+
+**لقيت في الباك (هيتصلح في M1):** رسايل فشل الدخول والتجديد في `AuthenticationService` نصوص ثابتة مش keys. علشان كده الـ `code` بيرجع هو النص نفسه، والرسالة مبتتترجمش.
+
+**مش فيها:** أرقام مجموعات الـ Sidebar (مع كل موديول)، والإشعارات اللحظية بـ SignalR (M13-S5)، وطلب الصلاحية من صفحة «ممنوع» (M1)، ومكونات `sr-*` (FE-S3).
+
+**إزاي بلال يتأكد** (من `Frontend/sadat-erp`):
+1. `npm ci`، وبعدين:
+   - `npm run build`: لازم يطلع النسختين من غير errors.
+   - `npm test`: لازم 49 من 49.
+   - `npm run lint`: لازم نضيف.
+2. شغّل الـ API (`dotnet run --launch-profile http` في `AlSadat-Seram.Api`، على 5036). وبعدها `npx ng serve --port 4210`، وافتح `http://localhost:4210`.
+   - هيوديك لشاشة الدخول. ادخل بأي يوزر من الـ seed.
+   - افتح أي عنصر من الـ Sidebar، وجرّب التصغير، والثيم، وصغّر الشاشة لحد ما يبقى drawer.
+   - اكتب عنوان مش موجود (زي `/xyz`)، المفروض تظهر 404.
+3. الإنجليزي: `npx ng serve --configuration=en --port 4201`، وافتح `http://localhost:4201`.
