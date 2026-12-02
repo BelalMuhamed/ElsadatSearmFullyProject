@@ -959,3 +959,29 @@
    - افتح أي عنصر من الـ Sidebar، وجرّب التصغير، والثيم، وصغّر الشاشة لحد ما يبقى drawer.
    - اكتب عنوان مش موجود (زي `/xyz`)، المفروض تظهر 404.
 3. الإنجليزي: `npx ng serve --configuration=en --port 4201`، وافتح `http://localhost:4201`.
+
+### FE-S3 — مكونات الـ UI الأساسية · مخطط · 2026-12-02
+
+**الـ business:**
+- اليوزر مش هيشوف شاشة جديدة. دي «القطع الجاهزة» اللي الـ 78 شاشة هتتبني منها: الزرار، والـ chip، والكارت، والـ KPI، والخانة، والرسالة، والـ drawer، والـ modal، والـ toast، والحالات الأربعة.
+- كل قطعة بتتعمل مرة واحدة، وجواها قواعد التصميم: الدهبي للإجراء الرئيسي بس، والبرتقالي يعني «مستني»، والتيل يعني نقاط، والزرار المقفول بيقول السبب، والغلط مكتوب تحت الخانة.
+- مثال: محمد فتح «فواتير البيع» والسيرفر وقع، فبيشوف «مقدرناش نجيب فواتير البيع» وزرار «حاول تاني» والكود `ERR-503 · 11:42:07` (شاشة 14 `States`).
+
+**الوضع قبلها:**
+- مفيش `shared/ui`. كل صفحة كاتبة الـ CSS بتاعها: `features/auth/login-page.scss` (أكبر من الـ budget بـ 1.56 kB)، و`features/status/status-page.ts`، و`features/placeholder/coming-soon-page.ts`.
+- `src/styles/_tokens.scss` ناقصه: نص الـ note لكل حالة، والـ skeleton، والـ drawer والـ modal، والزرار المقفول، والـ toast.
+
+**القرارات (2026-12-02):**
+- **D53 (ب):** الـ drawer والـ modal بيتفتحوا من service فوق CDK `Dialog`. كل drawer أو modal بيبقى component لوحده، والشاشة بتبعتله الداتا وتستنى النتيجة. ومعاهم `ConfirmService` جاهز لسؤال «متأكد؟».
+- **D54 (أ):** `ToastService` و`sr-toast` في الـ session دي، ومكانه واحد في الـ shell.
+- **D55 (أ):** `sr-field` بياخد `error` كنص من الشاشة، ومبيعتمدش على مكتبة فورمز. طريقة الفورمز بتتقرر مع أول فورم حقيقي (M1، المستخدمين).
+- **D56 (أ):** `seg` و`tabs` و`switch` بيتعملوا هنا كمان (موجودين في 13 و5 و2 شاشة).
+
+**المخطط** (كل المسارات تحت `Frontend/sadat-erp/src/`، وcommit بعد كل جزء):
+1. الـ tokens الناقصة، و`button[srButton]` (الأنواع، والأحجام، و`loading`، و`disabledReason` بـ `aria-disabled` و`aria-describedby`)، و`sr-chip`، و`sr-card`، و`sr-kpi`، و`sr-note`.
+2. `sr-field` و`srInput` (الـ label، والنجمة، والـ hint، والغلط، والـ aria)، و`sr-seg`، و`sr-tabs`، و`sr-switch`.
+3. `DrawerService` و`ModalService` و`ConfirmService` فوق CDK `Dialog` (Esc، والضغط برّه، وحبس الـ focus ورجوعه، وقفل الـ scroll)، وأجزاء الـ header والـ body والـ footer، و`ToastService` و`sr-toast`.
+4. `sr-skeleton` و`sr-state` (`empty`، و`error` من `ApiError`، و`forbidden`، و`notFound`). وصفحة «ممنوع» و«لسه بتتبني» وشاشة الدخول هيستعملوهم.
+5. `/dev/components` (في الـ development بس)، والصور بالثيمين واللغتين، والترجمة الإنجليزي، والـ README، والـ tracker.
+
+**مش فيها:** `sr-table`، والفلاتر، والـ pagination، والتصدير، والاستيراد. دول FE-S4.
