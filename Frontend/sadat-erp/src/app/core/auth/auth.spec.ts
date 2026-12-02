@@ -169,7 +169,7 @@ describe('auth (FE-S2, D50 a)', () => {
   });
 
   describe('guards', () => {
-    const route = {} as ActivatedRouteSnapshot;
+    const route = { data: { label: 'المرتبات' } } as unknown as ActivatedRouteSnapshot;
     const at = (url: string): RouterStateSnapshot => ({ url }) as RouterStateSnapshot;
     const run = (guard: typeof authGuard, url = '/sales') =>
       TestBed.runInInjectionContext(() => guard(route, at(url)));
@@ -191,7 +191,9 @@ describe('auth (FE-S2, D50 a)', () => {
       await signIn();
       expect(run(permissionGuard('Sales.Invoices.View'))).toBe(true);
       expect(run(permissionGuard(undefined))).toBe(true);
-      expect(serialized(run(permissionGuard('Hr.Payroll.View')))).toBe('/forbidden');
+      expect(serialized(run(permissionGuard('Hr.Payroll.View')))).toBe(
+        '/forbidden?page=' + encodeURIComponent('المرتبات'),
+      );
     });
   });
 

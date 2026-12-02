@@ -8,6 +8,7 @@ const devRoutes: Routes = [
   { path: 'dev/tokens', loadComponent: () => import('./features/dev/tokens-page').then((m) => m.TokensPage) },
 ];
 
+const statusPage = () => import('./features/status/status-page').then((m) => m.StatusPage);
 const comingSoon = () => import('./features/placeholder/coming-soon-page').then((m) => m.ComingSoonPage);
 
 /** A page whose module isn't built yet: the «لسه بتتبني» page under its own name and permission. */
@@ -51,6 +52,13 @@ export const routes: Routes = [
       ...navRoutes,
       placeholder('approvals', $localize`:@@route.approvals:مركز الموافقات`),
       placeholder('notifications', $localize`:@@route.notifications:الإشعارات`),
+      {
+        path: 'forbidden',
+        title: $localize`:@@route.forbidden:مش معاك صلاحية`,
+        loadComponent: statusPage,
+        data: { kind: 'forbidden' },
+      },
+      { path: '**', title: $localize`:@@route.notFound:الصفحة مش موجودة`, loadComponent: statusPage, data: { kind: 'notFound' } },
     ],
   },
 ];

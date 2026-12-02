@@ -21,10 +21,18 @@ export const authGuard: CanActivateFn = (_route, state) => {
 
 /**
  * A page that needs `permission` (D51: no code = everyone signed in). Without it → the forbidden
- * page; the API refuses the data anyway.
+ * page, naming the page (route data `label`); the API refuses the data anyway.
  */
 export function permissionGuard(permission: string | null | undefined): CanActivateFn {
-  return () => inject(AuthService).can(permission) || inject(Router).createUrlTree([authPaths.forbidden]);
+  return (route) => {
+    if (inject(AuthService).can(permission)) {
+      return true;
+    }
+    const page: unknown = route.data['label'];
+    return inject(Router).createUrlTree([authPaths.forbidden], {
+      queryParams: typeof page === 'string' && page ? { page } : {},
+    });
+  };
 }
 
 /** The login screen is for signed-out users; a signed-in user goes home. */

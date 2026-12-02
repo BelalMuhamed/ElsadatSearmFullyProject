@@ -1373,5 +1373,77 @@
         <target>Notifications, <ph id="0" equiv="count" disp="count"/> new</target>
       </segment>
     </unit>
+    <unit id="route.forbidden">
+      <notes>
+        <note category="location">src/app/app.routes.ts:57</note>
+      </notes>
+      <segment>
+        <source>مش معاك صلاحية</source>
+        <target>No permission</target>
+      </segment>
+    </unit>
+    <unit id="route.notFound">
+      <notes>
+        <note category="location">src/app/app.routes.ts:61</note>
+      </notes>
+      <segment>
+        <source>الصفحة مش موجودة</source>
+        <target>Page not found</target>
+      </segment>
+    </unit>
+    <unit id="status.forbiddenTitle">
+      <notes>
+        <note category="location">src/app/features/status/status-page.ts:28,30</note>
+      </notes>
+      <segment>
+        <source>الصفحة دي محتاجة صلاحية</source>
+        <target>This page needs a permission</target>
+      </segment>
+    </unit>
+    <unit id="status.forbiddenText">
+      <notes>
+        <note category="location">src/app/features/status/status-page.ts:30,32</note>
+      </notes>
+      <segment>
+        <source>مش معاك الصلاحية دي. لو محتاجها في شغلك، كلّم مسؤول النظام في شركتك.</source>
+        <target>You don&apos;t have this permission. If you need it for your work, contact your company&apos;s system administrator.</target>
+      </segment>
+    </unit>
+    <unit id="status.notFoundTitle">
+      <notes>
+        <note category="location">src/app/features/status/status-page.ts:32,33</note>
+      </notes>
+      <segment>
+        <source>الصفحة دي مش موجودة</source>
+        <target>This page doesn&apos;t exist</target>
+      </segment>
+    </unit>
+    <unit id="status.notFoundText">
+      <notes>
+        <note category="location">src/app/features/status/status-page.ts:33,35</note>
+      </notes>
+      <segment>
+        <source>يمكن اللينك اتكتب غلط أو الصفحة اتنقلت. ابدأ من الرئيسية أو من القائمة.</source>
+        <target>The link may be mistyped or the page may have moved. Start from the home page or the menu.</target>
+      </segment>
+    </unit>
+    <unit id="status.home">
+      <notes>
+        <note category="location">src/app/features/status/status-page.ts:35,38</note>
+      </notes>
+      <segment>
+        <source>رجوع للرئيسية</source>
+        <target>Back to home</target>
+      </segment>
+    </unit>
+    <unit id="status.forbiddenPageTitle">
+      <notes>
+        <note category="location">src/app/features/status/status-page.ts:26,27</note>
+      </notes>
+      <segment>
+        <source>الصفحة دي محتاجة صلاحية «<ph id="0" equiv="INTERPOLATION" disp="{{ page() }}"/>»</source>
+        <target>This page needs the “<ph id="0" equiv="INTERPOLATION" disp="{{ page() }}"/>” permission</target>
+      </segment>
+    </unit>
   </file>
 </xliff>
