@@ -1031,28 +1031,65 @@
 4. الإنجليزي: `npx ng serve --configuration=en --port 4201`، وافتح `http://localhost:4201/dev/components`.
    - لو ظهرلك error «Failed to resolve import ./chunk-…»، اقفل الـ server وشغّله تاني. ده cache قديم من Vite.
 
-### FE-S4 — الجدول والتصدير والاستيراد · جاري · 2026-12-02 (مخطط)
+### FE-S4 — الجدول والتصدير والاستيراد · جاري (خلص، مستني تأكيد بلال) · 2026-12-02
 
 **الـ business:**
 - **الجدول:** كل قايمة في السيستم (فواتير البيع والشراء، العملاء، الموردين، المنتجات، المصروفات، المستخدمين…) فيها نفس الحاجات (القاعدة 8): صف فلاتر، وهيدر ثابت، والعدد تحت «١–٢٥ من ١٤٢»، وscroll بالعرض على الموبايل، وحالات التحميل والفاضي والغلط.
 - **التصدير (شاشة 65):** «تصدير Excel / PDF» من أي جدول: الشكل، وإيه اللي يتصدّر (الصفحة الحالية / كل النتايج بالفلاتر / المحددين)، والأعمدة.
-- **مراجعة الاستيراد (شاشة 74):** مثال: «عملاء-الغربية.xlsx» فيه 120 صف → 114 سليم و6 فيهم أخطاء، الغلط تحت الخانة نفسها («الرقم ناقص — لازم 11 رقم»، «تقصد طنطا؟»)، و«حمّل ملف الأخطاء» و«ارفع ملف متصلّح» و«ضيف الـ 114 السليمين».
+- **الاستيراد (شاشة 74):** مثال: «عملاء-الغربية.xlsx» فيه 120 صف. السيستم بيقول 114 سليم و6 فيهم أخطاء، والغلط بيظهر تحت الخانة نفسها («الرقم ناقص — لازم 11 رقم»). وفيه «حمّل ملف الأخطاء» و«ارفع ملف متصلّح» و«ضيف الـ 114 السليمين».
 
 **الوضع قبلها:**
-- الفرونت: مفيش جدول. `PagedResult<T>` موجود في `core/api/api.models.ts`، و`ApiClient` مفيهوش تحميل ملفات، والـ interceptor بيقرا الغلط اللي جاي كـ Blob.
-- الباك: `IExportService` و`HandleFile` جاهزين من غير ولا endpoint. `ExportColumn` مالوش `Key`. الاستيراد مفيهوش أي حاجة.
+- الفرونت: مفيش جدول، و`ApiClient` مفيهوش تحميل ملفات.
+- الباك: `IExportService` و`HandleFile` جاهزين من غير ولا endpoint. الاستيراد مكانش فيه حاجة غير `IExcelReaderService` القديم (EPPlus، هيتشال في M9).
 
 **القرارات (2026-12-02):**
-- **D57 (أ):** `sr-table` بياخد لستة أعمدة (key، والعنوان، والنوع: نص / رقم / فلوس / تاريخ) + `srCell` templates للخانات الخاصة. الجداول الغريبة (مصفوفة المخزون، الصلاحيات) بتستعمل نفس الـ CSS بإيدها.
+- **D57 (أ):** `sr-table` بياخد لستة أعمدة (key، والعنوان، والنوع: نص / كود / رقم / فلوس / تاريخ) + `srCell` templates للخانات الخاصة.
 - **D58 (أ):** الفلاتر والصفحة وحجم الصفحة في الـ query string عن طريق `ListQuery`.
-- **D59 (أ):** نافذة التصدير: Excel أو PDF، والصفحة / كل النتايج / المحددين، واختيار الأعمدة، من غير PNG. أكتر من 5000 صف: الزرار مقفول ومكتوب السبب لحد F14. endpoints التصدير في الموديولات بتاخد `format` والفلاتر و`columns` و`ids` أو `page`/`pageSize`.
+- **D59 (أ):** نافذة التصدير: Excel أو PDF، والصفحة / كل النتايج / المحددين، واختيار الأعمدة، من غير PNG. أكتر من 5000 صف: الزرار مقفول ومكتوب السبب لحد F14.
 - **D60 (ب):** شاشة مراجعة الاستيراد والـ engine في الباك الاتنين في FE-S4.
-- **مستنيين:** D61 (الصفوف بتفضل فين بين المراجعة والتأكيد)، وD62 (إضافة السليمين في transaction واحدة ولا صف صف).
-- اتقرر من غير سؤال (صغيرين): 25 صف في الصفحة (و50 و100)؛ مفيش ترتيب بالضغط على العمود لحد ما شاشة تحتاجه؛ الهيدر الثابت بيشتغل جوه scroll الكارت نفسه؛ فلتر «الفترة» مع أول شاشة فيها تواريخ.
+- **D61 (أ):** مفيش حاجة بتتخزن بين المراجعة والتأكيد. المتصفح بيبعت نفس الملف تاني، والسيرفر بيقراه ويراجعه تاني.
+- **D62 (أ):** الصفوف السليمة بتتضاف في transaction واحدة (يا كلها يا ولا واحد). والصفوف اللي فيها غلط وقت التأكيد بترجع في `skipped`.
+- اتقرر من غير سؤال (صغيرين): 25 صف في الصفحة (و50 و100)؛ مفيش ترتيب بالضغط على العمود لحد ما شاشة تحتاجه؛ xlsx بس، 10 ميجا و5000 صف بالكتير؛ العمود بيتعرف بعنوانه بالعربي أو الإنجليزي.
 
-**المخطط** (تحت `Frontend/sadat-erp/src/` إلا لو مكتوب غير كده):
-1. `app/shared/ui/table/` + `styles/_table.scss` + tokens الجدول.
-2. `app/shared/ui/filters/` (البحث، القايمة، الـ toggle) + `app/shared/list/list-query.ts`.
-3. `ApiClient.download()` + `app/shared/export/` (النافذة والزرار).
-4. الباك: engine الاستيراد في `Application`/`Infrastructure` (قراية بـ ClosedXML، تعريف لكل موديول، ملف الأخطاء، النموذج) + tests. الفرونت: `sr-stepper` + اختيار الملف + `app/shared/import/`.
-5. `/dev/components`، والـ tests، والترجمة، والـ README ده.
+**اللي اتعمل — الفرونت** (تحت `Frontend/sadat-erp/src/`):
+- `app/shared/ui/table/`: `sr-table` (الأعمدة، والهيدر الثابت، والتعليم على الصفوف، والإجمالي، والتحميل/الفاضي/الغلط)، و`sr-pager` («١–٢٥ من ١٤٢» و25/50/100)، و`srCell`/`[srTableHead]`/`[srTableNote]`. والـ CSS في `styles/_table.scss`.
+- `app/shared/ui/filters/filters.ts`: `sr-filter-bar` و`sr-search` (بيستنى 300ms أو Enter) و`sr-filter-select` و`sr-filter-toggle`.
+- `app/shared/list/list-query.ts`: `createListQuery` بيقرا الفلاتر والصفحة من اللينك وبيجيب `PagedResult<T>`.
+- `core/api/api-client.ts`: `download()` بياخد اسم الملف من السيرفر، و`saveFile()`.
+- `app/shared/export/`: `ExportDialog` و`sr-export-button`.
+- `app/shared/import/`: `import.models.ts` (العقد مع الباك)، و`sr-import-upload`، و`sr-import-review`. ومعاهم `sr-stepper` و`tone` في `sr-kpi`.
+- `app/features/dev/lists-page.*` على `/dev/lists`: صفحة تجربة بداتا الـ mockup. و41 جملة إنجليزي في `locale/messages.en.xlf`.
+
+**اللي اتعمل — الباك** (تحت `BACKEND`):
+- `Application/DTOs/Import/ImportDtos.cs`: `ImportPreviewDto` و`ImportRowDto` و`ImportCellErrorDto` و`ImportResultDto` (نفس شكل الفرونت بالظبط)، و`ImportLimits`.
+- `Application/Common/Import/`: `ImportRowContext` (الصف وأخطاؤه، و`Integer`/`Decimal` بيقروا «١٥» و«١٬٢٠٠» و«٢٫٥»، و`Text(column, max)`)، و`ImportRows.MarkDuplicates` («متكرر في الملف (زي صف 2)»)، و`ImportErrorCodes`.
+- `Application/Services.contract/Import/`:
+  - `IImportDefinition<TRow>`: كل موديول بيكتب واحد. فيه الأعمدة، و`Parse` للصف الواحد، و`CheckAsync` للمقارنة بالداتابيز مرة واحدة لكل الصفوف، و`SaveAsync`.
+  - `IImportService`: `PreviewAsync` و`ImportAsync` و`ErrorsFileAsync` و`Template`.
+- `Infrastructure/Services/ImportServices/`:
+  - `ExcelImportReader`: بيدوّر على صف العناوين في أول 10 صفوف، علشان ملف فوقه عنوان (زي ملف التصدير) يتقري برضه. بيقبل العنوان بالعربي أو الإنجليزي، ومش فارق معاه الـ «*» ولا المسافات.
+  - `ExcelImportWriter`: النموذج، وملف الأخطاء (الصفوف الغلط بس + عمود «الأخطاء»، والخانات الغلط ملونة).
+  - `ImportService`: الـ transaction الواحدة عن طريق `IUnitOfWork`، ولو فيه transaction مفتوحة بيدخل فيها.
+- `ILocalizationService.AllTexts`: نص المفتاح بكل اللغات (علشان العناوين).
+- `Result.MessageArgs` و`FailureKey(key, status, args)`: رسالة فيها قيم، زي «الملف ناقصه أعمدة: الموبايل». و`BaseApiController` بيحطهم في الرسالة.
+- 13 مفتاح `Import.*` في `LocalizationResources` (عربي وإنجليزي)، و`IImportService` اتسجل في `Program.cs`.
+- مشروع الـ tests بقى بيشاور على `Infrastructure`، و`Tests/Application.UnitTests/Import/` فيه 31 test.
+
+**الـ commits:** `28124a7` (المخطط)، `a20705a`، `6df21f9`، `fb214e2`، `e423eb8`، `450cfc3`، `4320e59`.
+
+**اتجرب:**
+- الفرونت: الـ build للنسختين نجح من غير warnings، والـ tests 107 من 107، والـ lint نضيف. واتصورت بـ Chrome headless (غامق وفاتح، و390px، ونافذة التصدير، ومراجعة الاستيراد).
+- الباك: الـ build نجح من غير warnings جديدة، والـ tests 171 من 171.
+
+**مش فيها:**
+- مفيش endpoint استيراد أو تصدير حقيقي. كل موديول بيضيف بتاعه، زي `POST customers/import/preview`.
+- ربط الفرونت بالـ endpoints دي بيتعمل مع أول موديول.
+- فلتر «الفترة» بييجي مع أول شاشة فيها تواريخ.
+
+**إزاي بلال يتأكد:**
+1. الباك: من `BACKEND` شغّل `dotnet build AlSadat-Seram.slnx` و`dotnet test AlSadat-Seram.slnx`. المفروض 171 من 171.
+2. الفرونت: من `Frontend/sadat-erp` شغّل `npm run build` و`npx ng test --watch=false` (107 من 107) و`npm run lint`.
+3. شغّل `npx ng serve --port 4210` وافتح `http://localhost:4210/dev/lists`:
+   - دوّر بـ `INV-104`، واختار «الحالة: مؤكدة»، وروح الصفحة اللي بعدها. اللينك نفسه هيتغير.
+   - علّم على فاتورتين، ودوس «تصدير Excel / PDF». النافذة هتقول «صدّر Excel (٢)». التصدير نفسه هيطلع غلط جوه النافذة لأن مفيش endpoint، وده متوقع.
+   - تحت: «افتح ملف تجربة»، وبعدين «ضيف الـ ١١٤ السليمين».
