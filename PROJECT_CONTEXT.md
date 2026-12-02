@@ -2,14 +2,14 @@
 _Last updated: 2026-12-02 (FE-S3 done) · Read this first in any new session · Update it with `/handoff` at the end of every session._
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
-- **Step:** FE-S4 — the shared table, export and import review (`sr-table`, export, `ImportReview`). Not started; FE-S3 closed 2026-12-02.
-- **Done in this step:** nothing yet.
-- **In progress / next part:** `/start` FE-S4: read `Docs/docs/ui/README.md` §2.4 rule 8 (filter row, sticky header, footer «١–٦ من ٤١٢», horizontal scroll), `SalesInvoices.dc.html` / `Products.dc.html` / `ImportReview.dc.html`, `PagedResult<T>` (D23) in `core/api/api.models.ts`, the backend export (`IExportService`, 5000-row limit D45) and import; build on `shared/ui` (`sr-skeleton` for loading rows, `sr-state` for empty/error, `sr-seg`, `srInput`). Write the FE-S4 «مخطط» section, explain + decisions, wait for OK.
-- **State on Belal's PC:** Node 26.13.1, npm 11.14.1; port 4200 is taken by another program → dev server on 4210 (`npx ng serve --port 4210`), English on 4201 (`--configuration=en`; the one running since FE-S2 serves a stale Vite chunk → restart it). Chrome extension not connected → screenshots with headless Chrome over CDP (Chrome at `%LOCALAPPDATA%/Google/Chrome/Application/chrome.exe`). API on `http://localhost:5036`; while it runs, `dotnet build` of the solution fails only on locked DLLs (MSB3027) — build the API with `-p:OutDir=<temp>` or stop it.
-- **Uncommitted changes:** `Frontend/sadat-erp/angular.json` `"analytics": false` (not Claude's — left as is). Frontend build ar+en OK with no warnings, 76/76 tests, lint clean; backend 0 errors, 139/139 tests.
-- **Decisions taken in this step:** none yet (D53–D56 from FE-S3 are in the Decisions table).
+- **Step:** FE-S4 — the shared table, export and import (`sr-table`, filters + `ListQuery`, export dialog, import review + backend import engine). Started 2026-12-02.
+- **Done in this step:** plan + decisions D57–D60 recorded (README «مخطط», tracker, this file, CLAUDE.md).
+- **In progress / next part:** part 1 — `sr-table` in `Frontend/sadat-erp/src/app/shared/ui/table/` (column defs with kind text/number/money/date, `srCell` templates, sticky header inside the card's own scroll area, horizontal scroll, footer «١–٢٥ من ١٤٢» + prev/next + page size 25/50/100, skeleton/empty/error via `sr-skeleton`/`sr-state`, optional row selection, tfoot totals, row tones err/sel/grp), `styles/_table.scss`, table tokens in `styles/_tokens.scss`. Then: 2 filters + `shared/list/list-query.ts` (URL query, D58); 3 `ApiClient.download()` + `shared/export/` dialog (D59); 4 backend import engine (waits for D61/D62) + `shared/import/` review + `sr-stepper`; 5 `/dev/components`, tests, README, checkpoint.
+- **State on Belal's PC:** Node 26.13.1, npm 11.14.1; port 4200 is taken by another program → dev server on 4210 (`npx ng serve --port 4210`), English on 4201 (`--configuration=en`). Chrome extension not connected → screenshots with headless Chrome over CDP (Chrome at `%LOCALAPPDATA%/Google/Chrome/Application/chrome.exe`). API on `http://localhost:5036`; while it runs, `dotnet build` of the solution fails only on locked DLLs (MSB3027) — build the API with `-p:OutDir=<temp>` or stop it.
+- **Uncommitted changes:** `Frontend/sadat-erp/angular.json` `"analytics": false` (not Claude's — left as is). Backend build 0 errors at the start (2026-12-02).
+- **Decisions taken in this step (2026-12-02):** D57 (a) column-def table; D58 (a) filters/page in the URL; D59 (a) export dialog Excel/PDF, page/all/selected, columns, no PNG, >5000 disabled with reason; D60 (b) backend import engine in FE-S4 too.
 - **Found (fix in M1):** a failed login returns the Arabic text as its `code` and in every language (`AuthenticationService` uses literal Arabic strings as message keys); refresh failures use English literals.
-- **Open questions:** `company.json` `TaxCard` = "14" (VAT rate?) — Belal to correct. Draft vs confirm numbering — decide in M6/M7.
+- **Open questions:** D61 (import: rows between review and confirm — re-send the file vs `ImportBatches` table), D62 (import: add valid rows in one transaction vs row by row) — asked 2026-12-02. `company.json` `TaxCard` = "14" (VAT rate?) — Belal to correct. Draft vs confirm numbering — decide in M6/M7.
 
 ## Overview
 ERP for Sadat Searm (sanitary-ware / plumbing products manufacturer & distributor): sales/purchase invoices, stock & warehouses,
@@ -126,6 +126,10 @@ Plan: `Docs/docs/refactor/PLAN.md` (online original: https://claude.ai/artifact/
 | 2026-12-02 | **D54** `ToastService` + `sr-toast` in FE-S3, one host in the shell | screen 14 shows it with the four states | with the first module (M1) |
 | 2026-12-02 | **D55** `sr-field` takes `error` as text from the screen, no forms library inside; the forms approach is chosen with the first real form (M1 Users) | no forms decision without a real form | bind to Reactive Forms now |
 | 2026-12-02 | **D56** `seg`, `tabs`, `switch` are built in FE-S3 | used in 13 / 5 / 2 screens | with the first screen that needs them |
+| 2026-12-02 | **D57** `sr-table` takes column definitions (key, header, kind text/number/money/date) + `srCell` templates for special cells; odd tables (stock matrix, permissions grid) use the same table CSS by hand | one place for alignment/formatting; the same column list feeds the export dialog | every screen writes its own `<table>` |
+| 2026-12-02 | **D58** A list's filters, page and page size live in the URL query (`ListQuery`) | refresh / back / shared link keep the same result | in memory only |
+| 2026-12-02 | **D59** Export dialog: Excel or PDF; current page / all with these filters / selected rows; choose columns; no PNG; more than 5000 rows → export disabled with the reason until F14. Module export endpoints take `format`, the filters, `columns`, and `ids` or `page`/`pageSize` | what users need; PNG needs a new renderer | exactly the mockup with PNG; all-with-filters only |
+| 2026-12-02 | **D60** The import review screen and the backend import engine are both built in FE-S4 | Belal's choice: modules find it ready | engine with the first importing module |
 
 ## Pending decisions (decide when their module comes)
 D6 BackgroundService jobs · D10 tax · D11 wallet+ledger · D12 HR questions · D13 loyalty cash expense account · D14 warranty duration · D15 purchases before sales.
