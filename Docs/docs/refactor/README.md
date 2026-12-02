@@ -827,23 +827,66 @@
 
 **التأكيد:** بلال أكّد يوم 2026-12-01. الـ build في Debug طلع 0 errors، والـ tests 139 من 139.
 
-### FE-S1 — مشروع Angular الجديد · جاري · 2026-12-01
+### FE-S1 — مشروع Angular الجديد · اتنفذت، مستنية تأكيد بلال · 2026-12-02
 
 **الـ business:**
 - الـ session دي محدش من اليوزرز هيشوف منها شاشة. هي الأساس اللي الـ 78 شاشة هتتبني عليه.
 - الثيم: غامق، أو فاتح، أو حسب الجهاز.
 - اللغة: عربي RTL، أو إنجليزي LTR.
-- الأرقام: هندي (٠١٢٣) أو لاتيني (0123). أرقام المستندات زي `INV-1040` بتفضل لاتيني بخط Mono.
+- الأرقام: هندي أو لاتيني. أرقام المستندات بتفضل لاتيني بخط Mono.
 
-**الوضع قبلها:** مفيش أي فرونت في الـ repo. الـ Angular القديم (`New folder (6)`) متساب، ومش موجود على الديسك أصلًا. التصميم موجود في `Docs/docs/ui/`: الـ tokens الغامقة في `sr-tokens.css`، والفاتحة جوه `DashboardLight.dc.html`.
+**الوضع قبلها:** مكانش فيه أي فرونت في الـ repo.
 
 **القرارات (2026-12-01):**
 - **D47 (أ):** المشروع في `Frontend/sadat-erp/`.
-- **D48 (ج):** الترجمة بـ `@angular/localize`. فيه build لكل لغة: العربي هو الـ source، والإنجليزي في ملف XLF. تغيير اللغة بيعمل reload على الـ build التاني. وده معناه إن نص شاشة 3 «بتتغير فورًا من غير reload» مبقاش صح، وبلال اختار كده وهو عارف. أي ترجمة ناقصة بتوقف الـ build.
-- **D49 (أ):** مكونات بتاعتنا على الـ tokens، ومعاها Angular CDK.
+- **D48 (ج):** الترجمة بـ `@angular/localize`. فيه build لكل لغة، وتغيير اللغة بيعمل reload، وده بيغيّر نص شاشة 3.
+- **D49 (أ):** مكونات بتاعتنا، ومعاها Angular CDK.
 
-**المخطط (4 أجزاء):**
-1. `ng new` بـ Angular 22.3 (standalone، zoneless، OnPush، SCSS، Vitest)، والفولدرات `core/ shared/ layout/ features/`، وESLint، و`@angular/localize`.
-2. `styles/_tokens.scss` بالثيمين، و`_base.scss` (logical properties علشان RTL وLTR)، والخطوط من `@fontsource`.
-3. `ThemeService`، و`LanguageService` (اللغة من الـ build، والتبديل بالتنقل لـ `/ar/` أو `/en/`)، وتفضيل الأرقام، وpipes للأرقام والفلوس والتاريخ.
-4. صفحة `/dev/tokens` للتأكيد، ومعاها screenshots.
+**اللي اتعمل:**
+1. **المشروع** (commit `1e25bdc`):
+   - Angular 22.3، وstandalone، وzoneless، وstrict، وSCSS، وVitest، وnpm.
+   - الـ prefix بقى `sr`، والـ components الجديدة OnPush من الـ default.
+   - `@angular/localize`:
+     - العربي هو الـ source، والإنجليزي في `src/locale/messages.en.xlf`.
+     - الـ build بيطلّع `dist/sadat-erp/browser/ar` بـ `lang="ar" dir="rtl"` و`base /ar/`، و`.../en` بـ `lang="en" dir="ltr"`.
+     - أي ترجمة ناقصة بتوقف الـ build (`i18nMissingTranslation: error`). اتجرب واشتغل.
+   - `@angular/cdk`.
+   - الخطوط `@fontsource` (IBM Plex Sans Arabic و Plex Mono).
+   - `angular-eslint`، وفيه: ممنوع `any`، وOnPush إجباري، وsignals.
+2. **الـ tokens** (commit `f5e2b74`):
+   - `src/styles/_tokens.scss`، وفيه متغيرات بالمعنى (`--sr-text`، `--sr-surface`، `--sr-ok-bg`…) تحت `[data-theme="dark"]` و`[data-theme="light"]`.
+     - الغامق من `sr-tokens.css`.
+     - الفاتح من `DashboardLight`.
+     - في الفاتح، 3 حاجات مش في الـ mockup فاستنتجتها من نفس الألوان: لون chip «مؤكدة»، ولون chip «ملغاة»، ولون النص الباهت.
+   - `_base.scss`: الـ reset، والـ typography، والـ focus ring (دهبي في الغامق، وأزرق في الفاتح زي الـ mockup)، والـ logical properties، و`.mono` و`.num`.
+3. **الـ services والـ pipes** (commit `ac4d9c5`):
+   - `core/theme/theme.service.ts`، وفيه:
+     - غامق (الـ default)، أو فاتح، أو حسب الجهاز (بيتغير مع الجهاز وقتها).
+     - بيتحط على `<html data-theme>` قبل أول شاشة ما تظهر.
+   - `core/i18n/language.service.ts`، وفيه:
+     - اللغة من الـ build، وقيمة `Accept-Language` اللي الـ interceptor هيبعتها في FE-S2.
+     - `switchTo` بتنقل لنفس الصفحة في الـ build التاني.
+     - الأرقام: هندي أو لاتيني، والإنجليزي دايمًا لاتيني.
+   - `core/storage/preference-store.ts`: بيخزن التفضيلات في `localStorage` لحد M1، ومش بيقع لو التخزين مقفول.
+   - `shared/pipes/format.pipes.ts`: `srNumber` و`srMoney` و`srDate`، بتوقيت القاهرة، وبيستعملوا `Intl` من غير مكتبات.
+   - 18 unit test.
+4. **صفحة التأكيد** (commit `fa9ed49`):
+   - `features/dev/tokens-page`، والـ route بتاعها `/dev/tokens`. موجودة في الـ development بس.
+   - فيها 27 نص بـ `i18n` id، والترجمة الإنجليزي ليهم كلهم.
+   - اتصورت بـ Chrome headless في 5 حالات: عربي غامق، وعربي فاتح، وعربي فاتح بأرقام لاتيني، وإنجليزي غامق، وإنجليزي فاتح.
+   - اتأكدت إن `lang` و`dir` و`data-theme` والخط كلهم صح، وإن مفيش أي scroll بالعرض.
+
+**مش فيها:**
+- الـ shell، والـ interceptors، والـ routing الحقيقي: دي FE-S2.
+- مكونات `sr-*`: دي FE-S3.
+- الجدول والتصدير والاستيراد: دي FE-S4.
+
+**إزاي بلال يتأكد** (من `Frontend/sadat-erp`):
+1. `npm ci`، وبعدين:
+   - `npm run build`: لازم يطلع النسختين من غير errors.
+   - `npm test`: لازم 18 من 18.
+   - `npm run lint`: لازم نضيف.
+2. شغّل `npx ng serve --port 4210`، وافتح `http://localhost:4210/dev/tokens`. جرّب الثيمات والأرقام، وقارنها بـ `Docs/design/preview/DesignSystem.html`.
+   - البورت 4200 مستعمل عندك من حاجة تانية، علشان كده استعملت 4210.
+3. الإنجليزي: شغّل `npx ng serve --configuration=en --port 4201`، وافتح `http://localhost:4201/dev/tokens`.
+   - في الـ development كل لغة بتشتغل على server لوحدها. علشان كده زرار التبديل بيشتغل صح في الـ production build بس (`/ar/` ↔ `/en/`).
