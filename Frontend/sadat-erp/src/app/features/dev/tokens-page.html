@@ -1,0 +1,82 @@
+<main class="page">
+  <header class="head">
+    <div>
+      <h1 class="h1" i18n="@@devTokens.title">الألوان والخطوط</h1>
+      <p class="sub" i18n="@@devTokens.subtitle">صفحة للتطوير بس: قارنها بشاشة DesignSystem في الثيمين واللغتين.</p>
+    </div>
+    <button type="button" class="control" (click)="switchLanguage()" i18n="@@devTokens.switchLanguage">English</button>
+  </header>
+
+  <section class="card">
+    <h2 class="h2" i18n="@@devTokens.settings">التفضيلات</h2>
+    <div class="row">
+      <span class="dim" i18n="@@devTokens.themeLabel">الثيم</span>
+      <div class="seg" role="radiogroup" i18n-aria-label="@@devTokens.themeLabel" aria-label="الثيم">
+        @for (option of themes; track option) {
+          <button type="button" role="radio" [attr.aria-checked]="theme.preference() === option" (click)="theme.set(option)">
+            {{ themeLabel(option) }}
+          </button>
+        }
+      </div>
+    </div>
+    @if (language.isRtl) {
+      <div class="row">
+        <span class="dim" i18n="@@devTokens.digitsLabel">الأرقام</span>
+        <div class="seg" role="radiogroup" i18n-aria-label="@@devTokens.digitsLabel" aria-label="الأرقام">
+          @for (option of digitsOptions; track option) {
+            <button type="button" role="radio" [attr.aria-checked]="language.digits() === option" (click)="language.setDigits(option)">
+              {{ digitsLabel(option) }}
+            </button>
+          }
+        </div>
+      </div>
+    }
+  </section>
+
+  <section class="card">
+    <h2 class="h2" i18n="@@devTokens.text">النصوص</h2>
+    <ul class="swatches">
+      @for (swatch of textSwatches; track swatch.token) {
+        <li [style.color]="'var(--sr-' + swatch.token + ')'">
+          <b i18n="@@devTokens.sampleText">نص تجريبي</b>
+          <code class="mono">--sr-{{ swatch.token }}</code>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="h2" i18n="@@devTokens.statuses">الحالات</h2>
+    <div class="row">
+      @for (status of statuses; track status) {
+        <span
+          class="chip"
+          [style.color]="'var(--sr-' + status + ')'"
+          [style.background]="'var(--sr-' + status + '-bg)'"
+          [style.border-color]="'var(--sr-' + status + '-border)'"
+          >{{ statusLabel(status) }}</span
+        >
+      }
+    </div>
+    <div class="row">
+      <button type="button" class="primary" i18n="@@devTokens.primary">أكّد واصرف</button>
+      <button type="button" class="control" i18n="@@devTokens.secondary">احفظ مسودة</button>
+    </div>
+  </section>
+
+  <section class="card hi">
+    <h2 class="h2" i18n="@@devTokens.numbers">الأرقام والتواريخ</h2>
+    <dl class="facts">
+      <dt i18n="@@devTokens.invoice">الفاتورة</dt>
+      <dd><bdi class="mono">INV-1040</bdi></dd>
+      <dt i18n="@@devTokens.net">الصافي</dt>
+      <dd>{{ sample.net | srMoney }} <span class="muted" i18n="@@devTokens.currency">ج.م</span></dd>
+      <dt i18n="@@devTokens.price">السعر</dt>
+      <dd>{{ sample.price | srMoney }}</dd>
+      <dt i18n="@@devTokens.points">النقاط</dt>
+      <dd class="pts">{{ sample.points | srNumber }}</dd>
+      <dt i18n="@@devTokens.confirmedAt">اتأكدت</dt>
+      <dd>{{ sample.confirmedAt | srDate: 'dateTime' }}</dd>
+    </dl>
+  </section>
+</main>

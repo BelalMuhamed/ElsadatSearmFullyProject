@@ -1,5 +1,223 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <xliff version="2.0" xmlns="urn:oasis:names:tc:xliff:document:2.0" srcLang="ar">
   <file id="ngi18n" original="ng.template">
+    <unit id="devTokens.title">
+      <notes>
+        <note category="location">src/app/features/dev/tokens-page.html:4,5</note>
+      </notes>
+      <segment>
+        <source>الألوان والخطوط</source>
+      </segment>
+    </unit>
+    <unit id="devTokens.subtitle">
+      <notes>
+        <note category="location">src/app/features/dev/tokens-page.html:5,7</note>
+      </notes>
+      <segment>
+        <source>صفحة للتطوير بس: قارنها بشاشة DesignSystem في الثيمين واللغتين.</source>
+      </segment>
+    </unit>
+    <unit id="devTokens.switchLanguage">
+      <notes>
+        <note category="location">src/app/features/dev/tokens-page.html:7,10</note>
+      </notes>
+      <segment>
+        <source>English</source>
+      </segment>
+    </unit>
+    <unit id="devTokens.settings">
+      <notes>
+        <note category="location">src/app/features/dev/tokens-page.html:11,13</note>
+      </notes>
+      <segment>
+        <source>التفضيلات</source>
+      </segment>
+    </unit>
+    <unit id="devTokens.themeLabel">
+      <notes>
+        <note category="location">src/app/features/dev/tokens-page.html:13,14</note>
+        <note category="location">src/app/features/dev/tokens-page.html:15</note>
+      </notes>
+      <segment>
+        <source>الثيم</source>
+      </segment>
+    </unit>
+    <unit id="devTokens.digitsLabel">
+      <notes>
+        <note category="location">src/app/features/dev/tokens-page.html:24,25</note>
+        <note category="location">src/app/features/dev/tokens-page.html:25,26</note>
+      </notes>
+      <segment>
+        <source>الأرقام</source>
+      </segment>
+    </unit>
+    <unit id="devTokens.text">
+      <notes>
+        <note category="location">src/app/features/dev/tokens-page.html:37,38</note>
+      </notes>
+      <segment>
+        <source>النصوص</source>
+      </segment>
+    </unit>
+    <unit id="devTokens.sampleText">
+      <notes>
+        <note category="location">src/app/features/dev/tokens-page.html:41,42</note>
+      </notes>
+      <segment>
+        <source>نص تجريبي</source>
+      </segment>
+    </unit>
+    <unit id="devTokens.statuses">
+      <notes>
+        <note category="location">src/app/features/dev/tokens-page.html:49,51</note>
+      </notes>
+      <segment>
+        <source>الحالات</source>
+      </segment>
+    </unit>
+    <unit id="devTokens.primary">
+      <notes>
+        <note category="location">src/app/features/dev/tokens-page.html:62,63</note>
+      </notes>
+      <segment>
+        <source>أكّد واصرف</source>
+      </segment>
+    </unit>
+    <unit id="devTokens.secondary">
+      <notes>
+        <note category="location">src/app/features/dev/tokens-page.html:63,66</note>
+      </notes>
+      <segment>
+        <source>احفظ مسودة</source>
+      </segment>
+    </unit>
+    <unit id="devTokens.numbers">
+      <notes>
+        <note category="location">src/app/features/dev/tokens-page.html:68,70</note>
+      </notes>
+      <segment>
+        <source>الأرقام والتواريخ</source>
+      </segment>
+    </unit>
+    <unit id="devTokens.invoice">
+      <notes>
+        <note category="location">src/app/features/dev/tokens-page.html:70,71</note>
+      </notes>
+      <segment>
+        <source>الفاتورة</source>
+      </segment>
+    </unit>
+    <unit id="devTokens.net">
+      <notes>
+        <note category="location">src/app/features/dev/tokens-page.html:72,73</note>
+      </notes>
+      <segment>
+        <source>الصافي</source>
+      </segment>
+    </unit>
+    <unit id="devTokens.currency">
+      <notes>
+        <note category="location">src/app/features/dev/tokens-page.html:73,74</note>
+      </notes>
+      <segment>
+        <source>ج.م</source>
+      </segment>
+    </unit>
+    <unit id="devTokens.price">
+      <notes>
+        <note category="location">src/app/features/dev/tokens-page.html:74,75</note>
+      </notes>
+      <segment>
+        <source>السعر</source>
+      </segment>
+    </unit>
+    <unit id="devTokens.points">
+      <notes>
+        <note category="location">src/app/features/dev/tokens-page.html:76,77</note>
+      </notes>
+      <segment>
+        <source>النقاط</source>
+      </segment>
+    </unit>
+    <unit id="devTokens.confirmedAt">
+      <notes>
+        <note category="location">src/app/features/dev/tokens-page.html:78,79</note>
+      </notes>
+      <segment>
+        <source>اتأكدت</source>
+      </segment>
+    </unit>
+    <unit id="devTokens.theme.dark">
+      <notes>
+        <note category="location">src/app/features/dev/tokens-page.ts:47</note>
+      </notes>
+      <segment>
+        <source>داكن</source>
+      </segment>
+    </unit>
+    <unit id="devTokens.theme.light">
+      <notes>
+        <note category="location">src/app/features/dev/tokens-page.ts:49</note>
+      </notes>
+      <segment>
+        <source>فاتح</source>
+      </segment>
+    </unit>
+    <unit id="devTokens.theme.system">
+      <notes>
+        <note category="location">src/app/features/dev/tokens-page.ts:51</note>
+      </notes>
+      <segment>
+        <source>حسب الجهاز</source>
+      </segment>
+    </unit>
+    <unit id="devTokens.status.ok">
+      <notes>
+        <note category="location">src/app/features/dev/tokens-page.ts:62</note>
+      </notes>
+      <segment>
+        <source>مؤكدة</source>
+      </segment>
+    </unit>
+    <unit id="devTokens.status.warn">
+      <notes>
+        <note category="location">src/app/features/dev/tokens-page.ts:64</note>
+      </notes>
+      <segment>
+        <source>معلّق</source>
+      </segment>
+    </unit>
+    <unit id="devTokens.status.bad">
+      <notes>
+        <note category="location">src/app/features/dev/tokens-page.ts:66</note>
+      </notes>
+      <segment>
+        <source>ملغاة</source>
+      </segment>
+    </unit>
+    <unit id="devTokens.status.info">
+      <notes>
+        <note category="location">src/app/features/dev/tokens-page.ts:68</note>
+      </notes>
+      <segment>
+        <source>معلومة</source>
+      </segment>
+    </unit>
+    <unit id="devTokens.status.pts">
+      <notes>
+        <note category="location">src/app/features/dev/tokens-page.ts:70</note>
+      </notes>
+      <segment>
+        <source>نقاط</source>
+      </segment>
+    </unit>
+    <unit id="devTokens.status.neu">
+      <notes>
+        <note category="location">src/app/features/dev/tokens-page.ts:72</note>
+      </notes>
+      <segment>
+        <source>مسودة</source>
+      </segment>
+    </unit>
   </file>
 </xliff>

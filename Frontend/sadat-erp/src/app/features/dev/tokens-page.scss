@@ -1,0 +1,133 @@
+// Only tokens here: the page must look right in both themes and both directions.
+.page {
+  max-width: 980px;
+  margin-inline: auto;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.card {
+  padding: 18px 20px;
+  border-radius: var(--sr-radius-card);
+  background: var(--sr-surface);
+  border: 1px solid var(--sr-surface-border);
+  box-shadow: var(--sr-surface-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  &.hi {
+    background: var(--sr-surface-hi);
+    border-color: var(--sr-surface-hi-border);
+  }
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.seg {
+  display: flex;
+  padding: 3px;
+  border-radius: var(--sr-radius-control);
+  background: var(--sr-seg-bg);
+  border: 1px solid var(--sr-control-border);
+
+  button {
+    height: 34px;
+    padding-inline: 14px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--sr-text-dim);
+    font-weight: 600;
+    cursor: pointer;
+
+    &[aria-checked='true'] {
+      background: var(--sr-seg-active-bg);
+      color: var(--sr-seg-active-text);
+      font-weight: 700;
+    }
+  }
+}
+
+.control,
+.primary {
+  height: 40px;
+  padding-inline: 16px;
+  border-radius: var(--sr-radius-control);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.control {
+  border: 1px solid var(--sr-control-border);
+  background: var(--sr-control-bg);
+  color: var(--sr-text-control);
+
+  &:hover {
+    border-color: var(--sr-control-border-hover);
+  }
+}
+
+.primary {
+  border: 0;
+  background: var(--sr-gold-grad);
+  color: var(--sr-gold-ink);
+  font-weight: 700;
+}
+
+.chip {
+  height: 24px;
+  padding-inline: 10px;
+  border-radius: var(--sr-radius-chip);
+  border: 1px solid;
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--sr-fs-sm);
+  font-weight: 600;
+}
+
+.swatches {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    padding-block: 8px;
+    border-block-start: 1px solid var(--sr-line);
+  }
+}
+
+.facts {
+  margin: 0;
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 8px 24px;
+
+  dt {
+    color: var(--sr-text-muted);
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 600;
+  }
+}
