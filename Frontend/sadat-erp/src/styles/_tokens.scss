@@ -121,6 +121,18 @@
   // KPI cards
   --sr-kpi-gold-bg: rgba(224, 180, 58, 0.08);
   --sr-kpi-gold-border: rgba(240, 200, 80, 0.3);
+
+  // Inputs and toggles (FE-S3)
+  --sr-input-focus-border: #e0b43a;
+  --sr-input-focus-ring: rgba(224, 180, 58, 0.18);
+  --sr-input-err-border: #ef6461;
+  --sr-input-err-bg: rgba(239, 100, 97, 0.06);
+  --sr-input-placeholder: #6e6556;
+  --sr-switch-off: rgba(255, 240, 210, 0.12);
+  --sr-switch-off-knob: #978c78;
+  --sr-switch-on: #e0b43a;
+  --sr-switch-on-knob: #1a1408;
+  --sr-switch-lock: rgba(224, 180, 58, 0.35);
 }
 
 [data-theme='light'] {
@@ -217,4 +229,16 @@
   // KPI cards
   --sr-kpi-gold-bg: #fffbef;
   --sr-kpi-gold-border: #e8d59a;
+
+  // Inputs and toggles (FE-S3) — focus follows the light theme's blue ring
+  --sr-input-focus-border: #0060d1;
+  --sr-input-focus-ring: rgba(0, 96, 209, 0.16);
+  --sr-input-err-border: #d0453f;
+  --sr-input-err-bg: #fff6f5;
+  --sr-input-placeholder: #8c826f;
+  --sr-switch-off: #ddd3c1;
+  --sr-switch-off-knob: #ffffff;
+  --sr-switch-on: #c8961c;
+  --sr-switch-on-knob: #ffffff;
+  --sr-switch-lock: #ecd9a0;
 }

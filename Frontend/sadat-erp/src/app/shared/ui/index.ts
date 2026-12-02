@@ -5,3 +5,7 @@ export * from './chip/chip';
 export * from './card/card';
 export * from './kpi/kpi';
 export * from './note/note';
+export * from './field/field';
+export * from './seg/seg';
+export * from './tabs/tabs';
+export * from './switch/switch';

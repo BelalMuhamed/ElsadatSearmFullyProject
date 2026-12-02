@@ -1,0 +1,67 @@
+// Text controls (FE-S3): `.inp` from Docs/docs/ui/sr-tokens.css. The class is put on the element by
+// the `srInput` directive, so it lives here (a directive has no styles of its own).
+
+.sr-inp {
+  inline-size: 100%;
+  block-size: 42px;
+  padding: 0 12px;
+  border-radius: var(--sr-radius-control);
+  border: 1px solid var(--sr-control-border);
+  background: var(--sr-control-bg);
+  color: var(--sr-text);
+  font: 500 13.5px var(--sr-font);
+  transition: border-color 0.15s, box-shadow 0.15s;
+
+  &::placeholder {
+    color: var(--sr-input-placeholder);
+  }
+
+  &:hover {
+    border-color: var(--sr-control-border-hover);
+  }
+
+  // The field's own ring replaces the page focus outline (still 3px and visible).
+  &:focus-visible {
+    outline: none;
+    border-color: var(--sr-input-focus-border);
+    box-shadow: 0 0 0 3px var(--sr-input-focus-ring);
+  }
+
+  &.err {
+    border-color: var(--sr-input-err-border);
+    background: var(--sr-input-err-bg);
+  }
+
+  // Shown, not editable («للعرض بس»).
+  &[readonly] {
+    border-style: dashed;
+    background: transparent;
+    color: var(--sr-text-muted);
+  }
+
+  &:disabled {
+    border-style: dashed;
+    background: transparent;
+    color: var(--sr-text-faint);
+    cursor: not-allowed;
+  }
+
+  // Codes, phone numbers, user names: Latin, mono, on the end side.
+  &.ltr {
+    direction: ltr;
+    text-align: end;
+    font-family: var(--sr-font-mono);
+  }
+}
+
+textarea.sr-inp {
+  block-size: auto;
+  min-block-size: 84px;
+  padding-block: 10px;
+  line-height: 1.7;
+  resize: vertical;
+}
+
+select.sr-inp {
+  cursor: pointer;
+}
