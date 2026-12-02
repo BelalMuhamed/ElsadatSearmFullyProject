@@ -1,4 +1,4 @@
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpParams, HttpResponse } from '@angular/common/http';
 import { Injectable, InjectionToken, inject } from '@angular/core';
 import { Observable, map } from 'rxjs';
 import { ApiResult } from './api.models';
@@ -11,6 +11,12 @@ export const API_BASE_URL = new InjectionToken<string>('API_BASE_URL', { factory
 
 /** Query values; empty ones (null, undefined, '') are left out of the URL. */
 export type QueryParams = Readonly<Record<string, string | number | boolean | null | undefined>>;
+
+/** A file the API sent (an export, a print): its bytes and the name the server gave it. */
+export interface DownloadedFile {
+  readonly blob: Blob;
+  readonly fileName: string;
+}
 
 /**
  * Typed calls to the backend. Each method returns the envelope's `data`; a failure arrives as an
@@ -41,6 +47,16 @@ export class ApiClient {
     return this.unwrap(this.http.delete<ApiResult<T>>(this.url(path)));
   }
 
+  /**
+   * GET a file from `path` (`HandleFile` on the server). The name comes from `Content-Disposition`;
+   * a failure still arrives as an `ApiError` (the interceptor reads the JSON out of the Blob).
+   */
+  download(path: string, query?: QueryParams): Observable<DownloadedFile> {
+    return this.http
+      .get(this.url(path), { params: toParams(query), responseType: 'blob', observe: 'response' })
+      .pipe(map((response: HttpResponse<Blob>) => ({ blob: response.body ?? new Blob(), fileName: fileNameOf(response) })));
+  }
+
   /** The absolute URL of `path`; also tells the interceptor which requests are API calls. */
   url(path: string): string {
     return `${this.baseUrl}/${path.replace(/^\/+/, '')}`;
@@ -59,4 +75,33 @@ function toParams(query: QueryParams | undefined): HttpParams {
     }
   }
   return params;
+}
+
+/** The file name from `Content-Disposition` (`filename*=UTF-8''…` first, then `filename="…"`). */
+export function fileNameOf(response: HttpResponse<unknown>): string {
+  const header = response.headers.get('Content-Disposition') ?? '';
+  const encoded = /filename\*=UTF-8''([^;]+)/i.exec(header);
+  if (encoded) {
+    try {
+      return decodeURIComponent(encoded[1].trim());
+    } catch {
+      // A broken encoding: fall back to the plain name.
+    }
+  }
+  const plain = /filename="?([^";]+)"?/i.exec(header);
+  return plain ? plain[1].trim() : 'download';
+}
+
+/** Hands a downloaded file to the browser's save (a temporary link with `download`). */
+export function saveFile(file: DownloadedFile, document: Document): void {
+  const url = URL.createObjectURL(file.blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = file.fileName;
+  link.rel = 'noopener';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  // Give the browser a moment to start the download before the URL is freed.
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
