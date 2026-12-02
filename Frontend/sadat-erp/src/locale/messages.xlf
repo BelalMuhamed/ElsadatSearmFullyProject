@@ -3,7 +3,7 @@
   <file id="ngi18n" original="ng.template">
     <unit id="route.login">
       <notes>
-        <note category="location">src/app/app.routes.ts:13</note>
+        <note category="location">src/app/app.routes.ts:34</note>
       </notes>
       <segment>
         <source>تسجيل الدخول</source>
@@ -11,18 +11,26 @@
     </unit>
     <unit id="route.changePassword">
       <notes>
-        <note category="location">src/app/app.routes.ts:19</note>
+        <note category="location">src/app/app.routes.ts:40</note>
       </notes>
       <segment>
         <source>تغيير كلمة المرور</source>
       </segment>
     </unit>
-    <unit id="route.home">
+    <unit id="route.approvals">
       <notes>
-        <note category="location">src/app/app.routes.ts:28</note>
+        <note category="location">src/app/app.routes.ts:52</note>
       </notes>
       <segment>
-        <source>الرئيسية</source>
+        <source>مركز الموافقات</source>
+      </segment>
+    </unit>
+    <unit id="route.notifications">
+      <notes>
+        <note category="location">src/app/app.routes.ts:53</note>
+      </notes>
+      <segment>
+        <source>الإشعارات</source>
       </segment>
     </unit>
     <unit id="api.offline">
@@ -553,6 +561,656 @@
       </notes>
       <segment>
         <source>الشاشة دي لسه بتتبني.</source>
+      </segment>
+    </unit>
+    <unit id="nav.home">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:34</note>
+      </notes>
+      <segment>
+        <source>الرئيسية</source>
+      </segment>
+    </unit>
+    <unit id="nav.me">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:40</note>
+      </notes>
+      <segment>
+        <source>مساحتي</source>
+      </segment>
+    </unit>
+    <unit id="nav.me.attendance">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:43</note>
+      </notes>
+      <segment>
+        <source>حضوري</source>
+      </segment>
+    </unit>
+    <unit id="nav.me.leaves">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:44</note>
+      </notes>
+      <segment>
+        <source>إجازاتي</source>
+      </segment>
+    </unit>
+    <unit id="nav.me.pay">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:45</note>
+      </notes>
+      <segment>
+        <source>مرتبي وقروضي</source>
+      </segment>
+    </unit>
+    <unit id="nav.me.profile">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:46</note>
+      </notes>
+      <segment>
+        <source>ملفي وتفضيلاتي</source>
+      </segment>
+    </unit>
+    <unit id="nav.sales">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:51</note>
+      </notes>
+      <segment>
+        <source>المبيعات</source>
+      </segment>
+    </unit>
+    <unit id="nav.sales.invoices">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:54</note>
+      </notes>
+      <segment>
+        <source>فواتير البيع</source>
+      </segment>
+    </unit>
+    <unit id="nav.sales.new">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:55</note>
+      </notes>
+      <segment>
+        <source>فاتورة جديدة</source>
+      </segment>
+    </unit>
+    <unit id="nav.sales.returns">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:56</note>
+      </notes>
+      <segment>
+        <source>مرتجعات البيع</source>
+      </segment>
+    </unit>
+    <unit id="nav.sales.customers">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:57</note>
+      </notes>
+      <segment>
+        <source>العملاء</source>
+      </segment>
+    </unit>
+    <unit id="nav.sales.discounts">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:58</note>
+      </notes>
+      <segment>
+        <source>الخصومات العامة</source>
+      </segment>
+    </unit>
+    <unit id="nav.purchases">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:63</note>
+      </notes>
+      <segment>
+        <source>المشتريات</source>
+      </segment>
+    </unit>
+    <unit id="nav.purchases.invoices">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:66</note>
+      </notes>
+      <segment>
+        <source>فواتير الشراء</source>
+      </segment>
+    </unit>
+    <unit id="nav.purchases.new">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:67</note>
+      </notes>
+      <segment>
+        <source>فاتورة شراء جديدة</source>
+      </segment>
+    </unit>
+    <unit id="nav.purchases.returns">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:68</note>
+      </notes>
+      <segment>
+        <source>مرتجعات الشراء</source>
+      </segment>
+    </unit>
+    <unit id="nav.purchases.suppliers">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:69</note>
+      </notes>
+      <segment>
+        <source>الموردين</source>
+      </segment>
+    </unit>
+    <unit id="nav.stores">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:74</note>
+      </notes>
+      <segment>
+        <source>المخازن</source>
+      </segment>
+    </unit>
+    <unit id="nav.stores.stock">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:77</note>
+      </notes>
+      <segment>
+        <source>المخزون</source>
+      </segment>
+    </unit>
+    <unit id="nav.stores.products">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:78</note>
+      </notes>
+      <segment>
+        <source>المنتجات</source>
+      </segment>
+    </unit>
+    <unit id="nav.stores.transfers">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:79</note>
+      </notes>
+      <segment>
+        <source>التحويلات</source>
+      </segment>
+    </unit>
+    <unit id="nav.stores.count">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:80</note>
+      </notes>
+      <segment>
+        <source>الجرد</source>
+      </segment>
+    </unit>
+    <unit id="nav.stores.warehouses">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:81</note>
+      </notes>
+      <segment>
+        <source>المخازن</source>
+      </segment>
+    </unit>
+    <unit id="nav.loyalty">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:86</note>
+      </notes>
+      <segment>
+        <source>المعاينات والولاء</source>
+      </segment>
+    </unit>
+    <unit id="nav.loyalty.inspections">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:89</note>
+      </notes>
+      <segment>
+        <source>المعاينات</source>
+      </segment>
+    </unit>
+    <unit id="nav.loyalty.pointRequests">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:90</note>
+      </notes>
+      <segment>
+        <source>طلبات تحويل النقاط</source>
+      </segment>
+    </unit>
+    <unit id="nav.loyalty.pointTransfers">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:91</note>
+      </notes>
+      <segment>
+        <source>تحويل نقاط بين العملاء</source>
+      </segment>
+    </unit>
+    <unit id="nav.loyalty.plumbers">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:92</note>
+      </notes>
+      <segment>
+        <source>السبّاكين</source>
+      </segment>
+    </unit>
+    <unit id="nav.loyalty.gifts">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:93</note>
+      </notes>
+      <segment>
+        <source>مخزون الهدايا</source>
+      </segment>
+    </unit>
+    <unit id="nav.loyalty.settlement">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:94</note>
+      </notes>
+      <segment>
+        <source>تسوية الهدايا والنجوم</source>
+      </segment>
+    </unit>
+    <unit id="nav.loyalty.warranty">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:95</note>
+      </notes>
+      <segment>
+        <source>شهادات الضمان</source>
+      </segment>
+    </unit>
+    <unit id="nav.loyalty.coupons">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:96</note>
+      </notes>
+      <segment>
+        <source>إعدادات الكوبونات</source>
+      </segment>
+    </unit>
+    <unit id="nav.reps">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:101</note>
+      </notes>
+      <segment>
+        <source>المناديب</source>
+      </segment>
+    </unit>
+    <unit id="nav.reps.list">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:104</note>
+      </notes>
+      <segment>
+        <source>المناديب</source>
+      </segment>
+    </unit>
+    <unit id="nav.reps.treasury">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:105</note>
+      </notes>
+      <segment>
+        <source>تأكيدات الخزنة</source>
+      </segment>
+    </unit>
+    <unit id="nav.reps.map">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:106</note>
+      </notes>
+      <segment>
+        <source>المناديب على الخريطة</source>
+      </segment>
+    </unit>
+    <unit id="nav.reps.commissions">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:107</note>
+      </notes>
+      <segment>
+        <source>نسب العمولات</source>
+      </segment>
+    </unit>
+    <unit id="nav.accounts">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:112</note>
+      </notes>
+      <segment>
+        <source>الحسابات</source>
+      </segment>
+    </unit>
+    <unit id="nav.accounts.receipts">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:115</note>
+      </notes>
+      <segment>
+        <source>سندات القبض</source>
+      </segment>
+    </unit>
+    <unit id="nav.accounts.payments">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:116</note>
+      </notes>
+      <segment>
+        <source>سندات الصرف</source>
+      </segment>
+    </unit>
+    <unit id="nav.accounts.journal">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:117</note>
+      </notes>
+      <segment>
+        <source>القيود اليومية</source>
+      </segment>
+    </unit>
+    <unit id="nav.accounts.chart">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:118</note>
+      </notes>
+      <segment>
+        <source>شجرة الحسابات</source>
+      </segment>
+    </unit>
+    <unit id="nav.accounts.expenses">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:119</note>
+      </notes>
+      <segment>
+        <source>مصروفات الشركة</source>
+      </segment>
+    </unit>
+    <unit id="nav.hr">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:124</note>
+      </notes>
+      <segment>
+        <source>الموارد البشرية</source>
+      </segment>
+    </unit>
+    <unit id="nav.hr.employees">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:127</note>
+      </notes>
+      <segment>
+        <source>الموظفين</source>
+      </segment>
+    </unit>
+    <unit id="nav.hr.attendance">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:128</note>
+      </notes>
+      <segment>
+        <source>الحضور</source>
+      </segment>
+    </unit>
+    <unit id="nav.hr.leaves">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:129</note>
+      </notes>
+      <segment>
+        <source>الإجازات</source>
+      </segment>
+    </unit>
+    <unit id="nav.hr.payroll">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:130</note>
+      </notes>
+      <segment>
+        <source>المرتبات</source>
+      </segment>
+    </unit>
+    <unit id="nav.hr.loans">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:131</note>
+      </notes>
+      <segment>
+        <source>القروض</source>
+      </segment>
+    </unit>
+    <unit id="nav.hr.deductions">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:132</note>
+      </notes>
+      <segment>
+        <source>الخصومات</source>
+      </segment>
+    </unit>
+    <unit id="nav.reports">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:137</note>
+      </notes>
+      <segment>
+        <source>التقارير</source>
+      </segment>
+    </unit>
+    <unit id="nav.reports.financial">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:140</note>
+      </notes>
+      <segment>
+        <source>المالية</source>
+      </segment>
+    </unit>
+    <unit id="nav.reports.sales">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:141</note>
+      </notes>
+      <segment>
+        <source>المبيعات والمخازن</source>
+      </segment>
+    </unit>
+    <unit id="nav.reports.loyalty">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:142</note>
+      </notes>
+      <segment>
+        <source>الولاء والمناديب</source>
+      </segment>
+    </unit>
+    <unit id="nav.reports.hr">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:143</note>
+      </notes>
+      <segment>
+        <source>الموارد البشرية</source>
+      </segment>
+    </unit>
+    <unit id="nav.reports.saved">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:144</note>
+      </notes>
+      <segment>
+        <source>تقاريري المحفوظة</source>
+      </segment>
+    </unit>
+    <unit id="nav.admin">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:149</note>
+      </notes>
+      <segment>
+        <source>الإدارة</source>
+      </segment>
+    </unit>
+    <unit id="nav.admin.users">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:152</note>
+      </notes>
+      <segment>
+        <source>المستخدمين</source>
+      </segment>
+    </unit>
+    <unit id="nav.admin.categories">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:153</note>
+      </notes>
+      <segment>
+        <source>فئات الصلاحيات</source>
+      </segment>
+    </unit>
+    <unit id="nav.admin.offers">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:154</note>
+      </notes>
+      <segment>
+        <source>العروض</source>
+      </segment>
+    </unit>
+    <unit id="nav.admin.company">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:155</note>
+      </notes>
+      <segment>
+        <source>بيانات الشركة</source>
+      </segment>
+    </unit>
+    <unit id="nav.admin.regions">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:156</note>
+      </notes>
+      <segment>
+        <source>المناطق</source>
+      </segment>
+    </unit>
+    <unit id="nav.admin.leaveTypes">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:157</note>
+      </notes>
+      <segment>
+        <source>الإجازات والعطلات</source>
+      </segment>
+    </unit>
+    <unit id="nav.admin.changeLog">
+      <notes>
+        <note category="location">src/app/layout/nav/nav-items.ts:158</note>
+      </notes>
+      <segment>
+        <source>سجل التغييرات</source>
+      </segment>
+    </unit>
+    <unit id="sidebar.label">
+      <notes>
+        <note category="location">src/app/layout/sidebar/sidebar.html:1</note>
+      </notes>
+      <segment>
+        <source>القائمة الرئيسية</source>
+      </segment>
+    </unit>
+    <unit id="sidebar.subtitle">
+      <notes>
+        <note category="location">src/app/layout/sidebar/sidebar.html:7,10</note>
+      </notes>
+      <segment>
+        <source>الإدارة والتشغيل</source>
+      </segment>
+    </unit>
+    <unit id="sidebar.logout">
+      <notes>
+        <note category="location">src/app/layout/sidebar/sidebar.html:70</note>
+        <note category="location">src/app/layout/sidebar/sidebar.html:70,71</note>
+      </notes>
+      <segment>
+        <source>تسجيل الخروج</source>
+      </segment>
+    </unit>
+    <unit id="sidebar.collapse">
+      <notes>
+        <note category="location">src/app/layout/sidebar/sidebar.ts:118</note>
+      </notes>
+      <segment>
+        <source>تصغير القائمة</source>
+      </segment>
+    </unit>
+    <unit id="sidebar.expand">
+      <notes>
+        <note category="location">src/app/layout/sidebar/sidebar.ts:119</note>
+      </notes>
+      <segment>
+        <source>تكبير القائمة</source>
+      </segment>
+    </unit>
+    <unit id="sidebar.allPermissions">
+      <notes>
+        <note category="location">src/app/layout/sidebar/sidebar.ts:120</note>
+      </notes>
+      <segment>
+        <source>كل الصلاحيات</source>
+      </segment>
+    </unit>
+    <unit id="topbar.menu">
+      <notes>
+        <note category="location">src/app/layout/topbar/topbar.html:3</note>
+        <note category="location">src/app/layout/topbar/topbar.html:3,4</note>
+      </notes>
+      <segment>
+        <source>القائمة</source>
+      </segment>
+    </unit>
+    <unit id="topbar.searchSoon">
+      <notes>
+        <note category="location">src/app/layout/topbar/topbar.html:8,9</note>
+      </notes>
+      <segment>
+        <source>البحث الشامل لسه بيتبني</source>
+      </segment>
+    </unit>
+    <unit id="topbar.searchLabel">
+      <notes>
+        <note category="location">src/app/layout/topbar/topbar.html:10,11</note>
+      </notes>
+      <segment>
+        <source>بحث شامل</source>
+      </segment>
+    </unit>
+    <unit id="topbar.searchPlaceholder">
+      <notes>
+        <note category="location">src/app/layout/topbar/topbar.html:11,13</note>
+      </notes>
+      <segment>
+        <source>ابحث برقم فاتورة، عميل، منتج، سبّاك…</source>
+      </segment>
+    </unit>
+    <unit id="topbar.approvals">
+      <notes>
+        <note category="location">src/app/layout/topbar/topbar.html:18,19</note>
+      </notes>
+      <segment>
+        <source>مستني موافقتك</source>
+      </segment>
+    </unit>
+    <unit id="topbar.themeGroup">
+      <notes>
+        <note category="location">src/app/layout/topbar/topbar.html:32</note>
+      </notes>
+      <segment>
+        <source>الثيم</source>
+      </segment>
+    </unit>
+    <unit id="topbar.languageGroup">
+      <notes>
+        <note category="location">src/app/layout/topbar/topbar.html:38</note>
+      </notes>
+      <segment>
+        <source>اللغة</source>
+      </segment>
+    </unit>
+    <unit id="topbar.dark">
+      <notes>
+        <note category="location">src/app/layout/topbar/topbar.ts:31</note>
+      </notes>
+      <segment>
+        <source>داكن</source>
+      </segment>
+    </unit>
+    <unit id="topbar.light">
+      <notes>
+        <note category="location">src/app/layout/topbar/topbar.ts:32</note>
+      </notes>
+      <segment>
+        <source>فاتح</source>
+      </segment>
+    </unit>
+    <unit id="topbar.bellCount">
+      <notes>
+        <note category="location">src/app/layout/topbar/topbar.ts:41</note>
+      </notes>
+      <segment>
+        <source>الإشعارات، <ph id="0" equiv="count" disp="count"/> جديدة</source>
+      </segment>
+    </unit>
+    <unit id="topbar.bell">
+      <notes>
+        <note category="location">src/app/layout/topbar/topbar.ts:42</note>
+      </notes>
+      <segment>
+        <source>الإشعارات</source>
       </segment>
     </unit>
   </file>

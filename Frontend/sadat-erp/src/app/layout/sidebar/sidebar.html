@@ -1,0 +1,87 @@
+<nav aria-label="القائمة الرئيسية" i18n-aria-label="@@sidebar.label" [class.collapsed]="collapsed()">
+  <a class="brand" routerLink="/" (click)="linkFollowed.emit()">
+    <img src="logo.svg" alt="" width="36" height="28" />
+    @if (!collapsed()) {
+      <span class="brand-text">
+        <span dir="ltr" class="brand-title">Sadat Searm</span>
+        <span class="muted" i18n="@@sidebar.subtitle">الإدارة والتشغيل</span>
+      </span>
+    }
+  </a>
+  <div class="divider"></div>
+
+  <ul class="groups">
+    @for (visible of groups(); track visible.group.path) {
+      @let current = isCurrentGroup(visible);
+      <li>
+        @if (visible.items.length === 0) {
+          <a
+            class="row"
+            [class.on]="current"
+            [routerLink]="visible.url"
+            [attr.aria-current]="current ? 'page' : null"
+            [attr.title]="collapsed() ? visible.group.label : null"
+            (click)="linkFollowed.emit()"
+          >
+            <span class="chip"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="visible.group.icon" /></svg></span>
+            <span class="label">{{ visible.group.label }}</span>
+          </a>
+        } @else {
+          @let open = isOpen(visible);
+          <button
+            type="button"
+            class="row"
+            [class.on]="current"
+            [attr.aria-expanded]="open"
+            [attr.aria-controls]="'nav-' + visible.group.path"
+            [attr.title]="collapsed() ? visible.group.label : null"
+            (click)="toggle(visible)"
+          >
+            <span class="chip"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="visible.group.icon" /></svg></span>
+            <span class="label">{{ visible.group.label }}</span>
+            <svg class="chev" [class.up]="open" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          </button>
+          @if (open) {
+            <ul class="items" [id]="'nav-' + visible.group.path">
+              @for (entry of visible.items; track entry.url) {
+                @let itemOn = isCurrentItem(visible, entry.url);
+                <li>
+                  <a class="item" [class.on]="itemOn" [routerLink]="entry.url" [attr.aria-current]="itemOn ? 'page' : null" (click)="linkFollowed.emit()">
+                    <span class="dot" aria-hidden="true"></span>
+                    <span class="label">{{ entry.item.label }}</span>
+                  </a>
+                </li>
+              }
+            </ul>
+          }
+        }
+      </li>
+    }
+  </ul>
+
+  <div class="divider"></div>
+  <div class="me">
+    @if (user(); as me) {
+      <span class="avatar" aria-hidden="true">{{ initials() }}</span>
+      @if (!collapsed()) {
+        <span class="me-text">
+          <span class="name" dir="auto">{{ me.name }}</span>
+          <span class="muted" [attr.dir]="me.isSuperAdmin ? null : 'ltr'">{{ me.isSuperAdmin ? allPermissions : me.email }}</span>
+        </span>
+        <button type="button" class="icon" (click)="logout()" i18n-title="@@sidebar.logout" title="تسجيل الخروج" i18n-aria-label="@@sidebar.logout" aria-label="تسجيل الخروج">
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10" /></svg>
+        </button>
+      }
+    }
+    <button
+      type="button"
+      class="icon collapse"
+      (click)="collapseToggled.emit()"
+      [attr.aria-label]="collapsed() ? expandLabel : collapseLabel"
+      [attr.title]="collapsed() ? expandLabel : collapseLabel"
+      [attr.aria-pressed]="collapsed()"
+    >
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM9 4v16M15 10l-2 2 2 2" /></svg>
+    </button>
+  </div>
+</nav>

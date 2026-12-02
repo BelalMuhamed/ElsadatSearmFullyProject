@@ -1,0 +1,20 @@
+<div class="frame" [class.collapsed]="collapsed() && !drawerMode()" [class.drawer]="drawerMode()">
+  @if (drawerMode() && drawerOpen()) {
+    <div class="backdrop" (click)="drawerOpen.set(false)" aria-hidden="true"></div>
+  }
+  <aside
+    class="side"
+    [class.open]="drawerOpen()"
+    [attr.inert]="drawerMode() && !drawerOpen() ? '' : null"
+    [cdkTrapFocus]="drawerMode() && drawerOpen()"
+    [cdkTrapFocusAutoCapture]="true"
+  >
+    <sr-sidebar [collapsed]="collapsed() && !drawerMode()" (collapseToggled)="toggleCollapsed()" (linkFollowed)="drawerOpen.set(false)" />
+  </aside>
+  <div class="main">
+    <sr-topbar class="top" [drawerMode]="drawerMode()" (menuOpened)="drawerOpen.set(true)" />
+    <main class="page">
+      <router-outlet />
+    </main>
+  </div>
+</div>

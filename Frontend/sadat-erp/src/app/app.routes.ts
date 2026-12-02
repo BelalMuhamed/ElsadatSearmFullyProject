@@ -1,11 +1,32 @@
 import { isDevMode } from '@angular/core';
-import { Routes } from '@angular/router';
-import { authGuard, guestGuard } from './core/auth/auth.guards';
+import { Route, Routes } from '@angular/router';
+import { authGuard, guestGuard, permissionGuard } from './core/auth/auth.guards';
+import { navGroups } from './layout/nav/nav-items';
 
 /** Development-only pages (FE-S1): not present in production builds. */
 const devRoutes: Routes = [
   { path: 'dev/tokens', loadComponent: () => import('./features/dev/tokens-page').then((m) => m.TokensPage) },
 ];
+
+const comingSoon = () => import('./features/placeholder/coming-soon-page').then((m) => m.ComingSoonPage);
+
+/** A page whose module isn't built yet: the «لسه بتتبني» page under its own name and permission. */
+function placeholder(path: string, label: string, permission?: string): Route {
+  return {
+    path,
+    title: label,
+    canActivate: [permissionGuard(permission)],
+    loadComponent: comingSoon,
+    data: { label },
+  };
+}
+
+/** One route per Sidebar item (FE-S2); each module swaps its placeholder for the real screen. */
+const navRoutes: Routes = navGroups.flatMap((group) =>
+  group.items.length === 0
+    ? [{ ...placeholder(group.path, group.label), pathMatch: 'full' as const }]
+    : group.items.map((item) => placeholder(`${group.path}/${item.path}`, item.label, item.permission)),
+);
 
 export const routes: Routes = [
   {
@@ -21,12 +42,15 @@ export const routes: Routes = [
     loadComponent: () => import('./features/auth/change-password-page').then((m) => m.ChangePasswordPage),
   },
   ...(isDevMode() ? devRoutes : []),
-  // FE-S2 part 4 replaces this with the shell and its 49 Sidebar routes.
   {
     path: '',
-    pathMatch: 'full',
-    title: $localize`:@@route.home:الرئيسية`,
     canActivate: [authGuard],
-    loadComponent: () => import('./features/placeholder/coming-soon-page').then((m) => m.ComingSoonPage),
+    canActivateChild: [authGuard],
+    loadComponent: () => import('./layout/shell/shell').then((m) => m.Shell),
+    children: [
+      ...navRoutes,
+      placeholder('approvals', $localize`:@@route.approvals:مركز الموافقات`),
+      placeholder('notifications', $localize`:@@route.notifications:الإشعارات`),
+    ],
   },
 ];
