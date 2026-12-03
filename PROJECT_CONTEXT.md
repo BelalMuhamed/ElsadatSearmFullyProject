@@ -1,12 +1,12 @@
 # Sadat Searm ERP — Project Context
-_Last updated: 2026-12-03 (FE-S4 built, waiting for Belal's confirmation) · Read this first in any new session · Update it with `/handoff` at the end of every session._
+_Last updated: 2026-12-04 (FE-S4 done) · Read this first in any new session · Update it with `/handoff` at the end of every session._
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
-- **Step:** FE-S4 — all parts built and pushed (`a20705a` `6df21f9` `fb214e2` `e423eb8` `450cfc3` `4320e59`, docs `5951430`). Not «خلص» yet: Belal has not confirmed build/tests on his side.
-- **Next:** ask Belal for the FE-S4 confirmation (README FE-S4 «إزاي بلال يتأكد»); on `ok` → `python tools/tracker.py session FE-S4 --status خلص --end today`, tick it in "Refactor status", then `python tools/tracker.py next` for the next step.
-- **Uncommitted changes:** `Frontend/sadat-erp/angular.json` `"analytics": false` (Belal's — left as is). Last results (2026-12-03): backend API build 0 errors (built to a temp `OutDir`, the running API locks `bin`), 171/171 tests; frontend build ar+en no warnings, 107/107, lint clean.
-- **Decisions this step:** D57 (a), D58 (a), D59 (a), D60 (b), D61 (a), D62 (a) — all in the Decisions table. Small: the `/dev/lists` row buttons («تأكيد»، «اطبع A4»…) stay display-only (Belal chose b, 2026-12-03); real confirm comes with the sales invoices module.
+- **Step:** none in progress. FE-S4 «خلص» (Belal confirmed 2026-12-04).
+- **Next:** M1-S1 (`python tools/tracker.py next`): M1 spec + contract — match the login, forgot-password, profile, users, permissions and categories screens with the code, write the M1 permission catalog, agree tables + endpoints → `Docs/docs/contracts/M1.md`. Start with /start: explain business + current state + changes + decisions, wait for Belal's OK.
+- **Uncommitted changes:** `Frontend/sadat-erp/angular.json` `"analytics": false` (Belal's — left as is). Backend 171/171; frontend build ar+en no warnings, 107/107, lint clean.
 - **State on Belal's PC:** Node 26.13.1, npm 11.14.1; dev server on 4210 (`npx ng serve --port 4210`), English on 4201; screenshots with headless Chrome over CDP; API on `http://localhost:5036` (while it runs, build the API with `-p:OutDir=<temp>`).
+- **Found (fix in M1):** a failed login returns the Arabic text as its `code` and in every language (`AuthenticationService` uses literal Arabic strings as message keys); refresh failures use English literals.
 - **Open questions:** `company.json` `TaxCard` = "14" (VAT rate?) — Belal to correct. Draft vs confirm numbering — decide in M6/M7.
 
 ## Overview
@@ -153,13 +153,13 @@ Order: F0 → F1 → F2+F3 → F4+F5+F6 → F7+F8 → (F9 in M1; F10–F15 wired
 - [x] **FE-S1 — new Angular project (`Frontend/sadat-erp`)** (2026-12-02)
 - [x] **FE-S2 — the shell (login, sidebar, topbar, routing, interceptors)** (2026-12-02)
 - [x] **FE-S3 — basic UI components (`shared/ui/*`)** (2026-12-02)
-- [ ] **FE-S4 — shared table, export, import review** ← built and pushed 2026-12-02, waiting for Belal's confirmation
+- [x] **FE-S4 — shared table, export, import review** (2026-12-04)
 
 ## Modules / features status
 | Module | Backend | Frontend | Notes |
 |---|---|---|---|
 | Auth & permissions | phases 0–6 committed; admin revoke-sessions was in progress (uncommitted on 2026-10-21) | old UI | permissions model changes in M1 (D3) |
-| Frontend foundation | import engine (`IImportService` + `IImportDefinition<TRow>`, FE-S4) | FE-S1 + FE-S2 + FE-S3 done; FE-S4 built: `sr-table`, filters + `ListQuery`, export dialog, import upload/review, `/dev/lists` | FE-S4 waits for Belal's confirmation; modules add their own export/import endpoints |
+| Frontend foundation | import engine (`IImportService` + `IImportDefinition<TRow>`, FE-S4) | FE-S1–FE-S4 done: `sr-table`, filters + `ListQuery`, export dialog, import upload/review, `/dev/lists` | modules add their own export/import endpoints; next M1 |
 | Everything else | exists, to be refactored per plan | old UI, redesign pending | |
 
 ## Current work
@@ -224,4 +224,4 @@ Order: F0 → F1 → F2+F3 → F4+F5+F6 → F7+F8 → (F9 in M1; F10–F15 wired
 - 2026-12-02 (Claude Code) — FE-S1 done and confirmed: D47 (a) `Frontend/sadat-erp/`, D48 (c) `@angular/localize` one build per language, D49 (a) own components + CDK; Angular 22.3 workspace (zoneless, OnPush, prefix `sr`, ESLint), `src/styles/_tokens.scss` (dark + light) + `_base.scss` + @fontsource fonts, `core/theme/ThemeService`, `core/i18n/LanguageService`, `core/storage/PreferenceStore`, `shared/pipes/format.pipes.ts`, dev page `/dev/tokens`, 27 texts translated; also Belal's `company.json` data (`16789b9`). Build ar+en, 18/18, lint clean, headless-Chrome screenshots in 5 states. Left: shell (FE-S2), components (FE-S3), table/export/import (FE-S4). Next: FE-S2.
 - 2026-12-02 (Claude Code) — FE-S2 done and confirmed: D50 (a now, b in M1), D51 (a), D52 (a); `core/api/` (`ApiClient`, `ApiError`, `apiInterceptor`, proxy to 5036), `core/auth/` (`TokenStore`, `AuthService`, shared 401 refresh, guards, `safeReturnUrl`), `features/auth/login-page` (screen 1) + temporary change-password page, `layout/` (nav items 11 groups / 53 items, Sidebar, Topbar counts, drawer), a placeholder route per item, `/forbidden` + 404, `SrTitleStrategy`; commits `ef5a6cf` `f171d2f` `04b61a4` `e576d7f` `4f10d7d` `19d9da9` `ba563f3`. Build ar+en, 49/49, lint clean, tried against the real API. Found: auth messages are literal strings (fix in M1-S3). Next: FE-S3.
 - 2026-12-02 (Claude Code) — FE-S3 done and confirmed: D53 (b) drawers/modals from `DrawerService`/`ModalService`/`ConfirmService` on CDK `Dialog`, D54 (a) toast, D55 (a) `sr-field` error as text, D56 (a) seg/tabs/switch; `src/app/shared/ui/` (button, chip, card, kpi, note, field + `srInput`, seg, tabs, switch, dialog parts, confirm, toast, skeleton, state), `src/styles/_controls.scss` + `_dialogs.scss` + new tokens, login/forbidden/404/coming-soon pages on the shared components, `/dev/components`; commits `13b76b6` `7241e71` `7f49e07` `ec02822` `2505b12` `71964a7` `af81496`. Build ar+en without warnings, 76/76, lint clean, headless-Chrome screenshots (ar/en, dark/light, 390px). Next: FE-S4.
-- 2026-12-02/03 (Claude Code) — FE-S4 built, waiting for Belal's confirmation: D57 (a) column-def `sr-table`, D58 (a) filters/page in the URL (`ListQuery`), D59 (a) export dialog, D60 (b) import engine now, D61 (a) re-send the file, D62 (a) one transaction; frontend `shared/ui/table/`, `shared/ui/filters/`, `shared/list/`, `shared/export/`, `shared/import/`, `sr-stepper`, `/dev/lists`; backend `Application/{DTOs,Common,Services.contract}/Import`, `Infrastructure/Services/ImportServices`, `Result.MessageArgs`, `ILocalizationService.AllTexts`; commits `a20705a` `6df21f9` `fb214e2` `e423eb8` `450cfc3` `4320e59` `5951430`. Backend 171/171, frontend build ar+en no warnings, 107/107, lint clean. Left: Belal's confirmation.
+- 2026-12-02/04 (Claude Code) — FE-S4 done and confirmed (2026-12-04): D57 (a) column-def `sr-table`, D58 (a) filters/page in the URL (`ListQuery`), D59 (a) export dialog, D60 (b) import engine now, D61 (a) re-send the file, D62 (a) one transaction; frontend `shared/ui/table/`, `shared/ui/filters/`, `shared/list/`, `shared/export/`, `shared/import/`, `sr-stepper`, `/dev/lists`; backend `Application/{DTOs,Common,Services.contract}/Import`, `Infrastructure/Services/ImportServices`, `Result.MessageArgs`, `ILocalizationService.AllTexts`; commits `a20705a` `6df21f9` `fb214e2` `e423eb8` `450cfc3` `4320e59` `5951430` `00ccccc`. Backend 171/171, frontend build ar+en no warnings, 107/107, lint clean. Next: M1-S1.
