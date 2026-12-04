@@ -14,6 +14,7 @@ using Domain.Entities.Auth;
 using Domain.Entities.Users;
 using Domain.Enums;
 using Infrastructure.Data;
+using Infrastructure.Services.AuthServices;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using System.Net;
@@ -216,21 +217,8 @@ public sealed class UserAdminService(
     /// stops at its next request (D3, D76). The save also evicts their cached access.
     /// </summary>
     /// <returns>How many sessions were live.</returns>
-    private async Task<int> EndSessionsAsync(ApplicationUser user, RevokedReason reason, CancellationToken cancellationToken)
-    {
-        var tokens = await context.RefreshTokens
-            .Where(t => t.UserId == user.Id && t.RevokedAt == null)
-            .ToListAsync(cancellationToken);
-        foreach (var token in tokens)
-        {
-            token.RevokedAt = Now;
-            token.RevokedByIp = currentUser.IpAddress;
-            token.RevokedReason = reason;
-        }
-        user.SecurityStamp = Guid.NewGuid().ToString("N");
-        user.ConcurrencyStamp = Guid.NewGuid().ToString();
-        return tokens.Count;
-    }
+    private Task<int> EndSessionsAsync(ApplicationUser user, RevokedReason reason, CancellationToken cancellationToken)
+        => UserSessions.EndAllAsync(context, user, reason, Now, currentUser.IpAddress, cancellationToken);
 
     private void LogAuthEvent(AuthEventType type, string userId, string actorId, string? detail) =>
         context.AuthAuditLogs.Add(new AuthAuditLog

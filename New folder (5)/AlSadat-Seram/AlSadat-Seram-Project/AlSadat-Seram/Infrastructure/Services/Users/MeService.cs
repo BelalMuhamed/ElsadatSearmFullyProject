@@ -1,11 +1,16 @@
 using Application.DTOs.Users;
+using Application.Common;
 using Application.Services.contract.CurrentUserService;
+using Application.Services.contract.LocalizationService;
 using Application.Services.contract.Users;
 using Domain.Common;
 using Domain.Entities.Users;
 using Domain.Enums;
 using Infrastructure.Data;
+using Infrastructure.Services.AuthServices;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using System.Net;
 using System.Text.Json;
 
 namespace Infrastructure.Services.Users;
@@ -14,10 +19,77 @@ namespace Infrastructure.Services.Users;
 public sealed class MeService(
     AppDbContext context,
     ICurrentUserService currentUser,
+    ILocalizationService localization,
+    UserManager<ApplicationUser> userManager,
     TimeProvider clock) : IMeService
 {
     private const string InvalidValue = "Common.InvalidValue";
     private const string TooLong = "Common.TooLong";
+
+    /// <inheritdoc />
+    public async Task<Result<MyProfileDto>> GetAsync(CancellationToken cancellationToken = default)
+    {
+        var userId = currentUser.RequireUserId();
+        var row = await context.Users
+            .AsNoTracking()
+            .Where(u => u.Id == userId)
+            .Select(u => new
+            {
+                u.Id, u.FullName, u.UserName, u.PhoneNumber, u.Email, u.UserType, u.IsSuperAdmin, u.LastLoginAt,
+                CategoryAr = u.PermissionCategory == null ? null : u.PermissionCategory.NameAr,
+                CategoryEn = u.PermissionCategory == null ? null : u.PermissionCategory.NameEn,
+                Department = context.Employee
+                    .Where(e => e.UserId == u.Id && e.Department != null)
+                    .Select(e => e.Department!.Name)
+                    .FirstOrDefault()
+            })
+            .FirstOrDefaultAsync(cancellationToken);
+        if (row is null)
+            return Result<MyProfileDto>.FailureKey("User.NotFound", HttpStatusCode.NotFound);
+
+        return Result<MyProfileDto>.Success(new MyProfileDto(
+            row.Id, row.FullName, row.UserName, row.PhoneNumber, row.Email, row.UserType,
+            row.CategoryAr is null ? null : LocalizedNames.Pick(row.CategoryAr, row.CategoryEn, localization.CurrentLanguage),
+            row.IsSuperAdmin, row.Department,
+            row.LastLoginAt is { } at ? DateTime.SpecifyKind(at, DateTimeKind.Utc) : null));
+    }
+
+    /// <inheritdoc />
+    public async Task<Result<UpdateMyProfileResultDto>> UpdateAsync(UpdateMyProfileRequest request, CancellationToken cancellationToken = default)
+    {
+        var userId = currentUser.RequireUserId();
+        var user = await context.Users.FirstOrDefaultAsync(u => u.Id == userId, cancellationToken);
+        if (user is null)
+            return Result<UpdateMyProfileResultDto>.FailureKey("User.NotFound", HttpStatusCode.NotFound);
+
+        var userName = request.userName.Trim();
+        var phone = request.phoneNumber.Trim();
+        var email = request.email.Trim();
+        var normalizedName = userManager.NormalizeName(userName);
+        var normalizedEmail = userManager.NormalizeEmail(email);
+
+        var others = context.Users.Where(u => u.Id != userId);
+        if (await others.AnyAsync(u => u.NormalizedUserName == normalizedName, cancellationToken))
+            return Result<UpdateMyProfileResultDto>.FailureKey("User.UserNameTaken", HttpStatusCode.Conflict);
+        if (await others.AnyAsync(u => u.PhoneNumber == phone, cancellationToken))
+            return Result<UpdateMyProfileResultDto>.FailureKey("User.PhoneTaken", HttpStatusCode.Conflict);
+        if (await others.AnyAsync(u => u.NormalizedEmail == normalizedEmail, cancellationToken))
+            return Result<UpdateMyProfileResultDto>.FailureKey("User.EmailTaken", HttpStatusCode.Conflict);
+
+        // Signing in matches the username case-insensitively, so «Mona» → «mona» is no new login id.
+        var loginChanged = user.NormalizedUserName != normalizedName || user.PhoneNumber != phone;
+        user.UserName = userName;
+        user.NormalizedUserName = normalizedName;
+        user.PhoneNumber = phone;
+        user.Email = email;
+        user.NormalizedEmail = normalizedEmail;
+        if (loginChanged)
+            await UserSessions.EndAllAsync(context, user, RevokedReason.LoginIdChanged, clock.GetUtcNow().UtcDateTime, currentUser.IpAddress, cancellationToken);
+
+        await context.SaveChangesAsync(cancellationToken);
+        return Result<UpdateMyProfileResultDto>.SuccessKey(
+            loginChanged ? "Me.SavedSignedOut" : "Me.Saved", new UpdateMyProfileResultDto(loginChanged));
+    }
 
     /// <inheritdoc />
     public async Task<Result<MyPreferencesDto>> GetPreferencesAsync(CancellationToken cancellationToken = default)

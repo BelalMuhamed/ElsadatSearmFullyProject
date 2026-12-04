@@ -1,6 +1,8 @@
 using Application.DTOs.Authentcation;
+using Application.DTOs.Users;
 using Application.Services.contract.AuthService;
 using Application.Services.contract.JwtService;
+using Application.Services.contract.LocalizationService;
 using Domain.Common;
 using Domain.Entities.Auth;
 using Domain.Entities.Users;
@@ -21,7 +23,9 @@ public class AuthenticationService(
     SignInManager<ApplicationUser> _signInManager,
     IJwtService _jwtService,
     AppDbContext _context,
-    IOptions<AuthSessionOptions> _sessionOptions) : IAuthenticationService
+    IOptions<AuthSessionOptions> _sessionOptions,
+    IOptions<IdentityOptions> _identityOptions,
+    ILocalizationService _localization) : IAuthenticationService
 {
     private const string InvalidCredentials = "Auth.InvalidCredentials";
     private const string AccountLocked = "Auth.AccountLocked";
@@ -48,6 +52,15 @@ public class AuthenticationService(
         });
         await _context.SaveChangesAsync();
     }
+
+    /// <summary>The password rules' messages (contract M1 §3.1); a rule without its own key gets <c>Password.Invalid</c>.</summary>
+    private string PasswordRuleMessage(IdentityError error) => error.Code switch
+    {
+        nameof(IdentityErrorDescriber.PasswordTooShort) => _localization.Resolve("Password.TooShort", _identityOptions.Value.Password.RequiredLength),
+        nameof(IdentityErrorDescriber.PasswordRequiresDigit) => _localization.Resolve("Password.RequiresDigit"),
+        nameof(IdentityErrorDescriber.PasswordRequiresLower) => _localization.Resolve("Password.RequiresLower"),
+        _ => _localization.Resolve("Password.Invalid")
+    };
 
     private static byte[] Hash(string rawToken) => SHA256.HashData(Encoding.UTF8.GetBytes(rawToken));
 
@@ -276,5 +289,51 @@ public class AuthenticationService(
 
         await LogAuthEventAsync(AuthEventType.LogoutAll, userId, null, true, "self");
         return Result<string>.SuccessKey("Auth.LoggedOutAllDevices", userId, HttpStatusCode.OK);
+    }
+
+    /// <inheritdoc />
+    public async Task<Result<AuthResponse>> ChangePasswordAsync(string userId, ChangeMyPasswordRequest request, string ipAddress, CancellationToken cancellationToken = default)
+    {
+        var user = await _userManager.FindByIdAsync(userId);
+        if (user is null)
+            return Result<AuthResponse>.FailureKey(SessionExpired, HttpStatusCode.Unauthorized);
+
+        if (!await _userManager.CheckPasswordAsync(user, request.currentPassword))
+        {
+            await LogAuthEventAsync(AuthEventType.PasswordChanged, user.Id, null, false, ipAddress, "Wrong current password");
+            return Result<AuthResponse>.FailureKey("Auth.WrongPassword", HttpStatusCode.BadRequest);
+        }
+
+        var broken = new List<string>();
+        foreach (var validator in _userManager.PasswordValidators)
+        {
+            var check = await validator.ValidateAsync(_userManager, user, request.newPassword);
+            broken.AddRange(check.Errors.Select(PasswordRuleMessage));
+        }
+        if (broken.Count > 0)
+            return Result<AuthResponse>.ValidationFailure(
+                new Dictionary<string, string[]> { [nameof(request.newPassword)] = broken.Distinct().ToArray() });
+
+        var now = DateTime.UtcNow;
+        user.PasswordHash = _userManager.PasswordHasher.HashPassword(user, request.newPassword);
+        user.MustChangePassword = false;
+        await UserSessions.EndAllAsync(_context, user, RevokedReason.PasswordChanged, now, ipAddress, cancellationToken);
+
+        // The new session takes the new stamp, so it is the only one that keeps working.
+        var (refreshToken, raw) = NewRefreshToken(user, ipAddress, Guid.NewGuid(),
+            now.AddDays(_sessionOptions.Value.AbsoluteSessionDays), request.rememberMe);
+        user.LastLoginClient = request.client;
+        _context.RefreshTokens.Add(refreshToken);
+        _context.AuthAuditLogs.Add(new AuthAuditLog
+        {
+            EventType = AuthEventType.PasswordChanged,
+            UserId = user.Id,
+            Succeeded = true,
+            IpAddress = ipAddress,
+            OccurredAt = now
+        });
+        await _context.SaveChangesAsync(cancellationToken);
+
+        return Result<AuthResponse>.SuccessKey("Auth.PasswordChanged", await BuildResponseAsync(user, raw, refreshToken));
     }
 }

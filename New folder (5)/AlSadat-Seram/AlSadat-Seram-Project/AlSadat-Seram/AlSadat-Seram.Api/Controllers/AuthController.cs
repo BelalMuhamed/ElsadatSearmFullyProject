@@ -1,3 +1,4 @@
+using AlSadat_Seram.Api.Authentication;
 using AlSadat_Seram.Api.Filters;
 using Application.DTOs.Authentcation;
 using Application.DTOs.Users;
@@ -27,14 +28,8 @@ public sealed class AuthController(
     ILocalizationService localization,
     ICurrentUserService currentUser) : BaseApiController(localization, currentUser)
 {
-    /// <summary>The web refresh cookie.</summary>
-    public const string RefreshCookie = "sr_rt";
-
     /// <summary>The rate-limit policy of <c>forgot-password</c> (5 per 15 minutes per IP).</summary>
     public const string ForgotPasswordRateLimit = "forgot-password";
-
-    /// <summary>The cookie only travels to the auth endpoints.</summary>
-    private const string RefreshCookiePath = "/api/auth";
 
     private string IpAddress => HttpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown";
 
@@ -50,7 +45,7 @@ public sealed class AuthController(
     public async Task<IActionResult> Refresh([FromBody(EmptyBodyBehavior = EmptyBodyBehavior.Allow)] RefreshTokenDto? request)
     {
         var fromBody = request?.refreshToken;
-        var token = fromBody ?? Request.Cookies[RefreshCookie];
+        var token = fromBody ?? Request.Cookies[RefreshCookie.Name];
         if (string.IsNullOrEmpty(token))
             return HandleResult(Result<AuthResponse>.FailureKey("Auth.SessionExpired", HttpStatusCode.Unauthorized));
 
@@ -68,7 +63,7 @@ public sealed class AuthController(
     public async Task<IActionResult> Logout([FromBody(EmptyBodyBehavior = EmptyBodyBehavior.Allow)] RefreshTokenDto? request)
     {
         var result = await authenticationService.LogoutAsync(
-            request?.refreshToken ?? Request.Cookies[RefreshCookie], RequireCurrentUserId());
+            request?.refreshToken ?? Request.Cookies[RefreshCookie.Name], RequireCurrentUserId());
         DeleteRefreshCookie();
         return HandleResult(result);
     }
@@ -94,32 +89,11 @@ public sealed class AuthController(
     public async Task<IActionResult> ForgotPassword([FromBody] ForgotPasswordRequest request, CancellationToken cancellationToken)
         => HandleResult(await passwordReset.RequestAsync(request, cancellationToken));
 
-    /// <summary>Hands the new refresh token over: in the body for an app, in the cookie for the web.</summary>
     private IActionResult Issue(Result<AuthResponse> result, bool toBody)
     {
-        if (result is { IsSuccess: true, Data: { } session })
-        {
-            if (toBody)
-                session.refreshToken = session.IssuedRefreshToken;
-            else
-                Response.Cookies.Append(RefreshCookie, session.IssuedRefreshToken,
-                    RefreshCookieOptions(session.RememberMe ? session.RefreshTokenExpiresAt : null));
-        }
-
+        RefreshCookie.Issue(Response, result, toBody);
         return HandleResult(result);
     }
 
-    private void DeleteRefreshCookie() => Response.Cookies.Delete(RefreshCookie, RefreshCookieOptions(null));
-
-    /// <summary>HttpOnly, Secure, SameSite=Strict, auth endpoints only. Without an expiry it is a session
-    /// cookie (no «افتكرني»).</summary>
-    private static CookieOptions RefreshCookieOptions(DateTime? expiresAtUtc) => new()
-    {
-        HttpOnly = true,
-        Secure = true,
-        SameSite = SameSiteMode.Strict,
-        Path = RefreshCookiePath,
-        IsEssential = true,
-        Expires = expiresAtUtc is { } at ? new DateTimeOffset(at, TimeSpan.Zero) : null
-    };
+    private void DeleteRefreshCookie() => RefreshCookie.Delete(Response);
 }

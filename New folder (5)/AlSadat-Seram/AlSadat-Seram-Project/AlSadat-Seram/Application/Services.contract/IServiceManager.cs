@@ -17,7 +17,6 @@ using Application.Services.contract.Finance;
 using Application.Services.contract.JwtService;
 using Application.Services.contract.LeaveType;
 using Application.Services.contract.PayrollDeduction;
-using Application.Services.contract.ProfileService;
 using Application.Services.contract.PublicHolidayService;
 using Application.Services.contract.RepresentativeAttendanceService;
 using Application.Services.contract.RepresentativeService;
@@ -32,7 +31,6 @@ namespace Application.Services.contract
         public IAuthenticationService AuthService { get; }
         public ICurrentUserService CurrentUserService { get; }
         public IJwtService JwtService { get; }
-        public IProfileService ProfileService { get; }
         public ICoponCollectionRepresentiveRateService CoponCollectionRepresentiveRateService { get; }
         public IsalesInvoiceService SalesInvoiceService { get; }
         public IEmployeeAttendanceService EmployeeAttendanceService { get; }

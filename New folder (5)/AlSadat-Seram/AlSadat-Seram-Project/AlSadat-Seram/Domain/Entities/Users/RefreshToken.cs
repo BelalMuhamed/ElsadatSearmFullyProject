@@ -12,7 +12,8 @@ public enum RevokedReason
     UserDeactivated = 5,
     PasswordChanged = 6,
     RoleChanged = 7,
-    AdminRevoked = 8
+    AdminRevoked = 8,
+    LoginIdChanged = 9
 }
 
 public class RefreshToken : BaseEntity

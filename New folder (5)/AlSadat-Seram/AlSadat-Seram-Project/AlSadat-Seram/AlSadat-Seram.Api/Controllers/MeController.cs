@@ -1,10 +1,13 @@
+using AlSadat_Seram.Api.Authentication;
 using AlSadat_Seram.Api.Filters;
 using Application.DTOs.Authorization;
 using Application.DTOs.Users;
+using Application.Services.contract.AuthService;
 using Application.Services.contract.CurrentUserService;
 using Application.Services.contract.LocalizationService;
 using Application.Services.contract.Users;
 using Domain.Common;
+using Domain.Enums;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Net;
@@ -13,12 +16,13 @@ namespace AlSadat_Seram.Api.Controllers;
 
 /// <summary>
 /// The signed-in user's own things (contract M1 §2.2). Any signed-in user, no permission code.
-/// Permissions (M1-S3) and preferences (M1-S4); the profile, password and badges follow in M1-S4.
+/// Permissions (M1-S3); my account, password and preferences (M1-S4); the badges follow in M1-S4.
 /// </summary>
 [Route("api/me")]
 [Authorize]
 public sealed class MeController(
     IMeService me,
+    IAuthenticationService authentication,
     ILocalizationService localization,
     ICurrentUserService currentUser) : BaseApiController(localization, currentUser)
 {
@@ -35,6 +39,35 @@ public sealed class MeController(
 
         return HandleResult(Result<MyPermissionsDto>.Success(
             new MyPermissionsDto(access.IsSuperAdmin, access.MustChangePassword, permissions), HttpStatusCode.OK));
+    }
+
+    /// <summary>My account (screen 7).</summary>
+    [HttpGet]
+    public async Task<IActionResult> Get(CancellationToken cancellationToken)
+        => HandleResult(await me.GetAsync(cancellationToken));
+
+    /// <summary>My username, phone and email; a new username or phone signs me out everywhere.</summary>
+    [HttpPut]
+    public async Task<IActionResult> Update([FromBody] UpdateMyProfileRequest request, CancellationToken cancellationToken)
+    {
+        var result = await me.UpdateAsync(request, cancellationToken);
+        if (result is { IsSuccess: true, Data.signedOut: true })
+            RefreshCookie.Delete(Response);
+        return HandleResult(result);
+    }
+
+    /// <summary>
+    /// My new password; allowed while a password change is required. Answers like a sign-in: the new
+    /// session's refresh token goes in the cookie (web) or the body (app).
+    /// </summary>
+    [HttpPut("password")]
+    [AllowWhilePasswordChangeRequired]
+    public async Task<IActionResult> ChangePassword([FromBody] ChangeMyPasswordRequest request, CancellationToken cancellationToken)
+    {
+        var result = await authentication.ChangePasswordAsync(
+            RequireCurrentUserId(), request, _currentUser.IpAddress ?? "unknown", cancellationToken);
+        RefreshCookie.Issue(Response, result, toBody: request.client == LoginClient.App);
+        return HandleResult(result);
     }
 
     /// <summary>My settings (screen 7); the defaults when I never saved any.</summary>

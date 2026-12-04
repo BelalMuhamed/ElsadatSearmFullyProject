@@ -48,3 +48,75 @@ public sealed class UpdateMyPreferencesRequest
     /// <summary>A JSON object or array, at most <see cref="UserPreferences.DashboardLayoutMaxLength"/> characters.</summary>
     public JsonElement? dashboardLayout { get; set; }
 }
+
+/// <summary><c>GET /api/me</c> (screen 7): «الإدارة · hesham.adel · آخر دخول النهارده ٨:٣١ ص».</summary>
+/// <param name="categoryName">The permission category in the reader's language; null for none.</param>
+/// <param name="department">The employee's department; null for other user types.</param>
+/// <param name="lastLoginAt">UTC.</param>
+public sealed record MyProfileDto(
+    string id,
+    string fullName,
+    string? userName,
+    string? phoneNumber,
+    string? email,
+    [property: JsonConverter(typeof(JsonStringEnumConverter<UserType>))] UserType userType,
+    string? categoryName,
+    bool isSuperAdmin,
+    string? department,
+    DateTime? lastLoginAt);
+
+/// <summary>
+/// <c>PUT /api/me</c>: what I sign in with. A new username or phone ends every session
+/// (<see cref="UpdateMyProfileResultDto.signedOut"/>).
+/// </summary>
+public sealed class UpdateMyProfileRequest
+{
+    /// <summary>Longest username or email (Identity's column).</summary>
+    public const int NameMaxLength = 256;
+
+    /// <summary>Longest phone (the column).</summary>
+    public const int PhoneMaxLength = 20;
+
+    [Required(ErrorMessage = "Common.Required")]
+    [StringLength(NameMaxLength, ErrorMessage = "Common.TooLong")]
+    [RegularExpression(@"^[a-zA-Z0-9\-._@+]+$", ErrorMessage = "User.InvalidUserName")]
+    public string userName { get; set; } = string.Empty;
+
+    [Required(ErrorMessage = "Common.Required")]
+    [StringLength(PhoneMaxLength, ErrorMessage = "Common.TooLong")]
+    [RegularExpression(@"^\+?[0-9]{8,15}$", ErrorMessage = "User.InvalidPhone")]
+    public string phoneNumber { get; set; } = string.Empty;
+
+    /// <summary>Required: emails are unique and checked by Identity (<c>RequireUniqueEmail</c>).</summary>
+    [Required(ErrorMessage = "Common.Required")]
+    [StringLength(NameMaxLength, ErrorMessage = "Common.TooLong")]
+    [EmailAddress(ErrorMessage = "User.InvalidEmail")]
+    public string email { get; set; } = string.Empty;
+}
+
+/// <param name="signedOut">True when the username or phone changed: every session ended, sign in again.</param>
+public sealed record UpdateMyProfileResultDto(bool signedOut);
+
+/// <summary>
+/// <c>PUT /api/me/password</c>. <see cref="client"/> and <see cref="rememberMe"/> say how to hand over the
+/// new session, as at sign-in: the web's refresh cookie is not sent to <c>/api/me</c>.
+/// </summary>
+public sealed class ChangeMyPasswordRequest
+{
+    /// <summary>Longest password accepted.</summary>
+    public const int PasswordMaxLength = 128;
+
+    [Required(ErrorMessage = "Common.Required")]
+    [StringLength(PasswordMaxLength, ErrorMessage = "Common.TooLong")]
+    public string currentPassword { get; set; } = string.Empty;
+
+    [Required(ErrorMessage = "Common.Required")]
+    [StringLength(PasswordMaxLength, ErrorMessage = "Common.TooLong")]
+    public string newPassword { get; set; } = string.Empty;
+
+    [EnumDataType(typeof(LoginClient), ErrorMessage = "Common.InvalidValue")]
+    [JsonConverter(typeof(JsonStringEnumConverter<LoginClient>))]
+    public LoginClient client { get; set; } = LoginClient.Web;
+
+    public bool rememberMe { get; set; }
+}
