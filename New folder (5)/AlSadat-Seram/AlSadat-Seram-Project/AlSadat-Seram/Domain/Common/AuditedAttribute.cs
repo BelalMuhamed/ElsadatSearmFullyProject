@@ -18,4 +18,11 @@ public sealed class AuditedAttribute(string area) : Attribute
     /// Null when the row has nothing better than its id.
     /// </summary>
     public string? ReferenceProperty { get; init; }
+
+    /// <summary>
+    /// When set, only these properties are diffed (an entity with inherited columns that can't carry
+    /// <see cref="NotAuditedAttribute"/>, like <c>ApplicationUser</c> from Identity). Null = every column.
+    /// A name that isn't mapped stops the first save with an exception.
+    /// </summary>
+    public string[]? Only { get; init; }
 }

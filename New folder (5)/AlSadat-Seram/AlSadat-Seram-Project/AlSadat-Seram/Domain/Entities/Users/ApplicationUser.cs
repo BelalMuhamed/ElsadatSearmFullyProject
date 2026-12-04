@@ -1,4 +1,5 @@
-﻿using Domain.Entities.Transactions;
+﻿using Domain.Common;
+using Domain.Entities.Transactions;
 using Domain.Enums;
 using Microsoft.AspNetCore.Identity;
 using System;
@@ -11,6 +12,15 @@ using System.Threading.Tasks;
 
 namespace Domain.Entities.Users
 {
+    /// <summary>
+    /// The change log keeps only the account columns people act on (contract M1 §3.3), never the
+    /// password hash, the security stamp or the tokens. The category change is logged by the service
+    /// as one event with the category names (<c>Audit.UserCategoryChanged</c>), so it isn't listed here.
+    /// </summary>
+    [Audited(AuditAreas.Users, ReferenceProperty = nameof(FullName), Only =
+    [
+        nameof(Status), nameof(SuspendedReason), nameof(UserName), nameof(PhoneNumber), nameof(Email), nameof(MustChangePassword)
+    ])]
     public class ApplicationUser : IdentityUser
     {
         public ApplicationUser()

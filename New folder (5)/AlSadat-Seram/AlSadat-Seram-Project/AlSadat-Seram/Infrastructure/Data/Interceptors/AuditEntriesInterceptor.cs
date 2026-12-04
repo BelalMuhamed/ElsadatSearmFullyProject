@@ -35,6 +35,16 @@ public sealed class AuditEntriesInterceptor(ICurrentUserService currentUser, Tim
 {
     private static readonly ConcurrentDictionary<IEntityType, AuditedType?> AuditedTypes = new();
 
+    /// <summary>The columns the log diffs for an entity type; empty when it isn't <see cref="AuditedAttribute"/>.</summary>
+    public static IReadOnlyList<string> DiffedColumnsOf(IEntityType entityType) =>
+        entityType.ClrType.GetCustomAttribute<AuditedAttribute>(inherit: false) is { } attribute
+            ? DiffedColumnsOf(entityType, attribute)
+            : [];
+
+    /// <summary>The columns <paramref name="attribute"/> would diff on <paramref name="entityType"/>.</summary>
+    public static IReadOnlyList<string> DiffedColumnsOf(IEntityType entityType, AuditedAttribute attribute) =>
+        AuditedType.DiffedProperties(entityType, attribute).Select(p => p.Name).ToArray();
+
     private readonly List<(EntityEntry Source, AuditEntry Line)> _linesAwaitingKeys = [];
     private readonly List<AuditEntry> _linesAddedThisSave = [];
     private IDbContextTransaction? _ownTransaction;
@@ -288,11 +298,31 @@ public sealed class AuditEntriesInterceptor(ICurrentUserService currentUser, Tim
                         $"[Audited] on {_entityType}: reference property '{attribute.ReferenceProperty}' is not mapped.");
             }
 
-            _diffed = entityType.GetProperties()
+            _diffed = DiffedProperties(entityType, attribute);
+        }
+
+        /// <summary>
+        /// The columns whose before → after the log keeps: every mapped column but the key, shadow
+        /// properties, the who/when columns and <see cref="NotAuditedAttribute"/> ones — narrowed to
+        /// <see cref="AuditedAttribute.Only"/> when it is set.
+        /// </summary>
+        public static IReadOnlyList<IProperty> DiffedProperties(IEntityType entityType, AuditedAttribute attribute)
+        {
+            var only = attribute.Only;
+            if (only is not null)
+            {
+                var missing = only.Where(name => entityType.FindProperty(name) is null).ToList();
+                if (missing.Count > 0)
+                    throw new InvalidOperationException(
+                        $"[Audited] on {entityType.ClrType.Name}: Only names unmapped properties: {string.Join(", ", missing)}.");
+            }
+
+            return entityType.GetProperties()
                 .Where(p => !p.IsPrimaryKey()
                          && !p.IsShadowProperty()
                          && !AuditColumnNames.All.Contains(p.Name)
-                         && p.PropertyInfo?.GetCustomAttribute<NotAuditedAttribute>() is null)
+                         && p.PropertyInfo?.GetCustomAttribute<NotAuditedAttribute>() is null
+                         && (only is null || only.Contains(p.Name, StringComparer.Ordinal)))
                 .ToArray();
         }
 
