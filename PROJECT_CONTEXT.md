@@ -2,11 +2,12 @@
 _Last updated: 2026-12-04 (FE-S4 done) · Read this first in any new session · Update it with `/handoff` at the end of every session._
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
-- **Step:** none in progress. FE-S4 «خلص» (Belal confirmed 2026-12-04).
-- **Next:** M1-S1 (`python tools/tracker.py next`): M1 spec + contract — match the login, forgot-password, profile, users, permissions and categories screens with the code, write the M1 permission catalog, agree tables + endpoints → `Docs/docs/contracts/M1.md`. Start with /start: explain business + current state + changes + decisions, wait for Belal's OK.
-- **Uncommitted changes:** `Frontend/sadat-erp/angular.json` `"analytics": false` (Belal's — left as is). Backend 171/171; frontend build ar+en no warnings, 107/107, lint clean.
-- **State on Belal's PC:** Node 26.13.1, npm 11.14.1; dev server on 4210 (`npx ng serve --port 4210`), English on 4201; screenshots with headless Chrome over CDP; API on `http://localhost:5036` (while it runs, build the API with `-p:OutDir=<temp>`).
-- **Found (fix in M1):** a failed login returns the Arabic text as its `code` and in every language (`AuthenticationService` uses literal Arabic strings as message keys); refresh failures use English literals.
+- **Step:** M1-S1 (spec + contract, docs only). Part 1 of 4 done: decisions D63–D68 recorded (Belal: `1c 2a 3a 4a 5a 6a`, 2026-12-04).
+- **Done in this step:** [x] part 1 — README section M1-S1 «مخطط» (`Docs/docs/refactor/README.md`), tracker M1-S1 «جاري» + D63–D68 (and D16 note), `CLAUDE.md` D63–D68 line, decisions table + 2 known issues here.
+- **In progress / next part:** part 2 — create `Docs/docs/contracts/M1.md`: tables (AspNetUsers new columns, `PermissionScreens`, `Permissions` changes, `PermissionCategories`, `CategoryPermissions`, `UserPermissionOverrides`, `UserPreferences`, approval types `PermissionRequest`/`PasswordReset`, role → seed category mapping) + the 12-code `Admin` catalog (D64). Then part 3 endpoints (request/response JSON), part 4 errors/localization keys/notifications → Belal reviews → «خلص».
+- **Uncommitted changes:** `Frontend/sadat-erp/angular.json` `"analytics": false` (Belal's — left as is). Build 0 errors (2026-12-04).
+- **State on Belal's PC:** Node 26.13.1, npm 11.14.1; dev server on 4210 (`npx ng serve --port 4210`), English on 4201; API on `http://localhost:5036` (while it runs, build the API with `-p:OutDir=<temp>`).
+- **Found (fix in M1):** failed login returns the Arabic text as its `code` (`AuthenticationService` literals); refresh failures use English literals.
 - **Open questions:** `company.json` `TaxCard` = "14" (VAT rate?) — Belal to correct. Draft vs confirm numbering — decide in M6/M7.
 
 ## Overview
@@ -130,6 +131,12 @@ Plan: `Docs/docs/refactor/PLAN.md` (online original: https://claude.ai/artifact/
 | 2026-12-02 | **D60** The import review screen and the backend import engine are both built in FE-S4 | Belal's choice: modules find it ready | engine with the first importing module |
 | 2026-12-02 | **D61** Import keeps nothing between review and «ضيف السليمين»: the browser sends the same file again and the server reads and checks it again | no table, no migration, no cleanup; the add sees the latest data | `ImportBatches` table + stored file |
 | 2026-12-02 | **D62** The valid rows are added in one transaction (all or none); rows invalid at confirm come back as skipped | no half-imported file; matches rule 6 | row by row with per-row results |
+| 2026-12-04 | **D63** Roles removed entirely in M1, no temporary policies; old `[Authorize(Roles=…)]` endpoints are super_admin-only until their module rewrites them; `Admin` → `IsSuperAdmin` | Belal's choice: no codes invented before modules, no double work | keep roles as a legacy gate until each module; temporary `Legacy.*` policies |
+| 2026-12-04 | **D64** M1 codes under a new `Admin` module (12 codes: Users, UserPermissions, PermissionCategories, PermissionRequests, PasswordResets); `HR.Employees.AssignPermissions`/`RevokeSessions` deleted | matches the screens (الإدارة); no live data yet | keep them under HR |
+| 2026-12-04 | **D65** Nobody edits their own permissions/category except super_admin; nobody grants, or edits a category holding, a permission they don't hold | blocks self-escalation | own-account rule only; super_admin only |
+| 2026-12-04 | **D66** Temporary password only from `POST /api/users/{id}/temporary-password`, shown once, closes the pending `PasswordReset` request in the same transaction; no approve button on its card | the secret leaves from one place; bulk approve can't return passwords | approve in the center returns it |
+| 2026-12-04 | **D67** «+ New user» chooses the type and goes to that module's form (disabled with the reason until it exists); no create endpoint in M1 | employees/customers need their module's data | minimal account from Users; hide the button |
+| 2026-12-04 | **D68** Redis optional: no `ConnectionStrings:redis` → `HybridCache` memory-only; Azure uses Redis | nothing to install in dev | Redis required everywhere |
 
 ## Pending decisions (decide when their module comes)
 D6 BackgroundService jobs · D10 tax · D11 wallet+ledger · D12 HR questions · D13 loyalty cash expense account · D14 warranty duration · D15 purchases before sales.
@@ -197,6 +204,8 @@ Order: F0 → F1 → F2+F3 → F4+F5+F6 → F7+F8 → (F9 in M1; F10–F15 wired
 - DataAnnotations messages in DTOs are still English literals (e.g. `LoginDto`): move them to localization keys in each module (`ApiErrorWriter` already resolves keys).
 - `SupplierService` has its own page-size limit (50): align with D23 in M5 (D26).
 - D20 (auto-migrate everywhere): in prod the API's DB user needs DDL rights — revisit when the Azure pipeline is set up (alternative: migration bundle in the pipeline).
+- 18 endpoints use `Roles="HROrAccountant"` and some `PayrollManager` — roles that don't exist, so nobody (not even Admin) can call them (`PayrollController`, `CollectionRepresentiveRateController`, `CoponCollectionRepresentiveRateController`). After D63 they become super_admin-only like the other old endpoints; fixed for real in M9/M11.
+- `AuthenticationService.LogoutAllAsync` doesn't change the security stamp (D3 says it must) and `LogoutAsync` revokes any refresh token it's given without checking it belongs to the caller — fix in M1-S3.
 - Full list of critical issues C1–C16 and where each is fixed: `Docs/docs/refactor/PLAN.md` ("مشاكل حرجة").
 - `Infrastructure/Services/GoogleAuthServices/GoogleAuthService.cs` still exists although Google login was removed — verify and delete (F0).
 

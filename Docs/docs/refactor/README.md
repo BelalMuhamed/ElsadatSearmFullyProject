@@ -1096,3 +1096,33 @@
    - دوّر بـ `INV-104`، واختار «الحالة: مؤكدة»، وروح الصفحة اللي بعدها. اللينك نفسه هيتغير.
    - علّم على فاتورتين، ودوس «تصدير Excel / PDF». النافذة هتقول «صدّر Excel (٢)». التصدير نفسه هيطلع غلط جوه النافذة لأن مفيش endpoint، وده متوقع.
    - تحت: «افتح ملف تجربة»، وبعدين «ضيف الـ ١١٤ السليمين».
+
+### M1-S1 — تفصيص وعقد الهوية والصلاحيات · جاري · 2026-12-04
+
+**مخطط** (ورق بس، مفيش كود ولا migration). الناتج: `Docs/docs/contracts/M1.md`.
+
+**الـ business:** شاشات الدخول (1)، ونسيت كلمة المرور (2)، وملفي وتفضيلاتي (7)، والمستخدمين (10)، وصلاحيات مستخدم (11)، وفئات الصلاحيات (12، 13)، و«ماعندكش صلاحية» (14). مثال: محمد فئته «محاسب مبيعات» (34 صلاحية) واتضافله «فواتير الشراء · عرض» لوحده، فالإجمالي 35 وبيوصله إشعار. ويوسف ساب الشغل، فالمسؤول بيوقف حسابه بسبب، فبيطلع من كل الأجهزة فورًا.
+
+**الوضع الحالي (قريته 2026-12-04):**
+- شغال وهنبني عليه: الدخول بالموبايل/الاسم/الإيميل، والقفل بعد 5 محاولات، والـ refresh tokens بالـ families، و`AuthAuditLogs`، و`UserSessionService.AdminRevokeSessionsAsync`، والكتالوج في الكود (`PermissionCatalog`، موديولين بس)، و`NotificationMutes` من F8.
+- ناقص أو غلط: مفيش نوع مستخدم؛ السوبر أدمن = role `Admin`؛ الصلاحيات كلها في الـ JWT والـ handler بيقرا منه (D3 لسه)، ومفيش `HybridCache`/Redis؛ مفيش فئات ولا استثناءات، و`AssignPermissionsAsync` للموظفين بس وبيغيّر الـ stamp (عكس D3)؛ `LogoutAllAsync` مش بيغيّر الـ stamp؛ `LogoutAsync` مش بيتأكد إن الـ token بتاع نفس المستخدم؛ رسايل الدخول نصوص ثابتة؛ الإيقاف = `IsDeleted` من غير سبب ولا قفل جلسات؛ `must_change_password` claim مؤقت؛ مفيش نسيت كلمة المرور ولا كلمة سر مؤقتة ولا طلب صلاحية ولا تفضيلات ولا `/me/badges`؛ `ProfileController` مش على `HandleResult`.
+- لقيت كمان: 195 `[Authorize(Roles=…)]` في 30 controller، منهم 18 على `Roles="HROrAccountant"`، وده role مش موجود (ولا `PayrollManager`)، فالـ endpoints دي مقفولة على الكل (`PayrollController`، `CollectionRepresentiveRateController`، `CoponCollectionRepresentiveRateController`).
+
+**التعديلات المخططة (العقد):**
+- `AspNetUsers`: `UserType`، `Status` + سبب الإيقاف ومين وإمتى، `IsSuperAdmin`، `MustChangePassword` (بدل الـ claim)، `PermissionCategoryId`، `LastLoginAt`.
+- `PermissionScreens` جديد؛ `Permissions` بيزيد عليه `ScreenId` و`Action` (8 أفعال) و`IsSensitive`.
+- `PermissionCategories` + `CategoryPermissions`؛ `UserPermissionOverrides` بدل `UserPermissions`؛ `UserPreferences` (و`PreferredLanguage` بيتنقل له).
+- نوعين موافقات: `PermissionRequest` و`PasswordReset`.
+- الـ roles بتتحول لفئات seed، والـ `Admin` بيبقى `IsSuperAdmin`.
+- endpoints: `api/auth/*` (+ `forgot-password`)، `api/me/*` (البيانات، كلمة السر، التفضيلات، الصلاحيات، الـ badges)، `api/users/*`، `api/permission-catalog`، `api/permission-categories/*` (+ `preview`)، `api/permission-requests`. وبيتمسح `PermissionController` و`ProfileController` و`AuthController.RevokeSessions`.
+- تعارض اتحل: الـ PLAN (M1 بند 4) بيقول تغيير الفئة يغيّر الـ stamp؛ D3 بيقول يمسح الـ cache بس من غير خروج، فماشيين على D3.
+
+**القرارات (2026-12-04):**
+- **D63 (ج):** الـ roles بتتشال خالص في M1 من غير policies مؤقتة. الـ endpoints القديمة اللي عليها `[Authorize(Roles=…)]` بتبقى للسوبر أدمن بس (handler بيعدّي `super_admin` على `RolesAuthorizationRequirement`) لحد ما موديولها يعيد كتابتها. الـ `Admin` بيبقى `IsSuperAdmin`.
+- **D64 (أ):** أكواد M1 تحت موديول جديد «الإدارة» (`Admin`): `Admin.Users` (عرض، تعديل، حذف ▲، تصدير)، و`Admin.UserPermissions` (عرض، تعديل ▲)، و`Admin.PermissionCategories` (عرض، إضافة، تعديل ▲، حذف ▲)، و`Admin.PermissionRequests` (موافقة ▲)، و`Admin.PasswordResets` (موافقة ▲) — 12 كود. `HR.Employees.AssignPermissions` و`HR.Employees.RevokeSessions` بيتمسحوا (استثناء واحد قبل الـ production).
+- **D65 (أ):** محدش يعدّل صلاحياته أو فئته غير السوبر أدمن؛ ومتقدرش تدّي صلاحية مش عندك، ولا تعدّل فئة فيها صلاحية مش عندك.
+- **D66 (أ):** كلمة السر المؤقتة بتتعمل وبتظهر مرة واحدة من `POST /api/users/{id}/temporary-password` بس، وبتقفل طلب `PasswordReset` المعلّق في نفس الـ transaction. كارت الطلب في المركز مفيهوش زرار موافقة، فيه لينك لصفحة المستخدم.
+- **D67 (أ):** «+ مستخدم جديد» بيختار النوع ويروح لفورم موديوله؛ النوع اللي موديوله لسه ماجاش بيبان disabled بالسبب. مفيش endpoint إضافة في M1.
+- **D68 (أ):** Redis اختياري: من غير `ConnectionStrings:redis` الـ `HybridCache` بيبقى في الذاكرة بس؛ في Azure بيتحط Redis.
+
+**الأجزاء:** (1) الـ section ده + الـ tracker + القرارات؛ (2) العقد: الجداول والكتالوج؛ (3) العقد: الـ endpoints؛ (4) العقد: الأخطاء والـ keys والإشعارات، وبعدها مراجعة بلال.
