@@ -1213,7 +1213,7 @@ SELECT name FROM sys.tables WHERE name LIKE 'AspNet%Role%';   -- فاضي
 
 **الوضع قبلها:** مفيش قايمة مستخدمين ولا إيقاف ولا نسيت كلمة السر (النوع `PasswordReset` من غير handler). قفل الجلسات في `AuthController.RevokeSessions` القديم. `ProfileController`/`ProfileService` مش على `HandleResult` ورسايلهم عربي ثابت. اللغة عمود `PreferredLanguage` على المستخدم، والثيم والأرقام والورق مش متخزنين. `[Audited]` بيسجل كل الأعمدة، فـ `ApplicationUser` مكانش ينفع يتعلّم.
 
-**القرارات:** D77 (ب) المستخدمين المحذوفين من الشاشات القديمة (`IsDeleted`) بيظهروا «موقوف» بسبب ثابت و«رجّع الحساب» مقفول ليهم. D78 (أ) لينك كارت الموافقة = `{ kind, id }` والفرونت بيحوّله لـ route. D79 (أ) رد «نسيت كلمة السر» بيكمّل وقت ثابت (حوالي ثانية). D80 (أ) الـ 7 أجزاء في نفس الـ session. D81 (واتساب لكلمة السر المؤقتة) مفتوح.
+**القرارات:** D77 (ب) المستخدمين المحذوفين من الشاشات القديمة (`IsDeleted`) بيظهروا «موقوف» بسبب ثابت و«رجّع الحساب» مقفول ليهم. D78 (أ) لينك كارت الموافقة = `{ kind, id }` والفرونت بيحوّله لـ route. D79 (أ) رد «نسيت كلمة السر» بيكمّل وقت ثابت (حوالي ثانية). D80 (أ) الـ 7 أجزاء في نفس الـ session. D81 (أ) الواتساب مش في M1-S4: بييجي قناة إرسال واحدة للسيستم في session أساس قبل M13 (الرسمي مرشّح)، وساعتها زرار «ابعتها واتساب» في شاشة 11.
 
 **التعديلات المخططة (المسارات من `BACKEND`):**
 1. ✅ (`4fec8c0`) **سجل التغييرات للمستخدم:** `AuditedAttribute.Only` (الأعمدة دي بس) + `AuditEntriesInterceptor`، و`ApplicationUser` بيتعلّم على `Status`، `SuspendedReason`، `PermissionCategoryId`، `UserName`، `PhoneNumber`، `Email`، `MustChangePassword` (`AuditAreas.Users`). `PermissionCategoryId` اتشال من القايمة لأن تغيير الفئة بيتسجل أصلًا كحدث واحد بأسماء الفئات (العقد §3.3 اتعدّل). tests: `AuditedColumnsTests` (8).
