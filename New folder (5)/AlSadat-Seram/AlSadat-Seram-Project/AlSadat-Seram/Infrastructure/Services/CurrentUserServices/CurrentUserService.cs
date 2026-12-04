@@ -74,8 +74,14 @@ public class CurrentUserService : ICurrentUserService
     public ClaimsPrincipal? UserPrincipal
         => _httpContextAccessor.HttpContext?.User;
 
+    public Application.Services.contract.Authorization.UserAccess? Access
+        => Infrastructure.Authorization.RequestAccess.Get(_httpContextAccessor.HttpContext);
+
     public bool IsSuperAdmin
-        => _httpContextAccessor.HttpContext?.User?.HasClaim(Domain.Common.AppClaimTypes.SuperAdmin, "true") ?? false;
+        => Access is { IsActive: true, IsSuperAdmin: true };
+
+    public bool HasPermission(string permissionCode)
+        => Access?.Has(permissionCode) == true;
 
     public string RequireUserId()
         => UserId ?? throw new InvalidOperationException(

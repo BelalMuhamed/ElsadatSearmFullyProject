@@ -418,15 +418,13 @@ public sealed class ApprovalService : IApprovalService
     }
 
     /// <summary>
-    /// The types the current user decides: those whose handler's permission is on their token, or
-    /// all of them for <c>super_admin</c>. M1 moves the permission check to the cache (D3).
+    /// The types the current user decides: those whose handler's permission they hold (read per
+    /// request from the cache, D3), or all of them for <c>super_admin</c>.
     /// </summary>
     private List<ApprovalType> AllowedTypes()
     {
-        var principal = _currentUser.UserPrincipal;
         return _handlers.Values
-            .Where(h => _currentUser.IsSuperAdmin
-                        || principal?.HasClaim(AppClaimTypes.Permission, h.DecidePermission) == true)
+            .Where(h => _currentUser.HasPermission(h.DecidePermission))
             .Select(h => h.Type)
             .ToList();
     }

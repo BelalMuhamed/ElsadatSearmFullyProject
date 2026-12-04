@@ -23,8 +23,15 @@ public interface ICurrentUserService
     /// <summary>True when the current request carries an authenticated principal.</summary>
     bool IsAuthenticated { get; }
 
-    /// <summary>True when the token carries the <c>super_admin</c> claim (system administrator).</summary>
+    /// <summary>What the current request may do, read from the cache when its token was validated
+    /// (D3, D76). Null when the request carries no valid session.</summary>
+    Authorization.UserAccess? Access { get; }
+
+    /// <summary>True when the current user is an active super admin.</summary>
     bool IsSuperAdmin { get; }
+
+    /// <summary>True when the current user may use <paramref name="permissionCode"/> (super admin: always).</summary>
+    bool HasPermission(string permissionCode);
 
     /// <summary>
     /// Returns <see cref="UserId"/> or throws <see cref="System.InvalidOperationException"/>

@@ -2,13 +2,8 @@
 
 namespace Application.Services.contract.JwtService;
 
-public sealed record TokenGenerationRequest(
-    string UserId,
-    string UserName,
-    string Email,
-    bool IsSuperAdmin,
-    IReadOnlyCollection<string> Permissions,
-    bool MustChangePassword = false);
+/// <summary>What an access token carries (D3): the user and their security stamp, nothing else.</summary>
+public sealed record TokenGenerationRequest(string UserId, string SecurityStamp);
 
 public sealed record AccessTokenResult(string Token, DateTime ExpiresAtUtc);
 

@@ -1,32 +1,24 @@
-﻿using Domain.Common;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 
-namespace Infrastructure.Authorization
+namespace Infrastructure.Authorization;
+
+/// <summary>
+/// Backs every <c>[Authorize(Policy = …)]</c> permission check (D3): reads the request's access, which
+/// the token validation already took from the cache (D76) — never the token's claims. The super admin
+/// holds everything; a suspended account holds nothing.
+/// </summary>
+public sealed class PermissionAuthorizationHandler(IHttpContextAccessor httpContextAccessor)
+    : AuthorizationHandler<PermissionRequirement>
 {
-    /// <summary>
-    /// Backs every [Authorize(Policy = ...)] permission check. Reads claims already
-    /// on the validated JWT principal — no DB call here. super_admin bypasses
-    /// everything; it's a claim, not a role-name check, so renaming the Admin role
-    /// can never silently break this bypass.
-    /// </summary>
-    public class PermissionAuthorizationHandler : AuthorizationHandler<PermissionRequirement>
+    /// <inheritdoc />
+    protected override Task HandleRequirementAsync(
+        AuthorizationHandlerContext context,
+        PermissionRequirement requirement)
     {
-        protected override Task HandleRequirementAsync(
-            AuthorizationHandlerContext context,
-            PermissionRequirement requirement)
-        {
-            if (context.User.HasClaim(AppClaimTypes.SuperAdmin, "true"))
-            {
-                context.Succeed(requirement);
-                return Task.CompletedTask;
-            }
+        if (RequestAccess.Get(httpContextAccessor.HttpContext)?.Has(requirement.Permission) == true)
+            context.Succeed(requirement);
 
-            if (context.User.HasClaim(AppClaimTypes.Permission, requirement.Permission))
-            {
-                context.Succeed(requirement);
-            }
-
-            return Task.CompletedTask;
-        }
+        return Task.CompletedTask;
     }
 }

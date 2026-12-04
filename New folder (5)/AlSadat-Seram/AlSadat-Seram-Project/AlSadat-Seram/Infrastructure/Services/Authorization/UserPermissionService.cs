@@ -37,7 +37,7 @@ namespace Infrastructure.Services.Authorization
             _currentUser = currentUser;
         }
 
-        public async Task<List<string>> GetUserPermissionsAsync(string userId, CancellationToken ct = default)
+        private async Task<List<string>> GetUserPermissionsAsync(string userId, CancellationToken ct = default)
         {
             return await _context.UserPermissionOverrides
                 .AsNoTracking()
@@ -136,10 +136,8 @@ namespace Infrastructure.Services.Authorization
 
             await _context.SaveChangesAsync(ct);
 
-            // Invalidates every refresh token on the next rotation (SecurityStampSnapshot
-            // mismatch), so a revoked permission can't outlive the current access token.
-            await _userManager.UpdateSecurityStampAsync(target);
-
+            // No stamp change (D3): the commit forgets the user's cached access
+            // (UserAccessInvalidationInterceptor), so the next request already sees the change.
             await tx.CommitAsync(ct);
 
             return Result<string>.SuccessKey("Permission.AssignedSuccessfully", request.userId, HttpStatusCode.OK);

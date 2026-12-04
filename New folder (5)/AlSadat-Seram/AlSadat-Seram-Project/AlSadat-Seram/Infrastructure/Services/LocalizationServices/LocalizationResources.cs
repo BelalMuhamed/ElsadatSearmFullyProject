@@ -70,6 +70,7 @@ namespace Infrastructure.Services.LocalizationServices
             ["Role.AdminAssignmentForbidden"] = ("تعديل بيانات مدير النظام متاح لمدير النظام فقط", "Only a system administrator can change an administrator"),
             ["Permission.SessionsRevoked"] = ("تم إنهاء جميع جلسات المستخدم", "All user sessions have been revoked"),
             ["Auth.RevokeSessionsFailed"] = ("تعذر إنهاء جلسات المستخدم. لم يتم تغيير أي شيء", "Could not revoke the user's sessions. Nothing was changed"),
+            ["Auth.SessionExpired"] = ("الجلسة خلصت، ادخل تاني", "Your session has ended, please sign in again"),
             ["Journal.AccountNotPostable"] = ("فيه حساب في القيد مقفول أو حساب أب، ومينفعش يتقيد عليه", "A line hits an inactive or parent account, which can't take entries"),
             ["Journal.EntryNotFound"] = ("القيد ده مش موجود", "Journal entry not found"),
             ["Journal.NotPosted"] = ("القيد لسه مترحّلش، فمينفعش يتعكس", "The entry isn't posted yet, so it can't be reversed"),

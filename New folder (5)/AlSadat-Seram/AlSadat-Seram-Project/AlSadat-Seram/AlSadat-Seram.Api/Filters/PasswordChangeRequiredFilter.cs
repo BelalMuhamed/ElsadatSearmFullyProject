@@ -1,5 +1,5 @@
 using AlSadat_Seram.Api.Responses;
-using Domain.Common;
+using Infrastructure.Authorization;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
@@ -17,8 +17,8 @@ public sealed class AllowWhilePasswordChangeRequiredAttribute : Attribute
 }
 
 /// <summary>
-/// Blocks every authenticated request whose token carries the <c>must_change_password</c>
-/// claim with 403 <c>Auth.PasswordChangeRequired</c>, except actions marked with
+/// Blocks every authenticated request of a user who must change their password (the column, read
+/// per request from the cache, D3) with 403 <c>Auth.PasswordChangeRequired</c>, except actions marked with
 /// <see cref="AllowWhilePasswordChangeRequiredAttribute"/> or <c>[AllowAnonymous]</c>.
 /// </summary>
 public sealed class PasswordChangeRequiredFilter(ApiErrorWriter errorWriter) : IAuthorizationFilter
@@ -26,9 +26,7 @@ public sealed class PasswordChangeRequiredFilter(ApiErrorWriter errorWriter) : I
     /// <inheritdoc />
     public void OnAuthorization(AuthorizationFilterContext context)
     {
-        var user = context.HttpContext.User;
-        if (user.Identity?.IsAuthenticated != true ||
-            !user.HasClaim(AppClaimTypes.MustChangePassword, "true"))
+        if (RequestAccess.Get(context.HttpContext)?.MustChangePassword != true)
             return;
 
         var metadata = context.ActionDescriptor.EndpointMetadata;

@@ -1,6 +1,6 @@
-using Domain.Common;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Authorization.Infrastructure;
+using Microsoft.AspNetCore.Http;
 
 namespace Infrastructure.Authorization;
 
@@ -9,14 +9,15 @@ namespace Infrastructure.Authorization;
 /// <c>[Authorize(Roles = …)]</c> endpoint passes only for the super admin, until its module
 /// rewrites it on a permission policy.
 /// </summary>
-public sealed class SuperAdminRolesHandler : AuthorizationHandler<RolesAuthorizationRequirement>
+public sealed class SuperAdminRolesHandler(IHttpContextAccessor httpContextAccessor)
+    : AuthorizationHandler<RolesAuthorizationRequirement>
 {
     /// <inheritdoc />
     protected override Task HandleRequirementAsync(
         AuthorizationHandlerContext context,
         RolesAuthorizationRequirement requirement)
     {
-        if (context.User.HasClaim(AppClaimTypes.SuperAdmin, "true"))
+        if (RequestAccess.Get(httpContextAccessor.HttpContext) is { IsActive: true, IsSuperAdmin: true })
             context.Succeed(requirement);
 
         return Task.CompletedTask;

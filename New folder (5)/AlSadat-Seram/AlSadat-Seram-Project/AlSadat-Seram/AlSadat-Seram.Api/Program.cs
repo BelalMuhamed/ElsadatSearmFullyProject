@@ -69,6 +69,7 @@ internal class Program
         builder.Services.AddScoped<AuditFieldsInterceptor>();
         builder.Services.AddScoped<AuditEntriesInterceptor>();
         builder.Services.AddScoped<NotificationPushInterceptor>();
+        builder.Services.AddScoped<UserAccessInvalidationInterceptor>();
         builder.Services.AddSingleton<NotificationPushQueue>();
         builder.Services.AddSingleton<PostedJournalGuardInterceptor>();
         // Order matters: the posted-entry guard rejects the save first (D36), then the audit columns
@@ -79,7 +80,8 @@ internal class Program
                      serviceProvider.GetRequiredService<PostedJournalGuardInterceptor>(),
                      serviceProvider.GetRequiredService<AuditFieldsInterceptor>(),
                      serviceProvider.GetRequiredService<AuditEntriesInterceptor>(),
-                     serviceProvider.GetRequiredService<NotificationPushInterceptor>()));
+                     serviceProvider.GetRequiredService<NotificationPushInterceptor>(),
+                     serviceProvider.GetRequiredService<UserAccessInvalidationInterceptor>()));
         builder.Services.AddScoped<IAuditTrail, AuditTrail>();
         builder.Services.AddScoped<IDocumentNumberService, DocumentNumberService>();
         builder.Services.AddScoped<IJournalPostingService, JournalPostingService>();
@@ -246,23 +248,13 @@ internal class Program
                 ValidAudience = jwtSettings["Audience"],
                 IssuerSigningKey = new SymmetricSecurityKey(
                     Encoding.UTF8.GetBytes(jwtSettings["Key"])),
-                RoleClaimType = "role",
-                NameClaimType = System.IdentityModel.Tokens.Jwt.JwtRegisteredClaimNames.Name,
                 ClockSkew = TimeSpan.FromSeconds(30)
             };
-            // SignalR can't send headers on WebSockets: the hub's client sends the token as
-            // access_token (D5). Read it there only, never on the API routes.
-            options.Events = new JwtBearerEvents
-            {
-                OnMessageReceived = context =>
-                {
-                    var token = context.Request.Query["access_token"];
-                    if (!string.IsNullOrEmpty(token) && context.HttpContext.Request.Path.StartsWithSegments(NotificationsHub.Path))
-                        context.Token = token;
-                    return Task.CompletedTask;
-                }
-            };
+            // Every token is checked against the user's current stamp and status (D3, D76); the
+            // hub's access_token query is read there too.
+            options.EventsType = typeof(AlSadat_Seram.Api.Authentication.SessionJwtBearerEvents);
         });
+        builder.Services.AddScoped<AlSadat_Seram.Api.Authentication.SessionJwtBearerEvents>();
         builder.Services.Configure<AuthSessionOptions>(builder.Configuration.GetSection("Auth"));
         #endregion
         QuestPDF.Settings.License = LicenseType.Community;

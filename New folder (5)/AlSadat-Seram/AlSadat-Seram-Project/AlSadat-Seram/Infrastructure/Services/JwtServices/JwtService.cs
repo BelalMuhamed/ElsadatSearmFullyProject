@@ -25,18 +25,8 @@ public class JwtService : IJwtService
         {
             new(JwtRegisteredClaimNames.Sub, request.UserId),
             new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
-            new(JwtRegisteredClaimNames.Email, request.Email ?? string.Empty),
-            new(JwtRegisteredClaimNames.Name, request.UserName ?? string.Empty)
+            new(AppClaimTypes.SecurityStamp, request.SecurityStamp)
         };
-
-        if (request.IsSuperAdmin)
-            claims.Add(new Claim(AppClaimTypes.SuperAdmin, "true"));
-
-        if (request.MustChangePassword)
-            claims.Add(new Claim(AppClaimTypes.MustChangePassword, "true"));
-
-        foreach (var permission in request.Permissions)
-            claims.Add(new Claim(AppClaimTypes.Permission, permission));
 
         var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_jwtSettings.Key));
         var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);

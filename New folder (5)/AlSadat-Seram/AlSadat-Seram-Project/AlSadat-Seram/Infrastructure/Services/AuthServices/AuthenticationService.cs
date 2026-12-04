@@ -21,7 +21,7 @@ public class AuthenticationService(
     SignInManager<ApplicationUser> _signInManager,
     IJwtService _jwtService,
     AppDbContext _context,
-    IUserPermissionService _userPermissionService,
+    IUserAccessService _userAccess,
     IOptions<AuthSessionOptions> _sessionOptions) : IAuthenticationService
 {
     // ── Identifier resolution: phone → username → email, first match wins (A-3) ──
@@ -53,18 +53,15 @@ public class AuthenticationService(
     }
 
     /// <summary>
-    /// The access token for a user: super admin and «must change password» come from the user's
-    /// columns (M1-S2); the permissions stay in the token until D3 lands in M1-S3.
+    /// The access token for a user carries the user and the stamp only (D3). The permissions in the
+    /// answer come from the same cache the requests read, until the login answer drops them (M1-S3 part 4).
     /// </summary>
     private async Task<(AccessTokenResult Token, List<string> Permissions)> CreateAccessTokenAsync(ApplicationUser user)
     {
-        var permissions = user.IsSuperAdmin
-            ? new List<string>()
-            : await _userPermissionService.GetUserPermissionsAsync(user.Id);
+        var access = await _userAccess.GetAsync(user.Id);
+        var permissions = access?.Permissions.ToList() ?? [];
 
-        var accessToken = _jwtService.GenerateToken(new TokenGenerationRequest(
-            user.Id, user.UserName ?? string.Empty, user.Email ?? string.Empty,
-            user.IsSuperAdmin, permissions, user.MustChangePassword));
+        var accessToken = _jwtService.GenerateToken(new TokenGenerationRequest(user.Id, user.SecurityStamp ?? string.Empty));
 
         return (accessToken, permissions);
     }
