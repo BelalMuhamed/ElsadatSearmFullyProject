@@ -1216,7 +1216,7 @@ SELECT name FROM sys.tables WHERE name LIKE 'AspNet%Role%';   -- فاضي
 **القرارات:** D77 (ب) المستخدمين المحذوفين من الشاشات القديمة (`IsDeleted`) بيظهروا «موقوف» بسبب ثابت و«رجّع الحساب» مقفول ليهم. D78 (أ) لينك كارت الموافقة = `{ kind, id }` والفرونت بيحوّله لـ route. D79 (أ) رد «نسيت كلمة السر» بيكمّل وقت ثابت (حوالي ثانية). D80 (أ) الـ 7 أجزاء في نفس الـ session. D81 (واتساب لكلمة السر المؤقتة) مفتوح.
 
 **التعديلات المخططة (المسارات من `BACKEND`):**
-1. **سجل التغييرات للمستخدم:** `AuditedAttribute.Only` (الأعمدة دي بس) + `AuditEntriesInterceptor`، و`ApplicationUser` بيتعلّم على `Status`، `SuspendedReason`، `PermissionCategoryId`، `UserName`، `PhoneNumber`، `Email`، `MustChangePassword` (`AuditAreas.Users`).
+1. ✅ (`4fec8c0`) **سجل التغييرات للمستخدم:** `AuditedAttribute.Only` (الأعمدة دي بس) + `AuditEntriesInterceptor`، و`ApplicationUser` بيتعلّم على `Status`، `SuspendedReason`، `PermissionCategoryId`، `UserName`، `PhoneNumber`، `Email`، `MustChangePassword` (`AuditAreas.Users`). `PermissionCategoryId` اتشال من القايمة لأن تغيير الفئة بيتسجل أصلًا كحدث واحد بأسماء الفئات (العقد §3.3 اتعدّل). tests: `AuditedColumnsTests` (8).
 2. **القايمة والتصدير:** `GET /api/users` (`UserListResult` = `PagedResult` + `typeCounts`) و`GET /api/users/export` على `IExportService`.
 3. **الإيقاف والجلسات:** `POST /api/users/{id}/suspend|reactivate|revoke-sessions`؛ يتمسح `AuthController.RevokeSessions` و`UserSessionService`.
 4. **نسيت كلمة السر:** `POST /api/auth/forgot-password` (rate limit 5 / 15 دقيقة لكل IP، D79)، `PasswordResetHandler` (كارت مقفول + لينك D78، إشعار `Notification.PasswordResetRequested`)، `POST /api/users/{id}/temporary-password`، و`pendingPasswordReset` في القايمة وشاشة 11.
