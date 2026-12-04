@@ -39,9 +39,9 @@ namespace Infrastructure.Services.Authorization
 
         public async Task<List<string>> GetUserPermissionsAsync(string userId, CancellationToken ct = default)
         {
-            return await _context.Set<UserPermission>()
+            return await _context.UserPermissionOverrides
                 .AsNoTracking()
-                .Where(up => up.UserId == userId)
+                .Where(up => up.UserId == userId && up.Kind == PermissionOverrideKind.Grant)
                 .Select(up => up.Permission.Code)
                 .ToListAsync(ct);
         }
@@ -88,9 +88,9 @@ namespace Infrastructure.Services.Authorization
 
             // MUST be read before ExecuteDeleteAsync — that runs straight against the DB
             // and never touches the change tracker.
-            var oldCodes = (await _context.Set<UserPermission>()
+            var oldCodes = (await _context.UserPermissionOverrides
                     .AsNoTracking()
-                    .Where(up => up.UserId == request.userId)
+                    .Where(up => up.UserId == request.userId && up.Kind == PermissionOverrideKind.Grant)
                     .Select(up => up.Permission.Code)
                     .ToListAsync(ct))
                 .OrderBy(code => code, StringComparer.Ordinal)
@@ -107,18 +107,20 @@ namespace Infrastructure.Services.Authorization
 
             await using var tx = await _context.Database.BeginTransactionAsync(ct);
 
-            await _context.Set<UserPermission>()
+            // Loaded, not ExecuteDelete: the rows are [Audited] (F3).
+            _context.UserPermissionOverrides.RemoveRange(await _context.UserPermissionOverrides
                 .Where(up => up.UserId == request.userId)
-                .ExecuteDeleteAsync(ct);
+                .ToListAsync(ct));
 
             var now = DateTime.UtcNow;
 
-            _context.Set<UserPermission>().AddRange(requested.Select(p => new UserPermission
+            _context.UserPermissionOverrides.AddRange(requested.Select(p => new UserPermissionOverride
             {
                 UserId = request.userId,
                 PermissionId = p.Id,
-                GrantedAt = now,
-                GrantedByUserId = grantedByUserId
+                Kind = PermissionOverrideKind.Grant,
+                ChangedAt = now,
+                ChangedBy = grantedByUserId
             }));
 
             _context.AuthAuditLogs.Add(new AuthAuditLog

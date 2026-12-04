@@ -30,7 +30,5 @@ namespace Domain.Entities.Authorization
         /// <summary>Held by every user who is not a super admin; can't be revoked and isn't a
         /// tickable cell.</summary>
         public bool IsBaseline { get; set; }
-
-        public virtual ICollection<UserPermission> UserPermissions { get; set; } = new List<UserPermission>();
     }
 }

@@ -386,7 +386,7 @@ namespace Infrastructure.Migrations
                     b.ToTable("PermissionScreens");
                 });
 
-            modelBuilder.Entity("Domain.Entities.Authorization.UserPermission", b =>
+            modelBuilder.Entity("Domain.Entities.Authorization.UserPermissionOverride", b =>
                 {
                     b.Property<string>("UserId")
                         .HasColumnType("nvarchar(450)");
@@ -394,19 +394,26 @@ namespace Infrastructure.Migrations
                     b.Property<int>("PermissionId")
                         .HasColumnType("int");
 
-                    b.Property<DateTime>("GrantedAt")
+                    b.Property<int?>("ApprovalRequestId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("ChangedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("GrantedByUserId")
+                    b.Property<string>("ChangedBy")
+                        .HasMaxLength(450)
                         .HasColumnType("nvarchar(450)");
+
+                    b.Property<byte>("Kind")
+                        .HasColumnType("tinyint");
 
                     b.HasKey("UserId", "PermissionId");
 
-                    b.HasIndex("GrantedByUserId");
+                    b.HasIndex("ApprovalRequestId");
 
                     b.HasIndex("PermissionId");
 
-                    b.ToTable("UserPermissions");
+                    b.ToTable("UserPermissionOverrides");
                 });
 
             modelBuilder.Entity("Domain.Entities.City", b =>
@@ -3168,26 +3175,24 @@ namespace Infrastructure.Migrations
                     b.Navigation("Module");
                 });
 
-            modelBuilder.Entity("Domain.Entities.Authorization.UserPermission", b =>
+            modelBuilder.Entity("Domain.Entities.Authorization.UserPermissionOverride", b =>
                 {
-                    b.HasOne("Domain.Entities.Users.ApplicationUser", "GrantedByUser")
+                    b.HasOne("Domain.Entities.Approvals.ApprovalRequest", null)
                         .WithMany()
-                        .HasForeignKey("GrantedByUserId")
+                        .HasForeignKey("ApprovalRequestId")
                         .OnDelete(DeleteBehavior.NoAction);
 
                     b.HasOne("Domain.Entities.Authorization.Permission", "Permission")
-                        .WithMany("UserPermissions")
+                        .WithMany()
                         .HasForeignKey("PermissionId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.HasOne("Domain.Entities.Users.ApplicationUser", "User")
                         .WithMany()
                         .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
-
-                    b.Navigation("GrantedByUser");
 
                     b.Navigation("Permission");
 
@@ -3816,11 +3821,6 @@ namespace Infrastructure.Migrations
             modelBuilder.Entity("Domain.Entities.Authorization.Module", b =>
                 {
                     b.Navigation("Screens");
-                });
-
-            modelBuilder.Entity("Domain.Entities.Authorization.Permission", b =>
-                {
-                    b.Navigation("UserPermissions");
                 });
 
             modelBuilder.Entity("Domain.Entities.Authorization.PermissionCategory", b =>

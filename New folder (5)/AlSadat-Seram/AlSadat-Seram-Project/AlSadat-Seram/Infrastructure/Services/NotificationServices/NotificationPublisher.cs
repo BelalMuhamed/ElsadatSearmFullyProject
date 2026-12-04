@@ -1,3 +1,4 @@
+﻿using Infrastructure.Services.Authorization;
 using Application.DTOs.Notifications;
 using Application.Services.contract.Notifications;
 using Domain.Common;
@@ -70,11 +71,7 @@ public sealed class NotificationPublisher(AppDbContext context, TimeProvider clo
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(permissionCode);
 
-        var holders = await context.Users
-            .Where(u => !u.IsDeleted)
-            .Where(u => u.IsSuperAdmin
-                        || context.UserPermissions.Any(p => p.UserId == u.Id && p.Permission.Code == permissionCode))
-            .Select(u => u.Id)
+        var holders = await EffectivePermissionQueries.HoldersOf(context, permissionCode)
             .ToListAsync(cancellationToken);
 
         if (exceptUserIds is { Count: > 0 })

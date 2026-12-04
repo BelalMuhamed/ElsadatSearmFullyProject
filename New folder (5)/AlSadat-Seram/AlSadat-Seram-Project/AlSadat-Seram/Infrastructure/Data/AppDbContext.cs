@@ -85,7 +85,7 @@ namespace Infrastructure.Data
         public DbSet<Domain.Entities.Authorization.Permission> Permissions { get; set; }
         public DbSet<PermissionCategory> PermissionCategories { get; set; }
         public DbSet<CategoryPermission> CategoryPermissions { get; set; }
-        public DbSet<Domain.Entities.Authorization.UserPermission> UserPermissions { get; set; }
+        public DbSet<UserPermissionOverride> UserPermissionOverrides { get; set; }
         public DbSet<Domain.Entities.Auth.AuthAuditLog> AuthAuditLogs { get; set; }
         public DbSet<AuditEntry> AuditEntries { get; set; }
         public DbSet<ApprovalRequest> ApprovalRequests { get; set; }
@@ -97,13 +97,6 @@ namespace Infrastructure.Data
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
-            // ── UserPermission.GrantedByUserId: real FK, NO ACTION on delete ───
-            builder.Entity<Domain.Entities.Authorization.UserPermission>()
-                .HasOne(up => up.GrantedByUser)
-                .WithMany()
-                .HasForeignKey(up => up.GrantedByUserId)
-                .OnDelete(DeleteBehavior.NoAction);
-
             // ── ApplicationUser: phone required+unique, full name bounded ──────
             builder.Entity<ApplicationUser>()
                 .Property(u => u.PhoneNumber)
@@ -177,22 +170,6 @@ namespace Infrastructure.Data
                 .WithMany()
                 .HasForeignKey(a => a.ActorUserId)
                 .OnDelete(DeleteBehavior.NoAction);
-            // in OnModelCreating
-            builder.Entity<UserPermission>()
-                .HasKey(up => new { up.UserId, up.PermissionId });
-
-            builder.Entity<UserPermission>()
-                .HasOne(up => up.User)
-                .WithMany()
-                .HasForeignKey(up => up.UserId)
-                .OnDelete(DeleteBehavior.Cascade);
-
-            builder.Entity<UserPermission>()
-                .HasOne(up => up.Permission)
-                .WithMany(p => p.UserPermissions)
-                .HasForeignKey(up => up.PermissionId)
-                .OnDelete(DeleteBehavior.Cascade);
-
             builder.Entity<JournalEntries>()
            .Property(x => x.IsPosted)
            .HasDefaultValue(true);
@@ -619,6 +596,25 @@ namespace Infrastructure.Data
                     .HasForeignKey(l => l.PermissionId)
                     .OnDelete(DeleteBehavior.NoAction);
             });
+
+            builder.Entity<UserPermissionOverride>(row =>
+            {
+                row.HasKey(o => new { o.UserId, o.PermissionId });
+                row.Property(o => o.Kind).HasConversion<byte>();
+                row.Property(o => o.ChangedBy).HasMaxLength(450);
+                row.HasOne(o => o.User)
+                    .WithMany()
+                    .HasForeignKey(o => o.UserId)
+                    .OnDelete(DeleteBehavior.NoAction);
+                row.HasOne(o => o.Permission)
+                    .WithMany()
+                    .HasForeignKey(o => o.PermissionId)
+                    .OnDelete(DeleteBehavior.NoAction);
+                row.HasOne<ApprovalRequest>()
+                    .WithMany()
+                    .HasForeignKey(o => o.ApprovalRequestId)
+                    .OnDelete(DeleteBehavior.NoAction);
+            });
         }
 
         /// <summary>
@@ -706,13 +702,11 @@ namespace Infrastructure.Data
 
         /// <summary>
         /// Stops the database from cascading deletes (D21): EF only deletes the dependents it has loaded.
-        /// The user's direct grants (UserPermission) keep their database cascade; the permission catalog
-        /// has none (D71).
+        /// No exception since M1-S3 (users are never hard-deleted; the catalog has none, D71).
         /// </summary>
         private static void DisableDatabaseCascades(ModelBuilder builder)
         {
             var cascades = builder.Model.GetEntityTypes()
-                .Where(entity => entity.ClrType != typeof(UserPermission))
                 .SelectMany(entity => entity.GetDeclaredForeignKeys())
                 .Where(foreignKey => foreignKey.DeleteBehavior == DeleteBehavior.Cascade)
                 .ToList();
