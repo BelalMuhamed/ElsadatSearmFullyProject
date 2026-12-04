@@ -3,10 +3,16 @@ import { inject } from '@angular/core';
 import { catchError, switchMap, throwError } from 'rxjs';
 import { ApiClient, API_BASE_URL } from '../api/api-client';
 import { isApiUrl } from '../api/api.interceptor';
-import { AuthService } from './auth.service';
+import { AuthService, authApi } from './auth.service';
 
 /** Calls made without a session: they never carry a token and never trigger a refresh. */
-const anonymousPaths = ['auth/login', 'auth/refresh'];
+const anonymousPaths: readonly string[] = [authApi.login, authApi.refresh];
+
+/**
+ * Made right after a new access token, inside the sign-in or the refresh: a 401 there means the
+ * session is really gone, and refreshing again would wait on itself.
+ */
+const noRetryPaths: readonly string[] = [authApi.permissions];
 
 /**
  * Adds the access token to API calls; on 401 refreshes once (shared by every call that failed at
@@ -21,9 +27,10 @@ export const authInterceptor: HttpInterceptorFn = (request, next) => {
     return next(request);
   }
   const auth = inject(AuthService);
+  const retries = !noRetryPaths.some((path) => request.url === api.url(path));
   return next(withToken(request, auth.accessToken)).pipe(
     catchError((error: unknown) => {
-      if (!(error instanceof HttpErrorResponse) || error.status !== 401) {
+      if (!(error instanceof HttpErrorResponse) || error.status !== 401 || !retries) {
         return throwError(() => error);
       }
       if (!auth.canRefresh) {

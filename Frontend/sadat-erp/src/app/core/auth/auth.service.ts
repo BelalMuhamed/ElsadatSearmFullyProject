@@ -1,9 +1,9 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { Observable, catchError, finalize, firstValueFrom, map, of, shareReplay, throwError, timeout } from 'rxjs';
+import { Observable, catchError, finalize, firstValueFrom, map, of, shareReplay, switchMap, throwError, timeout } from 'rxjs';
 import { ApiClient } from '../api/api-client';
 import { ApiError, ClientErrorCodes } from '../api/api.models';
-import { AuthResponse, SessionUser, toSessionUser } from './auth.models';
+import { AuthResponse, MyPermissions, SessionUser, toSessionUser } from './auth.models';
 import { TokenStore } from './token-store';
 
 /** The app's own pages for the session. */
@@ -13,13 +13,25 @@ export const authPaths = {
   forbidden: '/forbidden',
 } as const;
 
+/** The API paths of the session. */
+export const authApi = {
+  login: 'auth/login',
+  refresh: 'auth/refresh',
+  logout: 'auth/logout',
+  permissions: 'me/permissions',
+} as const;
+
 /** How long the app waits at startup to restore a remembered session before showing the login. */
 const restoreTimeoutMs = 8000;
 
+/** The refresh cookie travels with the auth calls, even if the API is served from another origin. */
+const withCookie = { withCredentials: true } as const;
+
 /**
- * The signed-in user and the session's lifecycle (FE-S2, D50 a): sign-in, the silent refresh
- * (one call shared by every request that hit 401 at the same time), restore after a reload, and
- * sign-out. Uses today's endpoints; M1 adds `GET /me/permissions` and the refresh cookie (D50 b).
+ * The signed-in user and the session's lifecycle (M1-S3, D50 b, D3): sign-in, the silent refresh (one
+ * call shared by every request that hit 401 at the same time), restore after a reload, and sign-out.
+ * The refresh token is an HttpOnly cookie the page never sees; the permissions come from
+ * `GET /api/me/permissions` after every sign-in and refresh.
  */
 @Injectable({ providedIn: 'root' })
 export class AuthService {
@@ -40,9 +52,9 @@ export class AuthService {
     return this.tokens.accessToken;
   }
 
-  /** True when a stored refresh token can renew the session. */
+  /** True when a refresh cookie may exist to renew the session. */
   get canRefresh(): boolean {
-    return this.tokens.refreshToken !== null;
+    return this.tokens.hasSession;
   }
 
   /**
@@ -60,28 +72,39 @@ export class AuthService {
   /** Signs in with a username, email or phone; `remember` keeps the session after the browser closes. */
   login(identifier: string, password: string, remember: boolean): Observable<SessionUser> {
     return this.api
-      .post<AuthResponse>('auth/login', { email: identifier.trim(), password })
-      .pipe(map((response) => this.start(response, remember)));
+      .post<AuthResponse>(
+        authApi.login,
+        { identifier: identifier.trim(), password, rememberMe: remember, client: 'web' },
+        withCookie,
+      )
+      .pipe(
+        switchMap((response) => {
+          this.tokens.save(response.accessToken, remember);
+          return this.loadUser(response);
+        }),
+        catchError((error: unknown) => {
+          this.end();
+          return throwError(() => error);
+        }),
+      );
   }
 
   /**
-   * Gets a new access token with the stored refresh token. Concurrent callers share one request
-   * (the refresh token rotates, so a second call would fail). A refusal from the server ends the
+   * Gets a new access token with the refresh cookie. Concurrent callers share one request (the
+   * refresh token rotates, so a second call would fail). A refusal from the server ends the
    * session; being offline does not, so the user can retry.
    */
   refresh(): Observable<string> {
     if (this.pendingRefresh) {
       return this.pendingRefresh;
     }
-    const token = this.tokens.refreshToken;
-    if (!token) {
-      return throwError(() => new ApiError(401, 'Common.Unauthorized', ''));
+    if (!this.tokens.hasSession) {
+      return throwError(() => new ApiError(401, 'Auth.SessionExpired', ''));
     }
-    this.pendingRefresh = this.api.post<AuthResponse>('auth/refresh', { token }).pipe(
-      map((response) => {
-        this.tokens.replace(response.accessToken, response.refreshToken);
-        this.current.set(toSessionUser(response));
-        return response.accessToken;
+    this.pendingRefresh = this.api.post<AuthResponse>(authApi.refresh, {}, withCookie).pipe(
+      switchMap((response) => {
+        this.tokens.replace(response.accessToken);
+        return this.loadUser(response).pipe(map(() => response.accessToken));
       }),
       catchError((error: unknown) => {
         if (!(error instanceof ApiError && (error.offline || error.code === ClientErrorCodes.unexpected))) {
@@ -107,10 +130,9 @@ export class AuthService {
     }
   }
 
-  /** Signs out on the server (best effort) and here, then shows the login screen. */
+  /** Signs out on the server (best effort; it drops the cookie) and here, then shows the login screen. */
   logout(): Observable<void> {
-    const token = this.tokens.refreshToken;
-    const serverCall = token && this.tokens.accessToken ? this.api.post<unknown>('auth/logout', { token }) : of(null);
+    const serverCall = this.tokens.accessToken ? this.api.post<unknown>(authApi.logout, {}, withCookie) : of(null);
     return serverCall.pipe(
       catchError(() => of(null)),
       map(() => undefined),
@@ -135,11 +157,15 @@ export class AuthService {
     }
   }
 
-  private start(response: AuthResponse, remember: boolean): SessionUser {
-    this.tokens.save(response.accessToken, response.refreshToken, remember);
-    const user = toSessionUser(response);
-    this.current.set(user);
-    return user;
+  /** Reads the user's permissions with the new access token and makes them the session's user. */
+  private loadUser(response: AuthResponse): Observable<SessionUser> {
+    return this.api.get<MyPermissions>(authApi.permissions).pipe(
+      map((access) => {
+        const user = toSessionUser(response.user, access);
+        this.current.set(user);
+        return user;
+      }),
+    );
   }
 
   private end(): void {

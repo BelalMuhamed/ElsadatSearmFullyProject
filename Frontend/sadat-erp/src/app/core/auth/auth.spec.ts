@@ -5,30 +5,31 @@ import { ActivatedRouteSnapshot, Router, RouterStateSnapshot, UrlTree, provideRo
 import { firstValueFrom } from 'rxjs';
 import { apiInterceptor } from '../api/api.interceptor';
 import { ApiError } from '../api/api.models';
-import { AuthResponse } from './auth.models';
+import { AuthResponse, MyPermissions } from './auth.models';
 import { authGuard, guestGuard, permissionGuard } from './auth.guards';
 import { authInterceptor } from './auth.interceptor';
 import { AuthService, safeReturnUrl } from './auth.service';
 
 function response(overrides: Partial<AuthResponse> = {}): AuthResponse {
   return {
-    userName: 'محمد علي',
-    userMail: 'm@example.com',
     accessToken: 'access-1',
-    refreshToken: 'refresh-1',
-    isSuperAdmin: false,
-    permissions: ['Sales.Invoices.View'],
     accessTokenExpiresAt: '2026-12-02T10:05:00Z',
+    refreshToken: null,
     mustChangePassword: false,
+    user: { id: 'u-1', fullName: 'محمد علي', userName: 'mohamed', userType: 'Employee', isSuperAdmin: false, language: 'ar' },
     ...overrides,
   };
+}
+
+function access(overrides: Partial<MyPermissions> = {}): MyPermissions {
+  return { isSuperAdmin: false, mustChangePassword: false, permissions: ['Sales.Invoices.View'], ...overrides };
 }
 
 function ok<T>(data: T): object {
   return { isSuccess: true, statusCode: 200, data };
 }
 
-describe('auth (FE-S2, D50 a)', () => {
+describe('auth (M1-S3, D50 b, D3)', () => {
   let auth: AuthService;
   let http: HttpClient;
   let backend: HttpTestingController;
@@ -58,25 +59,50 @@ describe('auth (FE-S2, D50 a)', () => {
     sessionStorage.clear();
   });
 
-  async function signIn(remember = true, overrides: Partial<AuthResponse> = {}): Promise<void> {
+  async function signIn(remember = true, permissions: Partial<MyPermissions> = {}): Promise<void> {
     const call = firstValueFrom(auth.login('  mohamed ', 'secret', remember));
     const request = backend.expectOne('/api/auth/login');
-    expect(request.request.body).toEqual({ email: 'mohamed', password: 'secret' });
+    expect(request.request.body).toEqual({ identifier: 'mohamed', password: 'secret', rememberMe: remember, client: 'web' });
+    expect(request.request.withCredentials).toBe(true);
     expect(request.request.headers.has('Authorization')).toBe(false);
-    request.flush(ok(response(overrides)));
+    request.flush(ok(response()));
+    await Promise.resolve();
+    const me = backend.expectOne('/api/me/permissions');
+    expect(me.request.headers.get('Authorization')).toBe('Bearer access-1');
+    me.flush(ok(access(permissions)));
     await call;
   }
 
-  it('keeps the access token in memory and the refresh token where «افتكرني» says', async () => {
+  /** Answers the refresh with a new access token, then the permissions call that follows it. */
+  async function answerRefresh(accessToken: string): Promise<void> {
+    const refresh = backend.expectOne('/api/auth/refresh');
+    expect(refresh.request.body).toEqual({});
+    expect(refresh.request.withCredentials).toBe(true);
+    refresh.flush(ok(response({ accessToken })));
+    await Promise.resolve();
+    backend.expectOne('/api/me/permissions').flush(ok(access()));
+    await Promise.resolve();
+  }
+
+  it('keeps the access token in memory and only a session marker in storage (the refresh token is a cookie)', async () => {
+    localStorage.setItem('sr.refresh', 'old-token');
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [provideRouter([]), provideHttpClient(withInterceptors([apiInterceptor, authInterceptor])), provideHttpClientTesting()],
+    });
+    auth = TestBed.inject(AuthService);
+    backend = TestBed.inject(HttpTestingController);
+    expect(localStorage.getItem('sr.refresh')).toBeNull();
+
     await signIn(true);
     expect(auth.accessToken).toBe('access-1');
-    expect(localStorage.getItem('sr.refresh')).toBe('refresh-1');
-    expect(sessionStorage.getItem('sr.refresh')).toBeNull();
+    expect(localStorage.getItem('sr.session')).toBe('1');
+    expect(sessionStorage.getItem('sr.session')).toBeNull();
     expect(JSON.stringify(localStorage)).not.toContain('access-1');
 
     await signIn(false);
-    expect(localStorage.getItem('sr.refresh')).toBeNull();
-    expect(sessionStorage.getItem('sr.refresh')).toBe('refresh-1');
+    expect(localStorage.getItem('sr.session')).toBeNull();
+    expect(sessionStorage.getItem('sr.session')).toBe('1');
   });
 
   it('checks permissions; no code means everyone (D51); Admin holds all', async () => {
@@ -102,9 +128,7 @@ describe('auth (FE-S2, D50 a)', () => {
     unauthorized(a);
     unauthorized(b);
 
-    const refresh = backend.expectOne('/api/auth/refresh');
-    expect(refresh.request.body).toEqual({ token: 'refresh-1' });
-    refresh.flush(ok(response({ accessToken: 'access-2', refreshToken: 'refresh-2' })));
+    await answerRefresh('access-2');
 
     const retries = backend.match((r) => r.url === '/api/a' || r.url === '/api/b');
     expect(retries.length).toBe(2);
@@ -113,7 +137,7 @@ describe('auth (FE-S2, D50 a)', () => {
       retry.flush(ok(1));
     }
     await Promise.all([first, second]);
-    expect(localStorage.getItem('sr.refresh')).toBe('refresh-2');
+    expect(auth.accessToken).toBe('access-2');
   });
 
   it('ends the session when the server refuses the refresh, and keeps the page to return to', async () => {
@@ -123,12 +147,12 @@ describe('auth (FE-S2, D50 a)', () => {
     unauthorized(backend.expectOne('/api/a'));
     backend
       .expectOne('/api/auth/refresh')
-      .flush({ isSuccess: false, statusCode: 401, code: 'Auth.InvalidRefreshToken' }, { status: 401, statusText: 'x' });
+      .flush({ isSuccess: false, statusCode: 401, code: 'Auth.SessionExpired' }, { status: 401, statusText: 'x' });
 
     const error = await call.catch((e: unknown) => e);
     expect(error).toBeInstanceOf(ApiError);
     expect(auth.isSignedIn()).toBe(false);
-    expect(localStorage.getItem('sr.refresh')).toBeNull();
+    expect(localStorage.getItem('sr.session')).toBeNull();
     expect(router.navigate).toHaveBeenCalledWith(['/login'], { queryParams: { returnUrl: '/sales/invoices?page=2' } });
   });
 
@@ -138,7 +162,7 @@ describe('auth (FE-S2, D50 a)', () => {
     unauthorized(backend.expectOne('/api/a'));
     backend.expectOne('/api/auth/refresh').error(new ProgressEvent('error'), { status: 0 });
     await call.catch(() => undefined);
-    expect(localStorage.getItem('sr.refresh')).toBe('refresh-1');
+    expect(localStorage.getItem('sr.session')).toBe('1');
     expect(router.navigate).not.toHaveBeenCalled();
   });
 
@@ -146,25 +170,38 @@ describe('auth (FE-S2, D50 a)', () => {
     await auth.restore();
     backend.expectNone('/api/auth/refresh');
 
-    localStorage.setItem('sr.refresh', 'refresh-9');
+    localStorage.setItem('sr.session', '1');
     const restoring = auth.restore();
-    backend.expectOne('/api/auth/refresh').flush(ok(response({ accessToken: 'access-9', refreshToken: 'refresh-10' })));
+    await answerRefresh('access-9');
     await restoring;
     expect(auth.isSignedIn()).toBe(true);
     expect(auth.accessToken).toBe('access-9');
-    expect(localStorage.getItem('sr.refresh')).toBe('refresh-10');
+    expect(auth.user()?.name).toBe('محمد علي');
+  });
+
+  it('a 401 on the permissions call right after the refresh ends the session instead of waiting on itself', async () => {
+    localStorage.setItem('sr.session', '1');
+    const restoring = auth.restore();
+    backend.expectOne('/api/auth/refresh').flush(ok(response({ accessToken: 'access-9' })));
+    await Promise.resolve();
+    unauthorized(backend.expectOne('/api/me/permissions'));
+    await restoring;
+    backend.expectNone('/api/auth/refresh');
+    expect(auth.isSignedIn()).toBe(false);
+    expect(localStorage.getItem('sr.session')).toBeNull();
   });
 
   it('signs out on the server and here', async () => {
     await signIn();
     const out = firstValueFrom(auth.logout(), { defaultValue: undefined });
     const request = backend.expectOne('/api/auth/logout');
-    expect(request.request.body).toEqual({ token: 'refresh-1' });
+    expect(request.request.body).toEqual({});
+    expect(request.request.withCredentials).toBe(true);
     expect(request.request.headers.get('Authorization')).toBe('Bearer access-1');
     request.flush(ok(null));
     await out;
     expect(auth.isSignedIn()).toBe(false);
-    expect(localStorage.getItem('sr.refresh')).toBeNull();
+    expect(localStorage.getItem('sr.session')).toBeNull();
     expect(router.navigateByUrl).toHaveBeenCalledWith('/login');
   });
 

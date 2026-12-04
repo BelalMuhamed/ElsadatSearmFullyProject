@@ -16,8 +16,9 @@ describe('app routes (FE-S2)', () => {
 
   beforeEach(async () => {
     const user: SessionUser = {
+      id: 'u-1',
       name: 'محمد',
-      email: 'm@example.com',
+      userName: 'mohamed',
       isSuperAdmin: false,
       permissions: new Set(),
       mustChangePassword: false,

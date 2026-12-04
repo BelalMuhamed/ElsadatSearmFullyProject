@@ -15,8 +15,9 @@ class Blank {}
 
 function userWith(permissions: string[], isSuperAdmin = false): SessionUser {
   return {
+    id: 'u-1',
     name: 'محمد علي',
-    email: 'm@example.com',
+    userName: 'mohamed.ali',
     isSuperAdmin,
     permissions: new Set(permissions),
     mustChangePassword: false,

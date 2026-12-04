@@ -74,6 +74,8 @@ describe('LoginPage (screen 1)', () => {
     type('#password', 'secret');
     await submit();
     backend.expectOne('/api/auth/login').flush({ isSuccess: true, statusCode: 200, data: authData(false) });
+    backend.expectOne('/api/me/permissions').flush({ isSuccess: true, statusCode: 200, data: permissionsData(false) });
+    await Promise.resolve();
     expect(router.navigateByUrl).toHaveBeenCalledWith('/sales/invoices');
   });
 
@@ -83,19 +85,22 @@ describe('LoginPage (screen 1)', () => {
     type('#password', 'secret');
     await submit();
     backend.expectOne('/api/auth/login').flush({ isSuccess: true, statusCode: 200, data: authData(true) });
+    backend.expectOne('/api/me/permissions').flush({ isSuccess: true, statusCode: 200, data: permissionsData(true) });
+    await Promise.resolve();
     expect(router.navigateByUrl).toHaveBeenCalledWith('/change-password');
   });
 });
 
 function authData(mustChangePassword: boolean): object {
   return {
-    userName: 'محمد',
-    userMail: 'm@example.com',
     accessToken: 'a',
-    refreshToken: 'r',
-    isSuperAdmin: false,
-    permissions: [],
     accessTokenExpiresAt: '2026-12-02T10:00:00Z',
+    refreshToken: null,
     mustChangePassword,
+    user: { id: 'u-1', fullName: 'محمد', userName: 'mohamed', userType: 'Employee', isSuperAdmin: false, language: 'ar' },
   };
+}
+
+function permissionsData(mustChangePassword: boolean): object {
+  return { isSuperAdmin: false, mustChangePassword, permissions: [] };
 }

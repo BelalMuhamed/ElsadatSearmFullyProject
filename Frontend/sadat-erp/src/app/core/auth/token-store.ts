@@ -1,53 +1,63 @@
 import { DOCUMENT, Injectable, inject } from '@angular/core';
 
-const refreshKey = 'sr.refresh';
+/** A marker only — never a token: «a session may exist», so a reload tries to restore it. */
+const sessionKey = 'sr.session';
+
+/** Where FE-S2 kept the refresh token itself (D50 a); removed on sight. */
+const legacyRefreshKey = 'sr.refresh';
 
 /**
- * Where the tokens live (D50 a, until M1):
+ * Where the session lives (D50 b, M1-S3):
  * - the access token only in memory, so a script that reads storage never finds it;
- * - the refresh token in `localStorage` when «افتكرني» is ticked (survives closing the browser),
- *   otherwise in `sessionStorage` (gone when the tab closes).
- *
- * In M1 (D50 b) the refresh token moves to an HttpOnly cookie set by the API, and this class keeps
- * only the access token.
+ * - the refresh token in the API's HttpOnly cookie `sr_rt`, which this page can't read at all;
+ * - here only a marker of whether a session may exist: in `localStorage` when «افتكرني» is ticked
+ *   (survives closing the browser), otherwise in `sessionStorage` (gone when the tab closes).
  */
 @Injectable({ providedIn: 'root' })
 export class TokenStore {
   private readonly window = inject(DOCUMENT).defaultView;
   private access: string | null = null;
   /** Also kept here, so blocked storage still gives a session for this page. */
-  private refresh: string | null = null;
+  private active = false;
+
+  constructor() {
+    for (const store of [this.local(), this.session()]) {
+      try {
+        store?.removeItem(legacyRefreshKey);
+      } catch {
+        // Blocked storage has nothing to remove.
+      }
+    }
+  }
 
   /** The current access token, or null before sign-in / after a reload until the refresh. */
   get accessToken(): string | null {
     return this.access;
   }
 
-  /**
-   * The refresh token. Storage first: another tab of a remembered session may have rotated it;
-   * memory only when storage is blocked.
-   */
-  get refreshToken(): string | null {
-    return read(this.local()) ?? read(this.session()) ?? this.refresh;
+  /** True when a refresh cookie may exist, so asking the API for a new access token makes sense. */
+  get hasSession(): boolean {
+    return this.active || read(this.local()) !== null || read(this.session()) !== null;
   }
 
-  /** Keeps a new pair after sign-in; `remember` picks the storage. */
-  save(accessToken: string, refreshToken: string, remember: boolean): void {
+  /** Keeps the access token after sign-in; `remember` picks where the marker goes. */
+  save(accessToken: string, remember: boolean): void {
     this.access = accessToken;
-    this.refresh = refreshToken;
+    this.active = true;
     this.clearStorage();
-    write(remember ? this.local() : this.session(), refreshToken);
+    write(remember ? this.local() : this.session());
   }
 
-  /** Keeps the pair a refresh returned (the refresh token rotates), in the storage it was in. */
-  replace(accessToken: string, refreshToken: string): void {
-    this.save(accessToken, refreshToken, read(this.local()) !== null);
+  /** Keeps the access token a refresh returned; the marker stays where it was. */
+  replace(accessToken: string): void {
+    this.access = accessToken;
+    this.active = true;
   }
 
-  /** Forgets both tokens (sign-out, or the session ended on the server). */
+  /** Forgets the session (sign-out, or the session ended on the server). */
   clear(): void {
     this.access = null;
-    this.refresh = null;
+    this.active = false;
     this.clearStorage();
   }
 
@@ -76,15 +86,15 @@ function storage(get: () => Storage | undefined): Storage | null {
 
 function read(store: Storage | null): string | null {
   try {
-    return store?.getItem(refreshKey) ?? null;
+    return store?.getItem(sessionKey) ?? null;
   } catch {
     return null;
   }
 }
 
-function write(store: Storage | null, value: string): void {
+function write(store: Storage | null): void {
   try {
-    store?.setItem(refreshKey, value);
+    store?.setItem(sessionKey, '1');
   } catch {
     // Full or blocked: the session lasts for this page only.
   }
@@ -92,7 +102,7 @@ function write(store: Storage | null, value: string): void {
 
 function remove(store: Storage | null): void {
   try {
-    store?.removeItem(refreshKey);
+    store?.removeItem(sessionKey);
   } catch {
     // Blocked storage has nothing to remove.
   }

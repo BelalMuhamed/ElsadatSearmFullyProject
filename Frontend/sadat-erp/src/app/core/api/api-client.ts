@@ -32,9 +32,9 @@ export class ApiClient {
     return this.unwrap(this.http.get<ApiResult<T>>(this.url(path), { params: toParams(query) }));
   }
 
-  /** POST `body` to `path`. */
-  post<T>(path: string, body: unknown = {}): Observable<T> {
-    return this.unwrap(this.http.post<ApiResult<T>>(this.url(path), body));
+  /** POST `body` to `path`; `withCredentials` sends cookies cross-origin too (the refresh cookie, D50 b). */
+  post<T>(path: string, body: unknown = {}, options: { readonly withCredentials?: boolean } = {}): Observable<T> {
+    return this.unwrap(this.http.post<ApiResult<T>>(this.url(path), body, options));
   }
 
   /** PUT `body` to `path`. */
