@@ -1,19 +1,27 @@
-﻿using System.Collections.Generic;
+﻿using Domain.Common;
 
 namespace Domain.Entities.Authorization
 {
-    public class Module
+    /// <summary>
+    /// A module of the permission catalog (contract M1 §1.2). Written only by the seed from
+    /// <c>PermissionCatalog</c>; fixed for the whole system (D71).
+    /// </summary>
+    public class Module : ILocalizedName
     {
         public int Id { get; set; }
 
-        /// <summary>Immutable identity, e.g. "HR", "Finance". Never rename after seeding.</summary>
+        /// <summary>Immutable identity, e.g. "HR", "Admin". Never rename after seeding.</summary>
         public string Code { get; set; } = string.Empty;
 
-        /// <summary>Display name only — safe to rename; carries no meaning for tokens or policies.</summary>
-        public string Name { get; set; } = string.Empty;
+        /// <inheritdoc />
+        public string NameAr { get; set; } = string.Empty;
 
+        /// <inheritdoc />
+        public string? NameEn { get; set; }
+
+        /// <summary>Order of the module in the matrix.</summary>
         public int SortOrder { get; set; }
 
-        public virtual ICollection<Permission> Permissions { get; set; } = new List<Permission>();
+        public virtual ICollection<PermissionScreen> Screens { get; set; } = new List<PermissionScreen>();
     }
 }

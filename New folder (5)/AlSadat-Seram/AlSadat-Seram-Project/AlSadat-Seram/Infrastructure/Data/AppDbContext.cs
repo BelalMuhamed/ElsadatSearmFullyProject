@@ -80,7 +80,10 @@ namespace Infrastructure.Data
         public DbSet<Supplier> Suppliers { get; set; }
         public DbSet<ChartOfAccounts> Accounts { get; set; }
         public DbSet<Domain.Entities.Authorization.Module> Modules { get; set; }
+        public DbSet<PermissionScreen> PermissionScreens { get; set; }
         public DbSet<Domain.Entities.Authorization.Permission> Permissions { get; set; }
+        public DbSet<PermissionCategory> PermissionCategories { get; set; }
+        public DbSet<CategoryPermission> CategoryPermissions { get; set; }
         public DbSet<Domain.Entities.Authorization.UserPermission> UserPermissions { get; set; }
         public DbSet<Domain.Entities.Auth.AuthAuditLog> AuthAuditLogs { get; set; }
         public DbSet<AuditEntry> AuditEntries { get; set; }
@@ -93,15 +96,6 @@ namespace Infrastructure.Data
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
-            // ── Modules & Permissions: stable codes ─────────────────────────────
-            builder.Entity<Domain.Entities.Authorization.Module>()
-                .HasIndex(m => m.Code)
-                .IsUnique();
-
-            builder.Entity<Domain.Entities.Authorization.Permission>()
-                .HasIndex(p => p.Code)
-                .IsUnique();
-
             // ── UserPermission.GrantedByUserId: real FK, NO ACTION on delete ───
             builder.Entity<Domain.Entities.Authorization.UserPermission>()
                 .HasOne(up => up.GrantedByUser)
@@ -188,13 +182,6 @@ namespace Infrastructure.Data
                 .HasForeignKey(up => up.PermissionId)
                 .OnDelete(DeleteBehavior.Cascade);
 
-            builder.Entity<Permission>()
-                .HasIndex(p => new { p.ModuleId, p.Name })
-                .IsUnique();
-
-            builder.Entity<Module>()
-                .HasIndex(m => m.Name)
-                .IsUnique();
             builder.Entity<JournalEntries>()
            .Property(x => x.IsPosted)
            .HasDefaultValue(true);
@@ -445,6 +432,7 @@ namespace Infrastructure.Data
             ConfigureNotifications(builder);
             ConfigurePrintLogs(builder);
             ConfigureAttachments(builder);
+            ConfigurePermissionCatalog(builder);
 
             // Keep last: it must see every relationship configured above.
             DisableDatabaseCascades(builder);
@@ -560,6 +548,69 @@ namespace Infrastructure.Data
         }
 
         /// <summary>
+        /// The permission catalog (contract M1 §1.2): module → screen → permission, each with a stable
+        /// unique code, one permission per (screen, action); and the categories (§1.4). The catalog is
+        /// fixed for the whole system (D71), so none of its links cascade in the database.
+        /// </summary>
+        private static void ConfigurePermissionCatalog(ModelBuilder builder)
+        {
+            builder.Entity<Domain.Entities.Authorization.Module>(module =>
+            {
+                module.Property(m => m.Code).HasMaxLength(PermissionScreen.CodeMaxLength);
+                module.HasIndex(m => m.Code).IsUnique();
+                module.Property(m => m.NameAr).HasMaxLength(ILocalizedName.MaxLength);
+                module.Property(m => m.NameEn).HasMaxLength(ILocalizedName.MaxLength);
+            });
+
+            builder.Entity<PermissionScreen>(screen =>
+            {
+                screen.Property(s => s.Code).HasMaxLength(PermissionScreen.CodeMaxLength);
+                screen.HasIndex(s => s.Code).IsUnique();
+                screen.Property(s => s.NameAr).HasMaxLength(ILocalizedName.MaxLength);
+                screen.Property(s => s.NameEn).HasMaxLength(ILocalizedName.MaxLength);
+                screen.HasOne(s => s.Module)
+                    .WithMany(m => m.Screens)
+                    .HasForeignKey(s => s.ModuleId)
+                    .OnDelete(DeleteBehavior.NoAction);
+            });
+
+            builder.Entity<Domain.Entities.Authorization.Permission>(permission =>
+            {
+                permission.Property(p => p.Code).HasMaxLength(Domain.Entities.Authorization.Permission.CodeMaxLength);
+                permission.HasIndex(p => p.Code).IsUnique();
+                permission.Property(p => p.Action).HasConversion<byte>();
+                permission.HasIndex(p => new { p.ScreenId, p.Action }).IsUnique();
+                permission.HasOne(p => p.Screen)
+                    .WithMany(s => s.Permissions)
+                    .HasForeignKey(p => p.ScreenId)
+                    .OnDelete(DeleteBehavior.NoAction);
+            });
+
+            builder.Entity<PermissionCategory>(category =>
+            {
+                category.Property(c => c.NameAr).HasMaxLength(ILocalizedName.MaxLength);
+                category.HasIndex(c => c.NameAr).IsUnique();
+                category.Property(c => c.NameEn).HasMaxLength(ILocalizedName.MaxLength);
+                category.Property(c => c.Description).HasMaxLength(PermissionCategory.DescriptionMaxLength);
+                category.Property(c => c.CreatedBy).HasMaxLength(450);
+                category.Property(c => c.UpdatedBy).HasMaxLength(450);
+            });
+
+            builder.Entity<CategoryPermission>(link =>
+            {
+                link.HasKey(l => new { l.CategoryId, l.PermissionId });
+                link.HasOne(l => l.Category)
+                    .WithMany(c => c.Permissions)
+                    .HasForeignKey(l => l.CategoryId)
+                    .OnDelete(DeleteBehavior.NoAction);
+                link.HasOne(l => l.Permission)
+                    .WithMany()
+                    .HasForeignKey(l => l.PermissionId)
+                    .OnDelete(DeleteBehavior.NoAction);
+            });
+        }
+
+        /// <summary>
         /// The approvals center (F7, D39–D42): the pending list reads by (Status, Type, CreatedAt), and a
         /// filtered unique index allows one pending request per (Type, SubjectId) even in a race.
         /// </summary>
@@ -644,12 +695,13 @@ namespace Infrastructure.Data
 
         /// <summary>
         /// Stops the database from cascading deletes (D21): EF only deletes the dependents it has loaded.
-        /// The permission links (UserPermission, Permission) keep their database cascade.
+        /// The user's direct grants (UserPermission) keep their database cascade; the permission catalog
+        /// has none (D71).
         /// </summary>
         private static void DisableDatabaseCascades(ModelBuilder builder)
         {
             var cascades = builder.Model.GetEntityTypes()
-                .Where(entity => entity.ClrType != typeof(UserPermission) && entity.ClrType != typeof(Permission))
+                .Where(entity => entity.ClrType != typeof(UserPermission))
                 .SelectMany(entity => entity.GetDeclaredForeignKeys())
                 .Where(foreignKey => foreignKey.DeleteBehavior == DeleteBehavior.Cascade)
                 .ToList();

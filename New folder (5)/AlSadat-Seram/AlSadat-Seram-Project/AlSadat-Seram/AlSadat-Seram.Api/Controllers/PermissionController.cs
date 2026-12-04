@@ -23,7 +23,7 @@ namespace AlSadat_Seram.Api.Controllers
             _serviceManager = serviceManager;
         }
 
-        [Authorize(Policy = EmployeePermissions.AssignPermissions)]
+        [Authorize(Policy = AdminPermissions.UserPermissionsView)]
         [HttpGet("catalog")]
         public async Task<IActionResult> GetCatalog(CancellationToken ct)
         {
@@ -31,7 +31,7 @@ namespace AlSadat_Seram.Api.Controllers
             return HandleResult(result);
         }
 
-        [Authorize(Policy = EmployeePermissions.AssignPermissions)]
+        [Authorize(Policy = AdminPermissions.UserPermissionsView)]
         [HttpGet("user/{userId}")]
         public async Task<IActionResult> GetUserPermissions(string userId, CancellationToken ct)
         {
@@ -39,7 +39,7 @@ namespace AlSadat_Seram.Api.Controllers
             return HandleResult(result);
         }
 
-        [Authorize(Policy = EmployeePermissions.AssignPermissions)]
+        [Authorize(Policy = AdminPermissions.UserPermissionsUpdate)]
         [HttpPut("user/{userId}")]
         public async Task<IActionResult> AssignUserPermissions(string userId, [FromBody] AssignUserPermissionsRequest request, CancellationToken ct)
         {

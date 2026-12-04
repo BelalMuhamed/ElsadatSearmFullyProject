@@ -1,5 +1,6 @@
 ﻿using Domain.Common;
 using Domain.Entities;
+using Domain.Entities.Authorization;
 using Domain.Entities.copounModel;
 using Domain.Entities.Finance;
 using Domain.Entities.Users;
@@ -236,77 +237,81 @@ namespace Infrastructure.Data
         }
 
         /// <summary>
-        /// Idempotent upsert-by-code (P-10): inserts any Module/Permission not yet
-        /// in the database, updates Name/Description/IsBaseline on ones that already
-        /// exist, and NEVER deletes — a permission missing from the catalog today but
-        /// present in the database is logged as an orphan, not removed, because
-        /// removal would silently revoke every UserPermission row referencing it.
+        /// Idempotent upsert-by-code of the permission matrix (contract M1 §1.2): modules, then
+        /// screens, then permissions, each saved before the next links to it. Names, order and flags
+        /// follow the code; nothing is ever deleted (D71) — a code in the database that the catalog no
+        /// longer declares is only reported. A permission created here for the first time is added to
+        /// its <c>SeedCategories</c>; an existing one never is again, so an admin's removal sticks.
         /// </summary>
         private static async Task SeedPermissionCatalogAsync(AppDbContext context, IPermissionCatalog catalog)
         {
-            var existingModules = await context.Set<Domain.Entities.Authorization.Module>()
-                .ToDictionaryAsync(m => m.Code);
+            var modules = await context.Set<Domain.Entities.Authorization.Module>().ToDictionaryAsync(m => m.Code);
+            foreach (var definition in catalog.Modules)
+            {
+                if (!modules.TryGetValue(definition.ModuleCode, out var module))
+                {
+                    module = new Domain.Entities.Authorization.Module { Code = definition.ModuleCode };
+                    context.Add(module);
+                    modules[module.Code] = module;
+                }
 
+                module.NameAr = definition.NameAr;
+                module.NameEn = definition.NameEn;
+                module.SortOrder = definition.SortOrder;
+            }
+            await context.SaveChangesAsync();
+
+            var screens = await context.Set<PermissionScreen>().ToDictionaryAsync(s => s.Code);
             foreach (var moduleDefinition in catalog.Modules)
             {
-                if (!existingModules.TryGetValue(moduleDefinition.ModuleCode, out var moduleEntity))
+                foreach (var definition in moduleDefinition.Screens)
                 {
-                    moduleEntity = new Domain.Entities.Authorization.Module
+                    if (!screens.TryGetValue(definition.Code, out var screen))
                     {
-                        Code = moduleDefinition.ModuleCode,
-                        Name = moduleDefinition.ModuleName,
-                        SortOrder = moduleDefinition.SortOrder
-                    };
-                    context.Set<Domain.Entities.Authorization.Module>().Add(moduleEntity);
-                    await context.SaveChangesAsync(); // need moduleEntity.Id for the permission FK below
-                    existingModules[moduleEntity.Code] = moduleEntity;
-                }
-                else
-                {
-                    moduleEntity.Name = moduleDefinition.ModuleName;
-                    moduleEntity.SortOrder = moduleDefinition.SortOrder;
+                        screen = new PermissionScreen { Code = definition.Code };
+                        context.Add(screen);
+                        screens[screen.Code] = screen;
+                    }
+
+                    screen.ModuleId = modules[moduleDefinition.ModuleCode].Id;
+                    screen.NameAr = definition.NameAr;
+                    screen.NameEn = definition.NameEn;
+                    screen.SortOrder = definition.SortOrder;
                 }
             }
             await context.SaveChangesAsync();
 
-            var existingPermissions = await context.Set<Domain.Entities.Authorization.Permission>()
-                .ToDictionaryAsync(p => p.Code);
-
-            foreach (var moduleDefinition in catalog.Modules)
+            var permissions = await context.Set<Permission>().ToDictionaryAsync(p => p.Code);
+            var created = new List<(Permission Permission, IReadOnlyList<SeedPermissionCategory> Categories)>();
+            foreach (var definition in catalog.AllPermissions)
             {
-                var moduleEntity = existingModules[moduleDefinition.ModuleCode];
-
-                foreach (var permissionDefinition in moduleDefinition.Permissions)
+                if (!permissions.TryGetValue(definition.Code, out var permission))
                 {
-                    if (!existingPermissions.TryGetValue(permissionDefinition.Code, out var permissionEntity))
-                    {
-                        context.Set<Domain.Entities.Authorization.Permission>().Add(new Domain.Entities.Authorization.Permission
-                        {
-                            Code = permissionDefinition.Code,
-                            Name = permissionDefinition.Name,
-                            Description = permissionDefinition.Description,
-                            IsBaseline = permissionDefinition.IsBaseline,
-                            ModuleId = moduleEntity.Id
-                        });
-                    }
-                    else
-                    {
-                        permissionEntity.Name = permissionDefinition.Name;
-                        permissionEntity.Description = permissionDefinition.Description;
-                        permissionEntity.IsBaseline = permissionDefinition.IsBaseline;
-                    }
+                    permission = new Permission { Code = definition.Code };
+                    context.Add(permission);
+                    created.Add((permission, definition.Definition.SeedCategories ?? []));
                 }
+
+                permission.ScreenId = screens[definition.ScreenCode].Id;
+                permission.Action = definition.Definition.Action;
+                permission.IsSensitive = definition.Definition.IsSensitive;
+                permission.IsBaseline = definition.Definition.IsBaseline;
             }
             await context.SaveChangesAsync();
 
-            // Orphan report — permissions present in the DB but no longer declared
-            // in code. Never auto-deleted (would cascade-delete UserPermissions).
+            var categoryIds = (await context.Set<PermissionCategory>().Select(c => c.Id).ToListAsync()).ToHashSet();
+            context.AddRange(created
+                .SelectMany(item => item.Categories
+                    .Where(category => categoryIds.Contains((int)category))
+                    .Select(category => new CategoryPermission { CategoryId = (int)category, PermissionId = item.Permission.Id })));
+            await context.SaveChangesAsync();
+
             var catalogCodes = catalog.AllPermissions.Select(p => p.Code).ToHashSet();
-            var orphans = existingPermissions.Values.Where(p => !catalogCodes.Contains(p.Code)).ToList();
+            var orphans = permissions.Keys.Where(code => !catalogCodes.Contains(code)).ToList();
             if (orphans.Count > 0)
             {
                 Console.WriteLine($"[Seed] WARNING: {orphans.Count} permission(s) exist in the database " +
-                    $"but are no longer declared in code: {string.Join(", ", orphans.Select(o => o.Code))}");
+                    $"but are no longer declared in code: {string.Join(", ", orphans)}");
             }
         }
 

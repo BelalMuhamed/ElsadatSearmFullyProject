@@ -29,7 +29,7 @@ namespace AlSadat_Seram.Api.Controllers
         /// <summary>
         /// Ends every active session of a user (all devices) and changes their security stamp.
         /// </summary>
-        [Authorize(Policy = EmployeePermissions.RevokeSessions)]
+        [Authorize(Policy = AdminPermissions.UsersDelete)]
         [HttpPost("revoke-sessions/{targetUserId}")]
         public async Task<IActionResult> RevokeSessions(string targetUserId, CancellationToken ct)
         {

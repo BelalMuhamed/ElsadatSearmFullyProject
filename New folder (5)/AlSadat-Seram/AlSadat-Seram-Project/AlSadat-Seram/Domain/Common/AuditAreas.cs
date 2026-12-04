@@ -11,4 +11,5 @@ public static class AuditAreas
     public const string Suppliers = "Suppliers";
     public const string Accounting = "Accounting";
     public const string Approvals = "Approvals";
+    public const string PermissionCategories = "PermissionCategories";
 }

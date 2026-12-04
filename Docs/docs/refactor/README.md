@@ -1130,3 +1130,31 @@
 **الأجزاء:** (1) الـ section ده + الـ tracker + القرارات؛ (2) العقد: الجداول والكتالوج؛ (3) العقد: الـ endpoints؛ (4) العقد: الأخطاء والـ keys والإشعارات، وبعدها مراجعة بلال.
 
 **تتأكد إزاي:** افتح `Docs/docs/contracts/M1.md` وراجع القسم 4 (5 نقط)، وجدول الكتالوج (1.3)، والنصوص (3.1). مفيش build ولا test هنا لأن مفيش كود اتغير.
+
+### M1-S2 — المستخدم وكتالوج الصلاحيات وشيل الـ roles · جاري · 2026-12-04
+
+**الـ business:** الأساس اللي شاشات المستخدمين (10) وصلاحيات مستخدم (11) والفئات (12، 13) هتتبني عليه. كل حساب بيبقى ليه نوع (موظف، مندوب، عميل، سبّاك) وحالة وفئة و«آخر دخول». والصلاحيات بقت مصفوفة: الصفوف شاشات والأعمدة 8 أفعال، والخانة اللي ملهاش سطر = «مالهاش معنى للشاشة دي». مثال: «المستخدمين · حذف ▲» = إيقاف حساب وإنهاء جلساته.
+
+**الوضع قبلها:** `ApplicationUser` من غير نوع ولا حالة ولا سوبر أدمن (السوبر أدمن = role `Admin`). `Permission` فيه `Name`/`Description`/`ModuleId` من غير شاشة ولا فعل. فيه 15 كود، منهم `HR.Employees.AssignPermissions` و`RevokeSessions`. «لازم تغيّر كلمة السر» claim في `AspNetUserClaims`. و`Hr` في الـ seed متسجل بـ `NormalizedUserName = "H.R"`.
+
+**القرارات:** D69 (ج) الفئات وشيل الـ roles كله هنا زي العقد §1.7. D70 (أ) الـ 4 endpoints القديمة على `Admin.UserPermissions.View/Update` و`Admin.Users.Delete`. D71 الكتالوج ثابت على مستوى السيستم، فمفيش cascade في الداتابيز على الموديول/الشاشة/الصلاحية. D72 (أ) حقول الـ role بتتشال من فورم الموظف والمندوب، والجديد بياخد فئة نوعه. D73 (أ) رد الدخول فيه `isSuperAdmin` بدل `role`.
+
+**الأجزاء:**
+1. ✅ **الكتالوج + جداول الفئات + migration `M1PermissionMatrix`:**
+   - `Domain/Enums/PermissionAction.cs`، `SeedPermissionCategory.cs` (الـ 7 فئات بأرقام ثابتة).
+   - `Domain/Common/PermissionDefinition.cs` (`PermissionScreenDefinition`، `PermissionActionDefinition`، `ModulePermissions` بـ `NameAr`/`NameEn`/`Screens`)، و`AdminPermissions.cs` (12 كود)، و`EmployeePermissions.cs` و`GeneralSettingsPermissions.cs` على المصفوفة، و`PermissionCatalog.cs`.
+   - entities: `PermissionScreen` (جديد)، `Permission` (`ScreenId`، `Action`، `IsSensitive`؛ اتشال `Name`/`Description`/`ModuleId`)، `Module` (`NameAr`/`NameEn`)، `PermissionCategory` و`CategoryPermission` (جداد). `AppDbContext.ConfigurePermissionCatalog`، و`DisableDatabaseCascades` مبقاش بيستثني غير `UserPermission`.
+   - الـ migration: بتمسح الكودين القديمين وسطورهم، وبتعمل شاشة لكل كود موجود وبتحط له `ScreenId`/`Action` (فمفيش صلاحية متدية بتضيع)، وبتعمل الـ 7 فئات، و«موظف HR» فيها `HR.Employees.*`.
+   - الـ seed: upsert للموديولات ثم الشاشات ثم الصلاحيات، وأي كود بيتعمل لأول مرة بيتضاف لـ `SeedCategories` بتوعه.
+   - D70: `PermissionController` و`AuthController.RevokeSessions` على أكواد `Admin`؛ و`PermissionCatalogService` بقى بيقرا المصفوفة بـ projection واحدة.
+   - tests: `Tests/Application.UnitTests/Common/PermissionCatalogTests.cs` (كل كود = الشاشة + الفعل، مفيش تكرار، الـ 12 كود والـ 6 الحساسين، الكودين القديمين اتشالوا).
+2. ⏳ أعمدة المستخدم + شيل الـ roles من الداتابيز (migration `M1UsersWithoutRoles`).
+3. ⏳ الكود من غير roles (الدخول، الـ token، إضافة الموظف والمندوب والعميل، الإشعارات، الـ handler بتاع `[Authorize(Roles)]`).
+4. ⏳ الـ seed (السوبر أدمنز، الفئات، تصليح `Hr`) + الفرونت (`isSuperAdmin`).
+
+**تتأكد إزاي (الجزء 1):** شغّل الـ API (الـ migration بتتطبق لوحدها، D20)، وبعدين:
+```sql
+SELECT s.Code, p.Code, p.Action, p.IsSensitive FROM Permissions p JOIN PermissionScreens s ON s.Id = p.ScreenId ORDER BY s.Code, p.Action;
+SELECT c.NameAr, COUNT(cp.PermissionId) FROM PermissionCategories c LEFT JOIN CategoryPermissions cp ON cp.CategoryId = c.Id GROUP BY c.NameAr;
+```
+المفروض 25 كود (12 منهم `Admin.*`، و6 عليهم ▲)، و7 فئات، و«موظف HR» فيها 4.

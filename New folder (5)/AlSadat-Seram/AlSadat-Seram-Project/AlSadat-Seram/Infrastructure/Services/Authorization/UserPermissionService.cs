@@ -49,29 +49,11 @@ namespace Infrastructure.Services.Authorization
         {
             var granted = (await GetUserPermissionsAsync(userId, ct)).ToHashSet();
 
-            var modules = await _context.Set<Module>()
-                .AsNoTracking()
-                .Include(m => m.Permissions)
-                .OrderBy(m => m.Name)
-                .ToListAsync(ct);
+            var modules = await PermissionCatalogService.ReadModulesAsync(_context, ct);
+            foreach (var permission in modules.SelectMany(m => m.permissions))
+                permission.isGranted = granted.Contains(permission.qualifiedName);
 
-            var dto = new UserPermissionsViewDto
-            {
-                userId = userId,
-                modules = modules.Select(m => new ModulePermissionsDto
-                {
-                    moduleId = m.Id,
-                    moduleName = m.Name,
-                    permissions = m.Permissions.OrderBy(p => p.Name).Select(p => new PermissionDto
-                    {
-                        id = p.Id,
-                        name = p.Name,
-                        qualifiedName = p.Code,
-                        description = p.Description,
-                        isGranted = granted.Contains(p.Code)
-                    }).ToList()
-                }).ToList()
-            };
+            var dto = new UserPermissionsViewDto { userId = userId, modules = modules };
 
             return Result<UserPermissionsViewDto>.Success(dto, HttpStatusCode.OK);
         }
@@ -98,9 +80,9 @@ namespace Infrastructure.Services.Authorization
             if (requested.Count != requestedIds.Count)
                 return Result<string>.FailureKey("Permission.UnknownPermissionId", HttpStatusCode.BadRequest);
 
-            // AssignPermissions is never delegable — only the seeded Admin may grant it,
-            // and Admin bypasses this surface entirely via super_admin.
-            if (requested.Any(p => p.Code == EmployeePermissions.AssignPermissions))
+            // Changing permissions is never delegable through this old endpoint — only a super_admin
+            // may grant it (the contract's rule D65 replaces this with the endpoint rewrite).
+            if (requested.Any(p => p.Code == AdminPermissions.UserPermissionsUpdate))
                 return Result<string>.FailureKey("Permission.NotDelegable", HttpStatusCode.Forbidden);
 
             // MUST be read before ExecuteDeleteAsync — that runs straight against the DB
