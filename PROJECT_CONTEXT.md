@@ -2,9 +2,8 @@
 _Last updated: 2026-12-04 (FE-S4 done) · Read this first in any new session · Update it with `/handoff` at the end of every session._
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
-- **Step:** M1-S1 (spec + contract, docs only). All 4 parts written; waiting for Belal's review of `Docs/docs/contracts/M1.md` §4.
-- **Done in this step:** [x] D63–D68 recorded (`9f1df88`). [x] §1 tables + catalog (`295025d`). [x] §2 endpoints (`f1bfb48`). [x] §3 errors/keys/notifications/audit + §4 review list.
-- **In progress / next part:** Belal answers §4 (app refresh in body, 15-min access token, forgot-password 5/15 min per IP, empty seed categories, names/texts). Apply his changes to `M1.md`, then README M1-S1 → «خلص», tracker `session M1-S1 --status خلص --end today --commit <hash>`, /handoff. Next session M1-S2 (user columns + catalog matrix + migration).
+- **Step:** none in progress. M1-S1 «خلص» (Belal approved `Docs/docs/contracts/M1.md` incl. §4 as written, 2026-12-04).
+- **Next:** M1-S2 (`python tools/tracker.py next`): user columns (`UserType`, `Status` + suspension, `IsSuperAdmin`, `MustChangePassword`, `PermissionCategoryId`, `LastLoginAt/Client`), catalog matrix (`PermissionScreens`, `Permissions.ScreenId/Action/IsSensitive`), the 12 `Admin` codes, migration (delete the 2 old HR codes, move the claim to the column), seed fix (`Hr` normalized name). Build exactly on `M1.md` §1. Start with /start: explain + wait for OK.
 - **Uncommitted changes:** `Frontend/sadat-erp/angular.json` `"analytics": false` (Belal's — left as is). Build 0 errors (2026-12-04).
 - **State on Belal's PC:** Node 26.13.1, npm 11.14.1; dev server on 4210 (`npx ng serve --port 4210`), English on 4201; API on `http://localhost:5036` (while it runs, build the API with `-p:OutDir=<temp>`).
 - **Found (fix in M1):** failed login returns the Arabic text as its `code` (`AuthenticationService` literals); refresh failures use English literals.
@@ -161,11 +160,12 @@ Order: F0 → F1 → F2+F3 → F4+F5+F6 → F7+F8 → (F9 in M1; F10–F15 wired
 - [x] **FE-S2 — the shell (login, sidebar, topbar, routing, interceptors)** (2026-12-02)
 - [x] **FE-S3 — basic UI components (`shared/ui/*`)** (2026-12-02)
 - [x] **FE-S4 — shared table, export, import review** (2026-12-04)
+- [x] **M1-S1 — M1 spec + contract (`Docs/docs/contracts/M1.md`)** (2026-12-04)
 
 ## Modules / features status
 | Module | Backend | Frontend | Notes |
 |---|---|---|---|
-| Auth & permissions | phases 0–6 committed; admin revoke-sessions was in progress (uncommitted on 2026-10-21) | old UI | permissions model changes in M1 (D3) |
+| Auth & permissions | contract agreed (M1-S1, `Docs/docs/contracts/M1.md`); code starts M1-S2 | login screen on the old API (FE-S2) | D3, D63–D68 |
 | Frontend foundation | import engine (`IImportService` + `IImportDefinition<TRow>`, FE-S4) | FE-S1–FE-S4 done: `sr-table`, filters + `ListQuery`, export dialog, import upload/review, `/dev/lists` | modules add their own export/import endpoints; next M1 |
 | Everything else | exists, to be refactored per plan | old UI, redesign pending | |
 
@@ -234,3 +234,4 @@ Order: F0 → F1 → F2+F3 → F4+F5+F6 → F7+F8 → (F9 in M1; F10–F15 wired
 - 2026-12-02 (Claude Code) — FE-S2 done and confirmed: D50 (a now, b in M1), D51 (a), D52 (a); `core/api/` (`ApiClient`, `ApiError`, `apiInterceptor`, proxy to 5036), `core/auth/` (`TokenStore`, `AuthService`, shared 401 refresh, guards, `safeReturnUrl`), `features/auth/login-page` (screen 1) + temporary change-password page, `layout/` (nav items 11 groups / 53 items, Sidebar, Topbar counts, drawer), a placeholder route per item, `/forbidden` + 404, `SrTitleStrategy`; commits `ef5a6cf` `f171d2f` `04b61a4` `e576d7f` `4f10d7d` `19d9da9` `ba563f3`. Build ar+en, 49/49, lint clean, tried against the real API. Found: auth messages are literal strings (fix in M1-S3). Next: FE-S3.
 - 2026-12-02 (Claude Code) — FE-S3 done and confirmed: D53 (b) drawers/modals from `DrawerService`/`ModalService`/`ConfirmService` on CDK `Dialog`, D54 (a) toast, D55 (a) `sr-field` error as text, D56 (a) seg/tabs/switch; `src/app/shared/ui/` (button, chip, card, kpi, note, field + `srInput`, seg, tabs, switch, dialog parts, confirm, toast, skeleton, state), `src/styles/_controls.scss` + `_dialogs.scss` + new tokens, login/forbidden/404/coming-soon pages on the shared components, `/dev/components`; commits `13b76b6` `7241e71` `7f49e07` `ec02822` `2505b12` `71964a7` `af81496`. Build ar+en without warnings, 76/76, lint clean, headless-Chrome screenshots (ar/en, dark/light, 390px). Next: FE-S4.
 - 2026-12-02/04 (Claude Code) — FE-S4 done and confirmed (2026-12-04): D57 (a) column-def `sr-table`, D58 (a) filters/page in the URL (`ListQuery`), D59 (a) export dialog, D60 (b) import engine now, D61 (a) re-send the file, D62 (a) one transaction; frontend `shared/ui/table/`, `shared/ui/filters/`, `shared/list/`, `shared/export/`, `shared/import/`, `sr-stepper`, `/dev/lists`; backend `Application/{DTOs,Common,Services.contract}/Import`, `Infrastructure/Services/ImportServices`, `Result.MessageArgs`, `ILocalizationService.AllTexts`; commits `a20705a` `6df21f9` `fb214e2` `e423eb8` `450cfc3` `4320e59` `5951430` `00ccccc`. Backend 171/171, frontend build ar+en no warnings, 107/107, lint clean. Next: M1-S1.
+- 2026-12-04 — M1-S1: decisions D63–D68 (roles go in M1, `Admin.*` codes, no self-escalation, temp password from the user page, new-user via modules, Redis optional); M1 contract written and approved.
