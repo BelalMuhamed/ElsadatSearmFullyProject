@@ -1,8 +1,10 @@
 using Application.CommonPagination;
 using Application.DTOs.Authorization;
+using Application.DTOs.Users;
 using Application.Services.contract.Authorization;
 using Application.Services.contract.CurrentUserService;
 using Application.Services.contract.LocalizationService;
+using Application.Services.contract.Users;
 using Domain.Common;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -10,15 +12,28 @@ using Microsoft.AspNetCore.Mvc;
 namespace AlSadat_Seram.Api.Controllers;
 
 /// <summary>
-/// Users (contract M1 §2.3). M1-S3 brings the permission endpoints of screen 11; the list, suspend,
-/// sessions and temporary password come in M1-S4 (D74).
+/// Users (contract M1 §2.3): the list of screen 10 and its export, and the permission endpoints of
+/// screen 11. Suspend, sessions and the temporary password follow in M1-S4.
 /// </summary>
 [Route("api/users")]
 public sealed class UsersController(
+    IUserAdminService users,
     IUserPermissionService userPermissions,
     ILocalizationService localization,
     ICurrentUserService currentUser) : BaseApiController(localization, currentUser)
 {
+    /// <summary>One page of users with the tab counts (screen 10).</summary>
+    [HttpGet]
+    [Authorize(Policy = AdminPermissions.UsersView)]
+    public async Task<IActionResult> List([FromQuery] UserListQuery query, CancellationToken cancellationToken)
+        => HandleResult(await users.ListAsync(query, cancellationToken));
+
+    /// <summary>The list as Excel or PDF (D59).</summary>
+    [HttpGet("export")]
+    [Authorize(Policy = AdminPermissions.UsersExport)]
+    public async Task<IActionResult> Export([FromQuery] UserExportQuery query, CancellationToken cancellationToken)
+        => HandleFile(await users.ExportAsync(query, cancellationToken));
+
     /// <summary>The user's permission cells with their source and what the caller may change.</summary>
     [HttpGet("{id}/permissions")]
     [Authorize(Policy = AdminPermissions.UserPermissionsView)]
