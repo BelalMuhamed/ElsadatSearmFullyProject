@@ -2,12 +2,13 @@
 _Last updated: 2026-12-04 (FE-S4 done) · Read this first in any new session · Update it with `/handoff` at the end of every session._
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
-- **Step:** M1-S3 «خلص» (2026-12-04, Belal confirmed). Next: **M1-S4** — not started.
-- **Done in this step:** — (new step)
-- **In progress / next part:** start M1-S4 with `/start`: explain business + current state + changes + decisions and wait for Belal's OK. Scope (D74): users list + counters (screen 10), suspend/reactivate/end sessions (`Admin.Users.Delete`, bumps the stamp), forgot password → `PasswordReset` approval + `POST /api/users/{id}/temporary-password` (D66), `/api/me` + preferences + badges, `pendingPasswordReset` on screen 11, `ApprovalCard.Link`. Contract: `Docs/docs/contracts/M1.md`.
-- **Uncommitted changes:** `Frontend/sadat-erp/angular.json` `"analytics": false` (Belal's — leave it).
+- **Step:** M1-S4 «جاري» (started 2026-12-04). Explanation sent and approved; no code changed yet.
+- **Done in this step:** decisions D77 (b), D78 (a), D79 (a), D80 (a) recorded (tracker + README «مخطط» section + Decisions table).
+- **In progress / next part:** part 1 — `Domain/Common/AuditedAttribute.cs` gets `Only` (column list); `Infrastructure/Data/Interceptors/AuditEntriesInterceptor.cs` honours it; mark `ApplicationUser` `[Audited(AuditAreas.Users, Only = [...])]` with the 7 columns of contract §3.3; tests. Then parts 2–7 as listed in README › M1-S4.
+- **Uncommitted changes:** `Frontend/sadat-erp/angular.json` `"analytics": false` (Belal's — leave it); tracker/README/PROJECT_CONTEXT updates (to commit with part 1). Build: 0 errors (2026-12-04).
+- **Decisions taken in this step:** D77 (b) IsDeleted users shown as suspended with a fixed reason, reactivate disabled; D78 (a) approval card link = `{ kind, id }`; D79 (a) forgot-password answers after a fixed minimum time (~1 s); D80 (a) all 7 parts in M1-S4.
 - **Gotcha:** the API runs on Belal's PC and locks `bin`: build/test with `--artifacts-path <scratchpad>/artifacts`. `dotnet run` without a launch profile is Production → old DB; use `--launch-profile http`. `appsettings.json` (untracked) has `DurationInMinutes: 5`. e2e scripts (`scratchpad/py/e2e_p*.py`) hit the global rate limit (100/min): run them ≥62 s apart.
-- **Open questions:** `company.json` `TaxCard` = "14" (VAT rate?) — Belal to correct. Draft vs confirm numbering — decide in M6/M7.
+- **Open questions:** D81 — send the temporary password on WhatsApp too (Belal asked 2026-12-04; options on the reply page; part 4 waits for it, parts 1–3 don't). Hosting: Belal mentioned Huawei Cloud Egypt instead of Azure — not decided, revisit at the deploy session. `company.json` `TaxCard` = "14" (VAT rate?) — Belal to correct. Draft vs confirm numbering — decide in M6/M7.
 
 ## Overview
 ERP for Sadat Searm (sanitary-ware / plumbing products manufacturer & distributor): sales/purchase invoices, stock & warehouses,
@@ -144,6 +145,10 @@ Plan: `Docs/docs/refactor/PLAN.md` (online original: https://claude.ai/artifact/
 | 2026-12-04 | **D74** M1-S3 = everything about permissions (overrides, cache, token, login §2.1, catalog, categories, user permissions, permission requests); M1-S4 = the account (users list, suspend, forgot/temporary password, `/me`, preferences, badges) | one topic per session | tracker wording (S4 much bigger) |
 | 2026-12-04 | **D75** M1-S3 also adapts the frontend `core/auth/` (cookie refresh, `/me/permissions`, new login answer) so login never breaks before M1-S5 | no broken frontend between sessions | frontend waits for M1-S5 |
 | 2026-12-04 | **D76** Stamp/suspended check runs in `JwtBearerEvents.OnTokenValidated` for every request with a token (also `[Authorize]` without a code and SignalR) → 401 `Auth.SessionExpired`; the permission handler checks the permission only | no endpoint left uncovered | in the permission handler only (contract wording) |
+| 2026-12-04 | **D77** Users deleted by the old employee/representative screens (`IsDeleted`) show in screen 10 as suspended with a fixed reason; «رجّع الحساب» is disabled for them | Belal's choice: every account visible | hide them (404) |
+| 2026-12-04 | **D78** The approval card link is `{ kind, id }`; the frontend maps `kind` to its route | the backend doesn't know frontend URLs | ready path string |
+| 2026-12-04 | **D79** `forgot-password` answers after a fixed minimum time (~1 s) so timing doesn't reveal the account | simple, no background jobs yet | work in the background (needs F14) |
+| 2026-12-04 | **D80** All 7 parts of M1-S4 in one session | one topic, a commit per part | split preferences/badges into M1-S4b |
 
 ## Pending decisions (decide when their module comes)
 D6 BackgroundService jobs · D10 tax · D11 wallet+ledger · D12 HR questions · D13 loyalty cash expense account · D14 warranty duration · D15 purchases before sales.

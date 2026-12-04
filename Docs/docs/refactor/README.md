@@ -1206,3 +1206,20 @@ SELECT name FROM sys.tables WHERE name LIKE 'AspNet%Role%';   -- فاضي
 3. `PUT /api/users/{id}/permissions` بـ `{ "grants": [...], "revokes": [], "rowVersion": "…" }`، وبعدين `GET /api/users/{id}/permissions/history`: المفروض يبان سطر فيه مين وإمتى و`Granted` قبل ← بعد.
 4. بالمحاسب: `POST /api/permission-requests` بـ `{ "permissionCode": "Admin.Users.View", "reason": "…" }` ← 201. وبالـ super admin: `POST /api/approvals/{id}/approve` ← المحاسب بياخد الصلاحية من غير ما يدخل تاني.
 5. `dotnet build` و`dotnet test` (202)، و`npx ng test` (108).
+
+### M1-S4 — الحساب: المستخدمين، الإيقاف، كلمة السر، `/me`، التفضيلات، الأرقام · مخطط · 2026-12-04
+
+**الـ business:** هشام (الإدارة) بيشوف كل الحسابات في شاشة 10 بتابات بالعدد، ويوقف حساب يوسف بسبب «ساب الشغل» ← يوسف بيطلع من كل الأجهزة على طول، والسطر بيتسجل في سجل التغييرات. محمد نسي كلمة السر ← بيكتب رقمه في شاشة 2 والرد دايمًا واحد، والطلب بيروح لمركز الموافقات، وهشام بيعمله كلمة سر مؤقتة من شاشة 11 بتظهر مرة واحدة، ومحمد لازم يغيّرها أول ما يدخل. أي حد بيغيّر بياناته وكلمة السر وتفضيلاته من شاشة 7، والسايدبار والتوب بار بياخدوا كل الأرقام في call واحد.
+
+**الوضع قبلها:** مفيش قايمة مستخدمين ولا إيقاف ولا نسيت كلمة السر (النوع `PasswordReset` من غير handler). قفل الجلسات في `AuthController.RevokeSessions` القديم. `ProfileController`/`ProfileService` مش على `HandleResult` ورسايلهم عربي ثابت. اللغة عمود `PreferredLanguage` على المستخدم، والثيم والأرقام والورق مش متخزنين. `[Audited]` بيسجل كل الأعمدة، فـ `ApplicationUser` مكانش ينفع يتعلّم.
+
+**القرارات:** D77 (ب) المستخدمين المحذوفين من الشاشات القديمة (`IsDeleted`) بيظهروا «موقوف» بسبب ثابت و«رجّع الحساب» مقفول ليهم. D78 (أ) لينك كارت الموافقة = `{ kind, id }` والفرونت بيحوّله لـ route. D79 (أ) رد «نسيت كلمة السر» بيكمّل وقت ثابت (حوالي ثانية). D80 (أ) الـ 7 أجزاء في نفس الـ session. D81 (واتساب لكلمة السر المؤقتة) مفتوح.
+
+**التعديلات المخططة (المسارات من `BACKEND`):**
+1. **سجل التغييرات للمستخدم:** `AuditedAttribute.Only` (الأعمدة دي بس) + `AuditEntriesInterceptor`، و`ApplicationUser` بيتعلّم على `Status`، `SuspendedReason`، `PermissionCategoryId`، `UserName`، `PhoneNumber`، `Email`، `MustChangePassword` (`AuditAreas.Users`).
+2. **القايمة والتصدير:** `GET /api/users` (`UserListResult` = `PagedResult` + `typeCounts`) و`GET /api/users/export` على `IExportService`.
+3. **الإيقاف والجلسات:** `POST /api/users/{id}/suspend|reactivate|revoke-sessions`؛ يتمسح `AuthController.RevokeSessions` و`UserSessionService`.
+4. **نسيت كلمة السر:** `POST /api/auth/forgot-password` (rate limit 5 / 15 دقيقة لكل IP، D79)، `PasswordResetHandler` (كارت مقفول + لينك D78، إشعار `Notification.PasswordResetRequested`)، `POST /api/users/{id}/temporary-password`، و`pendingPasswordReset` في القايمة وشاشة 11.
+5. **ملفي والتفضيلات:** جدول `UserPreferences` + migration `M1UserPreferences` (بينقل `PreferredLanguage` ويمسحه)، `GET/PUT /api/me`، `PUT /api/me/password` (tokens جديدة للجهاز ده)، `GET/PUT /api/me/preferences`؛ يتمسح `ProfileController`/`ProfileService`/`Application/DTOs/Profile`.
+6. **الأرقام:** `IBadgeProvider` + `GET /api/me/badges` (الموافقات اللي أقدر أقرر فيها + غير المقروء).
+7. **tests وتجربة على API حقيقي وتوثيق.**
