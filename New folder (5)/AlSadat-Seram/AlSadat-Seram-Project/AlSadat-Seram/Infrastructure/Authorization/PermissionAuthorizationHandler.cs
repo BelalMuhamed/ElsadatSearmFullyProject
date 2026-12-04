@@ -16,7 +16,8 @@ public sealed class PermissionAuthorizationHandler(IHttpContextAccessor httpCont
         AuthorizationHandlerContext context,
         PermissionRequirement requirement)
     {
-        if (RequestAccess.Get(httpContextAccessor.HttpContext)?.Has(requirement.Permission) == true)
+        var access = RequestAccess.Get(httpContextAccessor.HttpContext);
+        if (access is not null && requirement.Permissions.Any(access.Has))
             context.Succeed(requirement);
 
         return Task.CompletedTask;

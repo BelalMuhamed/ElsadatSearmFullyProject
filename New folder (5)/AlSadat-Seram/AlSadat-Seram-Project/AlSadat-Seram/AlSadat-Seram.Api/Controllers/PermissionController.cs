@@ -24,14 +24,6 @@ namespace AlSadat_Seram.Api.Controllers
         }
 
         [Authorize(Policy = AdminPermissions.UserPermissionsView)]
-        [HttpGet("catalog")]
-        public async Task<IActionResult> GetCatalog(CancellationToken ct)
-        {
-            var result = await _serviceManager.PermissionCatalogService.GetCatalogAsync(ct);
-            return HandleResult(result);
-        }
-
-        [Authorize(Policy = AdminPermissions.UserPermissionsView)]
         [HttpGet("user/{userId}")]
         public async Task<IActionResult> GetUserPermissions(string userId, CancellationToken ct)
         {

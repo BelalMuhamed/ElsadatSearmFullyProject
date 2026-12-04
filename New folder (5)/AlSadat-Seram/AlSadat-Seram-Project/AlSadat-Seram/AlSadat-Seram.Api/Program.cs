@@ -131,6 +131,8 @@ internal class Program
                 options.AddPolicy(permission.Code, policy =>
                     policy.Requirements.Add(new Infrastructure.Authorization.PermissionRequirement(permission.Code)));
             }
+            options.AddPolicy(Domain.Common.PermissionPolicies.CatalogRead, policy =>
+                policy.Requirements.Add(new Infrastructure.Authorization.PermissionRequirement(Domain.Common.PermissionPolicies.CatalogReadCodes)));
         });
         builder.Services.AddSingleton<IAuthorizationHandler, Infrastructure.Authorization.PermissionAuthorizationHandler>();
         builder.Services.AddSingleton<IAuthorizationHandler, Infrastructure.Authorization.SuperAdminRolesHandler>();
@@ -282,6 +284,7 @@ internal class Program
         builder.Services.AddScoped<IJwtService, JwtService>();
         builder.Services.AddScoped<IUserPermissionService, UserPermissionService>();
         builder.Services.AddScoped<IPermissionCatalogService, PermissionCatalogService>();
+        builder.Services.AddScoped<IPermissionCategoryService, PermissionCategoryService>();
         builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
         builder.Services.AddScoped<IUserSessionService, UserSessionService>();
         builder.Services.AddHttpContextAccessor();
