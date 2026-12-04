@@ -270,6 +270,13 @@ internal class Program
 
         builder.Services.AddHttpContextAccessor();
         builder.Services.AddMemoryCache();
+        // D3/D68: a user's access is read per request through HybridCache — memory, plus Redis as L2
+        // when ConnectionStrings:redis is set (Azure); without it, memory only.
+        var redisConnection = builder.Configuration.GetConnectionString("redis");
+        if (!string.IsNullOrWhiteSpace(redisConnection))
+            builder.Services.AddStackExchangeRedisCache(options => options.Configuration = redisConnection);
+        builder.Services.AddHybridCache();
+        builder.Services.AddScoped<IUserAccessService, UserAccessService>();
         builder.Services.AddSignalR();
         builder.Services.AddSingleton<IUserIdProvider, TokenUserIdProvider>();
         builder.Services.AddSingleton<INotificationPushSender, SignalRNotificationPushSender>();
