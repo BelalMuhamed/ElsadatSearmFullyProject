@@ -47,6 +47,9 @@ public class RefreshToken : BaseEntity
     public string? RevokedByIp { get; set; }
     public RevokedReason? RevokedReason { get; set; }
 
+    /// <summary>«افتكرني» at login: the web cookie outlives the browser; carried over on every rotation.</summary>
+    public bool RememberMe { get; set; }
+
     /// <summary>Null today. Forward hook for mobile per-device sessions (Phase 2/S-6) —
     /// no schema change needed when that lands.</summary>
     public string? DeviceId { get; set; }

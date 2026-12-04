@@ -172,6 +172,11 @@ namespace Infrastructure.Data
                 }
             );
 
+            // Inserted directly, so Identity's «lockout for new users» isn't applied: 5 wrong
+            // passwords must lock these accounts too (423 Auth.AccountLocked).
+            foreach (var user in context.Users.Local)
+                user.LockoutEnabled = true;
+
             await context.SaveChangesAsync();
         }
 

@@ -107,12 +107,13 @@ internal class Program
         {
             options.AddPolicy("AllowFrontend", policy =>
             {
+                // Credentials for the web's refresh cookie (D50 b), so only the configured origins.
+                // The mobile apps send no Origin header: CORS doesn't apply to them.
                 policy
-                .SetIsOriginAllowed(origin =>
-                string.IsNullOrEmpty(origin) || // ✅ allow mobile apps
-                allowedOrigins.Contains(origin)) // ✅ allow Angular
-            .AllowAnyMethod()
-            .AllowAnyHeader();
+                    .WithOrigins(allowedOrigins ?? [])
+                    .AllowAnyMethod()
+                    .AllowAnyHeader()
+                    .AllowCredentials();
             });
         });
         #region Role-Based Authorization Policies

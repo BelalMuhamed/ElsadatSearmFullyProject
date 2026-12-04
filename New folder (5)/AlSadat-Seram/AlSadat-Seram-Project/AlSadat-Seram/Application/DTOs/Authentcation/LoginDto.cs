@@ -1,23 +1,25 @@
-﻿using System;
-using System.Collections.Generic;
+using Domain.Enums;
 using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Text.Json.Serialization;
 
-namespace Application.DTOs.Authentcation
+namespace Application.DTOs.Authentcation;
+
+/// <summary><c>POST /api/auth/login</c> (contract M1 §2.1).</summary>
+public class LoginDto
 {
-    public class LoginDto
-    {
-        [Required(ErrorMessage = "Email is required")]
-        public string email { get; set; } = string.Empty;
+    /// <summary>Phone, user name or email, tried in that order.</summary>
+    [Required(ErrorMessage = "Common.Required")]
+    public string identifier { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "Password is required")]
-        [MinLength(3, ErrorMessage = "Password must be at least 3 characters long")]
-        public string password { get; set; } = string.Empty;
+    [Required(ErrorMessage = "Common.Required")]
+    public string password { get; set; } = string.Empty;
 
-        /// <summary>Where the login comes from; shown as «آخر دخول» on screen 10, not a security fact.</summary>
-        [EnumDataType(typeof(Domain.Enums.LoginClient))]
-        public Domain.Enums.LoginClient client { get; set; } = Domain.Enums.LoginClient.Web;
-    }
+    /// <summary>«افتكرني»: the web refresh cookie survives closing the browser.</summary>
+    public bool rememberMe { get; set; }
+
+    /// <summary><c>web</c> (refresh token in an HttpOnly cookie) or <c>app</c> (in the body). Also shown as
+    /// «آخر دخول» on screen 10.</summary>
+    [EnumDataType(typeof(LoginClient))]
+    [JsonConverter(typeof(JsonStringEnumConverter))]
+    public LoginClient client { get; set; } = LoginClient.Web;
 }

@@ -16,6 +16,7 @@ namespace Infrastructure.Services.LocalizationServices
             ["Common.NotFound"] = ("العنصر غير موجود", "Resource not found"),
             ["Common.Unauthorized"] = ("الرجاء تسجيل الدخول اولا", "Please log in first"),
             ["Common.BadRequest"] = ("طلب غير صالح", "Bad request"),
+            ["Common.Required"] = ("الخانة دي مطلوبة", "This field is required"),
             ["Common.DataConflict"] = ("تعارض في البيانات", "Data conflict"),
             ["Common.ConcurrencyConflict"] = ("حد تاني عدّل البيانات دي قبلك. حدّث الصفحة وحاول تاني", "Someone else changed this data first. Refresh the page and try again."),
             ["Common.ValidationFailed"] = ("البيانات المدخلة غير صالحة", "The submitted data is invalid"),
@@ -31,21 +32,12 @@ namespace Infrastructure.Services.LocalizationServices
             ["Permission.TargetMustBeEmployee"] = ("الصلاحيات تُمنح للموظفين فقط", "Permissions can only be granted to employees"),
             ["Permission.UnknownPermissionId"] = ("توجد صلاحية غير معروفة ضمن الطلب", "The request contains an unknown permission"),
             ["Permission.NotDelegable"] = ("لا يمكن تفويض هذه الصلاحية", "This permission cannot be delegated"),
-            ["Auth.InvalidRefreshToken"] = ("رمز التحديث غير صالح أو منتهي", "Refresh token is invalid or expired"),
             ["Auth.InvalidCredentials"] =
     ("بيانات الدخول غير صحيحة", "Invalid credentials"),
 
             ["Auth.AccountLocked"] =
     ("تم قفل الحساب مؤقتًا بسبب محاولات دخول متكررة",
      "Account temporarily locked"),
-
-            ["Auth.AccountDeactivated"] =
-    ("تم إيقاف هذا الحساب",
-     "This account has been deactivated"),
-
-            ["Auth.InvalidRefreshToken"] =
-    ("رمز التحديث غير صالح أو منتهي",
-     "Refresh token is invalid or expired"),
 
             ["Auth.LoggedOut"] =
     ("تم تسجيل الخروج بنجاح",

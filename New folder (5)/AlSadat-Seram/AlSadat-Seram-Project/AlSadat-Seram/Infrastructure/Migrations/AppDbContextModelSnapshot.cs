@@ -2856,6 +2856,9 @@ namespace Infrastructure.Migrations
                     b.Property<Guid>("FamilyId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<bool>("RememberMe")
+                        .HasColumnType("bit");
+
                     b.Property<int?>("ReplacedByTokenId")
                         .HasColumnType("int");
 

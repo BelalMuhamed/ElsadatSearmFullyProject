@@ -1,5 +1,4 @@
-﻿using Application.DTOs.Authentcation;
-using Application.Services.contract.Authorization;
+using Application.DTOs.Authentcation;
 using Application.Services.contract.AuthService;
 using Application.Services.contract.JwtService;
 using Domain.Common;
@@ -16,14 +15,21 @@ using System.Text;
 
 namespace Infrastructure.Services.AuthServices;
 
+/// <inheritdoc />
 public class AuthenticationService(
     UserManager<ApplicationUser> _userManager,
     SignInManager<ApplicationUser> _signInManager,
     IJwtService _jwtService,
     AppDbContext _context,
-    IUserAccessService _userAccess,
     IOptions<AuthSessionOptions> _sessionOptions) : IAuthenticationService
 {
+    private const string InvalidCredentials = "Auth.InvalidCredentials";
+    private const string AccountLocked = "Auth.AccountLocked";
+    private const string SessionExpired = "Auth.SessionExpired";
+
+    /// <summary>Sliding lifetime of a refresh token, renewed on each rotation.</summary>
+    private static readonly TimeSpan RefreshTokenLifetime = TimeSpan.FromDays(7);
+
     // ── Identifier resolution: phone → username → email, first match wins (A-3) ──
     private async Task<ApplicationUser?> ResolveUserAsync(string identifier)
     {
@@ -52,105 +58,100 @@ public class AuthenticationService(
         await _context.SaveChangesAsync();
     }
 
-    /// <summary>
-    /// The access token for a user carries the user and the stamp only (D3). The permissions in the
-    /// answer come from the same cache the requests read, until the login answer drops them (M1-S3 part 4).
-    /// </summary>
-    private async Task<(AccessTokenResult Token, List<string> Permissions)> CreateAccessTokenAsync(ApplicationUser user)
+    private static byte[] Hash(string rawToken) => SHA256.HashData(Encoding.UTF8.GetBytes(rawToken));
+
+    /// <summary>A new refresh token for the user (not saved yet) and its raw value.</summary>
+    private static (RefreshToken Entity, string Raw) NewRefreshToken(
+        ApplicationUser user, string ipAddress, Guid familyId, DateTime absoluteExpiresAt, bool rememberMe)
     {
-        var access = await _userAccess.GetAsync(user.Id);
-        var permissions = access?.Permissions.ToList() ?? [];
-
-        var accessToken = _jwtService.GenerateToken(new TokenGenerationRequest(user.Id, user.SecurityStamp ?? string.Empty));
-
-        return (accessToken, permissions);
-    }
-
-    private async Task<Result<AuthResponse>> IssueTokensAsync(ApplicationUser user, string ipAddress)
-    {
-        var (accessToken, permissions) = await CreateAccessTokenAsync(user);
-
-        var rawToken = Convert.ToBase64String(RandomNumberGenerator.GetBytes(64));
-        var refreshToken = new RefreshToken
+        var raw = Convert.ToBase64String(RandomNumberGenerator.GetBytes(64));
+        var now = DateTime.UtcNow;
+        return (new RefreshToken
         {
             UserId = user.Id,
-            TokenHash = SHA256.HashData(Encoding.UTF8.GetBytes(rawToken)),
-            FamilyId = Guid.NewGuid(),
+            TokenHash = Hash(raw),
+            FamilyId = familyId,
             SecurityStampSnapshot = user.SecurityStamp ?? string.Empty,
-            CreatedAt = DateTime.UtcNow,
+            CreatedAt = now,
             CreatedByIp = ipAddress,
-            ExpiresAt = DateTime.UtcNow.AddDays(7),
-            AbsoluteExpiresAt = DateTime.UtcNow.AddDays(_sessionOptions.Value.AbsoluteSessionDays)
-        };
-
-        _context.RefreshTokens.Add(refreshToken);
-        await _context.SaveChangesAsync();
-
-        var response = new AuthResponse
-        {
-            userName = user.FullName,
-            userMail = user.Email ?? string.Empty,
-            accessToken = accessToken.Token,
-            refreshToken = rawToken,
-            isSuperAdmin = user.IsSuperAdmin,
-            permissions = permissions,
-            mustChangePassword = user.MustChangePassword,
-            accessTokenExpiresAt = accessToken.ExpiresAtUtc
-        };
-
-        return Result<AuthResponse>.Success(response, HttpStatusCode.OK);
+            ExpiresAt = now.Add(RefreshTokenLifetime),
+            AbsoluteExpiresAt = absoluteExpiresAt,
+            RememberMe = rememberMe
+        }, raw);
     }
 
-    public async Task<Result<AuthResponse>> LoginAsync(string identifier, string password, LoginClient client, string ipAddress)
+    /// <summary>The answer for a session: an access token carrying the user and the stamp only (D3).</summary>
+    private AuthResponse BuildResponse(ApplicationUser user, string rawRefreshToken, RefreshToken refreshToken)
     {
+        var accessToken = _jwtService.GenerateToken(new TokenGenerationRequest(user.Id, user.SecurityStamp ?? string.Empty));
+        return new AuthResponse
+        {
+            accessToken = accessToken.Token,
+            accessTokenExpiresAt = accessToken.ExpiresAtUtc,
+            mustChangePassword = user.MustChangePassword,
+            user = new AuthUserDto(user.Id, user.FullName, user.UserName, user.UserType, user.IsSuperAdmin, user.PreferredLanguage),
+            IssuedRefreshToken = rawRefreshToken,
+            RefreshTokenExpiresAt = refreshToken.AbsoluteExpiresAt,
+            RememberMe = refreshToken.RememberMe
+        };
+    }
+
+    /// <inheritdoc />
+    public async Task<Result<AuthResponse>> LoginAsync(LoginDto request, string ipAddress)
+    {
+        var identifier = request.identifier.Trim();
         var user = await ResolveUserAsync(identifier);
 
         if (user == null)
         {
             await LogAuthEventAsync(AuthEventType.LoginFailed, null, identifier, false, ipAddress, "Unknown identifier");
-            return Result<AuthResponse>.FailureKey("بيانات الدخول غير صحيحة", HttpStatusCode.Unauthorized);
+            return Result<AuthResponse>.FailureKey(InvalidCredentials, HttpStatusCode.Unauthorized);
         }
 
         if (user.IsDeleted || user.Status == UserStatus.Suspended)
         {
-            // Same generic message as any other FailureKey — do not reveal account state (H-3).
+            // Same answer as a wrong password — never reveal the account's state (H-3).
             await LogAuthEventAsync(AuthEventType.LoginFailed, user.Id, identifier, false, ipAddress, "Account deactivated");
-            return Result<AuthResponse>.FailureKey("بيانات الدخول غير صحيحة", HttpStatusCode.Unauthorized);
+            return Result<AuthResponse>.FailureKey(InvalidCredentials, HttpStatusCode.Unauthorized);
         }
 
-        var signInResult = await _signInManager.CheckPasswordSignInAsync(user, password, lockoutOnFailure: true);
+        var signInResult = await _signInManager.CheckPasswordSignInAsync(user, request.password, lockoutOnFailure: true);
 
         if (signInResult.IsLockedOut)
         {
             await LogAuthEventAsync(AuthEventType.AccountLockedOut, user.Id, identifier, false, ipAddress);
-            return Result<AuthResponse>.FailureKey("تم قفل الحساب مؤقتًا بسبب محاولات دخول متكررة. حاول مرة أخرى لاحقًا", HttpStatusCode.Locked);
+            return Result<AuthResponse>.FailureKey(AccountLocked, HttpStatusCode.Locked);
         }
 
         if (!signInResult.Succeeded)
         {
             await LogAuthEventAsync(AuthEventType.LoginFailed, user.Id, identifier, false, ipAddress, "Wrong password");
-            return Result<AuthResponse>.FailureKey("بيانات الدخول غير صحيحة", HttpStatusCode.Unauthorized);
+            return Result<AuthResponse>.FailureKey(InvalidCredentials, HttpStatusCode.Unauthorized);
         }
 
-        // Saved with the refresh token in IssueTokensAsync.
-        user.LastLoginAt = DateTime.UtcNow;
-        user.LastLoginClient = client;
+        var (refreshToken, raw) = NewRefreshToken(user, ipAddress, Guid.NewGuid(),
+            DateTime.UtcNow.AddDays(_sessionOptions.Value.AbsoluteSessionDays), request.rememberMe);
 
-        var result = await IssueTokensAsync(user, ipAddress);
+        // Saved with the refresh token.
+        user.LastLoginAt = DateTime.UtcNow;
+        user.LastLoginClient = request.client;
+        _context.RefreshTokens.Add(refreshToken);
+        await _context.SaveChangesAsync();
+
         await LogAuthEventAsync(AuthEventType.LoginSucceeded, user.Id, identifier, true, ipAddress);
-        return result;
+        return Result<AuthResponse>.Success(BuildResponse(user, raw, refreshToken), HttpStatusCode.OK);
     }
 
+    /// <inheritdoc />
     public async Task<Result<AuthResponse>> RefreshTokenAsync(string refreshToken, string ipAddress)
     {
-        var tokenHash = SHA256.HashData(Encoding.UTF8.GetBytes(refreshToken));
-
+        var hash = Hash(refreshToken);
         var existing = await _context.RefreshTokens
             .Include(t => t.User)
-            .FirstOrDefaultAsync(t => t.TokenHash == tokenHash);
+            .FirstOrDefaultAsync(t => t.TokenHash == hash);
 
-        if (existing == null)
-            return Result<AuthResponse>.FailureKey("Invalid refresh token", HttpStatusCode.Unauthorized);
+        if (existing?.User == null)
+            return Result<AuthResponse>.FailureKey(SessionExpired, HttpStatusCode.Unauthorized);
 
         // Reuse detection: presenting an already-revoked token means the token was
         // stolen and the legitimate flow already rotated past it — revoke the whole
@@ -165,55 +166,35 @@ public class AuthenticationService(
             {
                 t.RevokedAt = DateTime.UtcNow;
                 t.RevokedByIp = ipAddress;
-                t.RevokedReason = Domain.Entities.Users.RevokedReason.ReuseDetected;
+                t.RevokedReason = RevokedReason.ReuseDetected;
             }
             await _context.SaveChangesAsync();
             await LogAuthEventAsync(AuthEventType.RefreshTokenReuseDetected, existing.UserId, null, false, ipAddress);
 
-            return Result<AuthResponse>.FailureKey("Refresh token is invalid or expired", HttpStatusCode.Unauthorized);
+            return Result<AuthResponse>.FailureKey(SessionExpired, HttpStatusCode.Unauthorized);
         }
 
         if (existing.IsExpired)
-            return Result<AuthResponse>.FailureKey("Refresh token is invalid or expired", HttpStatusCode.Unauthorized);
+            return Result<AuthResponse>.FailureKey(SessionExpired, HttpStatusCode.Unauthorized);
 
         var user = existing.User;
-        if (user == null)
-            return Result<AuthResponse>.FailureKey("Invalid refresh token", HttpStatusCode.Unauthorized);
+        RevokedReason? endReason =
+            user.IsDeleted || user.Status == UserStatus.Suspended ? RevokedReason.UserDeactivated
+            : existing.SecurityStampSnapshot != (user.SecurityStamp ?? string.Empty) ? RevokedReason.RoleChanged
+            : null;
 
-        if (user.IsDeleted || user.Status == UserStatus.Suspended)
+        if (endReason is not null)
         {
             existing.RevokedAt = DateTime.UtcNow;
             existing.RevokedByIp = ipAddress;
-            existing.RevokedReason = Domain.Entities.Users.RevokedReason.UserDeactivated;
+            existing.RevokedReason = endReason;
             await _context.SaveChangesAsync();
-            return Result<AuthResponse>.FailureKey("تم ايقاف هذا الحساب من قبل الادمن", HttpStatusCode.Unauthorized);
+            return Result<AuthResponse>.FailureKey(SessionExpired, HttpStatusCode.Unauthorized);
         }
 
-        if (existing.SecurityStampSnapshot != (user.SecurityStamp ?? string.Empty))
-        {
-            existing.RevokedAt = DateTime.UtcNow;
-            existing.RevokedByIp = ipAddress;
-            existing.RevokedReason = Domain.Entities.Users.RevokedReason.RoleChanged;
-            await _context.SaveChangesAsync();
-            return Result<AuthResponse>.FailureKey("Refresh token is invalid or expired", HttpStatusCode.Unauthorized);
-        }
-
-        // Rotate: mint new tokens, revoke this one, keep the family.
-        var (accessToken, permissions) = await CreateAccessTokenAsync(user);
-
-        var rawNewToken = Convert.ToBase64String(RandomNumberGenerator.GetBytes(64));
-        var newRefreshToken = new RefreshToken
-        {
-            UserId = user.Id,
-            TokenHash = SHA256.HashData(Encoding.UTF8.GetBytes(rawNewToken)),
-            FamilyId = existing.FamilyId,
-            SecurityStampSnapshot = user.SecurityStamp ?? string.Empty,
-            CreatedAt = DateTime.UtcNow,
-            CreatedByIp = ipAddress,
-            ExpiresAt = DateTime.UtcNow.AddDays(7),
-            AbsoluteExpiresAt = existing.AbsoluteExpiresAt // never extended (S-2/A-1)
-        };
-
+        // Rotate: a new token in the same family, never past the family's absolute expiry.
+        var (newRefreshToken, raw) = NewRefreshToken(
+            user, ipAddress, existing.FamilyId, existing.AbsoluteExpiresAt, existing.RememberMe);
 
         await using var tx = await _context.Database.BeginTransactionAsync();
 
@@ -227,7 +208,7 @@ public class AuthenticationService(
         if (claimed == 0)
         {
             await tx.RollbackAsync();
-            return Result<AuthResponse>.FailureKey("Auth.InvalidRefreshToken", HttpStatusCode.Unauthorized);
+            return Result<AuthResponse>.FailureKey(SessionExpired, HttpStatusCode.Unauthorized);
         }
 
         _context.RefreshTokens.Add(newRefreshToken);
@@ -238,40 +219,41 @@ public class AuthenticationService(
             .ExecuteUpdateAsync(s => s.SetProperty(t => t.ReplacedByTokenId, newRefreshToken.Id));
 
         await tx.CommitAsync();
-        var response = new AuthResponse
-        {
-            userName = user.FullName,
-            userMail = user.Email ?? string.Empty,
-            accessToken = accessToken.Token,
-            refreshToken = rawNewToken,
-            isSuperAdmin = user.IsSuperAdmin,
-            permissions = permissions,
-            mustChangePassword = user.MustChangePassword,
-            accessTokenExpiresAt = accessToken.ExpiresAtUtc
-        };
 
         await LogAuthEventAsync(AuthEventType.TokenRefreshed, user.Id, null, true, ipAddress);
-        return Result<AuthResponse>.Success(response, HttpStatusCode.OK);
+        return Result<AuthResponse>.Success(BuildResponse(user, raw, newRefreshToken), HttpStatusCode.OK);
     }
 
-    public async Task<Result<string>> LogoutAsync(string refreshToken)
+    /// <inheritdoc />
+    public async Task<Result<string>> LogoutAsync(string? refreshToken, string userId)
     {
-        var tokenHash = SHA256.HashData(Encoding.UTF8.GetBytes(refreshToken));
-        var token = await _context.RefreshTokens.FirstOrDefaultAsync(t => t.TokenHash == tokenHash);
+        if (!string.IsNullOrEmpty(refreshToken))
+        {
+            var hash = Hash(refreshToken);
+            var token = await _context.RefreshTokens
+                .FirstOrDefaultAsync(t => t.TokenHash == hash && t.UserId == userId && t.RevokedAt == null);
 
-        if (token == null)
-            return Result<string>.FailureKey("Invalid refresh token", HttpStatusCode.BadRequest);
+            if (token != null)
+            {
+                token.RevokedAt = DateTime.UtcNow;
+                token.RevokedReason = RevokedReason.Logout;
+                await _context.SaveChangesAsync();
+                await LogAuthEventAsync(AuthEventType.LogoutSingle, userId, null, true, "self");
+            }
+        }
 
-        token.RevokedAt = DateTime.UtcNow;
-        token.RevokedReason = Domain.Entities.Users.RevokedReason.Logout;
-        await _context.SaveChangesAsync();
-
-        await LogAuthEventAsync(AuthEventType.LogoutSingle, token.UserId, null, true, "self");
-        return Result<string>.Success("Logged out successfully", HttpStatusCode.OK);
+        return Result<string>.SuccessKey("Auth.LoggedOut", userId, HttpStatusCode.OK);
     }
 
+    /// <inheritdoc />
     public async Task<Result<string>> LogoutAllAsync(string userId)
     {
+        var user = await _userManager.FindByIdAsync(userId);
+        if (user == null)
+            return Result<string>.FailureKey("Auth.UserNotFound", HttpStatusCode.NotFound);
+
+        await using var tx = await _context.Database.BeginTransactionAsync();
+
         var tokens = await _context.RefreshTokens
             .Where(t => t.UserId == userId && t.RevokedAt == null)
             .ToListAsync();
@@ -279,11 +261,22 @@ public class AuthenticationService(
         foreach (var t in tokens)
         {
             t.RevokedAt = DateTime.UtcNow;
-            t.RevokedReason = Domain.Entities.Users.RevokedReason.LogoutAll;
+            t.RevokedReason = RevokedReason.LogoutAll;
         }
         await _context.SaveChangesAsync();
 
+        // A new stamp ends every other access token at its next request (D3); the commit also
+        // forgets the user's cached access (UserAccessInvalidationInterceptor).
+        var stampResult = await _userManager.UpdateSecurityStampAsync(user);
+        if (!stampResult.Succeeded)
+        {
+            await tx.RollbackAsync();
+            throw new InvalidOperationException("Could not change the security stamp on logout-all.");
+        }
+
+        await tx.CommitAsync();
+
         await LogAuthEventAsync(AuthEventType.LogoutAll, userId, null, true, "self");
-        return Result<string>.Success("Logged out from all devices", HttpStatusCode.OK);
+        return Result<string>.SuccessKey("Auth.LoggedOutAllDevices", userId, HttpStatusCode.OK);
     }
 }
