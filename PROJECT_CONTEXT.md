@@ -2,12 +2,12 @@
 _Last updated: 2026-12-04 (FE-S4 done) · Read this first in any new session · Update it with `/handoff` at the end of every session._
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
-- **Step:** none in progress. M1-S2 «خلص» (Belal OK 2026-12-04).
-- **Next:** M1-S3 (`python tools/tracker.py next`): categories + `UserPermissionOverrides` (replaces `UserPermissions`), effective permissions `(Category ∪ Grants ∪ Baseline) − Revokes`, category-change preview, D3 handler on `HybridCache` (memory; Redis optional D68), token = userId + stamp only, `GET /me/permissions`. Build on `M1.md` §1.4, §2.2, §2.4–2.5, §2.7. Start with /start: explain + wait for OK.
-- **Uncommitted changes:** `Frontend/sadat-erp/angular.json` `"analytics": false` (Belal's — left as is).
-- **Gotcha:** `dotnet run` without a launch profile is Production → no user secrets → `appsettings.json` points at the OLD DB `AlSadateSeram`. Use `--launch-profile http` or `ASPNETCORE_ENVIRONMENT=Development`.
-- **State on Belal's PC:** Node 26.13.1, npm 11.14.1; dev server on 4210 (`npx ng serve --port 4210`), English on 4201; API on `http://localhost:5036` (while it runs, build the API with `-p:OutDir=<temp>`).
-- **Found (fix in M1):** failed login returns the Arabic text as its `code` (`AuthenticationService` literals); refresh failures use English literals.
+- **Step:** M1-S3 (جاري, started 2026-12-04). Decisions D74 (a), D75 (a), D76 (a) taken 2026-12-04 (tracker + Decisions table + CLAUDE.md + contract §2.7).
+- **Parts:** 1 `UserPermissionOverrides` + migration `M1PermissionOverrides` (move `UserPermissions` rows as Grant, drop the table) · 2 `EffectivePermissionRules` + `IUserAccessService` on `HybridCache` (`perm:{userId}`, Redis optional D68) · 3 token = sub+stamp+jti, check in `OnTokenValidated` (D76), handler/filter/`CurrentUserService`/`ApprovalService` read the access, `GET /api/me/permissions` · 4 login §2.1 (`identifier`, `sr_rt` cookie, app body, CORS credentials, `Auth.*` keys, logout owner check, logout-all stamp) · 5 catalog + categories endpoints §2.4–2.5 · 6 user permissions + category §2.3 (delete `PermissionController`, old `UserPermissionService`) · 7 permission requests §2.6 + approval handler · 8 frontend `core/auth/` (D75).
+- **Done in this step:** nothing in code yet.
+- **In progress / next part:** part 1.
+- **Uncommitted changes:** `Frontend/sadat-erp/angular.json` `"analytics": false` (Belal's — left as is); docs/tracker for D74–D76.
+- **Gotcha:** the API runs on Belal's PC and locks `bin`: build with `-p:OutDir=<scratchpad>/build/`. `dotnet run` without a launch profile is Production → old DB; use `--launch-profile http`. `appsettings.json` (untracked) has `DurationInMinutes: 5`.
 - **Open questions:** `company.json` `TaxCard` = "14" (VAT rate?) — Belal to correct. Draft vs confirm numbering — decide in M6/M7.
 
 ## Overview
@@ -142,6 +142,9 @@ Plan: `Docs/docs/refactor/PLAN.md` (online original: https://claude.ai/artifact/
 | 2026-12-04 | **D71** The permission catalog (modules, screens, permissions) is fixed system-wide: no screen adds or deletes them, only per-user removal/grant. So no DB cascade on the catalog chain; the one-time delete of the 2 old HR codes is explicit SQL | Belal: «ثابتة على مستوى النظام» | whole chain cascades; only Permission→Screen cascades |
 | 2026-12-04 | **D72** Role fields leave the employee/representative DTOs; a new employee/representative/customer gets the seed category of their type; the category is changed from the Users screen | no temporary picker before M9/M11 | `permissionCategoryId` in the forms now |
 | 2026-12-04 | **D73** `AuthResponse` gets `isSuperAdmin`, loses `role`; frontend `auth.models.ts` reads it | no fake role after roles are gone | temporary `role = "Admin"` until M1-S4 |
+| 2026-12-04 | **D74** M1-S3 = everything about permissions (overrides, cache, token, login §2.1, catalog, categories, user permissions, permission requests); M1-S4 = the account (users list, suspend, forgot/temporary password, `/me`, preferences, badges) | one topic per session | tracker wording (S4 much bigger) |
+| 2026-12-04 | **D75** M1-S3 also adapts the frontend `core/auth/` (cookie refresh, `/me/permissions`, new login answer) so login never breaks before M1-S5 | no broken frontend between sessions | frontend waits for M1-S5 |
+| 2026-12-04 | **D76** Stamp/suspended check runs in `JwtBearerEvents.OnTokenValidated` for every request with a token (also `[Authorize]` without a code and SignalR) → 401 `Auth.SessionExpired`; the permission handler checks the permission only | no endpoint left uncovered | in the permission handler only (contract wording) |
 
 ## Pending decisions (decide when their module comes)
 D6 BackgroundService jobs · D10 tax · D11 wallet+ledger · D12 HR questions · D13 loyalty cash expense account · D14 warranty duration · D15 purchases before sales.

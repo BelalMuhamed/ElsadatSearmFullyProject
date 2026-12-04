@@ -1177,3 +1177,21 @@ SELECT UserName, NormalizedUserName, UserType, Status, IsSuperAdmin, MustChangeP
 SELECT name FROM sys.tables WHERE name LIKE 'AspNet%Role%';   -- فاضي
 ```
 وبعدين `POST /api/Auth/login` بـ `{ "email": "Hr", "password": "<seed>" }`: المفروض 200 (قبل كده كان بيفشل)، والرد فيه `isSuperAdmin: false` ومفيهوش `role`. وبـ `b.basal`: `isSuperAdmin: true`. وأي endpoint قديم عليه `[Authorize(Roles=…)]` (مثلًا `GET /api/Payroll/PreviewPayroll`) بيرجّع 403 لـ `Hr` وبيعدّي لـ `b.basal`. وفي الفرونت: ادخل بـ `b.basal` والـ Sidebar كله يبان.
+
+### M1-S3 — الصلاحيات الفعّالة والفئات والاستثناءات (D3) · جاري · مخطط · 2026-12-04
+
+**الـ business:** كل مستخدم على فئة، والأدمن يقدر يزوّد أو يشيل صلاحية بعينها لمستخدم (استثناء). الفعّال = `(الفئة ∪ الزيادات ∪ الأساسية) − المشالة`. مثال: هشام شال «العملاء · تصدير» من منى → أول request ليها بعد الحفظ بيرجع 403 من غير ما تطلع؛ ولو حسابها اتوقف → 401 `Auth.SessionExpired`. وتعديل فئة «محاسب» بيوري قبل الحفظ «هتضيف 4 وتشيل 2، وده هيأثر على 7 مستخدمين»، وبعده كل واحد بيوصله إشعار. الشاشات: 11، 12، 13، 14 (الفرونت في M1-S6 لحد M1-S8).
+
+**الوضع قبلها:** الصلاحيات claims في الـ token (`JwtService`)، والـ handler بيقرا الـ claims بس، فصلاحية اتشالت أو حساب اتوقف بيفضل شغال لحد ما الـ token يخلص (C16). الفعّال = `UserPermissions` بس (من غير الفئة؛ `Hr` صلاحياته `[]`). `AuthenticationService` رسايله نصوص ثابتة، و`LogoutAsync` بيلغي أي token، و`LogoutAllAsync` مبيغيّرش الـ stamp. الفرونت بيخزن الـ refresh token في `localStorage`/`sessionStorage`.
+
+**القرارات:** D74 (أ) M1-S3 = كل حاجة ليها علاقة بالصلاحيات، وM1-S4 = الحساب. D75 (أ) الفرونت `core/auth/` بيتعدل هنا علشان الدخول ميبوظش. D76 (أ) التحقق من الـ stamp والإيقاف في `OnTokenValidated` لكل request (العقد §2.7 اتعدل).
+
+**الأجزاء (مخطط):**
+1. `UserPermissionOverrides` (Grant/Revoke) بدل `UserPermissions` + migration `M1PermissionOverrides`.
+2. `EffectivePermissionRules` + `IUserAccessService` على `HybridCache` (`perm:{userId}`، 5 دقايق، Redis اختياري D68).
+3. الـ token = `sub` + `stamp` + `jti`؛ التحقق في `OnTokenValidated`؛ الـ handler والـ filter و`CurrentUserService` و`ApprovalService` من نفس القراية؛ `GET /api/me/permissions`.
+4. الدخول §2.1: `identifier`، cookie `sr_rt`، الـ app في الـ body، CORS credentials، keys `Auth.*`، logout بتاع نفس المستخدم بس، logout-all بيغيّر الـ stamp.
+5. `GET /api/permission-catalog` + `api/permission-categories` (list، get، create، preview، update، delete).
+6. `GET/PUT /api/users/{id}/permissions`، `history`، `PUT /api/users/{id}/category`؛ بيتمسح `PermissionController` و`UserPermissionService` القديم.
+7. `POST /api/permission-requests` + handler الموافقة.
+8. الفرونت `core/auth/` (D75).
