@@ -93,7 +93,7 @@ function authData(mustChangePassword: boolean): object {
     userMail: 'm@example.com',
     accessToken: 'a',
     refreshToken: 'r',
-    role: 'Accountant',
+    isSuperAdmin: false,
     permissions: [],
     accessTokenExpiresAt: '2026-12-02T10:00:00Z',
     mustChangePassword,

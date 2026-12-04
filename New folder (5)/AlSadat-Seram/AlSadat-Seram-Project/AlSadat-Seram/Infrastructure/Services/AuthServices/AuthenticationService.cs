@@ -5,6 +5,7 @@ using Application.Services.contract.JwtService;
 using Domain.Common;
 using Domain.Entities.Auth;
 using Domain.Entities.Users;
+using Domain.Enums;
 using Infrastructure.Data;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -51,20 +52,26 @@ public class AuthenticationService(
         await _context.SaveChangesAsync();
     }
 
-    private async Task<Result<AuthResponse>> IssueTokensAsync(ApplicationUser user, string ipAddress)
+    /// <summary>
+    /// The access token for a user: super admin and «must change password» come from the user's
+    /// columns (M1-S2); the permissions stay in the token until D3 lands in M1-S3.
+    /// </summary>
+    private async Task<(AccessTokenResult Token, List<string> Permissions)> CreateAccessTokenAsync(ApplicationUser user)
     {
-        var roles = await _userManager.GetRolesAsync(user);
-        var role = roles.FirstOrDefault() ?? string.Empty; // exactly one role per user (R-5)
-        var isSuperAdmin = role == AppRoles.Admin;
-        var permissions = isSuperAdmin
+        var permissions = user.IsSuperAdmin
             ? new List<string>()
             : await _userPermissionService.GetUserPermissionsAsync(user.Id);
-        var mustChangePassword = (await _userManager.GetClaimsAsync(user))
-            .Any(c => c.Type == AppClaimTypes.MustChangePassword);
 
         var accessToken = _jwtService.GenerateToken(new TokenGenerationRequest(
             user.Id, user.UserName ?? string.Empty, user.Email ?? string.Empty,
-            role, isSuperAdmin, permissions, mustChangePassword));
+            user.IsSuperAdmin, permissions, user.MustChangePassword));
+
+        return (accessToken, permissions);
+    }
+
+    private async Task<Result<AuthResponse>> IssueTokensAsync(ApplicationUser user, string ipAddress)
+    {
+        var (accessToken, permissions) = await CreateAccessTokenAsync(user);
 
         var rawToken = Convert.ToBase64String(RandomNumberGenerator.GetBytes(64));
         var refreshToken = new RefreshToken
@@ -88,16 +95,16 @@ public class AuthenticationService(
             userMail = user.Email ?? string.Empty,
             accessToken = accessToken.Token,
             refreshToken = rawToken,
-            role = role,
+            isSuperAdmin = user.IsSuperAdmin,
             permissions = permissions,
-            mustChangePassword = mustChangePassword,
+            mustChangePassword = user.MustChangePassword,
             accessTokenExpiresAt = accessToken.ExpiresAtUtc
         };
 
         return Result<AuthResponse>.Success(response, HttpStatusCode.OK);
     }
 
-    public async Task<Result<AuthResponse>> LoginAsync(string identifier, string password, string ipAddress)
+    public async Task<Result<AuthResponse>> LoginAsync(string identifier, string password, LoginClient client, string ipAddress)
     {
         var user = await ResolveUserAsync(identifier);
 
@@ -107,7 +114,7 @@ public class AuthenticationService(
             return Result<AuthResponse>.FailureKey("بيانات الدخول غير صحيحة", HttpStatusCode.Unauthorized);
         }
 
-        if (user.IsDeleted)
+        if (user.IsDeleted || user.Status == UserStatus.Suspended)
         {
             // Same generic message as any other FailureKey — do not reveal account state (H-3).
             await LogAuthEventAsync(AuthEventType.LoginFailed, user.Id, identifier, false, ipAddress, "Account deactivated");
@@ -127,6 +134,10 @@ public class AuthenticationService(
             await LogAuthEventAsync(AuthEventType.LoginFailed, user.Id, identifier, false, ipAddress, "Wrong password");
             return Result<AuthResponse>.FailureKey("بيانات الدخول غير صحيحة", HttpStatusCode.Unauthorized);
         }
+
+        // Saved with the refresh token in IssueTokensAsync.
+        user.LastLoginAt = DateTime.UtcNow;
+        user.LastLoginClient = client;
 
         var result = await IssueTokensAsync(user, ipAddress);
         await LogAuthEventAsync(AuthEventType.LoginSucceeded, user.Id, identifier, true, ipAddress);
@@ -172,7 +183,7 @@ public class AuthenticationService(
         if (user == null)
             return Result<AuthResponse>.FailureKey("Invalid refresh token", HttpStatusCode.Unauthorized);
 
-        if (user.IsDeleted)
+        if (user.IsDeleted || user.Status == UserStatus.Suspended)
         {
             existing.RevokedAt = DateTime.UtcNow;
             existing.RevokedByIp = ipAddress;
@@ -191,18 +202,7 @@ public class AuthenticationService(
         }
 
         // Rotate: mint new tokens, revoke this one, keep the family.
-        var roles = await _userManager.GetRolesAsync(user);
-        var role = roles.FirstOrDefault() ?? string.Empty;
-        var isSuperAdmin = role == AppRoles.Admin;
-        var permissions = isSuperAdmin
-            ? new List<string>()
-            : await _userPermissionService.GetUserPermissionsAsync(user.Id);
-        var mustChangePassword = (await _userManager.GetClaimsAsync(user))
-            .Any(c => c.Type == AppClaimTypes.MustChangePassword);
-
-        var accessToken = _jwtService.GenerateToken(new TokenGenerationRequest(
-            user.Id, user.UserName ?? string.Empty, user.Email ?? string.Empty,
-            role, isSuperAdmin, permissions, mustChangePassword));
+        var (accessToken, permissions) = await CreateAccessTokenAsync(user);
 
         var rawNewToken = Convert.ToBase64String(RandomNumberGenerator.GetBytes(64));
         var newRefreshToken = new RefreshToken
@@ -247,9 +247,9 @@ public class AuthenticationService(
             userMail = user.Email ?? string.Empty,
             accessToken = accessToken.Token,
             refreshToken = rawNewToken,
-            role = role,
+            isSuperAdmin = user.IsSuperAdmin,
             permissions = permissions,
-            mustChangePassword = mustChangePassword,
+            mustChangePassword = user.MustChangePassword,
             accessTokenExpiresAt = accessToken.ExpiresAtUtc
         };
 

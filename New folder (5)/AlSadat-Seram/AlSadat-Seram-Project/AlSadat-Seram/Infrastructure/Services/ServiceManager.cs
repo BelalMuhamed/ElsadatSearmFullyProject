@@ -116,7 +116,6 @@ public class ServiceManager : IServiceManager
     private readonly Lazy<IUserPermissionService> _UserPermissionService;
     public ServiceManager(
     IUnitOfWork UnitOfWork,
-    RoleManager<ApplicationRole> RoleManager,
     AppDbContext Context,
     UserManager<ApplicationUser> UserManager,
     SignInManager<ApplicationUser> SignInManager,
@@ -158,11 +157,11 @@ public class ServiceManager : IServiceManager
             _journalEntryDetails = new Lazy<IjournalEntryDetails>(() => new JournalEntryDetailsService(UnitOfWork));
             _purchaseInvoiceService = new Lazy<IPurchaseInvoiceContract>(() => new PurchaseInvoiceService(UnitOfWork, _CurrentUserService.Value));
 
-            _DistributorsAndMerchantsService = new Lazy<IDistributorsAndMerchantsService>(() => new DistributorsAndMerchantsService(UnitOfWork, UserManager, this, _CurrentUserService.Value, ExcelReader));
+            _DistributorsAndMerchantsService = new Lazy<IDistributorsAndMerchantsService>(() => new DistributorsAndMerchantsService(UnitOfWork, this, _CurrentUserService.Value, ExcelReader));
             _CoponCollectionRepresentiveRateService = new Lazy<ICoponCollectionRepresentiveRateService>(() => new CoponCollectionRepresentiveRateService(UnitOfWork, _CurrentUserService.Value));
             _EmployeeAttendanceService = new Lazy<IEmployeeAttendanceService>(() => new EmployeeAttendanceService(UnitOfWork, _CurrentUserService.Value, UserManager));
-            _EmployeeService = new Lazy<IEmployeeService>(() => new EmployeeService(UserManager, _CurrentUserService.Value, UnitOfWork, RoleManager));
-            _RepresentativeService = new Lazy<IRepresentativeService>(() => new RepresentativeService(UnitOfWork, _CurrentUserService.Value, UserManager, RoleManager));
+            _EmployeeService = new Lazy<IEmployeeService>(() => new EmployeeService(UserManager, _CurrentUserService.Value, UnitOfWork));
+            _RepresentativeService = new Lazy<IRepresentativeService>(() => new RepresentativeService(UnitOfWork, _CurrentUserService.Value, UserManager));
             _CollectionRepresentiveRateService = new Lazy<ICollectionRepresentiveRateService>(() => new CollectionRepresentiveRateService(UnitOfWork, _CurrentUserService.Value));
             _PublicHolidayService = new Lazy<IPublicHolidayService>(() => new PublicHolidayService(UnitOfWork, _CurrentUserService.Value));
             _DepartmentService = new Lazy<IDepartmentService>(() => new DepartmentService(UnitOfWork, _CurrentUserService.Value));

@@ -56,11 +56,8 @@ namespace Infrastructure.Data
         {
             await SeedLocationsAsync(context);
 
-            var seededUserIds = await SeedUsersAsync(context, configuration);
-            var seededRoleIds = await SeedRolesAsync(context);
-            await SeedUserRolesAsync(context, seededUserIds, seededRoleIds);
-
             await SeedPermissionCatalogAsync(context, new PermissionCatalog());
+            await SeedUsersAsync(context, configuration);
 
             await SeedAccountsAsync(context);
             await SeedBillDiscountsAsync(context);
@@ -82,14 +79,14 @@ namespace Infrastructure.Data
         }
 
         /// <summary>
-        /// Every seeded account — both admins and every legacy-role demo user —
-        /// shares one password sourced from Auth:SeedUsersPassword. There is no
-        /// hardcoded credential anywhere in this method.
+        /// Every seeded account shares one password sourced from Auth:SeedUsersPassword (no
+        /// hardcoded credential here). The two admins are super admins; the demo users go on the
+        /// categories the M1PermissionMatrix migration created (D63), so this runs after the catalog.
         /// </summary>
-        private static async Task<SeededUserIds> SeedUsersAsync(AppDbContext context, IConfiguration configuration)
+        private static async Task SeedUsersAsync(AppDbContext context, IConfiguration configuration)
         {
             if (context.Users.Any())
-                return SeededUserIds.Empty;
+                return;
 
             var seedPassword = configuration["Auth:SeedUsersPassword"]
                 ?? throw new InvalidOperationException(
@@ -97,19 +94,10 @@ namespace Infrastructure.Data
 
             var hashedPassword = PasswordHasher.HashPassword(null!, seedPassword);
 
-            var ids = new SeededUserIds
-            {
-                Admin1 = Guid.CreateVersion7().ToString(),
-                Admin2 = Guid.CreateVersion7().ToString(),
-                Hr = Guid.CreateVersion7().ToString(),
-                Accountant = Guid.CreateVersion7().ToString(),
-                StockManager = Guid.CreateVersion7().ToString()
-            };
-
             context.Users.AddRange(
                 new ApplicationUser
                 {
-                    Id = ids.Admin1,
+                    IsSuperAdmin = true,
                     FullName = "Mahmoud Elweswemy",
                     UserName = "m.elweswemy",
                     Email = "Weso430@gmail.com",
@@ -124,7 +112,7 @@ namespace Infrastructure.Data
                 },
                 new ApplicationUser
                 {
-                    Id = ids.Admin2,
+                    IsSuperAdmin = true,
                     FullName = "Belal Basal",
                     UserName = "b.basal",
                     Email = "basalbelal25@gmail.com",
@@ -139,11 +127,11 @@ namespace Infrastructure.Data
                 },
                 new ApplicationUser
                 {
-                    Id = ids.Hr,
+                    PermissionCategoryId = (int)SeedPermissionCategory.HrEmployee,
                     FullName = "Hr",
                     UserName = "Hr",
                     Email = "Hr@gmail.com",
-                    NormalizedUserName = "H.r".ToUpper(),
+                    NormalizedUserName = "Hr".ToUpper(),
                     NormalizedEmail = "Hr@gmail.com".ToUpper(),
                     SecurityStamp = Guid.NewGuid().ToString(),
                     ConcurrencyStamp = Guid.NewGuid().ToString(),
@@ -154,7 +142,7 @@ namespace Infrastructure.Data
                 },
                 new ApplicationUser
                 {
-                    Id = ids.Accountant,
+                    PermissionCategoryId = (int)SeedPermissionCategory.Accountant,
                     FullName = "Accountatnt",
                     UserName = "accountatnt",
                     Email = "Accountatnt@gmail.com",
@@ -169,7 +157,7 @@ namespace Infrastructure.Data
                 },
                 new ApplicationUser
                 {
-                    Id = ids.StockManager,
+                    PermissionCategoryId = (int)SeedPermissionCategory.Storekeeper,
                     FullName = "Stock Manager",
                     UserName = "stockManager",
                     Email = "stockManager@gmail.com",
@@ -184,55 +172,6 @@ namespace Infrastructure.Data
                 }
             );
 
-            await context.SaveChangesAsync();
-            return ids;
-        }
-
-        private static async Task<SeededRoleIds> SeedRolesAsync(AppDbContext context)
-        {
-            if (context.Roles.Any())
-                return SeededRoleIds.Empty;
-
-            var ids = new SeededRoleIds
-            {
-                Admin = Guid.CreateVersion7().ToString(),
-                Hr = Guid.CreateVersion7().ToString(),
-                Accountant = Guid.CreateVersion7().ToString(),
-                StockManager = Guid.CreateVersion7().ToString()
-            };
-
-            context.Roles.AddRange(
-                new ApplicationRole { Id = ids.Admin, Name = AppRoles.Admin, NormalizedName = AppRoles.Admin.ToUpper(), ConcurrencyStamp = Guid.NewGuid().ToString() },
-                new ApplicationRole { Id = ids.Hr, Name = AppRoles.HR, NormalizedName = AppRoles.HR.ToUpper(), ConcurrencyStamp = Guid.NewGuid().ToString() },
-                new ApplicationRole { Id = Guid.CreateVersion7().ToString(), Name = AppRoles.Merchant, NormalizedName = AppRoles.Merchant.ToUpper(), ConcurrencyStamp = Guid.NewGuid().ToString() },
-                new ApplicationRole { Id = Guid.CreateVersion7().ToString(), Name = AppRoles.Plumber, NormalizedName = AppRoles.Plumber.ToUpper(), ConcurrencyStamp = Guid.NewGuid().ToString() },
-                new ApplicationRole { Id = Guid.CreateVersion7().ToString(), Name = AppRoles.Representative, NormalizedName = AppRoles.Representative.ToUpper(), ConcurrencyStamp = Guid.NewGuid().ToString() },
-                new ApplicationRole { Id = ids.Accountant, Name = AppRoles.Accountant, NormalizedName = AppRoles.Accountant.ToUpper(), ConcurrencyStamp = Guid.NewGuid().ToString() },
-                new ApplicationRole { Id = Guid.CreateVersion7().ToString(), Name = AppRoles.Agent, NormalizedName = AppRoles.Agent.ToUpper(), ConcurrencyStamp = Guid.NewGuid().ToString() },
-                new ApplicationRole { Id = Guid.CreateVersion7().ToString(), Name = AppRoles.Distributor, NormalizedName = AppRoles.Distributor.ToUpper(), ConcurrencyStamp = Guid.NewGuid().ToString() },
-                new ApplicationRole { Id = ids.StockManager, Name = AppRoles.StockManager, NormalizedName = AppRoles.StockManager.ToUpper(), ConcurrencyStamp = Guid.NewGuid().ToString() },
-                new ApplicationRole { Id = Guid.CreateVersion7().ToString(), Name = AppRoles.Employee, NormalizedName = AppRoles.Employee.ToUpper(), ConcurrencyStamp = Guid.NewGuid().ToString() }
-            );
-
-            await context.SaveChangesAsync();
-            return ids;
-        }
-
-        private static async Task SeedUserRolesAsync(AppDbContext context, SeededUserIds userIds, SeededRoleIds roleIds)
-        {
-            if (context.UserRoles.Any() || userIds.IsEmpty || roleIds.IsEmpty)
-                return;
-
-            var userRoles = new List<IdentityUserRole<string>>
-            {
-                new() { UserId = userIds.Admin1, RoleId = roleIds.Admin },
-                new() { UserId = userIds.Admin2, RoleId = roleIds.Admin },
-                new() { UserId = userIds.Hr, RoleId = roleIds.Hr },
-                new() { UserId = userIds.Accountant, RoleId = roleIds.Accountant },
-                new() { UserId = userIds.StockManager, RoleId = roleIds.StockManager }
-            };
-
-            context.UserRoles.AddRange(userRoles);
             await context.SaveChangesAsync();
         }
 
@@ -401,27 +340,5 @@ namespace Infrastructure.Data
             await context.SaveChangesAsync();
         }
 
-        private sealed class SeededUserIds
-        {
-            public string Admin1 { get; init; } = string.Empty;
-            public string Admin2 { get; init; } = string.Empty;
-            public string Hr { get; init; } = string.Empty;
-            public string Accountant { get; init; } = string.Empty;
-            public string StockManager { get; init; } = string.Empty;
-
-            public bool IsEmpty => string.IsNullOrEmpty(Admin1);
-            public static SeededUserIds Empty => new();
-        }
-
-        private sealed class SeededRoleIds
-        {
-            public string Admin { get; init; } = string.Empty;
-            public string Hr { get; init; } = string.Empty;
-            public string Accountant { get; init; } = string.Empty;
-            public string StockManager { get; init; } = string.Empty;
-
-            public bool IsEmpty => string.IsNullOrEmpty(Admin);
-            public static SeededRoleIds Empty => new();
-        }
     }
 }

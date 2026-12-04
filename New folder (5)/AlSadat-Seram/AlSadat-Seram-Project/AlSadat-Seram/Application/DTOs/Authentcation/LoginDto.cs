@@ -15,5 +15,9 @@ namespace Application.DTOs.Authentcation
         [Required(ErrorMessage = "Password is required")]
         [MinLength(3, ErrorMessage = "Password must be at least 3 characters long")]
         public string password { get; set; } = string.Empty;
+
+        /// <summary>Where the login comes from; shown as «آخر دخول» on screen 10, not a security fact.</summary>
+        [EnumDataType(typeof(Domain.Enums.LoginClient))]
+        public Domain.Enums.LoginClient client { get; set; } = Domain.Enums.LoginClient.Web;
     }
 }

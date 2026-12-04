@@ -26,8 +26,7 @@ public class JwtService : IJwtService
             new(JwtRegisteredClaimNames.Sub, request.UserId),
             new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
             new(JwtRegisteredClaimNames.Email, request.Email ?? string.Empty),
-            new(JwtRegisteredClaimNames.Name, request.UserName ?? string.Empty),
-            new("role", request.Role)
+            new(JwtRegisteredClaimNames.Name, request.UserName ?? string.Empty)
         };
 
         if (request.IsSuperAdmin)

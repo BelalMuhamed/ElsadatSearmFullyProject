@@ -35,8 +35,4 @@ public class EmployeeDTo
     public WeekDays WeekHoliday1 { get; set; }
     public WeekDays? WeekHoliday2 { get; set; }
     public string? NameOfCreatedBy { get; set; }
-    public string? RoleName { get; set; }
-    public string? RoleId { get; set; }
-    public List<string> RolesName { get; set; } = new List<string>();
-    public List<string> RolesId { get; set; } = new List<string>();
 }

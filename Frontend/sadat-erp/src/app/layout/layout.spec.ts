@@ -17,7 +17,6 @@ function userWith(permissions: string[], isSuperAdmin = false): SessionUser {
   return {
     name: 'محمد علي',
     email: 'm@example.com',
-    role: 'Accountant',
     isSuperAdmin,
     permissions: new Set(permissions),
     mustChangePassword: false,

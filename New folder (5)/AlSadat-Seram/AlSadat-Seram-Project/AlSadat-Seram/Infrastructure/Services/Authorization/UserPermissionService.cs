@@ -5,6 +5,7 @@ using Domain.Common;
 using Domain.Entities.Auth;
 using Domain.Entities.Authorization;
 using Domain.Entities.Users;
+using Domain.Enums;
 using Infrastructure.Data;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -66,7 +67,7 @@ namespace Infrastructure.Services.Authorization
                 return Result<string>.FailureKey("Auth.UserNotFound", HttpStatusCode.NotFound);
 
             // Grants are Employee-only by design.
-            if (!await _userManager.IsInRoleAsync(target, AppRoles.Employee))
+            if (target.UserType != UserType.Employee)
                 return Result<string>.FailureKey("Permission.TargetMustBeEmployee", HttpStatusCode.BadRequest);
 
             var requestedIds = request.permissionIds.Distinct().ToList();

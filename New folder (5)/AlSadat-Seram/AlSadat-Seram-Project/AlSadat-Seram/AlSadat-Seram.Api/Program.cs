@@ -130,6 +130,7 @@ internal class Program
             }
         });
         builder.Services.AddSingleton<IAuthorizationHandler, Infrastructure.Authorization.PermissionAuthorizationHandler>();
+        builder.Services.AddSingleton<IAuthorizationHandler, Infrastructure.Authorization.SuperAdminRolesHandler>();
         builder.Services.AddSingleton<Domain.Common.IPermissionCatalog, Domain.Common.PermissionCatalog>();
 
         builder.Host.UseDefaultServiceProvider(o =>
@@ -167,7 +168,9 @@ internal class Program
         #endregion
 
         #region Global CORS Policy
-        builder.Services.AddIdentity<ApplicationUser,ApplicationRole>(options =>
+        // Users only — no roles (D63, D69). The JWT bearer scheme is the default; Identity's
+        // SignInManager is kept for CheckPasswordSignInAsync (lockout).
+        builder.Services.AddIdentityCore<ApplicationUser>(options =>
         {
 
             options.Password.RequireDigit = true;
@@ -181,6 +184,7 @@ internal class Program
             options.Lockout.AllowedForNewUsers = true;
 
         })
+        .AddSignInManager()
         .AddEntityFrameworkStores<AppDbContext>()
         .AddDefaultTokenProviders();
 

@@ -25,15 +25,13 @@ internal class EmployeeService : IEmployeeService
     private readonly UserManager<ApplicationUser> _UserManager;
     private readonly ICurrentUserService _CurrentUserService;
     private readonly IUnitOfWork _UnitOfWork;
-    private readonly RoleManager<ApplicationRole> _RoleManager;
 
     public EmployeeService(UserManager<ApplicationUser> userManager, ICurrentUserService currentUserService,
-        IUnitOfWork unitOfWork,RoleManager<ApplicationRole> roleManager)
+        IUnitOfWork unitOfWork)
     {
         _UserManager = userManager;
         _CurrentUserService = currentUserService;
         _UnitOfWork = unitOfWork;
-        _RoleManager = roleManager;
     }
     //--------------------------------------------------------------------------
     public async Task<Result<string>> AddEmployeeAsync(EmployeeDTo DTo)
@@ -41,9 +39,6 @@ internal class EmployeeService : IEmployeeService
         var userId = _CurrentUserService.UserId;
         if (userId is null)
             return Result<string>.Failure("Unauthorized User.", HttpStatusCode.Unauthorized);
-        // C1: only a system administrator may create an administrator.
-        if (!RoleAssignmentPolicy.CanAssign(DTo.RolesName, _CurrentUserService.IsSuperAdmin))
-            return Result<string>.FailureKey("Role.AdminAssignmentForbidden", HttpStatusCode.Forbidden);
         // Check if employee with the same Email already exists
         if (await _UserManager.Users.AnyAsync(u => u.Email == DTo.Email))
             return Result<string>.Failure("An Employee With The Same Email Already Exists.", HttpStatusCode.Conflict);
@@ -63,7 +58,10 @@ internal class EmployeeService : IEmployeeService
                 Address = DTo.Address,
                 Gender = DTo.Gender,
                 CreateBy = userId,
-                CityID = DTo.CityID
+                CityID = DTo.CityID,
+                UserType = UserType.Employee,
+                // D72: a new employee starts on «موظف»; the category is changed from the Users screen.
+                PermissionCategoryId = (int)SeedPermissionCategory.Employee
             };
             var result = await _UserManager.CreateAsync(user, DTo.Password);
             if (!result.Succeeded)
@@ -71,30 +69,6 @@ internal class EmployeeService : IEmployeeService
                 var errors = string.Join("; ", result.Errors.Select(e => e.Description));
                 return Result<string>.Failure($"Failed to create Employee. Errors: {errors}", HttpStatusCode.BadRequest);
             }
-            // Assign Role to Employee
-            //var roleResult = await _UserManager.AddToRoleAsync(user,DTo.RoleName);
-            //if(!roleResult.Succeeded)
-            //{
-            //    var errors = string.Join("; ",roleResult.Errors.Select(e => e.Description));
-            //    return Result<string>.Failure($"Failed to assign role to Employee. Errors: {errors}",HttpStatusCode.BadRequest);
-            //}
-            if (DTo.RolesName != null && DTo.RolesName.Any())
-            {
-                var currentRoles = await _UserManager.GetRolesAsync(user);
-
-                if(currentRoles.Any())
-                    await _UserManager.RemoveFromRolesAsync(user,currentRoles);
-
-                // Add new role
-                var roleAddResult = await _UserManager.AddToRolesAsync(user,DTo.RolesName);
-
-                if (!roleAddResult.Succeeded)
-                {
-                    var errors = string.Join("; ",result.Errors.Select(e => e.Description));
-                    return Result<string>.Failure($"فشل إضافة الأدوار: {errors}");
-                }
-            }
-
             var employee = new Employee
             {
                 UserId = user.Id,
@@ -172,23 +146,6 @@ internal class EmployeeService : IEmployeeService
 
         }).AsNoTracking();
 
-        foreach (var emp in result)
-        {
-            var user = await _UserManager.FindByIdAsync(emp.UserId!);
-            if (user != null)
-            {
-                var roles = await _UserManager.GetRolesAsync(user);
-                emp.RolesName = roles.ToList();
-
-                emp.RolesId = roles
-                    .Select(roleName => _RoleManager.Roles
-                        .Where(r => r.Name == roleName)
-                        .Select(r => r.Id)
-                        .FirstOrDefault())
-                    .Where(id => id != null)
-                    .ToList()!;
-            }
-        }
 
         var pagedResult = await result.ToPagedListAsync(paginationParams.PageNumber, paginationParams.PageSize);
         return pagedResult;
@@ -262,33 +219,7 @@ internal class EmployeeService : IEmployeeService
                 .FirstOrDefault() ?? "System"
         });
 
-        // Fetch all employees first (to map roles)
         var employeesList = await projectedQuery.ToListAsync();
-        var userIds = employeesList.Select(e => e.UserId).Distinct().ToList();
-
-        var users = await _UserManager.Users
-            .Where(u => userIds.Contains(u.Id))
-            .ToListAsync();
-
-        var rolesMap = new Dictionary<string, List<string>>();
-        foreach (var user in users)
-        {
-            var roles = await _UserManager.GetRolesAsync(user);
-            rolesMap[user.Id] = roles.ToList(); // safe even if empty
-        }
-
-        var allRoles = await _RoleManager.Roles.ToListAsync();
-
-        // Map roles safely
-        foreach (var dto in employeesList)
-        {
-            var userRoles = rolesMap.GetValueOrDefault(dto.UserId!, new List<string>());
-            dto.RolesName = userRoles;
-            dto.RolesId = userRoles
-                .Select(roleName => allRoles.FirstOrDefault(r => r.Name == roleName)?.Id)
-                .Where(id => id != null)
-                .ToList()!;
-        }
 
         // Pagination manually after projection (safe)
         var pagedResult = employeesList
@@ -346,23 +277,6 @@ internal class EmployeeService : IEmployeeService
             .FirstOrDefault() ?? "System",
 
         }).AsNoTracking();
-        foreach (var emp in result)
-        {
-            var user = await _UserManager.FindByIdAsync(emp.UserId!);
-            if (user != null)
-            {
-                var roles = await _UserManager.GetRolesAsync(user);
-                emp.RolesName = roles.ToList();
-
-                emp.RolesId = roles
-                    .Select(roleName => _RoleManager.Roles
-                        .Where(r => r.Name == roleName)
-                        .Select(r => r.Id)
-                        .FirstOrDefault())
-                    .Where(id => id != null)
-                    .ToList()!;
-            }
-        }
         var pagedResult = await result.ToPagedListAsync(paginationParams.PageNumber, paginationParams.PageSize);
         return pagedResult;
     }
@@ -420,9 +334,6 @@ internal class EmployeeService : IEmployeeService
 
         if (DTo == null)
             return Result<string>.Failure("Invalid Emplyee Data");
-        // C1: only a system administrator may give the administrator role.
-        if (!RoleAssignmentPolicy.CanAssign(DTo.RolesName, _CurrentUserService.IsSuperAdmin))
-            return Result<string>.FailureKey("Role.AdminAssignmentForbidden", HttpStatusCode.Forbidden);
         await _UnitOfWork.BeginTransactionAsync();
         try
         {
@@ -436,8 +347,8 @@ internal class EmployeeService : IEmployeeService
             var user = employee.User;
             if (user == null)
                 return Result<string>.Failure("User not found for this employee.");
-            // C1: an administrator's account can be changed only by a system administrator.
-            if (!_CurrentUserService.IsSuperAdmin && await _UserManager.IsInRoleAsync(user, AppRoles.Admin))
+            // C1: a super admin's account can be changed only by a super admin.
+            if (!_CurrentUserService.IsSuperAdmin && user.IsSuperAdmin)
                 return Result<string>.FailureKey("Role.AdminAssignmentForbidden", HttpStatusCode.Forbidden);
 
             //if(await _UserManager.Users.AnyAsync(u => u.Email == DTo.Email))
@@ -482,33 +393,6 @@ internal class EmployeeService : IEmployeeService
             {
                 var errors = string.Join("; ", updateUserResult.Errors.Select(e => e.Description));
                 return Result<string>.Failure($"Failed to update user. Errors: {errors}");
-            }
-
-            if(DTo.RolesName != null)
-            {
-                var currentRoles = await _UserManager.GetRolesAsync(user);
-
-                // إزالة الأدوار القديمة إذا وجدت
-                if(currentRoles.Any())
-                {
-                    var removeResult = await _UserManager.RemoveFromRolesAsync(user,currentRoles);
-                    if(!removeResult.Succeeded)
-                    {
-                        var errors = string.Join("; ",removeResult.Errors.Select(e => e.Description));
-                        return Result<string>.Failure($"Failed to remove old roles. Errors: {errors}");
-                    }
-                }
-
-                // إضافة الأدوار الجديدة (قائمة)
-                if(DTo.RolesName.Any())
-                {
-                    var addRolesResult = await _UserManager.AddToRolesAsync(user,DTo.RolesName);
-                    if(!addRolesResult.Succeeded)
-                    {
-                        var errors = string.Join("; ",addRolesResult.Errors.Select(e => e.Description));
-                        return Result<string>.Failure($"Failed to update multiple roles. Errors: {errors}");
-                    }
-                }
             }
 
             employee.AccountName = DTo.AccountName;

@@ -18,7 +18,6 @@ describe('app routes (FE-S2)', () => {
     const user: SessionUser = {
       name: 'محمد',
       email: 'm@example.com',
-      role: 'Accountant',
       isSuperAdmin: false,
       permissions: new Set(),
       mustChangePassword: false,

@@ -5,7 +5,8 @@ export interface AuthResponse {
   readonly userMail: string;
   readonly accessToken: string;
   readonly refreshToken: string;
-  readonly role: string;
+  /** Holds every permission (D73); `permissions` is empty then. */
+  readonly isSuperAdmin: boolean;
   /** Empty for the super admin, who holds every permission. */
   readonly permissions: readonly string[];
   readonly accessTokenExpiresAt: string;
@@ -17,26 +18,18 @@ export interface AuthResponse {
 export interface SessionUser {
   readonly name: string;
   readonly email: string;
-  readonly role: string;
   /** Holds every permission (D3 bypass). */
   readonly isSuperAdmin: boolean;
   readonly permissions: ReadonlySet<string>;
   readonly mustChangePassword: boolean;
 }
 
-/**
- * The role the backend treats as super admin until M1 (`AppRoles.Admin`, D16); M1 replaces it with
- * an `isSuperAdmin` flag from `GET /me/permissions`.
- */
-export const superAdminRole = 'Admin';
-
 /** The screen's user from a login or refresh answer. */
 export function toSessionUser(response: AuthResponse): SessionUser {
   return {
     name: response.userName,
     email: response.userMail,
-    role: response.role,
-    isSuperAdmin: response.role === superAdminRole,
+    isSuperAdmin: response.isSuperAdmin,
     permissions: new Set(response.permissions),
     mustChangePassword: response.mustChangePassword,
   };

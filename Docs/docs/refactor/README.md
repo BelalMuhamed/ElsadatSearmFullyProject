@@ -1131,7 +1131,7 @@
 
 **تتأكد إزاي:** افتح `Docs/docs/contracts/M1.md` وراجع القسم 4 (5 نقط)، وجدول الكتالوج (1.3)، والنصوص (3.1). مفيش build ولا test هنا لأن مفيش كود اتغير.
 
-### M1-S2 — المستخدم وكتالوج الصلاحيات وشيل الـ roles · جاري · 2026-12-04
+### M1-S2 — المستخدم وكتالوج الصلاحيات وشيل الـ roles · مستني تأكيدك · 2026-12-04
 
 **الـ business:** الأساس اللي شاشات المستخدمين (10) وصلاحيات مستخدم (11) والفئات (12، 13) هتتبني عليه. كل حساب بيبقى ليه نوع (موظف، مندوب، عميل، سبّاك) وحالة وفئة و«آخر دخول». والصلاحيات بقت مصفوفة: الصفوف شاشات والأعمدة 8 أفعال، والخانة اللي ملهاش سطر = «مالهاش معنى للشاشة دي». مثال: «المستخدمين · حذف ▲» = إيقاف حساب وإنهاء جلساته.
 
@@ -1148,9 +1148,21 @@
    - الـ seed: upsert للموديولات ثم الشاشات ثم الصلاحيات، وأي كود بيتعمل لأول مرة بيتضاف لـ `SeedCategories` بتوعه.
    - D70: `PermissionController` و`AuthController.RevokeSessions` على أكواد `Admin`؛ و`PermissionCatalogService` بقى بيقرا المصفوفة بـ projection واحدة.
    - tests: `Tests/Application.UnitTests/Common/PermissionCatalogTests.cs` (كل كود = الشاشة + الفعل، مفيش تكرار، الـ 12 كود والـ 6 الحساسين، الكودين القديمين اتشالوا).
-2. ⏳ أعمدة المستخدم + شيل الـ roles من الداتابيز (migration `M1UsersWithoutRoles`).
-3. ⏳ الكود من غير roles (الدخول، الـ token، إضافة الموظف والمندوب والعميل، الإشعارات، الـ handler بتاع `[Authorize(Roles)]`).
-4. ⏳ الـ seed (السوبر أدمنز، الفئات، تصليح `Hr`) + الفرونت (`isSuperAdmin`).
+2. ✅ **أعمدة المستخدم + شيل الـ roles (migration `M1UsersWithoutRoles`):**
+   - `Domain/Enums/UserType.cs` (`UserType`، `UserStatus`، `LoginClient`)؛ `ApplicationUser`: `UserType`، `Status`، `SuspendedReason/At/By`، `IsSuperAdmin`، `MustChangePassword`، `PermissionCategoryId` (FK `NoAction`)، `LastLoginAt`، `LastLoginClient`، وindex `(UserType, Status)`. `PreferredLanguage` لسه موجود لحد M1-S4.
+   - `AppDbContext` بقى `IdentityUserContext<ApplicationUser>` (من غير roles)، و`Program.cs` بقى `AddIdentityCore<ApplicationUser>().AddSignInManager()`.
+   - الـ migration بالترتيب: الأعمدة، وبعدين `UserType` و`IsSuperAdmin` والفئة من الـ role بتاع كل واحد، والـ claim بقى `MustChangePassword` واتمسح، و`Hr` اتصلح (`H.R` ← `HR`)، وفي الآخر اتمسحت `AspNetRoles` و`AspNetUserRoles` و`AspNetRoleClaims`.
+3. ✅ **الكود من غير roles:**
+   - الـ token: مفيهوش `role`؛ `super_admin` من `IsSuperAdmin`، و`must_change_password` من العمود (`AuthenticationService.CreateAccessTokenAsync`، `JwtService`، `TokenGenerationRequest`). `AuthResponse` فيه `isSuperAdmin` بدل `role` (D73). الدخول بيكتب `LastLoginAt`/`LastLoginClient` (`LoginDto.client` اختياري، الافتراضي Web). الدخول والتجديد بيعتبروا `Status == Suspended` زي `IsDeleted`.
+   - `SuperAdminRolesHandler` (جديد): أي `[Authorize(Roles=…)]` قديم بيعدّي السوبر أدمن بس (D63).
+   - `EmployeeService` و`RepresentativeService`: مفيش `AddToRole`/`GetRoles`/`RoleManager`؛ الجديد بياخد `UserType` + فئة «موظف»/«مندوب» (D72)؛ «تعديل حساب سوبر أدمن للسوبر أدمن بس» بقى على `IsSuperAdmin`. `RoleName/RoleId/RolesName/RolesId` اتشالوا من `EmployeeDTo` و`RepresentativeDTo`.
+   - `DistributorsAndMerchantsService`: العميل الجديد `UserType = Customer` + فئة «عميل» + `MustChangePassword = true` في نفس الـ insert (بدل role + claim).
+   - `ProfileService.ChangePasswordAsync`: بيمسح `MustChangePassword` في نفس الحفظ بتاع كلمة السر. `UserPermissionService`: «موظف بس» بقى `UserType == Employee`. `NotificationPublisher`: أصحاب الصلاحية + `IsSuperAdmin`. `PayrollController`: شرط الـ role الميت اتشال.
+   - اتمسحوا: `AppRoles`، `RoleAssignmentPolicy`، `ApplicationRole`، `RoleDTo`، والـ key `Auth.InitialPasswordSetupFailed`.
+4. ✅ **الـ seed + الفرونت:** `DbInitializer`: مفيش `SeedRolesAsync`/`SeedUserRolesAsync`؛ الكتالوج بيتعمل قبل المستخدمين، و`b.basal` و`m.elweswemy` بقوا `IsSuperAdmin`، و`Hr`/`accountatnt`/`stockManager` على فئاتهم، و`NormalizedUserName` بتاع `Hr` اتصلح. الفرونت (`Frontend/sadat-erp/src/app/core/auth/auth.models.ts`): `isSuperAdmin` من الرد، و`role` و`superAdminRole` اتشالوا (و4 specs).
+   - tests: `SuperAdminRolesHandlerTests` (جديد). الباك 184 ✓، والفرونت 107 ✓.
+
+**مش هنا (اتنقل):** `[Audited]` على `ApplicationUser` بييجي في M1-S4 (اتكتب في العقد §3.3). الصلاحيات الفعّالة من الفئة (`Hr` لسه صلاحياته `[]` في الـ token) بتيجي في M1-S3 مع D3.
 
 **تتأكد إزاي (الجزء 1):** شغّل الـ API (الـ migration بتتطبق لوحدها، D20)، وبعدين:
 ```sql
@@ -1158,3 +1170,10 @@ SELECT s.Code, p.Code, p.Action, p.IsSensitive FROM Permissions p JOIN Permissio
 SELECT c.NameAr, COUNT(cp.PermissionId) FROM PermissionCategories c LEFT JOIN CategoryPermissions cp ON cp.CategoryId = c.Id GROUP BY c.NameAr;
 ```
 المفروض 25 كود (12 منهم `Admin.*`، و6 عليهم ▲)، و7 فئات، و«موظف HR» فيها 4.
+
+**تتأكد إزاي (الأجزاء 2–4):**
+```sql
+SELECT UserName, NormalizedUserName, UserType, Status, IsSuperAdmin, MustChangePassword, PermissionCategoryId, LastLoginAt FROM AspNetUsers;
+SELECT name FROM sys.tables WHERE name LIKE 'AspNet%Role%';   -- فاضي
+```
+وبعدين `POST /api/Auth/login` بـ `{ "email": "Hr", "password": "<seed>" }`: المفروض 200 (قبل كده كان بيفشل)، والرد فيه `isSuperAdmin: false` ومفيهوش `role`. وبـ `b.basal`: `isSuperAdmin: true`. وأي endpoint قديم عليه `[Authorize(Roles=…)]` (مثلًا `GET /api/Payroll/PreviewPayroll`) بيرجّع 403 لـ `Hr` وبيعدّي لـ `b.basal`. وفي الفرونت: ادخل بـ `b.basal` والـ Sidebar كله يبان.

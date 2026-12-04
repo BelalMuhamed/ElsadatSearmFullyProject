@@ -72,9 +72,8 @@ public sealed class NotificationPublisher(AppDbContext context, TimeProvider clo
 
         var holders = await context.Users
             .Where(u => !u.IsDeleted)
-            .Where(u => context.UserPermissions.Any(p => p.UserId == u.Id && p.Permission.Code == permissionCode)
-                        || context.UserRoles.Any(ur => ur.UserId == u.Id
-                                                       && context.Roles.Any(r => r.Id == ur.RoleId && r.Name == AppRoles.Admin)))
+            .Where(u => u.IsSuperAdmin
+                        || context.UserPermissions.Any(p => p.UserId == u.Id && p.Permission.Code == permissionCode))
             .Select(u => u.Id)
             .ToListAsync(cancellationToken);
 

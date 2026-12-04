@@ -16,7 +16,7 @@ function response(overrides: Partial<AuthResponse> = {}): AuthResponse {
     userMail: 'm@example.com',
     accessToken: 'access-1',
     refreshToken: 'refresh-1',
-    role: 'Accountant',
+    isSuperAdmin: false,
     permissions: ['Sales.Invoices.View'],
     accessTokenExpiresAt: '2026-12-02T10:05:00Z',
     mustChangePassword: false,
@@ -87,7 +87,7 @@ describe('auth (FE-S2, D50 a)', () => {
     expect(auth.can('Hr.Payroll.View')).toBe(false);
     expect(auth.can(null)).toBe(true);
 
-    await signIn(true, { role: 'Admin', permissions: [] });
+    await signIn(true, { isSuperAdmin: true, permissions: [] });
     expect(auth.user()?.isSuperAdmin).toBe(true);
     expect(auth.can('Hr.Payroll.View')).toBe(true);
   });

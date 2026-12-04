@@ -27,16 +27,14 @@ namespace Infrastructure.Services
     public class DistributorsAndMerchantsService : IDistributorsAndMerchantsService
     {
         private readonly IUnitOfWork unitOfWork;
-        private readonly UserManager<ApplicationUser> _userManager;
         private readonly IServiceManager _serviceManager;
         private readonly ICurrentUserService currentUserService;
         private readonly IExcelReaderService excelService;
 
-        public DistributorsAndMerchantsService(IUnitOfWork unitOfWork, UserManager<ApplicationUser> userManager,IServiceManager serviceManager, ICurrentUserService currentUserService,
+        public DistributorsAndMerchantsService(IUnitOfWork unitOfWork, IServiceManager serviceManager, ICurrentUserService currentUserService,
         IExcelReaderService excelService)
         {
             this.unitOfWork = unitOfWork;
-            this._userManager = userManager;
             _serviceManager = serviceManager;
             this.currentUserService = currentUserService;
             this.excelService = excelService;
@@ -85,7 +83,11 @@ namespace Infrastructure.Services
                     CreateBy = dto.createdBy,
                     Address = dto.address,
                     IsDeleted = false,
-                    
+                    UserType = UserType.Customer,
+                    // D72: a new customer starts on «عميل».
+                    PermissionCategoryId = (int)SeedPermissionCategory.Customer,
+                    // D17: the initial password must be changed at first login.
+                    MustChangePassword = true,
                 };
 
                 // C2: initial password = phone + first letter of the name; must be changed at first login.
@@ -101,31 +103,6 @@ namespace Infrastructure.Services
                 {
                     await unitOfWork.RollbackAsync();
                     return Result<string>.Failure("فشل إنشاء المستخدم", HttpStatusCode.BadRequest);
-                }
-                var userType = (DistributorOrMerchantOrAgent)dto.type;
-                // 4.5️⃣ ASSIGN ROLE
-                string roleToAssign = userType switch
-                {
-                 DistributorOrMerchantOrAgent.Merchant => AppRoles.Merchant,
-                    DistributorOrMerchantOrAgent.Agents => AppRoles.Agent,
-                    DistributorOrMerchantOrAgent.Distributor => AppRoles.Distributor,
-                    _ => AppRoles.Merchant
-                };
-
-                var roleResult = await _userManager.AddToRoleAsync(user, roleToAssign);
-
-                if (!roleResult.Succeeded)
-                {
-                    await unitOfWork.RollbackAsync();
-                    return Result<string>.Failure("فشل تعيين الدور للمستخدم", HttpStatusCode.BadRequest);
-                }
-
-                var mustChangeResult = await _userManager.AddClaimAsync(
-                    user, new System.Security.Claims.Claim(AppClaimTypes.MustChangePassword, "true"));
-                if (!mustChangeResult.Succeeded)
-                {
-                    await unitOfWork.RollbackAsync();
-                    return Result<string>.FailureKey("Auth.InitialPasswordSetupFailed", HttpStatusCode.InternalServerError);
                 }
                 // 5️⃣ NOW CREATE Distributor/Merchant using the generated user.Id
                 var distRepo = unitOfWork.GetRepository<Distributor_Merchant_Agent, string>();

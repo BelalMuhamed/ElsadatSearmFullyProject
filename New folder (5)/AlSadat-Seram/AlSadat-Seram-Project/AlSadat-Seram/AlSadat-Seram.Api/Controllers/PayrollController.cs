@@ -2,7 +2,7 @@
 using Application.Services.contract;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using System.Security.Claims;
+
 
 namespace AlSadat_Seram.Api.Controllers;
 [Route("api/[controller]")]
@@ -118,13 +118,8 @@ public class PayrollController:ControllerBase
     //[Authorize(Roles = "HR,PayrollManager,Admin,Accountant,Employee")]
     public async Task<IActionResult> GetEmployeePayrolls(string employeeCode,[FromQuery] int? year = null)
     {
-        // التحقق من صلاحية الموظف لعرض كشوف راتبه فقط
-        var currentUserRole = User.FindFirstValue(ClaimTypes.Role);
-        var currentEmployeeCode = User.FindFirstValue("EmployeeCode");
-
-        if(currentUserRole == "Employee" && currentEmployeeCode != employeeCode)
-            return Forbid();
-
+        // Roles are gone (D63): this endpoint is super_admin-only until M9 rewrites it, and an
+        // employee reads their own payslips from «مساحتي» (M10).
         var result = await _ServiceManager.EmployeePayrollService.GetEmployeePayrollsAsync(employeeCode,year);
         return result.IsSuccess ? Ok(result) : BadRequest(result);
     }

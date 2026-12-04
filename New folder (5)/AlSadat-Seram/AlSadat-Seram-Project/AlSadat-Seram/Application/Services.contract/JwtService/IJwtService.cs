@@ -6,7 +6,6 @@ public sealed record TokenGenerationRequest(
     string UserId,
     string UserName,
     string Email,
-    string Role,
     bool IsSuperAdmin,
     IReadOnlyCollection<string> Permissions,
     bool MustChangePassword = false);

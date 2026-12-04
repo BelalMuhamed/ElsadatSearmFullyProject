@@ -22,7 +22,8 @@ using System.Reflection.Emit;
 
 namespace Infrastructure.Data
 {
-    public class AppDbContext(DbContextOptions<AppDbContext> options) : IdentityDbContext<ApplicationUser, ApplicationRole, string>(options)
+    /// <summary>The application database. Identity keeps users only — roles are gone (D63, D69).</summary>
+    public class AppDbContext(DbContextOptions<AppDbContext> options) : IdentityUserContext<ApplicationUser>(options)
     {
         #region HR       
         public DbSet<CollectionRepresentiveRate> CollectionRepresentiveRates { get; set; }
@@ -103,11 +104,6 @@ namespace Infrastructure.Data
                 .HasForeignKey(up => up.GrantedByUserId)
                 .OnDelete(DeleteBehavior.NoAction);
 
-            // ── AspNetUserRoles: exactly one role per user (R-5) ────────────────
-            builder.Entity<Microsoft.AspNetCore.Identity.IdentityUserRole<string>>()
-                .HasIndex(ur => ur.UserId)
-                .IsUnique();
-
             // ── ApplicationUser: phone required+unique, full name bounded ──────
             builder.Entity<ApplicationUser>()
                 .Property(u => u.PhoneNumber)
@@ -122,6 +118,21 @@ namespace Infrastructure.Data
                 .Property(u => u.FullName)
                 .HasMaxLength(200)
                 .IsRequired();
+
+            // ── ApplicationUser: type, status, category, last login (contract M1 §1.1) ──
+            builder.Entity<ApplicationUser>(user =>
+            {
+                user.Property(u => u.UserType).HasConversion<byte>().HasDefaultValue(UserType.Employee);
+                user.Property(u => u.Status).HasConversion<byte>().HasDefaultValue(UserStatus.Active);
+                user.Property(u => u.SuspendedReason).HasMaxLength(ApplicationUser.SuspendedReasonMaxLength);
+                user.Property(u => u.SuspendedBy).HasMaxLength(450);
+                user.Property(u => u.LastLoginClient).HasConversion<byte?>();
+                user.HasIndex(u => new { u.UserType, u.Status });
+                user.HasOne(u => u.PermissionCategory)
+                    .WithMany()
+                    .HasForeignKey(u => u.PermissionCategoryId)
+                    .OnDelete(DeleteBehavior.NoAction);
+            });
 
             // ── ApplicationUser.DepartmentId shadow FK: dropped (D-2) ───────────
             // The existing HasOne(Department, null).WithMany("Employee").HasForeignKey("DepartmentId")

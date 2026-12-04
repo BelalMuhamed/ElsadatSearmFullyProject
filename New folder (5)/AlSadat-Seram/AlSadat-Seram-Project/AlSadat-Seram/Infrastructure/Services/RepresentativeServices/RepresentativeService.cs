@@ -23,17 +23,14 @@ internal class RepresentativeService:IRepresentativeService
     private readonly IUnitOfWork _UnitOfWork;
     private readonly ICurrentUserService _CurrentUserService;
     private readonly UserManager<ApplicationUser> _UserManager;
-    private readonly RoleManager<ApplicationRole> _RoleManager;
 
     public RepresentativeService(IUnitOfWork unitOfWork 
         ,ICurrentUserService currentUserService
-        ,UserManager<ApplicationUser> userManager
-        ,RoleManager<ApplicationRole> roleManager)
+        ,UserManager<ApplicationUser> userManager)
     {
         _UnitOfWork = unitOfWork;
         _CurrentUserService = currentUserService;
         _UserManager = userManager;
-        _RoleManager = roleManager;
     }
     //-----------------------------------------------------------------------------
     public async Task<Result<string>> AddRepresentativeAsync(RepresentativeDTo DTo)
@@ -41,9 +38,6 @@ internal class RepresentativeService:IRepresentativeService
         var userId = _CurrentUserService.UserId;
         if(userId is null)
             return Result<string>.Failure("الرجاء تسجيل الدخول اولا",HttpStatusCode.Unauthorized);
-        // C1: only a system administrator may create an administrator.
-        if (!RoleAssignmentPolicy.CanAssign(new[] { DTo.RoleName }, _CurrentUserService.IsSuperAdmin))
-            return Result<string>.FailureKey("Role.AdminAssignmentForbidden", HttpStatusCode.Forbidden);
         // Check if employee with the same Email already exists
         if(await _UserManager.Users.AnyAsync(u => u.Email == DTo.Email))
             return Result<string>.Failure("يوجد مندوب بنفس الايميل",HttpStatusCode.Conflict);
@@ -63,29 +57,16 @@ internal class RepresentativeService:IRepresentativeService
                 Address = DTo.Address,
                 Gender = DTo.Gender,
                 CreateBy = userId,
-                CityID = DTo.CityID
+                CityID = DTo.CityID,
+                UserType = UserType.Representative,
+                // D72: a new sales rep starts on «مندوب»; the category is changed from the Users screen.
+                PermissionCategoryId = (int)SeedPermissionCategory.Representative
             };
             var result = await _UserManager.CreateAsync(user,DTo.Password);
             if(!result.Succeeded)
             {
                 var errors = string.Join("; ",result.Errors.Select(e => e.Description));
                 return Result<string>.Failure($"حدث خطاء اثناء انشاء المندوب: {errors}",HttpStatusCode.BadRequest);
-            }
-            if(!string.IsNullOrWhiteSpace(DTo.RoleName))
-            {
-                var currentRoles = await _UserManager.GetRolesAsync(user);
-
-                // Remove old roles
-                await _UserManager.RemoveFromRolesAsync(user,currentRoles);
-
-                // Add new role
-                var roleAddResult = await _UserManager.AddToRoleAsync(user,DTo.RoleName);
-
-                if(!roleAddResult.Succeeded)
-                {
-                    var errors = string.Join("; ",roleAddResult.Errors.Select(e => e.Description));
-                    return Result<string>.Failure($"فشل في ربط المندوب بالدور الخاص به: {errors}");
-                }
             }
             var representatives = new Representatives
             {
@@ -188,9 +169,6 @@ internal class RepresentativeService:IRepresentativeService
             return Result<string>.Failure("الرجاء تسجيل الدخول اولا",HttpStatusCode.Unauthorized);
         if(DTo == null)
             return Result<string>.Failure("يرجا مراجعه البيانات المدخله");
-        // C1: only a system administrator may give the administrator role.
-        if (!RoleAssignmentPolicy.CanAssign(new[] { DTo.RoleName }, _CurrentUserService.IsSuperAdmin))
-            return Result<string>.FailureKey("Role.AdminAssignmentForbidden", HttpStatusCode.Forbidden);
         await _UnitOfWork.BeginTransactionAsync();
         try
         {
@@ -205,8 +183,8 @@ internal class RepresentativeService:IRepresentativeService
             var user = representative.User;
             if(user == null)
                 return Result<string>.Failure("المستخدم المرتبط بهذا المندوب غير موجود",HttpStatusCode.NotFound);
-            // C1: an administrator's account can be changed only by a system administrator.
-            if (!_CurrentUserService.IsSuperAdmin && await _UserManager.IsInRoleAsync(user, AppRoles.Admin))
+            // C1: a super admin's account can be changed only by a super admin.
+            if (!_CurrentUserService.IsSuperAdmin && user.IsSuperAdmin)
                 return Result<string>.FailureKey("Role.AdminAssignmentForbidden", HttpStatusCode.Forbidden);
 
             bool emailExists = await _UserManager.Users
@@ -228,20 +206,6 @@ internal class RepresentativeService:IRepresentativeService
                 {
                     var errors = string.Join("; ",setUserNameResult.Errors.Select(e => e.Description));
                     return Result<string>.Failure($"فشل في تحديث اسم المستخدم للمندوب: {errors}",HttpStatusCode.BadRequest);
-                }
-            }
-            // Update role if it has changed
-            if(!string.IsNullOrWhiteSpace(DTo.RoleName))
-            {
-                var currentRoles = await _UserManager.GetRolesAsync(user);
-                // Remove old roles
-                await _UserManager.RemoveFromRolesAsync(user,currentRoles);
-                // Add new role
-                var roleAddResult = await _UserManager.AddToRoleAsync(user,DTo.RoleName);
-                if(!roleAddResult.Succeeded)
-                {
-                    var errors = string.Join("; ",roleAddResult.Errors.Select(e => e.Description));
-                    return Result<string>.Failure($"فشل في ربط المندوب بالدور الخاص به: {errors}",HttpStatusCode.BadRequest);
                 }
             }
             user.FullName = DTo.FullName;
@@ -405,72 +369,8 @@ internal class RepresentativeService:IRepresentativeService
             
         });
 
-        // Fetch all employees first (to map roles)
         var employeesList = await projectedQuery.ToListAsync();
-        var userIds = employeesList.Select(e => e.UserId).Distinct().ToList();
 
-        var users = await _UserManager.Users
-            .Where(u => userIds.Contains(u.Id))
-            .ToListAsync();
-
-        var rolesMap = new Dictionary<string,List<string>>();
-        foreach(var user in users)
-        {
-            var roles = await _UserManager.GetRolesAsync(user);
-            rolesMap[user.Id] = roles.ToList(); // safe even if empty
-        }
-
-        var allRoles = await _RoleManager.Roles.ToListAsync();
-        
-            foreach(var dto in employeesList)
-            {
-                var userRoles = rolesMap.GetValueOrDefault(dto.UserId!,new List<string>());
-            //dto.RolesName = userRoles;
-            //dto.RolesId = userRoles
-            //    .Select(roleName => allRoles.FirstOrDefault(r => r.Name == roleName)?.Id)
-            //    .Where(id => id != null)
-            //    .ToList()!;
-            // حوّل أسماء الرولز لـ IDs
-            var roleIds = userRoles
-                .Select(roleName => allRoles.FirstOrDefault(r => r.Name == roleName)?.Id)
-                .Where(id => id != null)
-                .Select(id => id!) // عشان null-forgiving
-                .ToList();
-            if(userRoles.Count == 1)
-            {
-                // Role واحد
-                dto.RoleName = userRoles[0];
-                dto.RoleId = roleIds.FirstOrDefault();
-
-                // فضّي الليستات (اختياري للتنضيف)
-                dto.RolesName.Clear();
-                dto.RolesId.Clear();
-            }
-            else if(userRoles.Count > 1)
-            {
-                // أكتر من Role
-                dto.RolesName = userRoles;
-                dto.RolesId = roleIds;
-
-                // فضّي السينجل
-                dto.RoleName = null;
-                dto.RoleId = null;
-            }
-            else
-            {
-                // مفيش Roles أصلاً
-                dto.RoleName = null;
-                dto.RoleId = null;
-                dto.RolesName.Clear();
-                dto.RolesId.Clear();
-            }
-        }
-        
-       
-   
-
-        
-        // Map roles safely
         // Pagination manually after projection (safe)
         var pagedResult = employeesList
             .Skip((paginationParams.PageNumber - 1) * paginationParams.PageSize)

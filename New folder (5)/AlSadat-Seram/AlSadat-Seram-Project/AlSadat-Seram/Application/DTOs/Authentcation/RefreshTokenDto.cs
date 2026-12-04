@@ -14,7 +14,8 @@ namespace Application.DTOs.Authentcation
         public string userMail { get; set; } = string.Empty;
         public string accessToken { get; set; } = string.Empty;
         public string refreshToken { get; set; } = string.Empty;
-        public string role { get; set; } = string.Empty;
+        /// <summary>Holds every permission (D73); <see cref="permissions"/> is empty then.</summary>
+        public bool isSuperAdmin { get; set; }
         public List<string> permissions { get; set; } = new();
         public DateTime accessTokenExpiresAt { get; set; }
         /// <summary>True while the user must change the initial password; the frontend

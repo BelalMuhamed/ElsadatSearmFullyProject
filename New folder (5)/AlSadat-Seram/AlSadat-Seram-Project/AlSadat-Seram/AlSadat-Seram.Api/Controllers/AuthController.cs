@@ -46,7 +46,7 @@ namespace AlSadat_Seram.Api.Controllers
         public async Task<IActionResult> Login([FromBody] LoginDto request)
         {
             var ipAddress = HttpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown";
-            var result = await _authenticationService.LoginAsync(request.email, request.password, ipAddress);
+            var result = await _authenticationService.LoginAsync(request.email, request.password, request.client, ipAddress);
             return HandleResult(result);
         }
 

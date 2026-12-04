@@ -198,8 +198,11 @@ namespace Infrastructure.Services.ProfileServices
                 return Result<bool>.Failure(
                     "المستخدم غير موجود", HttpStatusCode.NotFound);
 
-            // ChangePasswordAsync internally verifies the OldPassword — no need to
-            // pre-check it ourselves.
+            // The initial password goes with this change (D17): ChangePasswordAsync saves the user
+            // with the new hash, so the flag is cleared in the same write, and it changes the
+            // security stamp, so the user signs in again and gets a token without the flag.
+            // It verifies OldPassword itself; on failure nothing is saved.
+            user.MustChangePassword = false;
             var result = await _userManager.ChangePasswordAsync(
                 user, request.OldPassword, request.NewPassword);
 
@@ -207,15 +210,6 @@ namespace Infrastructure.Services.ProfileServices
                 return Result<bool>.Failure(
                     FirstError(result, "تعذر تغيير كلمة المرور"),
                     HttpStatusCode.BadRequest);
-
-            // The initial password is gone: drop the "must change" flag. ChangePasswordAsync
-            // already changed the security stamp, so the user signs in again and gets a
-            // token without the flag.
-            var mustChangeClaims = (await _userManager.GetClaimsAsync(user))
-                .Where(c => c.Type == AppClaimTypes.MustChangePassword)
-                .ToList();
-            if (mustChangeClaims.Count > 0)
-                await _userManager.RemoveClaimsAsync(user, mustChangeClaims);
 
             return Result<bool>.Success(true, "تم تغيير كلمة المرور بنجاح");
         }
