@@ -3,6 +3,7 @@ using AlSadat_Seram.Api.Filters;
 using Application.DTOs.Authorization;
 using Application.DTOs.Users;
 using Application.Services.contract.AuthService;
+using Application.Services.contract.Badges;
 using Application.Services.contract.CurrentUserService;
 using Application.Services.contract.LocalizationService;
 using Application.Services.contract.Users;
@@ -16,13 +17,14 @@ namespace AlSadat_Seram.Api.Controllers;
 
 /// <summary>
 /// The signed-in user's own things (contract M1 §2.2). Any signed-in user, no permission code.
-/// Permissions (M1-S3); my account, password and preferences (M1-S4); the badges follow in M1-S4.
+/// Permissions (M1-S3); my account, password, preferences and the Sidebar/Topbar numbers (M1-S4).
 /// </summary>
 [Route("api/me")]
 [Authorize]
 public sealed class MeController(
     IMeService me,
     IAuthenticationService authentication,
+    IBadgeService badges,
     ILocalizationService localization,
     ICurrentUserService currentUser) : BaseApiController(localization, currentUser)
 {
@@ -69,6 +71,11 @@ public sealed class MeController(
         RefreshCookie.Issue(Response, result, toBody: request.client == LoginClient.App);
         return HandleResult(result);
     }
+
+    /// <summary>Every Sidebar and Topbar number in one call.</summary>
+    [HttpGet("badges")]
+    public async Task<IActionResult> Badges(CancellationToken cancellationToken)
+        => HandleResult(await badges.GetAsync(cancellationToken));
 
     /// <summary>My settings (screen 7); the defaults when I never saved any.</summary>
     [HttpGet("preferences")]

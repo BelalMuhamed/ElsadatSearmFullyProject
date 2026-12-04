@@ -120,3 +120,9 @@ public sealed class ChangeMyPasswordRequest
 
     public bool rememberMe { get; set; }
 }
+
+/// <summary><c>GET /api/me/badges</c>: <c>{ approvals: 6, notifications: 3, groups: { "sales": 3 } }</c>.</summary>
+/// <param name="approvals">Requests waiting for my decision.</param>
+/// <param name="notifications">My unread notifications.</param>
+/// <param name="groups">Sidebar group → its number; a group without a provider is absent.</param>
+public sealed record MyBadgesDto(int approvals, int notifications, IReadOnlyDictionary<string, int> groups);
