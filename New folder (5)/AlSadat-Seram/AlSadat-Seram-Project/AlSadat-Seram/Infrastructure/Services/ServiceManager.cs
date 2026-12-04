@@ -113,7 +113,6 @@ public class ServiceManager : IServiceManager
     private readonly Lazy<IStoreTransactionValidator> _StoreTransactionValidator;
 
     private readonly Lazy<IPermissionCatalogService> _PermissionCatalogService;
-    private readonly Lazy<IUserPermissionService> _UserPermissionService;
     public ServiceManager(
     IUnitOfWork UnitOfWork,
     AppDbContext Context,
@@ -122,11 +121,9 @@ public class ServiceManager : IServiceManager
     IHttpContextAccessor HttpContextAccessor,
     IOptions<JwtSettings> jwtSettings,
     IOptions<AuthSessionOptions> sessionOptions,
-    ILoggerFactory loggerFactory, IExcelReaderService ExcelReader, ICurrentUserService currentUserService, IJwtService jwtService, IAuthenticationService authService, IUserSessionService userSessionService, IUserPermissionService userPermissionService, IPermissionCatalogService   permissionCatalogService )
+    ILoggerFactory loggerFactory, IExcelReaderService ExcelReader, ICurrentUserService currentUserService, IJwtService jwtService, IAuthenticationService authService, IUserSessionService userSessionService, IPermissionCatalogService   permissionCatalogService )
     {
         // new
-        _UserPermissionService = new Lazy<IUserPermissionService>(
-            () => new UserPermissionService(Context, UserManager, _CurrentUserService.Value));
         _PermissionCatalogService = new Lazy<IPermissionCatalogService>(() => permissionCatalogService);
         
             _CurrentUserService = new Lazy<ICurrentUserService>(() => currentUserService);
@@ -235,5 +232,4 @@ public class ServiceManager : IServiceManager
     public IStoreTransactionValidator storeTransactionValidator => _StoreTransactionValidator.Value;
     public IPlumberContract plumberService => _PlumberService.Value;
     public IPermissionCatalogService PermissionCatalogService => _PermissionCatalogService.Value;
-    public IUserPermissionService UserPermissionService => _UserPermissionService.Value;
 }

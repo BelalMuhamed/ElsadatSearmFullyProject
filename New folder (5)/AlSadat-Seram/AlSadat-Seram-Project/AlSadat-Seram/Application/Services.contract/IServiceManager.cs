@@ -75,6 +75,5 @@ namespace Application.Services.contract
         /// <summary>Plumber master-data service (no chart-of-accounts integration).</summary>
         public IPlumberContract plumberService { get; }
         public IPermissionCatalogService PermissionCatalogService { get; }
-        public IUserPermissionService UserPermissionService { get; }
     }
 }

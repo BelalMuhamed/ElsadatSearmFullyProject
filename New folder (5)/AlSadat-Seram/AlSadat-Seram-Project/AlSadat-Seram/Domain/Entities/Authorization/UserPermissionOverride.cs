@@ -1,4 +1,3 @@
-using Domain.Common;
 using Domain.Entities.Users;
 using Domain.Enums;
 
@@ -9,8 +8,9 @@ namespace Domain.Entities.Authorization;
 /// of something the category lacks, or a revoke of something it has. PK (<see cref="UserId"/>,
 /// <see cref="PermissionId"/>). A row that no longer changes anything (a grant the category now
 /// holds, a revoke of something it lacks) is deleted when saving, so the «+2» count stays right.
+/// Not audited row by row: each save is one <c>IAuditTrail</c> event in <c>AuditAreas.UserPermissions</c>
+/// (the history on screen 11).
 /// </summary>
-[Audited(AuditAreas.UserPermissions, ReferenceProperty = nameof(UserId))]
 public class UserPermissionOverride
 {
     public string UserId { get; set; } = string.Empty;

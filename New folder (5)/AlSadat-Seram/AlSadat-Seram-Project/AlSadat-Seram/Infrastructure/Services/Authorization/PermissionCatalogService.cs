@@ -3,7 +3,6 @@ using Application.Services.contract.Authorization;
 using Application.Services.contract.LocalizationService;
 using Application.Common;
 using Domain.Common;
-using Domain.Entities.Authorization;
 using Domain.Enums;
 using Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
@@ -61,35 +60,5 @@ public sealed class PermissionCatalogService(AppDbContext context, IMemoryCache 
             .ToList();
 
         return new PermissionCatalogResponse(Enum.GetNames<PermissionAction>(), modules);
-    }
-
-    /// <summary>
-    /// The old matrix read for <c>UserPermissionService</c> (old <c>GET api/Permission/user/{id}</c>);
-    /// deleted with it in M1-S3 part 6.
-    /// </summary>
-    internal static async Task<List<ModulePermissionsDto>> ReadModulesAsync(AppDbContext context, CancellationToken ct)
-    {
-        var permissions = await context.Set<Permission>()
-            .AsNoTracking()
-            .OrderBy(p => p.Screen.Module.SortOrder)
-            .ThenBy(p => p.Screen.SortOrder)
-            .ThenBy(p => p.Action)
-            .Select(p => new
-            {
-                ModuleId = p.Screen.ModuleId,
-                ModuleName = p.Screen.Module.NameAr,
-                Permission = new PermissionDto { id = p.Id, name = p.Screen.NameAr, qualifiedName = p.Code }
-            })
-            .ToListAsync(ct);
-
-        return permissions
-            .GroupBy(p => new { p.ModuleId, p.ModuleName })
-            .Select(module => new ModulePermissionsDto
-            {
-                moduleId = module.Key.ModuleId,
-                moduleName = module.Key.ModuleName,
-                permissions = module.Select(p => p.Permission).ToList()
-            })
-            .ToList();
     }
 }

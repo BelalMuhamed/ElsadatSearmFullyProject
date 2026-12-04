@@ -28,11 +28,7 @@ namespace Infrastructure.Services.LocalizationServices
             // add inside the Messages dictionary
             ["Common.PermissionDenied"] = ("ليس لديك الصلاحية للقيام بهذا الإجراء", "You do not have permission to perform this action"),
             ["Common.ModuleNotAssigned"] = ("ليس لديك صلاحية الوصول لهذا القسم", "You do not have access to this module"),
-            ["Permission.AssignedSuccessfully"] = ("تم تحديث صلاحيات المستخدم بنجاح", "User permissions updated successfully"),
             ["Auth.UserNotFound"] = ("المستخدم غير موجود", "User not found"),
-            ["Permission.TargetMustBeEmployee"] = ("الصلاحيات تُمنح للموظفين فقط", "Permissions can only be granted to employees"),
-            ["Permission.UnknownPermissionId"] = ("توجد صلاحية غير معروفة ضمن الطلب", "The request contains an unknown permission"),
-            ["Permission.NotDelegable"] = ("لا يمكن تفويض هذه الصلاحية", "This permission cannot be delegated"),
             ["Auth.InvalidCredentials"] =
     ("بيانات الدخول غير صحيحة", "Invalid credentials"),
 
@@ -52,13 +48,6 @@ namespace Infrastructure.Services.LocalizationServices
     ("لا يمكن إسناد هذا الدور",
      "This role cannot be assigned"),
 
-            ["Permission.TargetMustBeEmployee"] =
-    ("الصلاحيات تُمنح للموظفين فقط",
-     "Permissions can only be granted to employees"),
-
-            ["Permission.NotDelegable"] =
-    ("لا يمكن تفويض هذه الصلاحية",
-     "This permission cannot be delegated"),
             ["Auth.PasswordChangeRequired"] = ("يجب تغيير كلمة المرور الأولى قبل استخدام النظام", "You must change your initial password before using the system"),
             ["Role.AdminAssignmentForbidden"] = ("تعديل بيانات مدير النظام متاح لمدير النظام فقط", "Only a system administrator can change an administrator"),
             ["Permission.SessionsRevoked"] = ("تم إنهاء جميع جلسات المستخدم", "All user sessions have been revoked"),
@@ -67,6 +56,26 @@ namespace Infrastructure.Services.LocalizationServices
             // Permissions and categories (M1-S3, contract M1 §3.1)
             ["Permission.Unknown"] = ("الصلاحية دي مش موجودة", "Unknown permission"),
             ["Permission.CannotGrantUnheld"] = ("مينفعش تدّي صلاحية مش عندك", "You can't grant a permission you don't have"),
+            ["Permission.BaselineCannotBeRevoked"] = ("الصلاحيات الأساسية مبتتشالش", "Basic permissions can't be removed"),
+            ["Permission.Saved"] = ("الصلاحيات اتحفظت", "Permissions saved"),
+            ["Permission.AlreadyHeld"] = ("الصلاحية دي عندك أصلًا", "You already have this permission"),
+            ["Permission.RequestSent"] = ("الطلب راح لمركز الموافقات، وهيجيلك إشعار لما يتردّ عليه", "Your request went to the approvals center; you'll be notified of the answer"),
+            ["Permission.RequestCard"] = ("الموافقة هتزوّد الصلاحية دي للطالب: {0}", "Approving grants the requester this permission: {0}"),
+            ["Permission.RequestCardSensitive"] = ("صلاحية حساسة ▲ · الموافقة هتزوّدها للطالب: {0}", "Sensitive permission ▲ · approving grants it to the requester: {0}"),
+            ["PermissionAction.View"] = ("عرض", "View"),
+            ["PermissionAction.Create"] = ("إضافة", "Create"),
+            ["PermissionAction.Update"] = ("تعديل", "Update"),
+            ["PermissionAction.Delete"] = ("حذف", "Delete"),
+            ["PermissionAction.Confirm"] = ("تأكيد", "Confirm"),
+            ["PermissionAction.Approve"] = ("موافقة", "Approve"),
+            ["PermissionAction.Export"] = ("تصدير", "Export"),
+            ["PermissionAction.Print"] = ("طباعة", "Print"),
+            ["User.NotFound"] = ("المستخدم ده مش موجود", "User not found"),
+            ["User.CannotEditSelf"] = ("مينفعش تغيّر صلاحياتك أو فئتك أو كلمة مرورك المؤقتة بنفسك", "You can't change your own permissions, category or temporary password"),
+            ["User.CategoryRequired"] = ("لازم تختار فئة", "Choose a category"),
+            ["User.CategoryChanged"] = ("الفئة اتغيرت", "Category changed"),
+            ["Audit.UserPermissionsChanged"] = ("غيّر صلاحيات المستخدم", "Changed the user's permissions"),
+            ["Audit.UserCategoryChanged"] = ("غيّر فئة المستخدم", "Changed the user's category"),
             ["Category.NotFound"] = ("الفئة دي مش موجودة", "Category not found"),
             ["Category.NameTaken"] = ("فيه فئة بنفس الاسم", "A category with this name already exists"),
             ["Category.InUse"] = ("مينفعش تمسح فئة عليها مستخدمين ({0})", "A category with users ({0}) can't be deleted"),

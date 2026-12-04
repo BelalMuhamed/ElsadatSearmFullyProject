@@ -10,7 +10,7 @@ public class ResultCodeTests
     [Fact]
     public void Success_has_no_code()
     {
-        Assert.Null(Result<int>.SuccessKey("Permission.AssignedSuccessfully", 1).Code);
+        Assert.Null(Result<int>.SuccessKey("Permission.Saved", 1).Code);
     }
 
     [Fact]

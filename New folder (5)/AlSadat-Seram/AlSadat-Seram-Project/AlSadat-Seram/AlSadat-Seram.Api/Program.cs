@@ -285,6 +285,8 @@ internal class Program
         builder.Services.AddScoped<IUserPermissionService, UserPermissionService>();
         builder.Services.AddScoped<IPermissionCatalogService, PermissionCatalogService>();
         builder.Services.AddScoped<IPermissionCategoryService, PermissionCategoryService>();
+        builder.Services.AddScoped<IPermissionRequestService, PermissionRequestService>();
+        builder.Services.AddScoped<IApprovalHandler, PermissionRequestHandler>();
         builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
         builder.Services.AddScoped<IUserSessionService, UserSessionService>();
         builder.Services.AddHttpContextAccessor();
