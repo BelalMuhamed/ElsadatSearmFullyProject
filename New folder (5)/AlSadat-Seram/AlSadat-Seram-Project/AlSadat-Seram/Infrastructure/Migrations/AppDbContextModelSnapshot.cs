@@ -2645,10 +2645,6 @@ namespace Infrastructure.Migrations
                     b.Property<bool>("PhoneNumberConfirmed")
                         .HasColumnType("bit");
 
-                    b.Property<string>("PreferredLanguage")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<string>("SecurityStamp")
                         .HasColumnType("nvarchar(max)");
 
@@ -2970,6 +2966,46 @@ namespace Infrastructure.Migrations
                         .IsUnique();
 
                     b.ToTable("Representatives");
+                });
+
+            modelBuilder.Entity("Domain.Entities.Users.UserPreferences", b =>
+                {
+                    b.Property<string>("UserId")
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("DashboardLayout")
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<byte>("DefaultPaper")
+                        .HasColumnType("tinyint");
+
+                    b.Property<byte>("Digits")
+                        .HasColumnType("tinyint");
+
+                    b.Property<string>("Language")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(2)
+                        .IsUnicode(false)
+                        .HasColumnType("char(2)")
+                        .HasDefaultValue("ar")
+                        .IsFixedLength();
+
+                    b.Property<string>("LastPaperByDocument")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<byte>("Theme")
+                        .HasColumnType("tinyint");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("UserId");
+
+                    b.ToTable("UserPreferences");
                 });
 
             modelBuilder.Entity("Domain.Entities.WarrantCertificates", b =>
@@ -3781,6 +3817,15 @@ namespace Infrastructure.Migrations
                         .IsRequired();
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Domain.Entities.Users.UserPreferences", b =>
+                {
+                    b.HasOne("Domain.Entities.Users.ApplicationUser", null)
+                        .WithOne()
+                        .HasForeignKey("Domain.Entities.Users.UserPreferences", "UserId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Domain.Entities.WarrantCertificates", b =>

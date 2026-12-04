@@ -293,6 +293,7 @@ internal class Program
         builder.Services.AddScoped<IApprovalHandler, PermissionRequestHandler>();
         builder.Services.AddScoped<IApprovalHandler, PasswordResetHandler>();
         builder.Services.AddScoped<IPasswordResetService, PasswordResetService>();
+        builder.Services.AddScoped<IMeService, MeService>();
         builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
         builder.Services.AddHttpContextAccessor();
         builder.Services.AddScoped<ILocalizationService, LocalizationService>();

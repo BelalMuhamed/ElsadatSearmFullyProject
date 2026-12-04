@@ -54,7 +54,6 @@ namespace Domain.Entities.Users
 
         // ----------- ICollection From RepresentativeCashTransactions  ---------------------------------
         public virtual ICollection<RepresentativeCashTransactions> RepresentativeCashTransactions { get; set; } = [];
-        public string PreferredLanguage { get; set; } = "ar"; // "ar" | "en" — moves to UserPreferences (M1-S4)
 
         // ----------- M1 (contract §1.1) ---------------------------------
         /// <summary>Longest suspension reason.</summary>

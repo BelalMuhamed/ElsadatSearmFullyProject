@@ -1,7 +1,9 @@
 using AlSadat_Seram.Api.Filters;
 using Application.DTOs.Authorization;
+using Application.DTOs.Users;
 using Application.Services.contract.CurrentUserService;
 using Application.Services.contract.LocalizationService;
+using Application.Services.contract.Users;
 using Domain.Common;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -11,11 +13,12 @@ namespace AlSadat_Seram.Api.Controllers;
 
 /// <summary>
 /// The signed-in user's own things (contract M1 §2.2). Any signed-in user, no permission code.
-/// M1-S3 has <c>permissions</c>; the profile, password, preferences and badges come in M1-S4.
+/// Permissions (M1-S3) and preferences (M1-S4); the profile, password and badges follow in M1-S4.
 /// </summary>
 [Route("api/me")]
 [Authorize]
 public sealed class MeController(
+    IMeService me,
     ILocalizationService localization,
     ICurrentUserService currentUser) : BaseApiController(localization, currentUser)
 {
@@ -33,4 +36,14 @@ public sealed class MeController(
         return HandleResult(Result<MyPermissionsDto>.Success(
             new MyPermissionsDto(access.IsSuperAdmin, access.MustChangePassword, permissions), HttpStatusCode.OK));
     }
+
+    /// <summary>My settings (screen 7); the defaults when I never saved any.</summary>
+    [HttpGet("preferences")]
+    public async Task<IActionResult> Preferences(CancellationToken cancellationToken)
+        => HandleResult(await me.GetPreferencesAsync(cancellationToken));
+
+    /// <summary>Saves the settings sent; the rest stay as they are.</summary>
+    [HttpPut("preferences")]
+    public async Task<IActionResult> UpdatePreferences([FromBody] UpdateMyPreferencesRequest request, CancellationToken cancellationToken)
+        => HandleResult(await me.UpdatePreferencesAsync(request, cancellationToken));
 }

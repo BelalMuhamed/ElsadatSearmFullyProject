@@ -33,7 +33,7 @@ namespace AlSadat_Seram.Api.Controllers
         protected string RequireCurrentUserId() => _currentUser.RequireUserId();
 
         /// <summary>
-        /// Resolves MessageKey (if set) to localized text, stamps the trace id on a failure,
+        /// Resolves MessageKey (if set) and the field errors' keys to localized text, stamps the trace id on a failure,
         /// then returns the result with its own StatusCode — success and failure both flow through here,
         /// no branching needed at the call site.
         /// </summary>
@@ -46,6 +46,10 @@ namespace AlSadat_Seram.Api.Controllers
             {
                 if (string.IsNullOrWhiteSpace(result.Message))
                     result.Message = Localization.Resolve(result.Code!);
+
+                // A service's field errors carry keys (e.g. Common.InvalidValue); a literal passes through.
+                if (result.Errors is { Count: > 0 } errors)
+                    result.Errors = errors.ToDictionary(e => e.Key, e => e.Value.Select(m => Localization.Resolve(m)).ToArray());
 
                 result.TraceId = Activity.Current?.Id ?? HttpContext.TraceIdentifier;
             }

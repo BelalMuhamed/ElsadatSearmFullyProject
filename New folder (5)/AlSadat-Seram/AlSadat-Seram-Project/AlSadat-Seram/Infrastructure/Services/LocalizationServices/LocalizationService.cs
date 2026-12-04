@@ -40,13 +40,9 @@ namespace Infrastructure.Services.LocalizationServices
             if (!string.IsNullOrWhiteSpace(header) && header.StartsWith("en", StringComparison.OrdinalIgnoreCase))
                 return "en";
 
-            // Fallback: the user's stored preference (see ApplicationUser.PreferredLanguage below),
-            // read from the JWT claim so no DB round-trip is needed on every request.
-            var claimLang = _httpContextAccessor.HttpContext?.User?.FindFirst("PreferredLanguage")?.Value;
-            if (!string.IsNullOrWhiteSpace(claimLang))
-                return claimLang!;
-
-            return "ar"; // app default — matches the current all-Arabic UI
+            // The frontend sends the language of the build it runs (D48), which follows the user's
+            // saved preference after sign-in (UserPreferences.Language); anything else gets Arabic.
+            return "ar";
         }
     }
 }

@@ -86,6 +86,7 @@ namespace Infrastructure.Data
         public DbSet<PermissionCategory> PermissionCategories { get; set; }
         public DbSet<CategoryPermission> CategoryPermissions { get; set; }
         public DbSet<UserPermissionOverride> UserPermissionOverrides { get; set; }
+        public DbSet<UserPreferences> UserPreferences { get; set; }
         public DbSet<Domain.Entities.Auth.AuthAuditLog> AuthAuditLogs { get; set; }
         public DbSet<AuditEntry> AuditEntries { get; set; }
         public DbSet<ApprovalRequest> ApprovalRequests { get; set; }
@@ -613,6 +614,24 @@ namespace Infrastructure.Data
                 row.HasOne<ApprovalRequest>()
                     .WithMany()
                     .HasForeignKey(o => o.ApprovalRequestId)
+                    .OnDelete(DeleteBehavior.NoAction);
+            });
+
+            // Screen 7's settings (contract M1 §1.5): one row per user, made on the first save.
+            builder.Entity<UserPreferences>(row =>
+            {
+                row.HasKey(p => p.UserId);
+                row.Property(p => p.UserId).HasMaxLength(450);
+                row.Property(p => p.Language).HasMaxLength(2).IsFixedLength().IsUnicode(false)
+                    .HasDefaultValue(Domain.Entities.Users.UserPreferences.DefaultLanguage);
+                row.Property(p => p.Theme).HasConversion<byte>();
+                row.Property(p => p.Digits).HasConversion<byte>();
+                row.Property(p => p.DefaultPaper).HasConversion<byte>();
+                row.Property(p => p.LastPaperByDocument).HasMaxLength(Domain.Entities.Users.UserPreferences.LastPaperByDocumentMaxLength);
+                row.Property(p => p.DashboardLayout).HasMaxLength(Domain.Entities.Users.UserPreferences.DashboardLayoutMaxLength);
+                row.HasOne<ApplicationUser>()
+                    .WithOne()
+                    .HasForeignKey<UserPreferences>(p => p.UserId)
                     .OnDelete(DeleteBehavior.NoAction);
             });
         }

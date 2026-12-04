@@ -71,16 +71,23 @@ public class AuthenticationService(
         }, raw);
     }
 
-    /// <summary>The answer for a session: an access token carrying the user and the stamp only (D3).</summary>
-    private AuthResponse BuildResponse(ApplicationUser user, string rawRefreshToken, RefreshToken refreshToken)
+    /// <summary>
+    /// The answer for a session: an access token carrying the user and the stamp only (D3). The language
+    /// is the user's saved preference (contract M1 §1.5), which the frontend switches to after sign-in.
+    /// </summary>
+    private async Task<AuthResponse> BuildResponseAsync(ApplicationUser user, string rawRefreshToken, RefreshToken refreshToken)
     {
+        var language = await _context.UserPreferences
+            .Where(p => p.UserId == user.Id)
+            .Select(p => p.Language)
+            .FirstOrDefaultAsync() ?? UserPreferences.DefaultLanguage;
         var accessToken = _jwtService.GenerateToken(new TokenGenerationRequest(user.Id, user.SecurityStamp ?? string.Empty));
         return new AuthResponse
         {
             accessToken = accessToken.Token,
             accessTokenExpiresAt = accessToken.ExpiresAtUtc,
             mustChangePassword = user.MustChangePassword,
-            user = new AuthUserDto(user.Id, user.FullName, user.UserName, user.UserType, user.IsSuperAdmin, user.PreferredLanguage),
+            user = new AuthUserDto(user.Id, user.FullName, user.UserName, user.UserType, user.IsSuperAdmin, language),
             IssuedRefreshToken = rawRefreshToken,
             RefreshTokenExpiresAt = refreshToken.AbsoluteExpiresAt,
             RememberMe = refreshToken.RememberMe
@@ -130,7 +137,7 @@ public class AuthenticationService(
         await _context.SaveChangesAsync();
 
         await LogAuthEventAsync(AuthEventType.LoginSucceeded, user.Id, identifier, true, ipAddress);
-        return Result<AuthResponse>.Success(BuildResponse(user, raw, refreshToken), HttpStatusCode.OK);
+        return Result<AuthResponse>.Success(await BuildResponseAsync(user, raw, refreshToken), HttpStatusCode.OK);
     }
 
     /// <inheritdoc />
@@ -212,7 +219,7 @@ public class AuthenticationService(
         await tx.CommitAsync();
 
         await LogAuthEventAsync(AuthEventType.TokenRefreshed, user.Id, null, true, ipAddress);
-        return Result<AuthResponse>.Success(BuildResponse(user, raw, newRefreshToken), HttpStatusCode.OK);
+        return Result<AuthResponse>.Success(await BuildResponseAsync(user, raw, newRefreshToken), HttpStatusCode.OK);
     }
 
     /// <inheritdoc />
