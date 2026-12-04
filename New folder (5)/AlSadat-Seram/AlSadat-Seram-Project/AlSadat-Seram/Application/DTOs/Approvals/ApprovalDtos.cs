@@ -1,7 +1,9 @@
 using Application.CommonPagination;
+using Application.DTOs.Notifications;
 using Domain.Entities.Approvals;
 using Domain.Enums;
 using System.ComponentModel.DataAnnotations;
+using System.Text.Json.Serialization;
 
 namespace Application.DTOs.Approvals;
 
@@ -27,7 +29,30 @@ public sealed record ApprovalSubject(int Id, int? SubjectId, string? Payload, st
 /// <param name="Title">The bold line, e.g. «فاتورة بيع INV-1038 · مؤسسة النور · ٤٢٬٣٠٠ ج.م».</param>
 /// <param name="Details">The grey line: what approving will do.</param>
 /// <param name="BlockedReason">Why approve is disabled right now; null when it can be approved.</param>
-public sealed record ApprovalCard(string Title, string? Details = null, string? BlockedReason = null);
+/// <param name="Link">The page the card opens, e.g. the user of a password reset (D78); null = none.</param>
+public sealed record ApprovalCard(string Title, string? Details = null, string? BlockedReason = null, ApprovalLink? Link = null);
+
+/// <summary>What a card links to (D78). The client maps <see cref="Kind"/> to its own route.</summary>
+/// <param name="Kind">The kind of page.</param>
+/// <param name="Id">That page's id, e.g. the user's id.</param>
+public sealed record ApprovalLink(
+    [property: JsonConverter(typeof(JsonStringEnumConverter<ApprovalLinkKind>))] ApprovalLinkKind Kind,
+    string Id);
+
+/// <summary>The pages an approval card can open. Only add members; the client maps each to a route.</summary>
+public enum ApprovalLinkKind : byte
+{
+    /// <summary>A user's page (screen 11).</summary>
+    User = 1
+}
+
+/// <summary>
+/// The text of the notification the deciders get for a new request, when the type has a better one
+/// than the engine's «{requester} بعت طلب: {type}» (e.g. a password reset has no signed-in requester).
+/// </summary>
+/// <param name="MessageKey">The localization key.</param>
+/// <param name="Args">Its arguments.</param>
+public sealed record ApprovalNotificationText(string MessageKey, IReadOnlyList<NotificationArg> Args);
 
 /// <summary>Filters for the pending list; oldest first.</summary>
 public sealed class ApprovalListQuery : PageRequest
@@ -52,7 +77,8 @@ public sealed record ApprovalItemDto(
     string? RequestedById,
     string? RequestedByName,
     DateTime RequestedAt,
-    bool IsOverdue);
+    bool IsOverdue,
+    ApprovalLink? Link);
 
 /// <summary>One count on the screen's tabs.</summary>
 public sealed record ApprovalCountDto(ApprovalType Type, ApprovalGroup Group, int Count);
@@ -80,7 +106,8 @@ public sealed record ApprovalDetailsDto(
     string? DecidedById,
     string? DecidedByName,
     DateTime? DecidedAt,
-    string? DecisionReason);
+    string? DecisionReason,
+    ApprovalLink? Link);
 
 /// <summary>Where a request stands after a decision.</summary>
 public sealed record ApprovalDecisionDto(int Id, ApprovalStatus Status);

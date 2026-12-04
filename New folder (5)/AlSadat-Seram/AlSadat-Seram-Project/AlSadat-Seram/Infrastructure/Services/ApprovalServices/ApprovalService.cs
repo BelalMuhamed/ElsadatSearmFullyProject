@@ -154,7 +154,7 @@ public sealed class ApprovalService : IApprovalService
                     r.Id, r.Type, ApprovalTypes.GroupOf(r.Type), r.SubjectId,
                     card.Title, card.Details, card.BlockedReason,
                     r.Reason, r.RequestedBy, r.RequestedByName, r.RequestedAt,
-                    ApprovalRules.IsOverdue(r.RequestedAt, now));
+                    ApprovalRules.IsOverdue(r.RequestedAt, now), card.Link);
             })
             .ToList();
 
@@ -214,7 +214,7 @@ public sealed class ApprovalService : IApprovalService
             r.Id, r.Type, ApprovalTypes.GroupOf(r.Type), row.Status, r.SubjectId,
             card.Title, card.Details, card.BlockedReason,
             r.Reason, r.RequestedBy, r.RequestedByName, r.RequestedAt,
-            row.DecidedBy, row.DecidedByName, row.DecidedAt, row.DecisionReason));
+            row.DecidedBy, row.DecidedByName, row.DecidedAt, row.DecisionReason, card.Link));
     }
 
     /// <inheritdoc />
@@ -370,11 +370,14 @@ public sealed class ApprovalService : IApprovalService
     /// <summary>A new request reaches everyone who can decide its type, except the requester (F8).</summary>
     private async Task NotifyDecidersAsync(ApprovalRequest request, IApprovalHandler handler, CancellationToken cancellationToken)
     {
-        var requester = await NameArgAsync(request.CreatedBy, cancellationToken);
+        var text = await handler.SubmittedNotificationAsync(SubjectOf(request), cancellationToken)
+            ?? new ApprovalNotificationText(
+                NotificationErrorCodes.ApprovalRequested,
+                [await NameArgAsync(request.CreatedBy, cancellationToken), NotificationArg.Localized(NotificationErrorCodes.ApprovalTypeKey(request.Type))]);
         var message = new NotificationMessage(
             NotificationType.ApprovalRequested,
-            NotificationErrorCodes.ApprovalRequested,
-            [requester, NotificationArg.Localized(NotificationErrorCodes.ApprovalTypeKey(request.Type))],
+            text.MessageKey,
+            text.Args,
             NotificationLinks.ApprovalRequest,
             request.Id.ToString(System.Globalization.CultureInfo.InvariantCulture),
             request.Id);

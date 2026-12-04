@@ -13,7 +13,7 @@ namespace AlSadat_Seram.Api.Controllers;
 
 /// <summary>
 /// Users (contract M1 §2.3): the list of screen 10 and its export, and the permission endpoints of
-/// screen 11, suspend/reactivate and ending a user's sessions. The temporary password follows in M1-S4.
+/// screen 11, suspend/reactivate, ending a user's sessions and the temporary password.
 /// </summary>
 [Route("api/users")]
 public sealed class UsersController(
@@ -51,6 +51,12 @@ public sealed class UsersController(
     [Authorize(Policy = AdminPermissions.UsersDelete)]
     public async Task<IActionResult> RevokeSessions(string id, CancellationToken cancellationToken)
         => HandleResult(await users.RevokeSessionsAsync(id, cancellationToken));
+
+    /// <summary>A one-time password for the user, shown once (D66); closes their pending reset request.</summary>
+    [HttpPost("{id}/temporary-password")]
+    [Authorize(Policy = AdminPermissions.PasswordResetsApprove)]
+    public async Task<IActionResult> TemporaryPassword(string id, CancellationToken cancellationToken)
+        => HandleResult(await users.CreateTemporaryPasswordAsync(id, cancellationToken));
 
     /// <summary>The user's permission cells with their source and what the caller may change.</summary>
     [HttpGet("{id}/permissions")]

@@ -31,16 +31,7 @@ public class AuthenticationService(
     private static readonly TimeSpan RefreshTokenLifetime = TimeSpan.FromDays(7);
 
     // ── Identifier resolution: phone → username → email, first match wins (A-3) ──
-    private async Task<ApplicationUser?> ResolveUserAsync(string identifier)
-    {
-        var byPhone = await _userManager.Users.FirstOrDefaultAsync(u => u.PhoneNumber == identifier);
-        if (byPhone != null) return byPhone;
-
-        var byUserName = await _userManager.FindByNameAsync(identifier);
-        if (byUserName != null) return byUserName;
-
-        return await _userManager.FindByEmailAsync(identifier);
-    }
+    private Task<ApplicationUser?> ResolveUserAsync(string identifier) => UserIdentifier.FindAsync(_userManager, identifier);
 
     private async Task LogAuthEventAsync(AuthEventType type, string? userId, string? attemptedIdentifier,
         bool succeeded, string ipAddress, string? detail = null)

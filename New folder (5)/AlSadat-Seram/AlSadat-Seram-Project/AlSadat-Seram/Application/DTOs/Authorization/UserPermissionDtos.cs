@@ -9,13 +9,19 @@ namespace Application.DTOs.Authorization;
 /// <param name="rowVersion">The user's version; send it back on save (two edits at once → 409).</param>
 /// <param name="cells">Only the permissions the user has or had through the category; the rest are «no».</param>
 /// <param name="editable">The cells the caller may change (D65).</param>
+/// <param name="pendingPasswordReset">A «نسيت كلمة السر» request waiting for a temporary password; null when none.</param>
 public sealed record UserPermissionsDto(
     PermissionUserDto user,
     UserCategoryDto? category,
     UserPermissionSummaryDto summary,
     IReadOnlyList<UserPermissionCellDto> cells,
     IReadOnlyList<int> editable,
-    string rowVersion);
+    string rowVersion,
+    PendingPasswordResetDto? pendingPasswordReset);
+
+/// <summary>«طلب استرجاع من محمد من ساعة» on screen 11.</summary>
+/// <param name="requestedAt">UTC.</param>
+public sealed record PendingPasswordResetDto(int requestId, DateTime requestedAt);
 
 /// <summary>The user at the top of screen 11; <c>login</c> = username for an employee, phone for the rest.</summary>
 public sealed record PermissionUserDto(

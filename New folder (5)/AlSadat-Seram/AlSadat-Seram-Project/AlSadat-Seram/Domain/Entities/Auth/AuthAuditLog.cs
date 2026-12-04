@@ -16,7 +16,9 @@ public enum AuthEventType
     UserCreated = 10,
     UserDeactivated = 11,
     UserReactivated = 12,
-    PasswordChanged = 13
+    PasswordChanged = 13,
+    PasswordResetRequested = 14,
+    TemporaryPasswordCreated = 15
 }
 
 public class AuthAuditLog

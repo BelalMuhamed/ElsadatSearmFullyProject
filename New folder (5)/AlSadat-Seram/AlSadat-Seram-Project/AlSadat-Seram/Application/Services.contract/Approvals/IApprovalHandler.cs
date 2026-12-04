@@ -41,4 +41,11 @@ public interface IApprovalHandler
     /// Runs inside the engine's transaction.
     /// </summary>
     Task ReleaseAsync(ApprovalSubject request, ApprovalStatus outcome, CancellationToken cancellationToken);
+
+    /// <summary>
+    /// The text of the notification the deciders get for a new request (saved with it). Null, the
+    /// default, keeps the engine's «{requester} بعت طلب: {type}».
+    /// </summary>
+    Task<ApprovalNotificationText?> SubmittedNotificationAsync(ApprovalSubject request, CancellationToken cancellationToken)
+        => Task.FromResult<ApprovalNotificationText?>(null);
 }

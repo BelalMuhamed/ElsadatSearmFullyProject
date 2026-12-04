@@ -1,4 +1,5 @@
-﻿using AlSadat_Seram.Api.Hubs;
+﻿using AlSadat_Seram.Api.Controllers;
+using AlSadat_Seram.Api.Hubs;
 using Microsoft.AspNetCore.SignalR;
 using AlSadat_Seram.Api.Middlewares;
 using AlSadat_Seram.Api.Responses;
@@ -290,6 +291,8 @@ internal class Program
         builder.Services.AddScoped<IPermissionCategoryService, PermissionCategoryService>();
         builder.Services.AddScoped<IPermissionRequestService, PermissionRequestService>();
         builder.Services.AddScoped<IApprovalHandler, PermissionRequestHandler>();
+        builder.Services.AddScoped<IApprovalHandler, PasswordResetHandler>();
+        builder.Services.AddScoped<IPasswordResetService, PasswordResetService>();
         builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
         builder.Services.AddHttpContextAccessor();
         builder.Services.AddScoped<ILocalizationService, LocalizationService>();
@@ -313,6 +316,16 @@ internal class Program
                     {
                         PermitLimit = 100,
                         Window = TimeSpan.FromMinutes(1)
+                    }));
+
+            // «نسيت كلمة السر» (contract M1 §2.1): 5 requests per 15 minutes per IP, on top of the global limit.
+            options.AddPolicy(AuthController.ForgotPasswordRateLimit, httpContext =>
+                RateLimitPartition.GetFixedWindowLimiter(
+                    partitionKey: httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+                    factory: _ => new FixedWindowRateLimiterOptions
+                    {
+                        PermitLimit = 5,
+                        Window = TimeSpan.FromMinutes(15)
                     }));
         });
         #endregion

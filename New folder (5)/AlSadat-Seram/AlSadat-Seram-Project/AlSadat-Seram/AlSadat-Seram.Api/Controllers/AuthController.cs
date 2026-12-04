@@ -1,13 +1,16 @@
 using AlSadat_Seram.Api.Filters;
 using Application.DTOs.Authentcation;
+using Application.DTOs.Users;
 using Application.Services.contract.AuthService;
 using Application.Services.contract.CurrentUserService;
 using Application.Services.contract.LocalizationService;
+using Application.Services.contract.Users;
 using Domain.Common;
 using Domain.Enums;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
+using Microsoft.AspNetCore.RateLimiting;
 using System.Net;
 
 namespace AlSadat_Seram.Api.Controllers;
@@ -20,11 +23,15 @@ namespace AlSadat_Seram.Api.Controllers;
 [ApiController]
 public sealed class AuthController(
     IAuthenticationService authenticationService,
+    IPasswordResetService passwordReset,
     ILocalizationService localization,
     ICurrentUserService currentUser) : BaseApiController(localization, currentUser)
 {
     /// <summary>The web refresh cookie.</summary>
     public const string RefreshCookie = "sr_rt";
+
+    /// <summary>The rate-limit policy of <c>forgot-password</c> (5 per 15 minutes per IP).</summary>
+    public const string ForgotPasswordRateLimit = "forgot-password";
 
     /// <summary>The cookie only travels to the auth endpoints.</summary>
     private const string RefreshCookiePath = "/api/auth";
@@ -76,6 +83,16 @@ public sealed class AuthController(
         DeleteRefreshCookie();
         return HandleResult(result);
     }
+
+    /// <summary>
+    /// «نسيت كلمة المرور» (screen 2): always 200 <c>Auth.ResetRequested</c>, whether the account exists or
+    /// not; an administrator then creates a temporary password from the user's page (D66).
+    /// </summary>
+    [AllowAnonymous]
+    [EnableRateLimiting(ForgotPasswordRateLimit)]
+    [HttpPost("forgot-password")]
+    public async Task<IActionResult> ForgotPassword([FromBody] ForgotPasswordRequest request, CancellationToken cancellationToken)
+        => HandleResult(await passwordReset.RequestAsync(request, cancellationToken));
 
     /// <summary>Hands the new refresh token over: in the body for an app, in the cookie for the web.</summary>
     private IActionResult Issue(Result<AuthResponse> result, bool toBody)

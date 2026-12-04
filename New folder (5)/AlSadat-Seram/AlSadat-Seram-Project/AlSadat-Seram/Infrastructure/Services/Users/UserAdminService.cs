@@ -14,6 +14,7 @@ using Domain.Entities.Auth;
 using Domain.Entities.Users;
 using Domain.Enums;
 using Infrastructure.Data;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using System.Net;
 
@@ -26,6 +27,7 @@ public sealed class UserAdminService(
     IExportService export,
     ICurrentUserService currentUser,
     IAuditTrail auditTrail,
+    UserManager<ApplicationUser> userManager,
     TimeProvider clock) : IUserAdminService
 {
     /// <summary>The <c>typeCounts</c> key of the «الكل» tab.</summary>
@@ -157,6 +159,53 @@ public sealed class UserAdminService(
         await context.SaveChangesAsync(cancellationToken);
 
         return Result<UserListItemDto>.SuccessKey("User.SessionsRevoked", await ReadAsync(user.Id, cancellationToken));
+    }
+
+    /// <inheritdoc />
+    public async Task<Result<TemporaryPasswordDto>> CreateTemporaryPasswordAsync(string userId, CancellationToken cancellationToken = default)
+    {
+        var user = await context.Users.FirstOrDefaultAsync(u => u.Id == userId, cancellationToken);
+        if (user is null)
+            return Result<TemporaryPasswordDto>.FailureKey(UserNotFound, HttpStatusCode.NotFound);
+        var callerId = currentUser.RequireUserId();
+        if (user.Id == callerId)
+            return Result<TemporaryPasswordDto>.FailureKey("User.CannotEditSelf", HttpStatusCode.BadRequest);
+        if (user.IsSuperAdmin && !currentUser.IsSuperAdmin)
+            return Result<TemporaryPasswordDto>.FailureKey(SuperAdminOnly, HttpStatusCode.Forbidden);
+        if (user.IsDeleted)
+            return Result<TemporaryPasswordDto>.FailureKey("User.DeletedInModule", HttpStatusCode.Conflict);
+
+        var password = TemporaryPassword.Generate();
+        foreach (var validator in userManager.PasswordValidators)
+        {
+            // The shape always passes the rules; a failure means the rules changed and the shape must follow.
+            if (!(await validator.ValidateAsync(userManager, user, password)).Succeeded)
+                throw new InvalidOperationException("The temporary password shape no longer passes the password rules.");
+        }
+        user.PasswordHash = userManager.PasswordHasher.HashPassword(user, password);
+        user.MustChangePassword = true;
+        user.AccessFailedCount = 0;
+        user.LockoutEnd = null;
+        await EndSessionsAsync(user, RevokedReason.PasswordChanged, cancellationToken);
+
+        var payload = PasswordResetPayload.Write(user.Id);
+        var pending = await context.ApprovalRequests
+            .Where(r => r.Type == ApprovalType.PasswordReset && r.Status == ApprovalStatus.Pending && r.Payload == payload)
+            .ToListAsync(cancellationToken);
+        foreach (var request in pending)
+        {
+            request.Status = ApprovalStatus.Approved;
+            request.DecidedBy = callerId;
+            request.DecidedAt = Now;
+        }
+
+        LogAuthEvent(AuthEventType.TemporaryPasswordCreated, user.Id, callerId, detail: null);
+        auditTrail.Record(new AuditEvent(
+            AuditAreas.Users, "Audit.TemporaryPasswordCreated", nameof(ApplicationUser), user.Id, user.FullName,
+            Note: pending.Count > 0 ? string.Join(" ", pending.Select(r => $"#{r.Id}")) : null));
+        await context.SaveChangesAsync(cancellationToken);
+
+        return Result<TemporaryPasswordDto>.SuccessKey("User.TemporaryPasswordCreated", new TemporaryPasswordDto(password));
     }
 
     private DateTime Now => clock.GetUtcNow().UtcDateTime;

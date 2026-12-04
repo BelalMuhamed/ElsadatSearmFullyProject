@@ -40,4 +40,12 @@ public interface IUserAdminService
     /// at the next request. Allowed on one's own account; 403 <c>User.SuperAdminOnly</c> as above.
     /// </summary>
     Task<Result<UserListItemDto>> RevokeSessionsAsync(string userId, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// A new one-time password (D66), returned once and never logged: the user must change it at sign-in,
+    /// every session ends, a lockout is lifted, and their pending <c>PasswordReset</c> request is closed
+    /// as approved in the same save. 400 <c>User.CannotEditSelf</c>; 403 <c>User.SuperAdminOnly</c>;
+    /// 409 <c>User.DeletedInModule</c>.
+    /// </summary>
+    Task<Result<TemporaryPasswordDto>> CreateTemporaryPasswordAsync(string userId, CancellationToken cancellationToken = default);
 }

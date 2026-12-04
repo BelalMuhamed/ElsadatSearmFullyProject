@@ -14,6 +14,7 @@ using Domain.Entities.Users;
 using Domain.Enums;
 using Infrastructure.Data;
 using Infrastructure.Data.Interceptors;
+using Infrastructure.Services.Users;
 using Microsoft.EntityFrameworkCore;
 using System.Net;
 using System.Text.Json;
@@ -338,6 +339,14 @@ public sealed class UserPermissionService(
                 .Select(c => c.Key).Order().ToList()
             : [];
 
+        var resetPayload = PasswordResetPayload.Write(userId);
+        var pendingReset = await context.ApprovalRequests
+            .AsNoTracking()
+            .Where(r => r.Type == ApprovalType.PasswordReset && r.Status == ApprovalStatus.Pending && r.Payload == resetPayload)
+            .OrderBy(r => r.Id)
+            .Select(r => new { r.Id, r.CreatedAt })
+            .FirstOrDefaultAsync(cancellationToken);
+
         var language = localization.CurrentLanguage;
         return new UserPermissionsDto(
             new PermissionUserDto(user.Id, user.FullName, user.UserType,
@@ -348,6 +357,7 @@ public sealed class UserPermissionService(
             new UserPermissionSummaryDto(category.Count, granted, revoked, category.Count + granted - revoked),
             cells,
             editable,
-            user.ConcurrencyStamp ?? string.Empty);
+            user.ConcurrencyStamp ?? string.Empty,
+            pendingReset is null ? null : new PendingPasswordResetDto(pendingReset.Id, DateTime.SpecifyKind(pendingReset.CreatedAt, DateTimeKind.Utc)));
     }
 }
