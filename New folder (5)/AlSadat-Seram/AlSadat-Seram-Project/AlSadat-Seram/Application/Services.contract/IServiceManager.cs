@@ -30,7 +30,6 @@ namespace Application.Services.contract
     {
         //  Define all the services that the service manager will provide
         public IAuthenticationService AuthService { get; }
-        public IUserSessionService UserSessionService { get; }
         public ICurrentUserService CurrentUserService { get; }
         public IJwtService JwtService { get; }
         public IProfileService ProfileService { get; }

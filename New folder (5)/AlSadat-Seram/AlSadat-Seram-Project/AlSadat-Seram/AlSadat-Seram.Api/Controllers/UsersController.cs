@@ -13,7 +13,7 @@ namespace AlSadat_Seram.Api.Controllers;
 
 /// <summary>
 /// Users (contract M1 §2.3): the list of screen 10 and its export, and the permission endpoints of
-/// screen 11. Suspend, sessions and the temporary password follow in M1-S4.
+/// screen 11, suspend/reactivate and ending a user's sessions. The temporary password follows in M1-S4.
 /// </summary>
 [Route("api/users")]
 public sealed class UsersController(
@@ -33,6 +33,24 @@ public sealed class UsersController(
     [Authorize(Policy = AdminPermissions.UsersExport)]
     public async Task<IActionResult> Export([FromQuery] UserExportQuery query, CancellationToken cancellationToken)
         => HandleFile(await users.ExportAsync(query, cancellationToken));
+
+    /// <summary>Suspends the account with a reason; every session ends at once.</summary>
+    [HttpPost("{id}/suspend")]
+    [Authorize(Policy = AdminPermissions.UsersDelete)]
+    public async Task<IActionResult> Suspend(string id, [FromBody] SuspendUserRequest body, CancellationToken cancellationToken)
+        => HandleResult(await users.SuspendAsync(id, body, cancellationToken));
+
+    /// <summary>Lets a suspended account sign in again.</summary>
+    [HttpPost("{id}/reactivate")]
+    [Authorize(Policy = AdminPermissions.UsersDelete)]
+    public async Task<IActionResult> Reactivate(string id, CancellationToken cancellationToken)
+        => HandleResult(await users.ReactivateAsync(id, cancellationToken));
+
+    /// <summary>Signs the user out of every device.</summary>
+    [HttpPost("{id}/revoke-sessions")]
+    [Authorize(Policy = AdminPermissions.UsersDelete)]
+    public async Task<IActionResult> RevokeSessions(string id, CancellationToken cancellationToken)
+        => HandleResult(await users.RevokeSessionsAsync(id, cancellationToken));
 
     /// <summary>The user's permission cells with their source and what the caller may change.</summary>
     [HttpGet("{id}/permissions")]

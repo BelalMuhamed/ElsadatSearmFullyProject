@@ -291,7 +291,6 @@ internal class Program
         builder.Services.AddScoped<IPermissionRequestService, PermissionRequestService>();
         builder.Services.AddScoped<IApprovalHandler, PermissionRequestHandler>();
         builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
-        builder.Services.AddScoped<IUserSessionService, UserSessionService>();
         builder.Services.AddHttpContextAccessor();
         builder.Services.AddScoped<ILocalizationService, LocalizationService>();
         builder.Services.AddScoped<ApiErrorWriter>();

@@ -20,7 +20,6 @@ namespace AlSadat_Seram.Api.Controllers;
 [ApiController]
 public sealed class AuthController(
     IAuthenticationService authenticationService,
-    IUserSessionService userSessionService,
     ILocalizationService localization,
     ICurrentUserService currentUser) : BaseApiController(localization, currentUser)
 {
@@ -31,15 +30,6 @@ public sealed class AuthController(
     private const string RefreshCookiePath = "/api/auth";
 
     private string IpAddress => HttpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown";
-
-    /// <summary>
-    /// Ends every active session of a user (all devices) and changes their security stamp.
-    /// Moves to <c>POST /api/users/{id}/revoke-sessions</c> in M1-S4.
-    /// </summary>
-    [Authorize(Policy = AdminPermissions.UsersDelete)]
-    [HttpPost("revoke-sessions/{targetUserId}")]
-    public async Task<IActionResult> RevokeSessions(string targetUserId, CancellationToken ct)
-        => HandleResult(await userSessionService.AdminRevokeSessionsAsync(targetUserId, RequireCurrentUserId(), IpAddress, ct));
 
     /// <summary>Signs in. The answer carries no permissions: <c>GET /api/me/permissions</c>.</summary>
     [AllowAnonymous]

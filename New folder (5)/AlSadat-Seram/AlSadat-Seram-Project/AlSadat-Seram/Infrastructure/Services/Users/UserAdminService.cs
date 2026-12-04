@@ -1,12 +1,16 @@
 using Application.Common;
 using Application.CommonPagination;
+using Application.DTOs.Audit;
 using Application.DTOs.Export;
 using Application.DTOs.Files;
 using Application.DTOs.Users;
+using Application.Services.contract.AuditTrail;
+using Application.Services.contract.CurrentUserService;
 using Application.Services.contract.Export;
 using Application.Services.contract.LocalizationService;
 using Application.Services.contract.Users;
 using Domain.Common;
+using Domain.Entities.Auth;
 using Domain.Entities.Users;
 using Domain.Enums;
 using Infrastructure.Data;
@@ -19,10 +23,16 @@ namespace Infrastructure.Services.Users;
 public sealed class UserAdminService(
     AppDbContext context,
     ILocalizationService localization,
-    IExportService export) : IUserAdminService
+    IExportService export,
+    ICurrentUserService currentUser,
+    IAuditTrail auditTrail,
+    TimeProvider clock) : IUserAdminService
 {
     /// <summary>The <c>typeCounts</c> key of the «الكل» tab.</summary>
     private const string AllTypes = "all";
+
+    private const string UserNotFound = "User.NotFound";
+    private const string SuperAdminOnly = "User.SuperAdminOnly";
 
     /// <inheritdoc />
     public async Task<Result<UserListResult>> ListAsync(UserListQuery query, CancellationToken cancellationToken = default)
@@ -81,6 +91,113 @@ public sealed class UserAdminService(
             await ExportFiltersAsync(filters, cancellationToken));
         return await export.ExportAsync(table, query.format, cancellationToken);
     }
+
+    /// <inheritdoc />
+    public async Task<Result<UserListItemDto>> SuspendAsync(string userId, SuspendUserRequest request, CancellationToken cancellationToken = default)
+    {
+        if (request.reason?.Trim() is not { Length: > 0 } reason)
+            return Result<UserListItemDto>.FailureKey("User.SuspendReasonRequired", HttpStatusCode.BadRequest);
+        var user = await context.Users.FirstOrDefaultAsync(u => u.Id == userId, cancellationToken);
+        if (user is null)
+            return Result<UserListItemDto>.FailureKey(UserNotFound, HttpStatusCode.NotFound);
+        var callerId = currentUser.RequireUserId();
+        if (user.Id == callerId)
+            return Result<UserListItemDto>.FailureKey("User.CannotSuspendSelf", HttpStatusCode.BadRequest);
+        if (user.IsSuperAdmin && !currentUser.IsSuperAdmin)
+            return Result<UserListItemDto>.FailureKey("User.CannotSuspendSuperAdmin", HttpStatusCode.Forbidden);
+        if (user.IsDeleted || user.Status == UserStatus.Suspended)
+            return Result<UserListItemDto>.FailureKey("User.AlreadySuspended", HttpStatusCode.Conflict);
+
+        user.Status = UserStatus.Suspended;
+        user.SuspendedReason = reason;
+        user.SuspendedAt = Now;
+        user.SuspendedBy = callerId;
+        var revoked = await EndSessionsAsync(user, RevokedReason.UserDeactivated, cancellationToken);
+        LogAuthEvent(AuthEventType.UserDeactivated, user.Id, callerId, $"{revoked} active session(s) revoked");
+        await context.SaveChangesAsync(cancellationToken);
+
+        return Result<UserListItemDto>.SuccessKey("User.Suspended", await ReadAsync(user.Id, cancellationToken));
+    }
+
+    /// <inheritdoc />
+    public async Task<Result<UserListItemDto>> ReactivateAsync(string userId, CancellationToken cancellationToken = default)
+    {
+        var user = await context.Users.FirstOrDefaultAsync(u => u.Id == userId, cancellationToken);
+        if (user is null)
+            return Result<UserListItemDto>.FailureKey(UserNotFound, HttpStatusCode.NotFound);
+        if (user.IsSuperAdmin && !currentUser.IsSuperAdmin)
+            return Result<UserListItemDto>.FailureKey(SuperAdminOnly, HttpStatusCode.Forbidden);
+        if (user.IsDeleted)
+            return Result<UserListItemDto>.FailureKey("User.DeletedInModule", HttpStatusCode.Conflict);
+        if (user.Status != UserStatus.Suspended)
+            return Result<UserListItemDto>.FailureKey("User.NotSuspended", HttpStatusCode.Conflict);
+
+        user.Status = UserStatus.Active;
+        user.SuspendedReason = null;
+        user.SuspendedAt = null;
+        user.SuspendedBy = null;
+        LogAuthEvent(AuthEventType.UserReactivated, user.Id, currentUser.RequireUserId(), detail: null);
+        await context.SaveChangesAsync(cancellationToken);
+
+        return Result<UserListItemDto>.SuccessKey("User.Reactivated", await ReadAsync(user.Id, cancellationToken));
+    }
+
+    /// <inheritdoc />
+    public async Task<Result<UserListItemDto>> RevokeSessionsAsync(string userId, CancellationToken cancellationToken = default)
+    {
+        var user = await context.Users.FirstOrDefaultAsync(u => u.Id == userId, cancellationToken);
+        if (user is null)
+            return Result<UserListItemDto>.FailureKey(UserNotFound, HttpStatusCode.NotFound);
+        if (user.IsSuperAdmin && !currentUser.IsSuperAdmin)
+            return Result<UserListItemDto>.FailureKey(SuperAdminOnly, HttpStatusCode.Forbidden);
+
+        var revoked = await EndSessionsAsync(user, RevokedReason.AdminRevoked, cancellationToken);
+        LogAuthEvent(AuthEventType.AdminRevokedSessions, user.Id, currentUser.RequireUserId(), $"{revoked} active session(s) revoked");
+        auditTrail.Record(new AuditEvent(AuditAreas.Users, "Audit.SessionsRevoked", nameof(ApplicationUser), user.Id, user.FullName));
+        await context.SaveChangesAsync(cancellationToken);
+
+        return Result<UserListItemDto>.SuccessKey("User.SessionsRevoked", await ReadAsync(user.Id, cancellationToken));
+    }
+
+    private DateTime Now => clock.GetUtcNow().UtcDateTime;
+
+    /// <summary>
+    /// Revokes the user's live refresh tokens and gives them a new security stamp (saved by the caller,
+    /// in the same save): a token this query missed still fails the stamp check, and every access token
+    /// stops at its next request (D3, D76). The save also evicts their cached access.
+    /// </summary>
+    /// <returns>How many sessions were live.</returns>
+    private async Task<int> EndSessionsAsync(ApplicationUser user, RevokedReason reason, CancellationToken cancellationToken)
+    {
+        var tokens = await context.RefreshTokens
+            .Where(t => t.UserId == user.Id && t.RevokedAt == null)
+            .ToListAsync(cancellationToken);
+        foreach (var token in tokens)
+        {
+            token.RevokedAt = Now;
+            token.RevokedByIp = currentUser.IpAddress;
+            token.RevokedReason = reason;
+        }
+        user.SecurityStamp = Guid.NewGuid().ToString("N");
+        user.ConcurrencyStamp = Guid.NewGuid().ToString();
+        return tokens.Count;
+    }
+
+    private void LogAuthEvent(AuthEventType type, string userId, string actorId, string? detail) =>
+        context.AuthAuditLogs.Add(new AuthAuditLog
+        {
+            EventType = type,
+            UserId = userId,
+            ActorUserId = actorId,
+            Succeeded = true,
+            IpAddress = currentUser.IpAddress ?? "unknown",
+            Detail = detail,
+            OccurredAt = Now
+        });
+
+    /// <summary>The user's row of screen 10 after a change.</summary>
+    private async Task<UserListItemDto> ReadAsync(string userId, CancellationToken cancellationToken) =>
+        ToDto(await Rows(context.Users.AsNoTracking().Where(u => u.Id == userId)).FirstAsync(cancellationToken));
 
     /// <summary>
     /// The users matching the filters. A user deleted by the old employee/representative screens counts

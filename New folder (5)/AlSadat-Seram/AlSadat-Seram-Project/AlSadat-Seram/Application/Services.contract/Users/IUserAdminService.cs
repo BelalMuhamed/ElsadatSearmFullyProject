@@ -19,4 +19,25 @@ public interface IUserAdminService
     /// <c>Export.TooManyRows</c> above the export limit.
     /// </summary>
     Task<Result<FileDownload>> ExportAsync(UserExportQuery query, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Suspends the account with a reason: every session ends at once (refresh tokens revoked, new
+    /// security stamp) and the change log keeps «نشط ← موقوف · السبب». Returns the user's new row.
+    /// 400 <c>User.SuspendReasonRequired</c> / <c>User.CannotSuspendSelf</c>; 403
+    /// <c>User.CannotSuspendSuperAdmin</c> (unless the caller is one); 409 <c>User.AlreadySuspended</c>.
+    /// </summary>
+    Task<Result<UserListItemDto>> SuspendAsync(string userId, SuspendUserRequest request, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Lets a suspended account sign in again; the reason is cleared. 409 <c>User.NotSuspended</c>;
+    /// 409 <c>User.DeletedInModule</c> for an account deleted by the old employee/representative screens (D77);
+    /// 403 <c>User.SuperAdminOnly</c> for a super admin's account unless the caller is one.
+    /// </summary>
+    Task<Result<UserListItemDto>> ReactivateAsync(string userId, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Ends every session of the user (all devices) and changes their stamp, so their access tokens stop
+    /// at the next request. Allowed on one's own account; 403 <c>User.SuperAdminOnly</c> as above.
+    /// </summary>
+    Task<Result<UserListItemDto>> RevokeSessionsAsync(string userId, CancellationToken cancellationToken = default);
 }

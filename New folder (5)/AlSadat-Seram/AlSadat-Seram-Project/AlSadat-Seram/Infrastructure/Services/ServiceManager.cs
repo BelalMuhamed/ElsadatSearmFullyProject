@@ -68,7 +68,6 @@ public class ServiceManager : IServiceManager
     // This can help reduce the startup time of the application and improve overall performance.
     // It also helps to avoid unnecessary instantiation of services that may not be used.
     private readonly Lazy<IAuthenticationService> _AuthenticationService;
-    private readonly Lazy<IUserSessionService> _UserSessionService;
     private readonly Lazy<ICurrentUserService> _CurrentUserService;
     private readonly Lazy<IJwtService> _JwtService;
     private readonly Lazy<IProfileService> _ProfileService;
@@ -121,7 +120,7 @@ public class ServiceManager : IServiceManager
     IHttpContextAccessor HttpContextAccessor,
     IOptions<JwtSettings> jwtSettings,
     IOptions<AuthSessionOptions> sessionOptions,
-    ILoggerFactory loggerFactory, IExcelReaderService ExcelReader, ICurrentUserService currentUserService, IJwtService jwtService, IAuthenticationService authService, IUserSessionService userSessionService, IPermissionCatalogService   permissionCatalogService )
+    ILoggerFactory loggerFactory, IExcelReaderService ExcelReader, ICurrentUserService currentUserService, IJwtService jwtService, IAuthenticationService authService, IPermissionCatalogService   permissionCatalogService )
     {
         // new
         _PermissionCatalogService = new Lazy<IPermissionCatalogService>(() => permissionCatalogService);
@@ -129,7 +128,6 @@ public class ServiceManager : IServiceManager
             _CurrentUserService = new Lazy<ICurrentUserService>(() => currentUserService);
             _JwtService = new Lazy<IJwtService>(() => jwtService);
             _AuthenticationService = new Lazy<IAuthenticationService>(() => authService);
-            _UserSessionService = new Lazy<IUserSessionService>(() => userSessionService);
             _PayrollDeductionService = new Lazy<IPayrollDeductionService>(() => new PayrollDeductionService(UnitOfWork, _CurrentUserService.Value));
             _ProfileService = new Lazy<IProfileService>(() => new ProfileService(UserManager, _CurrentUserService.Value));
             _salesInvoiceService = new Lazy<IsalesInvoiceService>(() => new salesInvoiceService(UnitOfWork, _CurrentUserService.Value));
@@ -177,7 +175,6 @@ public class ServiceManager : IServiceManager
     }
     // Properties to access the services
     public IAuthenticationService AuthService => _AuthenticationService.Value;
-    public IUserSessionService UserSessionService => _UserSessionService.Value;
     public ICurrentUserService CurrentUserService => _CurrentUserService.Value;
     public IJwtService JwtService => _JwtService.Value;
     public IProfileService ProfileService => _ProfileService.Value;
