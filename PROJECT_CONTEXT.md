@@ -2,9 +2,9 @@
 _Last updated: 2026-12-04 (FE-S4 done) · Read this first in any new session · Update it with `/handoff` at the end of every session._
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
-- **Step:** M1-S1 (spec + contract, docs only). Parts 1–3 of 4 done.
-- **Done in this step:** [x] part 1 — D63–D68 recorded (Belal: `1c 2a 3a 4a 5a 6a`), README «مخطط», tracker «جاري» (`9f1df88`). [x] part 2 — `Docs/docs/contracts/M1.md` §1 tables + catalog (`295025d`). [x] part 3 — §2 endpoints: auth (refresh cookie `sr_rt` for web, body for `client: "app"`; forgot-password 5/15 min per IP), `api/me/*` (+ badges registry `IBadgeProvider`), `api/users/*` (list + `typeCounts`, category, suspend/reactivate, revoke-sessions, temporary-password, permissions + history), `api/permission-catalog`, `api/permission-categories/*` + preview, `api/permission-requests`, D3 handler + cache eviction rules, deleted endpoints.
-- **In progress / next part:** part 4 — §3 of `M1.md`: error codes table, localization keys (ar+en) incl. the `Auth.*` keys that replace the literals, notifications (types + texts), audit events; then «مراجعة» list for Belal → after his OK: README section rewritten as «خلص»-ready, tracker «خلص».
+- **Step:** M1-S1 (spec + contract, docs only). All 4 parts written; waiting for Belal's review of `Docs/docs/contracts/M1.md` §4.
+- **Done in this step:** [x] D63–D68 recorded (`9f1df88`). [x] §1 tables + catalog (`295025d`). [x] §2 endpoints (`f1bfb48`). [x] §3 errors/keys/notifications/audit + §4 review list.
+- **In progress / next part:** Belal answers §4 (app refresh in body, 15-min access token, forgot-password 5/15 min per IP, empty seed categories, names/texts). Apply his changes to `M1.md`, then README M1-S1 → «خلص», tracker `session M1-S1 --status خلص --end today --commit <hash>`, /handoff. Next session M1-S2 (user columns + catalog matrix + migration).
 - **Uncommitted changes:** `Frontend/sadat-erp/angular.json` `"analytics": false` (Belal's — left as is). Build 0 errors (2026-12-04).
 - **State on Belal's PC:** Node 26.13.1, npm 11.14.1; dev server on 4210 (`npx ng serve --port 4210`), English on 4201; API on `http://localhost:5036` (while it runs, build the API with `-p:OutDir=<temp>`).
 - **Found (fix in M1):** failed login returns the Arabic text as its `code` (`AuthenticationService` literals); refresh failures use English literals.
