@@ -2,9 +2,9 @@
 _Last updated: 2026-12-04 (FE-S4 done) · Read this first in any new session · Update it with `/handoff` at the end of every session._
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
-- **Step:** M1-S1 (spec + contract, docs only). Part 1 of 4 done: decisions D63–D68 recorded (Belal: `1c 2a 3a 4a 5a 6a`, 2026-12-04).
-- **Done in this step:** [x] part 1 — README section M1-S1 «مخطط» (`Docs/docs/refactor/README.md`), tracker M1-S1 «جاري» + D63–D68 (and D16 note), `CLAUDE.md` D63–D68 line, decisions table + 2 known issues here.
-- **In progress / next part:** part 2 — create `Docs/docs/contracts/M1.md`: tables (AspNetUsers new columns, `PermissionScreens`, `Permissions` changes, `PermissionCategories`, `CategoryPermissions`, `UserPermissionOverrides`, `UserPreferences`, approval types `PermissionRequest`/`PasswordReset`, role → seed category mapping) + the 12-code `Admin` catalog (D64). Then part 3 endpoints (request/response JSON), part 4 errors/localization keys/notifications → Belal reviews → «خلص».
+- **Step:** M1-S1 (spec + contract, docs only). Parts 1–2 of 4 done.
+- **Done in this step:** [x] part 1 — D63–D68 recorded (Belal: `1c 2a 3a 4a 5a 6a`), README M1-S1 «مخطط», tracker «جاري», `CLAUDE.md`, decisions table (`9f1df88`). [x] part 2 — `Docs/docs/contracts/M1.md` sections 1.1–1.7: user columns, catalog matrix (`PermissionScreens` + `Permissions.ScreenId/Action/IsSensitive`), the 12 `Admin` codes, categories + `UserPermissionOverrides` + effective formula, `UserPreferences`, approval types 7/8 (payload, no SubjectId), role → category mapping and every role usage to change.
+- **In progress / next part:** part 3 — section 2 of `M1.md`: endpoints with request/response JSON (auth incl. refresh cookie D50 b + forgot-password; `api/me/*`; `api/users/*`; `api/permission-catalog`; `api/permission-categories/*` + preview; `api/permission-requests`), each with its policy and the old endpoints deleted. Then part 4 — section 3: error codes, localization keys (ar+en), notifications → Belal reviews → «خلص».
 - **Uncommitted changes:** `Frontend/sadat-erp/angular.json` `"analytics": false` (Belal's — left as is). Build 0 errors (2026-12-04).
 - **State on Belal's PC:** Node 26.13.1, npm 11.14.1; dev server on 4210 (`npx ng serve --port 4210`), English on 4201; API on `http://localhost:5036` (while it runs, build the API with `-p:OutDir=<temp>`).
 - **Found (fix in M1):** failed login returns the Arabic text as its `code` (`AuthenticationService` literals); refresh failures use English literals.
