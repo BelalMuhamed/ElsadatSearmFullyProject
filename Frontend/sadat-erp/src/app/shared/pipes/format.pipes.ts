@@ -93,6 +93,34 @@ export function formatDate(locale: string, value: string | Date | null | undefin
   return dateFormat(locale, dateStyles[style]).format(date);
 }
 
+const dayMs = 24 * 60 * 60 * 1000;
+
+/** When something happened, the way people say it: «النهارده ٩:٠٢ ص», «امبارح ٥:١٠ م», else the date; '' for no value. */
+export function formatWhen(locale: string, value: string | Date | null | undefined, now = new Date()): string {
+  const day = formatDate(locale, value);
+  if (!day) {
+    return '';
+  }
+  const time = formatDate(locale, value, 'time');
+  if (day === formatDate(locale, now)) {
+    return $localize`:@@when.today:النهارده ${time}:time:`;
+  }
+  if (day === formatDate(locale, new Date(now.getTime() - dayMs))) {
+    return $localize`:@@when.yesterday:امبارح ${time}:time:`;
+  }
+  return day;
+}
+
+/** `formatWhen` in a template: `row.lastLoginAt | srWhen`. */
+@Pipe({ name: 'srWhen', pure: false })
+export class SrWhenPipe implements PipeTransform {
+  private readonly language = inject(LanguageService);
+
+  transform(value: string | Date | null | undefined): string {
+    return formatWhen(this.language.intlLocale(), value);
+  }
+}
+
 /**
  * A date or time from the API (UTC ISO string or Date) in Cairo time, the interface language
  * and the user's digits: `'2026-10-18T09:05:00Z' | srDate:'dateTime'` → «١٨ أكتوبر ٢٠٢٦، ١٢:٠٥ م».

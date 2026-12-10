@@ -1,0 +1,128 @@
+<sr-page-header [crumbs]="crumbs" [heading]="title" [sub]="summary()">
+  @if (canExport()) {
+    <sr-export-button [title]="title" path="users/export" fileNamePrefix="users" [columns]="exportColumns" [list]="list" />
+  }
+  <sr-menu-button variant="primary" i18n-label="@@users.new" label="+ مستخدم جديد" [items]="newUserItems" />
+</sr-page-header>
+
+<sr-filter-bar i18n-label="@@users.filters" label="فلاتر المستخدمين">
+  <div class="types">
+    <sr-seg i18n-ariaLabel="@@users.type" ariaLabel="النوع" [options]="tabs()" [value]="tab()" (valueChange)="openTab($event)" />
+  </div>
+  <sr-search
+    i18n-label="@@users.search"
+    label="الاسم أو الموبايل أو اسم المستخدم"
+    i18n-placeholder="@@users.searchHint"
+    placeholder="الاسم أو الموبايل"
+    [value]="list.filter('search')"
+    (searched)="list.setFilter('search', $event)"
+  />
+  @if (categoryOptions().length) {
+    <sr-filter-select
+      i18n-label="@@users.category"
+      label="الفئة"
+      [options]="categoryOptions()"
+      [value]="list.filter('categoryId') || null"
+      (valueChange)="list.setFilter('categoryId', $event)"
+    />
+  }
+  <sr-filter-select
+    i18n-label="@@users.status"
+    label="الحالة"
+    [options]="statusOptions"
+    [value]="list.filter('status') || null"
+    (valueChange)="list.setFilter('status', $event)"
+  />
+</sr-filter-bar>
+
+<sr-table
+  [caption]="title"
+  [columns]="columns"
+  [rows]="rows()"
+  [loading]="list.loading()"
+  [error]="list.error()"
+  (retry)="list.reload()"
+  i18n-errorHeading="@@users.loadFailed"
+  errorHeading="مقدرناش نجيب المستخدمين"
+  i18n-emptyHeading="@@users.empty"
+  emptyHeading="مفيش مستخدمين بالفلاتر دي"
+  i18n-emptyMessage="@@users.emptyHint"
+  emptyMessage="غيّر البحث أو الفلاتر."
+  [page]="list.page()"
+  [pageSize]="list.pageSize()"
+  [total]="list.total()"
+  (pageChange)="list.setPage($event)"
+  (pageSizeChange)="list.setPageSize($event)"
+  minWidth="860px"
+>
+  <ng-template srCell="fullName" [srCellOf]="rows()" let-row>
+    <span class="who" [class.off]="row.status === 'Suspended'">
+      <span class="avatar {{ row.userType }}" aria-hidden="true">{{ row.initials }}</span>
+      <span class="names">
+        <b><bdi>{{ row.fullName }}</bdi></b>
+        <bdi class="mono muted">{{ row.login }}</bdi>
+      </span>
+      @if (row.pendingPasswordReset) {
+        <sr-chip tone="warn" i18n="@@users.pendingReset">نسي كلمة المرور</sr-chip>
+      }
+    </span>
+  </ng-template>
+
+  <ng-template srCell="category" [srCellOf]="rows()" let-row>
+    <span class="line">
+      @if (row.isSuperAdmin) {
+        <sr-chip tone="gold" i18n="@@sidebar.allPermissions">كل الصلاحيات</sr-chip>
+      } @else {
+        {{ row.category?.name ?? '—' }}
+        @if (row.overrideCount > 0) {
+          <sr-chip tone="gold" i18n="@@users.overrides">+{{ row.overrideCount | srNumber }} استثناء</sr-chip>
+        }
+      }
+    </span>
+  </ng-template>
+
+  <ng-template srCell="status" [srCellOf]="rows()" let-row>
+    @if (row.status === 'Active') {
+      <sr-chip tone="ok" i18n="@@users.active">نشط</sr-chip>
+    } @else {
+      <span class="stack">
+        <sr-chip i18n="@@users.suspendedStatus">موقوف</sr-chip>
+        @if (row.suspendedReason) {
+          <small class="muted">{{ row.suspendedReason }}</small>
+        }
+      </span>
+    }
+  </ng-template>
+
+  <ng-template srCell="lastLoginAt" [srCellOf]="rows()" let-row>
+    <span class="dim">
+      @if (row.lastLoginAt) {
+        @if (row.lastLoginClient === 'App') {
+          <ng-container i18n="@@users.fromApp">التطبيق</ng-container> ·
+        }
+        {{ row.lastLoginAt | srWhen }}
+      } @else {
+        <ng-container i18n="@@users.neverIn">لسه مدخلش</ng-container>
+      }
+    </span>
+  </ng-template>
+
+  <ng-template srCell="actions" [srCellOf]="rows()" let-row>
+    <span class="row-actions">
+      @if (row.status === 'Suspended') {
+        @if (canSuspend()) {
+          <button srButton size="sm" type="button" [disabledReason]="row.reactivateLock" (click)="reactivate(row)" i18n="@@users.reactivate">رجّع الحساب</button>
+        }
+      } @else {
+        @if (canSeePermissions()) {
+          <a srButton size="sm" [routerLink]="['/admin/users', row.id]" i18n="@@users.permissions">الصلاحيات</a>
+        }
+        @if (row.actions.length) {
+          <sr-menu-button compact i18n-label="@@users.more" label="إجراءات تانية لـ {{ row.fullName }}" [items]="row.actions" (picked)="run($event, row)" />
+        }
+      }
+    </span>
+  </ng-template>
+
+  <span srTableNote i18n="@@users.note">علامة «استثناء» يعني الصلاحيات مختلفة عن الفئة · اضغط «الصلاحيات» تشوف الفرق</span>
+</sr-table>

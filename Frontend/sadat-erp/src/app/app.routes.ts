@@ -13,6 +13,7 @@ const devRoutes: Routes = [
 const statusPage = () => import('./features/status/status-page').then((m) => m.StatusPage);
 /** The screens built so far, by the Sidebar path whose placeholder they replace. */
 const screens: Readonly<Record<string, Route['loadComponent']>> = {
+  'admin/users': () => import('./features/users/users-page').then((m) => m.UsersPage),
   'me/profile': () => import('./features/me/profile-page').then((m) => m.ProfilePage),
 };
 

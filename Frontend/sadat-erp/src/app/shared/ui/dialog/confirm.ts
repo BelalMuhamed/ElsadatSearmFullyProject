@@ -27,6 +27,8 @@ export interface ConfirmReasonOptions extends ConfirmOptions {
   /** Default «السبب». */
   reasonLabel?: string;
   reasonHint?: string;
+  /** The longest reason the server takes. */
+  reasonMaxLength?: number;
 }
 
 interface ConfirmData extends ConfirmReasonOptions {
@@ -57,7 +59,7 @@ interface ConfirmAnswer {
         }
         @if (data.askReason) {
           <sr-field [label]="reasonLabel" required [hint]="data.reasonHint ?? ''" [error]="reasonError()">
-            <textarea srInput cdkFocusInitial rows="3" [value]="reason()" (input)="onReason($event)"></textarea>
+            <textarea srInput cdkFocusInitial rows="3" [attr.maxlength]="data.reasonMaxLength ?? null" [value]="reason()" (input)="onReason($event)"></textarea>
           </sr-field>
         }
       </sr-dialog-body>

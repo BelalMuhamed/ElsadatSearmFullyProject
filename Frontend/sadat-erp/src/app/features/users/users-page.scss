@@ -1,0 +1,76 @@
+// Screen 10 — Users.dc.html.
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+// Five tabs don't fit a phone: they slide sideways.
+.types {
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+
+.who {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  &.off {
+    opacity: 0.6;
+  }
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  flex: 0 0 36px;
+  block-size: 36px;
+  border-radius: 11px;
+  background: var(--sr-gold-bg);
+  color: var(--sr-gold);
+  font-size: 12px;
+  font-weight: 700;
+
+  &.Representative,
+  &.Customer {
+    background: var(--sr-info-bg);
+    color: var(--sr-info);
+  }
+
+  &.Plumber {
+    background: var(--sr-pts-bg);
+    color: var(--sr-pts);
+  }
+}
+
+.names {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-inline-size: 0;
+}
+
+.line {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  max-inline-size: 220px;
+}
+
+.row-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  white-space: nowrap;
+}

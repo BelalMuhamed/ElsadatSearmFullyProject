@@ -2,10 +2,10 @@ import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, input
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
 import { ApiError } from '../../core/api/api.models';
-import { UserType } from '../../core/auth/auth.models';
 import { LanguageService } from '../../core/i18n/language.service';
 import { formatDate } from '../../shared/pipes/format.pipes';
 import { initials } from '../../shared/text/initials';
+import { userTypeLabels } from '../../shared/text/user-types';
 import { Card } from '../../shared/ui/card/card';
 import { Chip } from '../../shared/ui/chip/chip';
 import { Skeleton } from '../../shared/ui/skeleton/skeleton';
@@ -19,13 +19,6 @@ import { ProfileDetails } from './profile-details';
 import { ProfilePreferences } from './profile-preferences';
 
 type ProfileTab = 'details' | 'password' | 'preferences';
-
-const userTypeLabels: Readonly<Record<UserType, string>> = {
-  Employee: $localize`:@@userType.employee:موظف`,
-  Representative: $localize`:@@userType.representative:مندوب`,
-  Customer: $localize`:@@userType.customer:عميل`,
-  Plumber: $localize`:@@userType.plumber:سبّاك`,
-};
 
 /**
  * Screen 7 — my profile and preferences (M1-S5): who I am, and three tabs: what I sign in with, my

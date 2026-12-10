@@ -44,6 +44,12 @@ export interface ListQuery<T> {
   reload(): void;
 }
 
+/** A `ListQuery` whose endpoint answers more than the page (`R`: the users list's tab counts). */
+export interface ListQueryOf<T, R extends PagedResult<T>> extends ListQuery<T> {
+  /** The whole last answer; null before the first one and after a failure. */
+  readonly result: Signal<R | null>;
+}
+
 /**
  * Creates the state of a server list. Call it in a component's field initializer (it injects the
  * router and the API client):
@@ -52,7 +58,7 @@ export interface ListQuery<T> {
  * protected readonly list = createListQuery<InvoiceRow>({ path: 'sales/invoices', filters: ['search', 'status'] });
  * ```
  */
-export function createListQuery<T>(options: ListQueryOptions): ListQuery<T> {
+export function createListQuery<T, R extends PagedResult<T> = PagedResult<T>>(options: ListQueryOptions): ListQueryOf<T, R> {
   const router = inject(Router);
   const route = inject(ActivatedRoute);
   const api = inject(ApiClient);
@@ -80,12 +86,12 @@ export function createListQuery<T>(options: ListQueryOptions): ListQuery<T> {
 
   const resource = rxResource({
     params: () => ({ ...filters(), page: page(), pageSize: pageSize() }),
-    stream: ({ params }) => api.get<PagedResult<T>>(options.path, params),
+    stream: ({ params }) => api.get<R>(options.path, params),
   });
 
   // Keep the last page on screen while the next one loads (the table reads `items` after every
   // answer, so the linked signal has it); an error clears it.
-  const last = linkedSignal<PagedResult<T> | undefined, PagedResult<T> | null>({
+  const last = linkedSignal<R | undefined, R | null>({
     source: () => (resource.error() ? undefined : resource.value()),
     computation: (value, previous) => (resource.error() ? null : (value ?? previous?.value ?? null)),
   });
@@ -94,6 +100,7 @@ export function createListQuery<T>(options: ListQueryOptions): ListQuery<T> {
     router.navigate([], { relativeTo: route, queryParams: params, queryParamsHandling: 'merge', replaceUrl: true });
 
   return {
+    result: last.asReadonly(),
     items: computed(() => last()?.items ?? []),
     total: computed(() => last()?.totalCount ?? null),
     page,

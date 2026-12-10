@@ -3,7 +3,7 @@
   <file id="ngi18n" original="ng.template">
     <unit id="route.login">
       <notes>
-        <note category="location">src/app/app.routes.ts:42</note>
+        <note category="location">src/app/app.routes.ts:43</note>
       </notes>
       <segment>
         <source>تسجيل الدخول</source>
@@ -11,7 +11,7 @@
     </unit>
     <unit id="route.forgotPassword">
       <notes>
-        <note category="location">src/app/app.routes.ts:48</note>
+        <note category="location">src/app/app.routes.ts:49</note>
       </notes>
       <segment>
         <source>نسيت كلمة المرور</source>
@@ -19,7 +19,7 @@
     </unit>
     <unit id="route.changePassword">
       <notes>
-        <note category="location">src/app/app.routes.ts:54</note>
+        <note category="location">src/app/app.routes.ts:55</note>
       </notes>
       <segment>
         <source>تغيير كلمة المرور</source>
@@ -27,7 +27,7 @@
     </unit>
     <unit id="route.approvals">
       <notes>
-        <note category="location">src/app/app.routes.ts:66</note>
+        <note category="location">src/app/app.routes.ts:67</note>
       </notes>
       <segment>
         <source>مركز الموافقات</source>
@@ -35,7 +35,7 @@
     </unit>
     <unit id="route.notifications">
       <notes>
-        <note category="location">src/app/app.routes.ts:67</note>
+        <note category="location">src/app/app.routes.ts:68</note>
       </notes>
       <segment>
         <source>الإشعارات</source>
@@ -43,7 +43,7 @@
     </unit>
     <unit id="route.forbidden">
       <notes>
-        <note category="location">src/app/app.routes.ts:70</note>
+        <note category="location">src/app/app.routes.ts:71</note>
       </notes>
       <segment>
         <source>مش معاك صلاحية</source>
@@ -51,7 +51,7 @@
     </unit>
     <unit id="route.notFound">
       <notes>
-        <note category="location">src/app/app.routes.ts:74</note>
+        <note category="location">src/app/app.routes.ts:75</note>
       </notes>
       <segment>
         <source>الصفحة مش موجودة</source>
@@ -156,7 +156,7 @@
     <unit id="password.changed">
       <notes>
         <note category="location">src/app/features/auth/change-password-page.ts:41</note>
-        <note category="location">src/app/features/me/profile-page.ts:99</note>
+        <note category="location">src/app/features/me/profile-page.ts:92</note>
       </notes>
       <segment>
         <source>كلمة المرور اتغيرت.</source>
@@ -861,47 +861,16 @@
     <unit id="sidebar.allPermissions">
       <notes>
         <note category="location">src/app/features/me/profile-page.html:20,21</note>
+        <note category="location">src/app/features/users/users-page.html:74,76</note>
         <note category="location">src/app/layout/sidebar/sidebar.ts:120</note>
       </notes>
       <segment>
         <source>كل الصلاحيات</source>
       </segment>
     </unit>
-    <unit id="userType.employee">
-      <notes>
-        <note category="location">src/app/features/me/profile-page.ts:24</note>
-      </notes>
-      <segment>
-        <source>موظف</source>
-      </segment>
-    </unit>
-    <unit id="userType.representative">
-      <notes>
-        <note category="location">src/app/features/me/profile-page.ts:25</note>
-      </notes>
-      <segment>
-        <source>مندوب</source>
-      </segment>
-    </unit>
-    <unit id="userType.customer">
-      <notes>
-        <note category="location">src/app/features/me/profile-page.ts:26</note>
-      </notes>
-      <segment>
-        <source>عميل</source>
-      </segment>
-    </unit>
-    <unit id="userType.plumber">
-      <notes>
-        <note category="location">src/app/features/me/profile-page.ts:27</note>
-      </notes>
-      <segment>
-        <source>سبّاك</source>
-      </segment>
-    </unit>
     <unit id="profile.tabDetails">
       <notes>
-        <note category="location">src/app/features/me/profile-page.ts:52</note>
+        <note category="location">src/app/features/me/profile-page.ts:45</note>
       </notes>
       <segment>
         <source>البيانات</source>
@@ -909,7 +878,7 @@
     </unit>
     <unit id="profile.tabPassword">
       <notes>
-        <note category="location">src/app/features/me/profile-page.ts:53</note>
+        <note category="location">src/app/features/me/profile-page.ts:46</note>
       </notes>
       <segment>
         <source>كلمة المرور</source>
@@ -917,7 +886,7 @@
     </unit>
     <unit id="profile.tabPreferences">
       <notes>
-        <note category="location">src/app/features/me/profile-page.ts:54</note>
+        <note category="location">src/app/features/me/profile-page.ts:47</note>
       </notes>
       <segment>
         <source>التفضيلات</source>
@@ -925,7 +894,7 @@
     </unit>
     <unit id="profile.tabs">
       <notes>
-        <note category="location">src/app/features/me/profile-page.ts:56</note>
+        <note category="location">src/app/features/me/profile-page.ts:49</note>
       </notes>
       <segment>
         <source>ملفي</source>
@@ -933,7 +902,7 @@
     </unit>
     <unit id="profile.lastLoginToday">
       <notes>
-        <note category="location">src/app/features/me/profile-page.ts:77</note>
+        <note category="location">src/app/features/me/profile-page.ts:70</note>
       </notes>
       <segment>
         <source>آخر دخول النهارده <ph id="0" equiv="time" disp="formatDate(locale, at, &apos;time&apos;)"/></source>
@@ -941,7 +910,7 @@
     </unit>
     <unit id="profile.lastLogin">
       <notes>
-        <note category="location">src/app/features/me/profile-page.ts:79</note>
+        <note category="location">src/app/features/me/profile-page.ts:72</note>
       </notes>
       <segment>
         <source>آخر دخول <ph id="0" equiv="date" disp="formatDate(locale, at, &apos;dateTime&apos;)"/></source>
@@ -1201,6 +1170,529 @@
       </notes>
       <segment>
         <source>رجوع للرئيسية</source>
+      </segment>
+    </unit>
+    <unit id="tempPassword.once">
+      <notes>
+        <note category="location">src/app/features/users/temporary-password.ts:15,16</note>
+      </notes>
+      <segment>
+        <source>كلمة المرور المؤقتة — بتظهر مرة واحدة بس</source>
+      </segment>
+    </unit>
+    <unit id="tempPassword.copied">
+      <notes>
+        <note category="location">src/app/features/users/temporary-password.ts:20,21</note>
+      </notes>
+      <segment>
+        <source>اتنسخت</source>
+      </segment>
+    </unit>
+    <unit id="tempPassword.copy">
+      <notes>
+        <note category="location">src/app/features/users/temporary-password.ts:22,24</note>
+      </notes>
+      <segment>
+        <source>انسخ</source>
+      </segment>
+    </unit>
+    <unit id="tempPassword.mustChange">
+      <notes>
+        <note category="location">src/app/features/users/temporary-password.ts:26,29</note>
+      </notes>
+      <segment>
+        <source>أول ما يدخل بيها هيتطلب منه يغيّرها.</source>
+      </segment>
+    </unit>
+    <unit id="tempPassword.send">
+      <notes>
+        <note category="location">src/app/features/users/temporary-password.ts:82,83</note>
+      </notes>
+      <segment>
+        <source>انسخها وابعتهاله بنفسك قبل ما تقفل.</source>
+      </segment>
+    </unit>
+    <unit id="tempPassword.done">
+      <notes>
+        <note category="location">src/app/features/users/temporary-password.ts:86,87</note>
+      </notes>
+      <segment>
+        <source>تمام، نسختها</source>
+      </segment>
+    </unit>
+    <unit id="tempPassword.title">
+      <notes>
+        <note category="location">src/app/features/users/temporary-password.ts:94</note>
+      </notes>
+      <segment>
+        <source>كلمة مرور <ph id="0" equiv="name" disp="this.data.fullName"/></source>
+      </segment>
+    </unit>
+    <unit id="users.suspendTitle">
+      <notes>
+        <note category="location">src/app/features/users/user-actions.ts:30</note>
+      </notes>
+      <segment>
+        <source>توقف حساب <ph id="0" equiv="name" disp="user.fullName"/>؟</source>
+      </segment>
+    </unit>
+    <unit id="users.suspendText">
+      <notes>
+        <note category="location">src/app/features/users/user-actions.ts:31</note>
+      </notes>
+      <segment>
+        <source>هيطلع من كل الأجهزة فورًا ومش هيقدر يدخل لحد ما ترجّع الحساب. البيانات اللي عملها هتفضل زي ما هي.</source>
+      </segment>
+    </unit>
+    <unit id="users.suspendHint">
+      <notes>
+        <note category="location">src/app/features/users/user-actions.ts:32</note>
+      </notes>
+      <segment>
+        <source>بيتسجل في سجل التغييرات</source>
+      </segment>
+    </unit>
+    <unit id="users.suspend">
+      <notes>
+        <note category="location">src/app/features/users/user-actions.ts:34</note>
+        <note category="location">src/app/features/users/users-page.ts:191</note>
+      </notes>
+      <segment>
+        <source>أوقف الحساب</source>
+      </segment>
+    </unit>
+    <unit id="users.suspended">
+      <notes>
+        <note category="location">src/app/features/users/user-actions.ts:37</note>
+      </notes>
+      <segment>
+        <source>حساب <ph id="0" equiv="name" disp="user.fullName"/> اتوقف.</source>
+      </segment>
+    </unit>
+    <unit id="users.reactivateTitle">
+      <notes>
+        <note category="location">src/app/features/users/user-actions.ts:43</note>
+      </notes>
+      <segment>
+        <source>ترجّع حساب <ph id="0" equiv="name" disp="user.fullName"/>؟</source>
+      </segment>
+    </unit>
+    <unit id="users.reactivateText">
+      <notes>
+        <note category="location">src/app/features/users/user-actions.ts:44</note>
+      </notes>
+      <segment>
+        <source>هيقدر يدخل تاني بنفس كلمة المرور وبنفس صلاحياته.</source>
+      </segment>
+    </unit>
+    <unit id="users.reactivate">
+      <notes>
+        <note category="location">src/app/features/users/user-actions.ts:45</note>
+        <note category="location">src/app/features/users/users-page.html:114,116</note>
+      </notes>
+      <segment>
+        <source>رجّع الحساب</source>
+      </segment>
+    </unit>
+    <unit id="users.reactivated">
+      <notes>
+        <note category="location">src/app/features/users/user-actions.ts:47</note>
+      </notes>
+      <segment>
+        <source>حساب <ph id="0" equiv="name" disp="user.fullName"/> رجع.</source>
+      </segment>
+    </unit>
+    <unit id="users.signOutTitle">
+      <notes>
+        <note category="location">src/app/features/users/user-actions.ts:53</note>
+      </notes>
+      <segment>
+        <source>تخرّج <ph id="0" equiv="name" disp="user.fullName"/> من كل الأجهزة؟</source>
+      </segment>
+    </unit>
+    <unit id="users.signOutText">
+      <notes>
+        <note category="location">src/app/features/users/user-actions.ts:54</note>
+      </notes>
+      <segment>
+        <source>هيحتاج يدخل تاني بكلمة المرور بتاعته. الحساب نفسه مش هيقف.</source>
+      </segment>
+    </unit>
+    <unit id="users.signOut">
+      <notes>
+        <note category="location">src/app/features/users/user-actions.ts:55</note>
+        <note category="location">src/app/features/users/users-page.ts:188</note>
+      </notes>
+      <segment>
+        <source>خروج من كل الأجهزة</source>
+      </segment>
+    </unit>
+    <unit id="users.signedOut">
+      <notes>
+        <note category="location">src/app/features/users/user-actions.ts:57</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="name" disp="user.fullName"/> خرج من كل الأجهزة.</source>
+      </segment>
+    </unit>
+    <unit id="users.tempTitle">
+      <notes>
+        <note category="location">src/app/features/users/user-actions.ts:69</note>
+      </notes>
+      <segment>
+        <source>تعمل كلمة مرور مؤقتة لـ <ph id="0" equiv="name" disp="user.fullName"/>؟</source>
+      </segment>
+    </unit>
+    <unit id="users.tempText">
+      <notes>
+        <note category="location">src/app/features/users/user-actions.ts:70</note>
+      </notes>
+      <segment>
+        <source>كلمة المرور الحالية مش هتشتغل تاني، وهيطلع من كل الأجهزة.</source>
+      </segment>
+    </unit>
+    <unit id="users.tempMake">
+      <notes>
+        <note category="location">src/app/features/users/user-actions.ts:71</note>
+      </notes>
+      <segment>
+        <source>اعمل كلمة مرور مؤقتة</source>
+      </segment>
+    </unit>
+    <unit id="users.new">
+      <notes>
+        <note category="location">src/app/features/users/users-page.html:5</note>
+      </notes>
+      <segment>
+        <source>+ مستخدم جديد</source>
+      </segment>
+    </unit>
+    <unit id="users.filters">
+      <notes>
+        <note category="location">src/app/features/users/users-page.html:8,10</note>
+      </notes>
+      <segment>
+        <source>فلاتر المستخدمين</source>
+      </segment>
+    </unit>
+    <unit id="users.type">
+      <notes>
+        <note category="location">src/app/features/users/users-page.html:10</note>
+        <note category="location">src/app/features/users/users-page.ts:129</note>
+      </notes>
+      <segment>
+        <source>النوع</source>
+      </segment>
+    </unit>
+    <unit id="users.search">
+      <notes>
+        <note category="location">src/app/features/users/users-page.html:14,15</note>
+      </notes>
+      <segment>
+        <source>الاسم أو الموبايل أو اسم المستخدم</source>
+      </segment>
+    </unit>
+    <unit id="users.searchHint">
+      <notes>
+        <note category="location">src/app/features/users/users-page.html:16,17</note>
+      </notes>
+      <segment>
+        <source>الاسم أو الموبايل</source>
+      </segment>
+    </unit>
+    <unit id="users.category">
+      <notes>
+        <note category="location">src/app/features/users/users-page.html:24</note>
+        <note category="location">src/app/features/users/users-page.ts:130</note>
+      </notes>
+      <segment>
+        <source>الفئة</source>
+      </segment>
+    </unit>
+    <unit id="users.status">
+      <notes>
+        <note category="location">src/app/features/users/users-page.html:32</note>
+        <note category="location">src/app/features/users/users-page.ts:131</note>
+      </notes>
+      <segment>
+        <source>الحالة</source>
+      </segment>
+    </unit>
+    <unit id="users.loadFailed">
+      <notes>
+        <note category="location">src/app/features/users/users-page.html:46,47</note>
+      </notes>
+      <segment>
+        <source>مقدرناش نجيب المستخدمين</source>
+      </segment>
+    </unit>
+    <unit id="users.empty">
+      <notes>
+        <note category="location">src/app/features/users/users-page.html:48,49</note>
+      </notes>
+      <segment>
+        <source>مفيش مستخدمين بالفلاتر دي</source>
+      </segment>
+    </unit>
+    <unit id="users.emptyHint">
+      <notes>
+        <note category="location">src/app/features/users/users-page.html:50,52</note>
+      </notes>
+      <segment>
+        <source>غيّر البحث أو الفلاتر.</source>
+      </segment>
+    </unit>
+    <unit id="users.pendingReset">
+      <notes>
+        <note category="location">src/app/features/users/users-page.html:66,69</note>
+      </notes>
+      <segment>
+        <source>نسي كلمة المرور</source>
+      </segment>
+    </unit>
+    <unit id="users.overrides">
+      <notes>
+        <note category="location">src/app/features/users/users-page.html:78,79</note>
+      </notes>
+      <segment>
+        <source>+<ph id="0" equiv="INTERPOLATION" disp="{{ row.overrideCount | srNumber }}"/> استثناء</source>
+      </segment>
+    </unit>
+    <unit id="users.active">
+      <notes>
+        <note category="location">src/app/features/users/users-page.html:86,88</note>
+        <note category="location">src/app/features/users/users-page.ts:123</note>
+      </notes>
+      <segment>
+        <source>نشط</source>
+      </segment>
+    </unit>
+    <unit id="users.suspendedStatus">
+      <notes>
+        <note category="location">src/app/features/users/users-page.html:89,90</note>
+        <note category="location">src/app/features/users/users-page.ts:124</note>
+      </notes>
+      <segment>
+        <source>موقوف</source>
+      </segment>
+    </unit>
+    <unit id="users.fromApp">
+      <notes>
+        <note category="location">src/app/features/users/users-page.html:101,103</note>
+      </notes>
+      <segment>
+        <source>التطبيق</source>
+      </segment>
+    </unit>
+    <unit id="users.neverIn">
+      <notes>
+        <note category="location">src/app/features/users/users-page.html:105,107</note>
+      </notes>
+      <segment>
+        <source>لسه مدخلش</source>
+      </segment>
+    </unit>
+    <unit id="users.permissions">
+      <notes>
+        <note category="location">src/app/features/users/users-page.html:118,120</note>
+      </notes>
+      <segment>
+        <source>الصلاحيات</source>
+      </segment>
+    </unit>
+    <unit id="users.more">
+      <notes>
+        <note category="location">src/app/features/users/users-page.html:121</note>
+      </notes>
+      <segment>
+        <source>إجراءات تانية لـ <ph id="0" equiv="INTERPOLATION" disp="{{ row.fullName }}"/></source>
+      </segment>
+    </unit>
+    <unit id="users.note">
+      <notes>
+        <note category="location">src/app/features/users/users-page.html:127,129</note>
+      </notes>
+      <segment>
+        <source>علامة «استثناء» يعني الصلاحيات مختلفة عن الفئة · اضغط «الصلاحيات» تشوف الفرق</source>
+      </segment>
+    </unit>
+    <unit id="nav.admin.users">
+      <notes>
+        <note category="location">src/app/features/users/users-page.ts:84</note>
+        <note category="location">src/app/layout/nav/nav-items.ts:152</note>
+      </notes>
+      <segment>
+        <source>المستخدمين</source>
+      </segment>
+    </unit>
+    <unit id="nav.admin">
+      <notes>
+        <note category="location">src/app/features/users/users-page.ts:85</note>
+        <note category="location">src/app/layout/nav/nav-items.ts:149</note>
+      </notes>
+      <segment>
+        <source>الإدارة</source>
+      </segment>
+    </unit>
+    <unit id="users.sub">
+      <notes>
+        <note category="location">src/app/features/users/users-page.ts:96</note>
+      </notes>
+      <segment>
+        <source>كل واحد واخد فئة، وممكن يكون ليه استثناءات</source>
+      </segment>
+    </unit>
+    <unit id="users.subCount">
+      <notes>
+        <note category="location">src/app/features/users/users-page.ts:98</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="count" disp="this.number(all)"/> حساب · <ph id="1" equiv="text" disp="text"/></source>
+      </segment>
+    </unit>
+    <unit id="filter.all">
+      <notes>
+        <note category="location">src/app/features/users/users-page.ts:109</note>
+        <note category="location">src/app/shared/ui/filters/filters.ts:195</note>
+      </notes>
+      <segment>
+        <source>الكل</source>
+      </segment>
+    </unit>
+    <unit id="users.employees">
+      <notes>
+        <note category="location">src/app/features/users/users-page.ts:110</note>
+      </notes>
+      <segment>
+        <source>موظفين</source>
+      </segment>
+    </unit>
+    <unit id="users.reps">
+      <notes>
+        <note category="location">src/app/features/users/users-page.ts:111</note>
+      </notes>
+      <segment>
+        <source>مناديب</source>
+      </segment>
+    </unit>
+    <unit id="users.customers">
+      <notes>
+        <note category="location">src/app/features/users/users-page.ts:112</note>
+      </notes>
+      <segment>
+        <source>عملاء</source>
+      </segment>
+    </unit>
+    <unit id="users.plumbers">
+      <notes>
+        <note category="location">src/app/features/users/users-page.ts:113</note>
+      </notes>
+      <segment>
+        <source>سبّاكين</source>
+      </segment>
+    </unit>
+    <unit id="users.name">
+      <notes>
+        <note category="location">src/app/features/users/users-page.ts:128</note>
+      </notes>
+      <segment>
+        <source>الاسم</source>
+      </segment>
+    </unit>
+    <unit id="users.lastLogin">
+      <notes>
+        <note category="location">src/app/features/users/users-page.ts:132</note>
+      </notes>
+      <segment>
+        <source>آخر دخول</source>
+      </segment>
+    </unit>
+    <unit id="users.actions">
+      <notes>
+        <note category="location">src/app/features/users/users-page.ts:133</note>
+      </notes>
+      <segment>
+        <source>إجراءات</source>
+      </segment>
+    </unit>
+    <unit id="users.login">
+      <notes>
+        <note category="location">src/app/features/users/users-page.ts:138</note>
+      </notes>
+      <segment>
+        <source>اسم الدخول</source>
+      </segment>
+    </unit>
+    <unit id="users.newEmployeeLater">
+      <notes>
+        <note category="location">src/app/features/users/users-page.ts:146</note>
+      </notes>
+      <segment>
+        <source>هيشتغل مع شاشة الموظفين</source>
+      </segment>
+    </unit>
+    <unit id="users.newRepLater">
+      <notes>
+        <note category="location">src/app/features/users/users-page.ts:147</note>
+      </notes>
+      <segment>
+        <source>هيشتغل مع شاشة المناديب</source>
+      </segment>
+    </unit>
+    <unit id="users.newCustomerLater">
+      <notes>
+        <note category="location">src/app/features/users/users-page.ts:148</note>
+      </notes>
+      <segment>
+        <source>هيشتغل مع شاشة العملاء</source>
+      </segment>
+    </unit>
+    <unit id="users.newPlumberLater">
+      <notes>
+        <note category="location">src/app/features/users/users-page.ts:149</note>
+      </notes>
+      <segment>
+        <source>هيشتغل مع شاشة السبّاكين</source>
+      </segment>
+    </unit>
+    <unit id="users.adminOnly">
+      <notes>
+        <note category="location">src/app/features/users/users-page.ts:177</note>
+      </notes>
+      <segment>
+        <source>حساب مسؤول النظام بيتعدّل من مسؤول نظام بس</source>
+      </segment>
+    </unit>
+    <unit id="users.tempPassword">
+      <notes>
+        <note category="location">src/app/features/users/users-page.ts:182</note>
+      </notes>
+      <segment>
+        <source>كلمة مرور مؤقتة</source>
+      </segment>
+    </unit>
+    <unit id="users.ownPassword">
+      <notes>
+        <note category="location">src/app/features/users/users-page.ts:183</note>
+      </notes>
+      <segment>
+        <source>كلمة مرورك بتتغير من «ملفي وتفضيلاتي»</source>
+      </segment>
+    </unit>
+    <unit id="users.ownSuspend">
+      <notes>
+        <note category="location">src/app/features/users/users-page.ts:193</note>
+      </notes>
+      <segment>
+        <source>مينفعش توقف حسابك</source>
+      </segment>
+    </unit>
+    <unit id="users.deletedElsewhere">
+      <notes>
+        <note category="location">src/app/features/users/users-page.ts:201</note>
+      </notes>
+      <segment>
+        <source>اتمسح من شاشته</source>
       </segment>
     </unit>
     <unit id="nav.home">
@@ -1649,22 +2141,6 @@
       </notes>
       <segment>
         <source>تقاريري المحفوظة</source>
-      </segment>
-    </unit>
-    <unit id="nav.admin">
-      <notes>
-        <note category="location">src/app/layout/nav/nav-items.ts:149</note>
-      </notes>
-      <segment>
-        <source>الإدارة</source>
-      </segment>
-    </unit>
-    <unit id="nav.admin.users">
-      <notes>
-        <note category="location">src/app/layout/nav/nav-items.ts:152</note>
-      </notes>
-      <segment>
-        <source>المستخدمين</source>
       </segment>
     </unit>
     <unit id="nav.admin.categories">
@@ -2166,9 +2642,57 @@
         <source>الملف أكبر من <ph id="0" equiv="max" disp="max"/> ميجا. قسّمه على أكتر من ملف.</source>
       </segment>
     </unit>
+    <unit id="when.today">
+      <notes>
+        <note category="location">src/app/shared/pipes/format.pipes.ts:106</note>
+      </notes>
+      <segment>
+        <source>النهارده <ph id="0" equiv="time" disp="time"/></source>
+      </segment>
+    </unit>
+    <unit id="when.yesterday">
+      <notes>
+        <note category="location">src/app/shared/pipes/format.pipes.ts:109</note>
+      </notes>
+      <segment>
+        <source>امبارح <ph id="0" equiv="time" disp="time"/></source>
+      </segment>
+    </unit>
+    <unit id="userType.employee">
+      <notes>
+        <note category="location">src/app/shared/text/user-types.ts:5</note>
+      </notes>
+      <segment>
+        <source>موظف</source>
+      </segment>
+    </unit>
+    <unit id="userType.representative">
+      <notes>
+        <note category="location">src/app/shared/text/user-types.ts:6</note>
+      </notes>
+      <segment>
+        <source>مندوب</source>
+      </segment>
+    </unit>
+    <unit id="userType.customer">
+      <notes>
+        <note category="location">src/app/shared/text/user-types.ts:7</note>
+      </notes>
+      <segment>
+        <source>عميل</source>
+      </segment>
+    </unit>
+    <unit id="userType.plumber">
+      <notes>
+        <note category="location">src/app/shared/text/user-types.ts:8</note>
+      </notes>
+      <segment>
+        <source>سبّاك</source>
+      </segment>
+    </unit>
     <unit id="confirm.cancel">
       <notes>
-        <note category="location">src/app/shared/ui/dialog/confirm.ts:93</note>
+        <note category="location">src/app/shared/ui/dialog/confirm.ts:95</note>
       </notes>
       <segment>
         <source>رجوع</source>
@@ -2176,7 +2700,7 @@
     </unit>
     <unit id="confirm.reason">
       <notes>
-        <note category="location">src/app/shared/ui/dialog/confirm.ts:94</note>
+        <note category="location">src/app/shared/ui/dialog/confirm.ts:96</note>
       </notes>
       <segment>
         <source>السبب</source>
@@ -2184,7 +2708,7 @@
     </unit>
     <unit id="confirm.reasonRequired">
       <notes>
-        <note category="location">src/app/shared/ui/dialog/confirm.ts:95</note>
+        <note category="location">src/app/shared/ui/dialog/confirm.ts:97</note>
       </notes>
       <segment>
         <source>اكتب السبب الأول</source>
@@ -2196,14 +2720,6 @@
       </notes>
       <segment>
         <source>اقفل</source>
-      </segment>
-    </unit>
-    <unit id="filter.all">
-      <notes>
-        <note category="location">src/app/shared/ui/filters/filters.ts:195</note>
-      </notes>
-      <segment>
-        <source>الكل</source>
       </segment>
     </unit>
     <unit id="crumbs.label">

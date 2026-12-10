@@ -1,7 +1,7 @@
 import { LOCALE_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { LanguageService } from '../../core/i18n/language.service';
-import { SrDatePipe, SrMoneyPipe, SrNumberPipe } from './format.pipes';
+import { SrDatePipe, SrMoneyPipe, SrNumberPipe, formatWhen } from './format.pipes';
 
 describe('format pipes', () => {
   beforeEach(() => localStorage.clear());
@@ -33,6 +33,14 @@ describe('format pipes', () => {
 
   it('English: Latin digits', () => {
     expect(pipes('en').number.transform(1164)).toBe('1,164');
+  });
+
+  it('says today and yesterday by the Cairo day, not the UTC one', () => {
+    const now = new Date('2026-12-10T22:30:00Z'); // half past midnight on the 11th in Cairo
+    expect(formatWhen('ar-EG', '2026-12-10T22:05:00Z', now)).toContain('النهارده');
+    expect(formatWhen('ar-EG', '2026-12-10T21:00:00Z', now)).toContain('امبارح');
+    expect(formatWhen('ar-EG', '2026-12-08T09:00:00Z', now)).not.toMatch(/النهارده|امبارح/);
+    expect(formatWhen('ar-EG', null, now)).toBe('');
   });
 
   it('dates are shown in Cairo time', () => {
