@@ -1,0 +1,45 @@
+@if (error(); as failure) {
+  <sr-card>
+    <sr-state kind="error" i18n-heading="@@profile.loadFailed" heading="مقدرناش نجيب بياناتك" [error]="failure" level="1" (retry)="load()" />
+  </sr-card>
+} @else if (profile(); as me) {
+  <sr-card class="head">
+    <div class="who">
+      <span class="avatar" aria-hidden="true">{{ initials() }}</span>
+      <div class="text">
+        <h1 class="h1"><bdi>{{ me.fullName }}</bdi></h1>
+        <span class="dim">
+          {{ place() }} · <bdi dir="ltr" class="mono">{{ me.userName }}</bdi>
+          @if (lastLogin()) {
+            · {{ lastLogin() }}
+          }
+        </span>
+      </div>
+    </div>
+    @if (me.isSuperAdmin) {
+      <sr-chip tone="gold" i18n="@@sidebar.allPermissions">كل الصلاحيات</sr-chip>
+    } @else if (me.categoryName) {
+      <sr-chip>{{ me.categoryName }}</sr-chip>
+    }
+  </sr-card>
+
+  <sr-card flush>
+    <sr-tabs #list [ariaLabel]="tabsLabel" [tabs]="tabs" [selected]="section()" (selectedChange)="open($event)" />
+    <div class="panel" role="tabpanel" [id]="list.panelId(section())" [attr.aria-labelledby]="list.tabId(section())">
+      @switch (section()) {
+        @case ('details') {
+          <sr-profile-details [profile]="me" (saved)="profile.set($event)" />
+        }
+        @case ('password') {
+          <sr-password-form class="narrow" (changed)="passwordChanged()" />
+        }
+        @case ('preferences') {
+          <sr-profile-preferences />
+        }
+      }
+    </div>
+  </sr-card>
+} @else {
+  <sr-card><sr-skeleton [lines]="2" /></sr-card>
+  <sr-card><sr-skeleton [lines]="6" /></sr-card>
+}

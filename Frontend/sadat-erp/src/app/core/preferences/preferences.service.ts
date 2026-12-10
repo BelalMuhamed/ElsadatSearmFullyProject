@@ -59,10 +59,11 @@ export class PreferencesService {
     return this.api.put<MyPreferences>(preferencesApi, body).pipe(tap((preferences) => this.adopt(preferences)));
   }
 
-  /** The choices shown now: the account's, or the device's before the first save. */
+  /** The choices in effect: what the screen shows now, and the account's paper and language. */
   choices(): PreferenceChoices {
+    const device = this.deviceChoices();
     const account = this.account();
-    return account?.isSaved ? account : { ...this.deviceChoices(), defaultPaper: account?.defaultPaper ?? 'A4' };
+    return account?.isSaved ? { ...device, language: account.language, defaultPaper: account.defaultPaper } : device;
   }
 
   /** Shows a theme and number style without saving (the profile screen's preview). */

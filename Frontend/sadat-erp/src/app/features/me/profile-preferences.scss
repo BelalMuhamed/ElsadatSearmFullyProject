@@ -1,0 +1,93 @@
+// Screen 7, «التفضيلات» — UserProfile.dc.html.
+
+.split {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.main {
+  flex: 1 1 440px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-inline-size: 0;
+}
+
+aside {
+  flex: 0 1 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 16px 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lbl {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--sr-text-soft);
+}
+
+.hint {
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--sr-text-muted);
+}
+
+.sub {
+  font-size: 12.5px;
+  line-height: 1.8;
+}
+
+sr-seg {
+  display: flex;
+}
+
+ul {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 12px;
+  border-block-start: 1px solid var(--sr-line);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  b {
+    font-weight: 600;
+  }
+}
+
+.locked {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 900px) {
+  aside {
+    flex-basis: 100%;
+  }
+}

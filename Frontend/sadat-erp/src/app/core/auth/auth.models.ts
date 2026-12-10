@@ -1,9 +1,12 @@
+/** What kind of account it is. */
+export type UserType = 'Employee' | 'Representative' | 'Customer' | 'Plumber';
+
 /** Who signed in (`AuthResponse.user`). */
 export interface AuthUser {
   readonly id: string;
   readonly fullName: string;
   readonly userName: string | null;
-  readonly userType: 'Employee' | 'Representative' | 'Customer' | 'Plumber';
+  readonly userType: UserType;
   /** Holds every permission (D73). */
   readonly isSuperAdmin: boolean;
   readonly language: string;

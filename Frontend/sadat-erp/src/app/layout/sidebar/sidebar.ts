@@ -3,6 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { AuthService } from '../../core/auth/auth.service';
+import { initials } from '../../shared/text/initials';
 import { NavGroup, NavItem, navGroups, navUrl } from '../nav/nav-items';
 
 /** A group as shown: only the items the user may open. */
@@ -64,14 +65,7 @@ export class Sidebar {
   /** Groups the user opened by hand; the current group is always open. */
   private readonly opened = signal<ReadonlySet<string>>(new Set());
 
-  protected readonly initials = computed(() =>
-    (this.user()?.name ?? '')
-      .split(/\s+/)
-      .filter(Boolean)
-      .slice(0, 2)
-      .map((word) => word[0])
-      .join(''),
-  );
+  protected readonly initials = computed(() => initials(this.user()?.name));
 
   constructor() {
     // Moving to another group closes the ones opened by hand, like the mockup (one open group).

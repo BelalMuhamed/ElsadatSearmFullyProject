@@ -11,24 +11,29 @@ const devRoutes: Routes = [
 ];
 
 const statusPage = () => import('./features/status/status-page').then((m) => m.StatusPage);
+/** The screens built so far, by the Sidebar path whose placeholder they replace. */
+const screens: Readonly<Record<string, Route['loadComponent']>> = {
+  'me/profile': () => import('./features/me/profile-page').then((m) => m.ProfilePage),
+};
+
 const comingSoon = () => import('./features/placeholder/coming-soon-page').then((m) => m.ComingSoonPage);
 
-/** A page whose module isn't built yet: the «لسه بتتبني» page under its own name and permission. */
-function placeholder(path: string, label: string, permission?: string): Route {
+/** A page under its own name and permission: its screen, or «لسه بتتبني» until its module builds it. */
+function page(path: string, label: string, permission?: string): Route {
   return {
     path,
     title: label,
     canActivate: [permissionGuard(permission)],
-    loadComponent: comingSoon,
+    loadComponent: screens[path] ?? comingSoon,
     data: { label },
   };
 }
 
-/** One route per Sidebar item (FE-S2); each module swaps its placeholder for the real screen. */
+/** One route per Sidebar item (FE-S2); each module adds its screens to `screens`. */
 const navRoutes: Routes = navGroups.flatMap((group) =>
   group.items.length === 0
-    ? [{ ...placeholder(group.path, group.label), pathMatch: 'full' as const }]
-    : group.items.map((item) => placeholder(`${group.path}/${item.path}`, item.label, item.permission)),
+    ? [{ ...page(group.path, group.label), pathMatch: 'full' as const }]
+    : group.items.map((item) => page(`${group.path}/${item.path}`, item.label, item.permission)),
 );
 
 export const routes: Routes = [
@@ -58,8 +63,8 @@ export const routes: Routes = [
     loadComponent: () => import('./layout/shell/shell').then((m) => m.Shell),
     children: [
       ...navRoutes,
-      placeholder('approvals', $localize`:@@route.approvals:مركز الموافقات`),
-      placeholder('notifications', $localize`:@@route.notifications:الإشعارات`),
+      page('approvals', $localize`:@@route.approvals:مركز الموافقات`),
+      page('notifications', $localize`:@@route.notifications:الإشعارات`),
       {
         path: 'forbidden',
         title: $localize`:@@route.forbidden:مش معاك صلاحية`,

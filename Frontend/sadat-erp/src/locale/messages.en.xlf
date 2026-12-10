@@ -3,7 +3,7 @@
   <file id="ngi18n" original="ng.template">
     <unit id="route.login">
       <notes>
-        <note category="location">src/app/app.routes.ts:37</note>
+        <note category="location">src/app/app.routes.ts:42</note>
       </notes>
       <segment>
         <source>تسجيل الدخول</source>
@@ -12,7 +12,7 @@
     </unit>
     <unit id="route.forgotPassword">
       <notes>
-        <note category="location">src/app/app.routes.ts:43</note>
+        <note category="location">src/app/app.routes.ts:48</note>
       </notes>
       <segment>
         <source>نسيت كلمة المرور</source>
@@ -21,7 +21,7 @@
     </unit>
     <unit id="route.changePassword">
       <notes>
-        <note category="location">src/app/app.routes.ts:49</note>
+        <note category="location">src/app/app.routes.ts:54</note>
       </notes>
       <segment>
         <source>تغيير كلمة المرور</source>
@@ -30,7 +30,7 @@
     </unit>
     <unit id="route.approvals">
       <notes>
-        <note category="location">src/app/app.routes.ts:61</note>
+        <note category="location">src/app/app.routes.ts:66</note>
       </notes>
       <segment>
         <source>مركز الموافقات</source>
@@ -39,7 +39,7 @@
     </unit>
     <unit id="route.notifications">
       <notes>
-        <note category="location">src/app/app.routes.ts:62</note>
+        <note category="location">src/app/app.routes.ts:67</note>
       </notes>
       <segment>
         <source>الإشعارات</source>
@@ -48,7 +48,7 @@
     </unit>
     <unit id="route.forbidden">
       <notes>
-        <note category="location">src/app/app.routes.ts:65</note>
+        <note category="location">src/app/app.routes.ts:70</note>
       </notes>
       <segment>
         <source>مش معاك صلاحية</source>
@@ -57,7 +57,7 @@
     </unit>
     <unit id="route.notFound">
       <notes>
-        <note category="location">src/app/app.routes.ts:69</note>
+        <note category="location">src/app/app.routes.ts:74</note>
       </notes>
       <segment>
         <source>الصفحة مش موجودة</source>
@@ -166,6 +166,7 @@
     <unit id="password.changed">
       <notes>
         <note category="location">src/app/features/auth/change-password-page.ts:41</note>
+        <note category="location">src/app/features/me/profile-page.ts:99</note>
       </notes>
       <segment>
         <source>كلمة المرور اتغيرت.</source>
@@ -456,6 +457,7 @@
     <unit id="login.themeDark">
       <notes>
         <note category="location">src/app/features/auth/login-page.ts:54</note>
+        <note category="location">src/app/features/me/profile-preferences.ts:63</note>
       </notes>
       <segment>
         <source>داكن</source>
@@ -465,6 +467,7 @@
     <unit id="login.themeLight">
       <notes>
         <note category="location">src/app/features/auth/login-page.ts:55</note>
+        <note category="location">src/app/features/me/profile-preferences.ts:64</note>
       </notes>
       <segment>
         <source>فاتح</source>
@@ -755,6 +758,7 @@
     <unit id="password.current">
       <notes>
         <note category="location">src/app/features/me/password-form.ts:73</note>
+        <note category="location">src/app/features/me/profile-details.ts:65</note>
       </notes>
       <segment>
         <source>كلمة المرور الحالية</source>
@@ -764,6 +768,7 @@
     <unit id="password.currentRequired">
       <notes>
         <note category="location">src/app/features/me/password-form.ts:86</note>
+        <note category="location">src/app/features/me/profile-details.ts:133</note>
       </notes>
       <segment>
         <source>اكتب كلمة المرور الحالية.</source>
@@ -786,6 +791,538 @@
       <segment>
         <source>مش زي كلمة المرور الجديدة.</source>
         <target>Doesn't match the new password.</target>
+      </segment>
+    </unit>
+    <unit id="profile.fullName">
+      <notes>
+        <note category="location">src/app/features/me/profile-details.ts:49</note>
+      </notes>
+      <segment>
+        <source>الاسم</source>
+        <target>Name</target>
+      </segment>
+    </unit>
+    <unit id="profile.userName">
+      <notes>
+        <note category="location">src/app/features/me/profile-details.ts:51</note>
+      </notes>
+      <segment>
+        <source>اسم المستخدم</source>
+        <target>Username</target>
+      </segment>
+    </unit>
+    <unit id="profile.phone">
+      <notes>
+        <note category="location">src/app/features/me/profile-details.ts:54</note>
+      </notes>
+      <segment>
+        <source>الموبايل</source>
+        <target>Mobile</target>
+      </segment>
+    </unit>
+    <unit id="profile.email">
+      <notes>
+        <note category="location">src/app/features/me/profile-details.ts:57</note>
+      </notes>
+      <segment>
+        <source>الإيميل</source>
+        <target>Email</target>
+      </segment>
+    </unit>
+    <unit id="profile.loginChanged">
+      <notes>
+        <note category="location">src/app/features/me/profile-details.ts:63,64</note>
+      </notes>
+      <segment>
+        <source>إنت بتغيّر اللي بتدخل بيه. بعد الحفظ هتطلع من كل الأجهزة وتدخل تاني بالجديد.</source>
+        <target>You're changing what you sign in with. After saving, you'll be signed out of every device and sign in again with the new details.</target>
+      </segment>
+    </unit>
+    <unit id="profile.passwordHint">
+      <notes>
+        <note category="location">src/app/features/me/profile-details.ts:65</note>
+      </notes>
+      <segment>
+        <source>علشان نتأكد إن إنت اللي بتغيّر.</source>
+        <target>So we know it's really you.</target>
+      </segment>
+    </unit>
+    <unit id="profile.save">
+      <notes>
+        <note category="location">src/app/features/me/profile-details.ts:71,74</note>
+      </notes>
+      <segment>
+        <source>احفظ البيانات</source>
+        <target>Save details</target>
+      </segment>
+    </unit>
+    <unit id="profile.userNameRequired">
+      <notes>
+        <note category="location">src/app/features/me/profile-details.ts:124</note>
+      </notes>
+      <segment>
+        <source>اكتب اسم المستخدم.</source>
+        <target>Enter the username.</target>
+      </segment>
+    </unit>
+    <unit id="profile.userNameInvalid">
+      <notes>
+        <note category="location">src/app/features/me/profile-details.ts:126</note>
+      </notes>
+      <segment>
+        <source>حروف إنجليزي وأرقام و . _ - بس، من غير مسافات.</source>
+        <target>English letters, digits and . _ - only, no spaces.</target>
+      </segment>
+    </unit>
+    <unit id="profile.phoneRequired">
+      <notes>
+        <note category="location">src/app/features/me/profile-details.ts:128</note>
+      </notes>
+      <segment>
+        <source>اكتب رقم الموبايل.</source>
+        <target>Enter the mobile number.</target>
+      </segment>
+    </unit>
+    <unit id="profile.phoneInvalid">
+      <notes>
+        <note category="location">src/app/features/me/profile-details.ts:129</note>
+      </notes>
+      <segment>
+        <source>رقم الموبايل مش مظبوط.</source>
+        <target>This mobile number isn't valid.</target>
+      </segment>
+    </unit>
+    <unit id="profile.emailRequired">
+      <notes>
+        <note category="location">src/app/features/me/profile-details.ts:130</note>
+      </notes>
+      <segment>
+        <source>اكتب الإيميل.</source>
+        <target>Enter the email.</target>
+      </segment>
+    </unit>
+    <unit id="profile.emailInvalid">
+      <notes>
+        <note category="location">src/app/features/me/profile-details.ts:131</note>
+      </notes>
+      <segment>
+        <source>الإيميل مش مظبوط.</source>
+        <target>This email isn't valid.</target>
+      </segment>
+    </unit>
+    <unit id="profile.saved">
+      <notes>
+        <note category="location">src/app/features/me/profile-details.ts:153</note>
+      </notes>
+      <segment>
+        <source>بياناتك اتحفظت.</source>
+        <target>Your details were saved.</target>
+      </segment>
+    </unit>
+    <unit id="profile.confirmTitle">
+      <notes>
+        <note category="location">src/app/features/me/profile-details.ts:174</note>
+      </notes>
+      <segment>
+        <source>تغيّر بيانات الدخول؟</source>
+        <target>Change your sign-in details?</target>
+      </segment>
+    </unit>
+    <unit id="profile.confirmText">
+      <notes>
+        <note category="location">src/app/features/me/profile-details.ts:175</note>
+      </notes>
+      <segment>
+        <source>هتطلع من كل الأجهزة، حتى ده، وتدخل تاني بالبيانات الجديدة.</source>
+        <target>You'll be signed out of every device, including this one, and sign in again with the new details.</target>
+      </segment>
+    </unit>
+    <unit id="profile.confirmAction">
+      <notes>
+        <note category="location">src/app/features/me/profile-details.ts:176</note>
+      </notes>
+      <segment>
+        <source>غيّر واخرج</source>
+        <target>Change and sign out</target>
+      </segment>
+    </unit>
+    <unit id="profile.loadFailed">
+      <notes>
+        <note category="location">src/app/features/me/profile-page.html:3</note>
+      </notes>
+      <segment>
+        <source>مقدرناش نجيب بياناتك</source>
+        <target>We couldn't load your details</target>
+      </segment>
+    </unit>
+    <unit id="sidebar.allPermissions">
+      <notes>
+        <note category="location">src/app/features/me/profile-page.html:20,21</note>
+        <note category="location">src/app/layout/sidebar/sidebar.ts:116</note>
+      </notes>
+      <segment>
+        <source>كل الصلاحيات</source>
+        <target>All permissions</target>
+      </segment>
+    </unit>
+    <unit id="userType.employee">
+      <notes>
+        <note category="location">src/app/features/me/profile-page.ts:24</note>
+      </notes>
+      <segment>
+        <source>موظف</source>
+        <target>Employee</target>
+      </segment>
+    </unit>
+    <unit id="userType.representative">
+      <notes>
+        <note category="location">src/app/features/me/profile-page.ts:25</note>
+      </notes>
+      <segment>
+        <source>مندوب</source>
+        <target>Sales rep</target>
+      </segment>
+    </unit>
+    <unit id="userType.customer">
+      <notes>
+        <note category="location">src/app/features/me/profile-page.ts:26</note>
+      </notes>
+      <segment>
+        <source>عميل</source>
+        <target>Customer</target>
+      </segment>
+    </unit>
+    <unit id="userType.plumber">
+      <notes>
+        <note category="location">src/app/features/me/profile-page.ts:27</note>
+      </notes>
+      <segment>
+        <source>سبّاك</source>
+        <target>Plumber</target>
+      </segment>
+    </unit>
+    <unit id="profile.tabDetails">
+      <notes>
+        <note category="location">src/app/features/me/profile-page.ts:52</note>
+      </notes>
+      <segment>
+        <source>البيانات</source>
+        <target>Details</target>
+      </segment>
+    </unit>
+    <unit id="profile.tabPassword">
+      <notes>
+        <note category="location">src/app/features/me/profile-page.ts:53</note>
+      </notes>
+      <segment>
+        <source>كلمة المرور</source>
+        <target>Password</target>
+      </segment>
+    </unit>
+    <unit id="profile.tabPreferences">
+      <notes>
+        <note category="location">src/app/features/me/profile-page.ts:54</note>
+      </notes>
+      <segment>
+        <source>التفضيلات</source>
+        <target>Preferences</target>
+      </segment>
+    </unit>
+    <unit id="profile.tabs">
+      <notes>
+        <note category="location">src/app/features/me/profile-page.ts:56</note>
+      </notes>
+      <segment>
+        <source>ملفي</source>
+        <target>My profile</target>
+      </segment>
+    </unit>
+    <unit id="profile.lastLoginToday">
+      <notes>
+        <note category="location">src/app/features/me/profile-page.ts:77</note>
+      </notes>
+      <segment>
+        <source>آخر دخول النهارده <ph id="0" equiv="time" disp="formatDate(locale, at, &apos;time&apos;)"/></source>
+        <target>Last sign-in today at <ph id="0" equiv="time" disp="formatDate(locale, at, &apos;time&apos;)"/></target>
+      </segment>
+    </unit>
+    <unit id="profile.lastLogin">
+      <notes>
+        <note category="location">src/app/features/me/profile-page.ts:79</note>
+      </notes>
+      <segment>
+        <source>آخر دخول <ph id="0" equiv="date" disp="formatDate(locale, at, &apos;dateTime&apos;)"/></source>
+        <target>Last sign-in <ph id="0" equiv="date" disp="formatDate(locale, at, &apos;dateTime&apos;)"/></target>
+      </segment>
+    </unit>
+    <unit id="preferences.loadFailed">
+      <notes>
+        <note category="location">src/app/features/me/profile-preferences.html:2</note>
+      </notes>
+      <segment>
+        <source>مقدرناش نجيب تفضيلاتك</source>
+        <target>We couldn't load your preferences</target>
+      </segment>
+    </unit>
+    <unit id="preferences.languageHint">
+      <notes>
+        <note category="location">src/app/features/me/profile-preferences.html:12,14</note>
+      </notes>
+      <segment>
+        <source>لما تحفظ، الصفحة هتتحمّل باللغة الجديدة</source>
+        <target>When you save, the page reloads in the new language</target>
+      </segment>
+    </unit>
+    <unit id="preferences.paperHint">
+      <notes>
+        <note category="location">src/app/features/me/profile-preferences.html:21,23</note>
+      </notes>
+      <segment>
+        <source>تقدر تغيّره وقت الطباعة، والسيستم بيفتكر آخر اختيار لكل نوع</source>
+        <target>You can change it when printing; the system remembers your last choice for each type</target>
+      </segment>
+    </unit>
+    <unit id="preferences.digitsHint">
+      <notes>
+        <note category="location">src/app/features/me/profile-preferences.html:26,30</note>
+      </notes>
+      <segment>
+        <source>العربي بيستخدم الهندي افتراضيًا</source>
+        <target>Arabic uses Arabic-Indic digits by default</target>
+      </segment>
+    </unit>
+    <unit id="preferences.notifications">
+      <notes>
+        <note category="location">src/app/features/me/profile-preferences.html:31,34</note>
+      </notes>
+      <segment>
+        <source>الإشعارات جوه السيستم</source>
+        <target>In-app notifications</target>
+      </segment>
+    </unit>
+    <unit id="preferences.approvalsHint">
+      <notes>
+        <note category="location">src/app/features/me/profile-preferences.html:36,38</note>
+      </notes>
+      <segment>
+        <source>إلغاء فواتير، تحويل نقاط، تأكيد خزنة، إجازات</source>
+        <target>Invoice cancellations, points transfers, treasury confirmations, leaves</target>
+      </segment>
+    </unit>
+    <unit id="preferences.cannotMute">
+      <notes>
+        <note category="location">src/app/features/me/profile-preferences.html:39,40</note>
+      </notes>
+      <segment>
+        <source>مينفعش تتقفل</source>
+        <target>Can't be turned off</target>
+      </segment>
+    </unit>
+    <unit id="preferences.userNameTitle">
+      <notes>
+        <note category="location">src/app/features/me/profile-preferences.html:57,58</note>
+      </notes>
+      <segment>
+        <source>تغيير اسم المستخدم</source>
+        <target>Change your username</target>
+      </segment>
+    </unit>
+    <unit id="preferences.userNameText">
+      <notes>
+        <note category="location">src/app/features/me/profile-preferences.html:58,60</note>
+      </notes>
+      <segment>
+        <source>من تاب البيانات. بعد التغيير هتطلع من كل الأجهزة وتدخل تاني بالاسم الجديد.</source>
+        <target>From the Details tab. After the change you'll be signed out of every device and sign in again with the new name.</target>
+      </segment>
+    </unit>
+    <unit id="preferences.everywhere">
+      <notes>
+        <note category="location">src/app/features/me/profile-preferences.html:60,61</note>
+      </notes>
+      <segment>
+        <source>التفضيلات بتتحفظ على حسابك، فهتلاقيها هي هي على أي جهاز تدخل منه.</source>
+        <target>Preferences are saved on your account, so you'll find them on any device you sign in from.</target>
+      </segment>
+    </unit>
+    <unit id="preferences.save">
+      <notes>
+        <note category="location">src/app/features/me/profile-preferences.html:64,66</note>
+      </notes>
+      <segment>
+        <source>احفظ التفضيلات</source>
+        <target>Save preferences</target>
+      </segment>
+    </unit>
+    <unit id="preferences.themeSystem">
+      <notes>
+        <note category="location">src/app/features/me/profile-preferences.ts:65</note>
+      </notes>
+      <segment>
+        <source>حسب الجهاز</source>
+        <target>Match device</target>
+      </segment>
+    </unit>
+    <unit id="preferences.stockLow">
+      <notes>
+        <note category="location">src/app/features/me/profile-preferences.ts:79</note>
+      </notes>
+      <segment>
+        <source>نقص المخزون</source>
+        <target>Low stock</target>
+      </segment>
+    </unit>
+    <unit id="preferences.stockLowHint">
+      <notes>
+        <note category="location">src/app/features/me/profile-preferences.ts:80</note>
+      </notes>
+      <segment>
+        <source>أي صنف ينزل تحت الحد الأدنى</source>
+        <target>Any product that drops below its minimum</target>
+      </segment>
+    </unit>
+    <unit id="preferences.invoice">
+      <notes>
+        <note category="location">src/app/features/me/profile-preferences.ts:84</note>
+      </notes>
+      <segment>
+        <source>فاتورة اتأكدت</source>
+        <target>Invoice confirmed</target>
+      </segment>
+    </unit>
+    <unit id="preferences.invoiceHint">
+      <notes>
+        <note category="location">src/app/features/me/profile-preferences.ts:85</note>
+      </notes>
+      <segment>
+        <source>كل فاتورة بيع أو شراء</source>
+        <target>Every sales or purchase invoice</target>
+      </segment>
+    </unit>
+    <unit id="preferences.inspection">
+      <notes>
+        <note category="location">src/app/features/me/profile-preferences.ts:89</note>
+      </notes>
+      <segment>
+        <source>المعاينات</source>
+        <target>Inspections</target>
+      </segment>
+    </unit>
+    <unit id="preferences.inspectionHint">
+      <notes>
+        <note category="location">src/app/features/me/profile-preferences.ts:90</note>
+      </notes>
+      <segment>
+        <source>معاينة اتقبلت أو اتغيّرت حالتها</source>
+        <target>An inspection was accepted or changed status</target>
+      </segment>
+    </unit>
+    <unit id="preferences.export">
+      <notes>
+        <note category="location">src/app/features/me/profile-preferences.ts:94</note>
+      </notes>
+      <segment>
+        <source>التصدير جاهز</source>
+        <target>Export ready</target>
+      </segment>
+    </unit>
+    <unit id="preferences.exportHint">
+      <notes>
+        <note category="location">src/app/features/me/profile-preferences.ts:95</note>
+      </notes>
+      <segment>
+        <source>لما ملف كبير يخلص في الخلفية</source>
+        <target>When a large file finishes in the background</target>
+      </segment>
+    </unit>
+    <unit id="preferences.message">
+      <notes>
+        <note category="location">src/app/features/me/profile-preferences.ts:99</note>
+      </notes>
+      <segment>
+        <source>الرسايل الداخلية</source>
+        <target>Internal messages</target>
+      </segment>
+    </unit>
+    <unit id="preferences.messageHint">
+      <notes>
+        <note category="location">src/app/features/me/profile-preferences.ts:100</note>
+      </notes>
+      <segment>
+        <source>رسالة جديدة من زميل</source>
+        <target>A new message from a colleague</target>
+      </segment>
+    </unit>
+    <unit id="preferences.offer">
+      <notes>
+        <note category="location">src/app/features/me/profile-preferences.ts:104</note>
+      </notes>
+      <segment>
+        <source>العروض</source>
+        <target>Offers</target>
+      </segment>
+    </unit>
+    <unit id="preferences.offerHint">
+      <notes>
+        <note category="location">src/app/features/me/profile-preferences.ts:105</note>
+      </notes>
+      <segment>
+        <source>عروض جديدة من الإدارة</source>
+        <target>New offers from management</target>
+      </segment>
+    </unit>
+    <unit id="preferences.approvals">
+      <notes>
+        <note category="location">src/app/features/me/profile-preferences.ts:108</note>
+      </notes>
+      <segment>
+        <source>طلبات الموافقة</source>
+        <target>Approval requests</target>
+      </segment>
+    </unit>
+    <unit id="preferences.language">
+      <notes>
+        <note category="location">src/app/features/me/profile-preferences.ts:109</note>
+      </notes>
+      <segment>
+        <source>لغة الواجهة</source>
+        <target>Interface language</target>
+      </segment>
+    </unit>
+    <unit id="preferences.theme">
+      <notes>
+        <note category="location">src/app/features/me/profile-preferences.ts:110</note>
+      </notes>
+      <segment>
+        <source>الثيم</source>
+        <target>Theme</target>
+      </segment>
+    </unit>
+    <unit id="preferences.paper">
+      <notes>
+        <note category="location">src/app/features/me/profile-preferences.ts:111</note>
+      </notes>
+      <segment>
+        <source>ورق الطباعة الافتراضي</source>
+        <target>Default print paper</target>
+      </segment>
+    </unit>
+    <unit id="preferences.digits">
+      <notes>
+        <note category="location">src/app/features/me/profile-preferences.ts:112</note>
+      </notes>
+      <segment>
+        <source>الأرقام</source>
+        <target>Digits</target>
+      </segment>
+    </unit>
+    <unit id="preferences.saved">
+      <notes>
+        <note category="location">src/app/features/me/profile-preferences.ts:183</note>
+      </notes>
+      <segment>
+        <source>التفضيلات اتحفظت.</source>
+        <target>Preferences saved.</target>
       </segment>
     </unit>
     <unit id="comingSoon.text">
@@ -1412,7 +1949,7 @@
     </unit>
     <unit id="sidebar.collapse">
       <notes>
-        <note category="location">src/app/layout/sidebar/sidebar.ts:120</note>
+        <note category="location">src/app/layout/sidebar/sidebar.ts:114</note>
       </notes>
       <segment>
         <source>تصغير القائمة</source>
@@ -1421,20 +1958,11 @@
     </unit>
     <unit id="sidebar.expand">
       <notes>
-        <note category="location">src/app/layout/sidebar/sidebar.ts:121</note>
+        <note category="location">src/app/layout/sidebar/sidebar.ts:115</note>
       </notes>
       <segment>
         <source>تكبير القائمة</source>
         <target>Expand menu</target>
-      </segment>
-    </unit>
-    <unit id="sidebar.allPermissions">
-      <notes>
-        <note category="location">src/app/layout/sidebar/sidebar.ts:122</note>
-      </notes>
-      <segment>
-        <source>كل الصلاحيات</source>
-        <target>All permissions</target>
       </segment>
     </unit>
     <unit id="topbar.menu">

@@ -1,0 +1,67 @@
+@if (loadError(); as failure) {
+  <sr-state kind="error" i18n-heading="@@preferences.loadFailed" heading="مقدرناش نجيب تفضيلاتك" [error]="failure" (retry)="load()" />
+} @else if (loading()) {
+  <sr-skeleton [lines]="8" />
+} @else {
+  <div class="split">
+    <div class="main">
+      <div class="grid">
+        <div class="field">
+          <span class="lbl">{{ languageLabel }}</span>
+          <sr-seg class="language" [ariaLabel]="languageLabel" [options]="languages" [value]="choices().language" (valueChange)="pickLanguage($event)" />
+          <span class="hint" i18n="@@preferences.languageHint">لما تحفظ، الصفحة هتتحمّل باللغة الجديدة</span>
+        </div>
+        <div class="field">
+          <span class="lbl">{{ themeLabel }}</span>
+          <sr-seg class="theme" [ariaLabel]="themeLabel" [options]="themes" [value]="choices().theme" (valueChange)="pickTheme($event)" />
+        </div>
+        <div class="field">
+          <span class="lbl">{{ paperLabel }}</span>
+          <sr-seg class="paper" [ariaLabel]="paperLabel" [options]="papers" [value]="choices().defaultPaper" (valueChange)="pickPaper($event)" />
+          <span class="hint" i18n="@@preferences.paperHint">تقدر تغيّره وقت الطباعة، والسيستم بيفتكر آخر اختيار لكل نوع</span>
+        </div>
+        <div class="field">
+          <span class="lbl">{{ digitsLabel }}</span>
+          <sr-seg class="digits" [ariaLabel]="digitsLabel" [options]="digitStyles" [value]="choices().digits" (valueChange)="pickDigits($event)" />
+          <span class="hint" i18n="@@preferences.digitsHint">العربي بيستخدم الهندي افتراضيًا</span>
+        </div>
+      </div>
+
+      <section>
+        <h2 class="h2" i18n="@@preferences.notifications">الإشعارات جوه السيستم</h2>
+        <ul>
+          <li>
+            <span class="text">
+              <b>{{ approvalsLabel }}</b>
+              <span class="hint" i18n="@@preferences.approvalsHint">إلغاء فواتير، تحويل نقاط، تأكيد خزنة، إجازات</span>
+            </span>
+            <span class="locked">
+              <span class="hint" i18n="@@preferences.cannotMute">مينفعش تتقفل</span>
+              <sr-switch [checked]="true" locked [ariaLabel]="approvalsLabel" />
+            </span>
+          </li>
+          @for (row of rows; track row.type) {
+            <li>
+              <span class="text">
+                <b>{{ row.label }}</b>
+                <span class="hint">{{ row.hint }}</span>
+              </span>
+              <sr-switch [checked]="isOn(row.type)" (checkedChange)="setOn(row.type, $event)" [ariaLabel]="row.label" />
+            </li>
+          }
+        </ul>
+      </section>
+    </div>
+
+    <aside>
+      <sr-card highlight i18n-heading="@@preferences.userNameTitle" heading="تغيير اسم المستخدم">
+        <p class="sub" i18n="@@preferences.userNameText">من تاب البيانات. بعد التغيير هتطلع من كل الأجهزة وتدخل تاني بالاسم الجديد.</p>
+      </sr-card>
+      <sr-note i18n="@@preferences.everywhere">التفضيلات بتتحفظ على حسابك، فهتلاقيها هي هي على أي جهاز تدخل منه.</sr-note>
+      @if (saveError(); as failure) {
+        <sr-note class="alert" tone="bad" role="alert">{{ failure.message }}</sr-note>
+      }
+      <button srButton type="button" class="save" variant="primary" size="lg" block [loading]="saving()" (click)="save()" i18n="@@preferences.save">احفظ التفضيلات</button>
+    </aside>
+  </div>
+}
