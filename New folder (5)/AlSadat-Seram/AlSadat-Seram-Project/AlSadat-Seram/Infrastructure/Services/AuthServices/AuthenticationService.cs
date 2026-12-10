@@ -310,6 +310,9 @@ public class AuthenticationService(
             var check = await validator.ValidateAsync(_userManager, user, request.newPassword);
             broken.AddRange(check.Errors.Select(PasswordRuleMessage));
         }
+        // D87: whoever sent a temporary (or initial) password must not keep knowing it.
+        if (string.Equals(request.newPassword, request.currentPassword, StringComparison.Ordinal))
+            broken.Add(_localization.Resolve("Password.SameAsCurrent"));
         if (broken.Count > 0)
             return Result<AuthResponse>.ValidationFailure(
                 new Dictionary<string, string[]> { [nameof(request.newPassword)] = broken.Distinct().ToArray() });

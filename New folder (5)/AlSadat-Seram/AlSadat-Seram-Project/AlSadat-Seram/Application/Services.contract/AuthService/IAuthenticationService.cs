@@ -30,7 +30,8 @@ public interface IAuthenticationService
     /// My new password (screen 7, and the forced change after a temporary or initial password): clears
     /// <c>MustChangePassword</c>, ends every session (new stamp) and opens a new one for this device,
     /// answered like a sign-in with <c>Auth.PasswordChanged</c>. 400 <c>Auth.WrongPassword</c>; 400
-    /// <c>Common.ValidationFailed</c> on <c>newPassword</c> when it breaks the password rules.
+    /// <c>Common.ValidationFailed</c> on <c>newPassword</c> when it breaks the password rules
+    /// or is the current password (D87).
     /// </summary>
     Task<Result<AuthResponse>> ChangePasswordAsync(string userId, ChangeMyPasswordRequest request, string ipAddress, CancellationToken cancellationToken = default);
 }

@@ -313,9 +313,7 @@ internal class Program
             };
             options.GlobalLimiter = PartitionedRateLimiter.Create<HttpContext,string>(httpContext =>
                 RateLimitPartition.GetFixedWindowLimiter(
-
-                    // No remote IP (in-memory test server, some proxies): one shared bucket instead of a 500.
-                    partitionKey: httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+                    partitionKey: Infrastructure.Authorization.RateLimitKey.For(httpContext),
                     factory: partition => new FixedWindowRateLimiterOptions
                     {
                         PermitLimit = 100,
@@ -325,7 +323,7 @@ internal class Program
             // «نسيت كلمة السر» (contract M1 §2.1): 5 requests per 15 minutes per IP, on top of the global limit.
             options.AddPolicy(AuthController.ForgotPasswordRateLimit, httpContext =>
                 RateLimitPartition.GetFixedWindowLimiter(
-                    partitionKey: httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+                    partitionKey: Infrastructure.Authorization.RateLimitKey.ForIp(httpContext),
                     factory: _ => new FixedWindowRateLimiterOptions
                     {
                         PermitLimit = 5,

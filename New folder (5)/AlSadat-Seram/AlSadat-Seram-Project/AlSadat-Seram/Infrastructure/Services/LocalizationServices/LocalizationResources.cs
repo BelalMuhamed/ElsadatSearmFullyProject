@@ -105,6 +105,7 @@ namespace Infrastructure.Services.LocalizationServices
             ["Password.TooShort"] = ("كلمة المرور لازم تبقى {0} حروف على الأقل", "The password must be at least {0} characters"),
             ["Password.RequiresDigit"] = ("كلمة المرور لازم يبقى فيها رقم", "The password must contain a digit"),
             ["Password.RequiresLower"] = ("كلمة المرور لازم يبقى فيها حرف إنجليزي صغير", "The password must contain a lowercase letter"),
+            ["Password.SameAsCurrent"] = ("كلمة المرور الجديدة لازم تبقى غير الحالية", "The new password must be different from the current one"),
             ["Password.Invalid"] = ("كلمة المرور مش ماشية مع القواعد", "The password doesn't meet the rules"),
             ["User.UserNameTaken"] = ("اسم المستخدم ده مستخدم قبل كده", "This username is already taken"),
             ["User.PhoneTaken"] = ("رقم الموبايل ده متسجل لحساب تاني", "This phone number belongs to another account"),
