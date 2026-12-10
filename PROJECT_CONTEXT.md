@@ -2,13 +2,13 @@
 _Last updated: 2026-12-10 (M1-S5 done and confirmed; M1-S6 starting) · Read this first in any new session · Update it with `/handoff` at the end of every session._
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
-- **Step:** M1-S5 (frontend: login, forgot password, my profile & preferences) — Belal approved the plan on 2026-12-10 (6 parts, README › M1-S5).
-- **Done in this step:** all 6 parts, committed and pushed: 1 `efbb907`, 2 `306b989`, 3 `632f0db`, 4 `4f17382`, 5 `eb84a0b`, 6 `e9abea2` + `de28993` (details in README › M1-S5). Browser + real-API check passed in Edge on a throwaway DB (dropped).
-- **In progress / next part:** M1-S5 confirmed by Belal 2026-12-10 («خلص»). M1-S6 (users list, user permissions, forbidden page): code D86 + D87 first (approved), then explain the screens and wait for his OK.
-- **Uncommitted changes:** none (Belal's own `Frontend/sadat-erp/angular.json` left untouched). Backend 0 errors, 215/215; frontend 141 tests, lint clean, both languages build.
-- **Decisions taken in this step:** D82 (a), D83 (b), D84 (a), D85 (b) done; D86 (a), D87 (a) approved 2026-12-10, to be coded at the start of M1-S6.
-- **Gotcha:** Belal's API on 5036 locks the Debug `bin`: build/test with `--artifacts-path <scratchpad>/artifacts`; migrations with `--configuration Release`. `dotnet run` without a launch profile is Production → old DB; use `--launch-profile http`. e2e: global rate limit 100/min, forgot-password 5 per 15 min per IP.
-- **Open questions:** Hosting: Huawei Cloud Egypt instead of Azure — not decided, revisit at the deploy session. `company.json` `TaxCard` = "14" (VAT rate?) — Belal to correct. Draft vs confirm numbering — decide in M6/M7.
+- **Step:** M1-S6 (frontend: users list, user permissions, forbidden page). M1-S5 closed by Belal 2026-12-10.
+- **Done in this step:** part 1 `9169cb9` — D86 (`Infrastructure/Authorization/RateLimitKey.cs`, `Program.cs`) + D87 (`AuthenticationService.ChangePasswordAsync`, key `Password.SameAsCurrent`); 221/221 and checked on a real API with a throwaway DB (dropped).
+- **In progress / next part:** the plan (parts 2–8, README › M1-S6) and decisions D88–D90 were sent to Belal on `claude-reply/index.html`; **no screen code before his answer** (e.g. `ok 1a 2a 3a`). Then part 2.
+- **Uncommitted changes:** none (Belal's own `Frontend/sadat-erp/angular.json` left untouched). Backend 0 errors, 221/221; frontend unchanged since M1-S5 (141 tests).
+- **Decisions taken in this step:** none yet.
+- **Gotcha:** Belal's API on 5036 locks the Debug `bin`: build/test with `--artifacts-path <scratchpad>/artifacts`; `dotnet test` on the `.slnx` does not build `AlSadat-Seram.Api`, so run `dotnet build` too. Migrations with `--configuration Release`. `dotnet run` without a launch profile is Production → old DB; use `--launch-profile http`. e2e: rate limit 100/min per signed-in user (per IP when anonymous), forgot-password 5 per 15 min per IP.
+- **Open questions:** D88–D90. Hosting: Huawei Cloud Egypt instead of Azure — not decided, revisit at the deploy session. `company.json` `TaxCard` = "14" (VAT rate?) — Belal to correct. Draft vs confirm numbering — decide in M6/M7.
 
 ## Overview
 ERP for Sadat Searm (sanitary-ware / plumbing products manufacturer & distributor): sales/purchase invoices, stock & warehouses,
@@ -154,8 +154,8 @@ Plan: `Docs/docs/refactor/PLAN.md` (online original: https://claude.ai/artifact/
 | 2026-12-10 | **D83** Until the user saves preferences for the first time, the device's choice stays (`GET /api/me/preferences` returns `isSaved`); the first save stores all current choices | a new user who picked English on the login page isn't flipped to Arabic | the defaults win |
 | 2026-12-10 | **D84** Forms in the whole app use Angular **Signal Forms** (`@angular/forms/signals`, stable in 22) — settles D55 | fits signals/zoneless, least code | Reactive Forms; by hand |
 | 2026-12-10 | **D85** Changing my username or phone (`PUT /api/me`) needs the current password | an open session could move the phone, then «forgot password» sends the temporary password to the attacker | a confirm only |
-| 2026-12-10 | **D86** The API's 100 requests/minute count per signed-in user, per IP only for anonymous requests (coded at the start of M1-S6) | a whole office shares one IP, so it shared one bucket | raise the number; leave until the deploy |
-| 2026-12-10 | **D87** A new password equal to the current one (so the temporary one) is refused (coded at the start of M1-S6) | the admin who sent the temporary password would keep knowing it | allow it |
+| 2026-12-10 | **D86** The API's 100 requests/minute count per signed-in user, per IP only for anonymous requests (coded in M1-S6, `9169cb9`) | a whole office shares one IP, so it shared one bucket | raise the number; leave until the deploy |
+| 2026-12-10 | **D87** A new password equal to the current one (so the temporary one) is refused (coded in M1-S6, `9169cb9`) | the admin who sent the temporary password would keep knowing it | allow it |
 
 ## Pending decisions (decide when their module comes)
 D6 BackgroundService jobs · D10 tax · D11 wallet+ledger · D12 HR questions · D13 loyalty cash expense account · D14 warranty duration · D15 purchases before sales.
@@ -221,7 +221,7 @@ Order: F0 → F1 → F2+F3 → F4+F5+F6 → F7+F8 → (F9 in M1; F10–F15 wired
 - F10-S1: `AlSadat-Seram.Api/company.json` has empty registration/tax/address/phones (fill real data, or M2 `CompanyProfile`). `appsettings.json` is git-ignored — tracked config goes in tracked files. File bytes are saved before the DB row: a rollback of the caller's transaction after `AttachmentService.AddAsync` leaves an orphan file (cleanup job in F14). Old Excel exports (6 services) and EPPlus/ExcelDataReader stay until their modules (D7). Exports above 5000 rows return 400 until F14-S1.
 - Model warnings seen while generating the baseline (left as-is per 3-أ, fix in each module): 25 decimal properties without a precision → default `decimal(18,2)` (`Representatives.OvertimeRatePerHour` vs `decimal(18,4)` in `Employee`); shadow FKs `Previews.ApplicationUserId1/2`; `Payroll`↔`EmployeeLoanPayments` and `Previews`↔`WarrantCertificates` split into two relationships each.
 - `ex.Message` reaches the client from 73 places in 12 services (+7 per-row messages): remove it in each module when its service is rewritten (D24).
-- Rate limiter (`Program.cs`) counts per `RemoteIpAddress`, 100/min: behind an Azure proxy all users may share one IP → needs forwarded headers / per-user partition before deployment.
+- Rate limiter: per signed-in user since M1-S6 (D86); anonymous requests (login, forgot-password) still count per `RemoteIpAddress` → behind an Azure proxy they need forwarded headers before deployment.
 - `UnitOfWork.LogError` writes `Logs/errors.log` into a zip with a hardcoded password → replace with `ILogger`.
 - DataAnnotations messages in DTOs are still English literals (e.g. `LoginDto`): move them to localization keys in each module (`ApiErrorWriter` already resolves keys).
 - `SupplierService` has its own page-size limit (50): align with D23 in M5 (D26).
