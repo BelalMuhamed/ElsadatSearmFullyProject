@@ -12,7 +12,6 @@ const devRoutes: Routes = [
   { path: 'dev/lists', loadComponent: () => import('./features/dev/lists-page').then((m) => m.ListsPage) },
 ];
 
-const statusPage = () => import('./features/status/status-page').then((m) => m.StatusPage);
 /** The screens built so far, by the Sidebar path whose placeholder they replace. */
 const screens: Readonly<Record<string, Route['loadComponent']>> = {
   'admin/users': () => import('./features/users/users-page').then((m) => m.UsersPage),
@@ -76,10 +75,13 @@ export const routes: Routes = [
       {
         path: 'forbidden',
         title: $localize`:@@route.forbidden:مش معاك صلاحية`,
-        loadComponent: statusPage,
-        data: { kind: 'forbidden' },
+        loadComponent: () => import('./features/status/forbidden-page').then((m) => m.ForbiddenPage),
       },
-      { path: '**', title: $localize`:@@route.notFound:الصفحة مش موجودة`, loadComponent: statusPage, data: { kind: 'notFound' } },
+      {
+        path: '**',
+        title: $localize`:@@route.notFound:الصفحة مش موجودة`,
+        loadComponent: () => import('./features/status/not-found-page').then((m) => m.NotFoundPage),
+      },
     ],
   },
 ];

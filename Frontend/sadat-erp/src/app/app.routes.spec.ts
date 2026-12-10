@@ -11,7 +11,8 @@ import { SessionUser } from './core/auth/auth.models';
 import { AuthService } from './core/auth/auth.service';
 import { SrTitleStrategy } from './core/title/title-strategy';
 
-describe('app routes (FE-S2)', () => {
+// These load the real screens on demand, which is slow while the whole suite runs.
+describe('app routes (FE-S2)', { timeout: 15_000 }, () => {
   let harness: RouterTestingHarness;
   let router: Router;
 
@@ -58,7 +59,7 @@ describe('app routes (FE-S2)', () => {
   it('sends a page without its permission to «ممنوع», naming the page', async () => {
     await harness.navigateByUrl('/hr/employees');
     expect(router.parseUrl(router.url).queryParams).toEqual({ page: 'الموظفين', permission: 'HR.Employees.View', url: '/hr/employees' });
-    expect(text()).toContain('الصفحة دي محتاجة صلاحية «الموظفين»');
+    expect(text()).toContain('الصفحة دي محتاجة صلاحية «الموظفين · عرض»');
   });
 
   it('shows the missing-page state for an unknown address', async () => {
