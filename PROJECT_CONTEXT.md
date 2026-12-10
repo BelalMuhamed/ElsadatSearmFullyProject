@@ -1,10 +1,10 @@
 # Sadat Searm ERP — Project Context
-_Last updated: 2026-12-10 (M1-S5 coded, Belal testing) · Read this first in any new session · Update it with `/handoff` at the end of every session._
+_Last updated: 2026-12-10 (M1-S5 done and confirmed; M1-S6 starting) · Read this first in any new session · Update it with `/handoff` at the end of every session._
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
 - **Step:** M1-S5 (frontend: login, forgot password, my profile & preferences) — Belal approved the plan on 2026-12-10 (6 parts, README › M1-S5).
 - **Done in this step:** all 6 parts, committed and pushed: 1 `efbb907`, 2 `306b989`, 3 `632f0db`, 4 `4f17382`, 5 `eb84a0b`, 6 `e9abea2` + `de28993` (details in README › M1-S5). Browser + real-API check passed in Edge on a throwaway DB (dropped).
-- **In progress / next part:** Belal is still testing M1-S5; when he confirms, mark it «خلص». Then M1-S6 (users list, user permissions, forbidden page): explain first. Its first part is D86 + D87 (approved, not coded).
+- **In progress / next part:** M1-S5 confirmed by Belal 2026-12-10 («خلص»). M1-S6 (users list, user permissions, forbidden page): code D86 + D87 first (approved), then explain the screens and wait for his OK.
 - **Uncommitted changes:** none (Belal's own `Frontend/sadat-erp/angular.json` left untouched). Backend 0 errors, 215/215; frontend 141 tests, lint clean, both languages build.
 - **Decisions taken in this step:** D82 (a), D83 (b), D84 (a), D85 (b) done; D86 (a), D87 (a) approved 2026-12-10, to be coded at the start of M1-S6.
 - **Gotcha:** Belal's API on 5036 locks the Debug `bin`: build/test with `--artifacts-path <scratchpad>/artifacts`; migrations with `--configuration Release`. `dotnet run` without a launch profile is Production → old DB; use `--launch-profile http`. e2e: global rate limit 100/min, forgot-password 5 per 15 min per IP.
@@ -184,7 +184,8 @@ Order: F0 → F1 → F2+F3 → F4+F5+F6 → F7+F8 → (F9 in M1; F10–F15 wired
 - [x] **M1-S2 — permission matrix, categories tables, roles removed** (2026-12-04)
 - [x] **M1-S3 — categories + overrides + D3 cache/token + login cookie + permissions endpoints** (2026-12-04)
 - [x] **M1-S4 — users list, suspend, password reset, `/me`, preferences, badges** (2026-12-10)
-- [ ] **M1-S5 — frontend: login, forgot password, my profile & preferences** ← coded and pushed, Belal testing
+- [x] **M1-S5 — frontend: login, forgot password, my profile & preferences** (2026-12-10)
+- [ ] **M1-S6 — frontend: users list, user permissions, forbidden page** ← current
 
 ## Modules / features status
 | Module | Backend | Frontend | Notes |
@@ -259,4 +260,4 @@ Order: F0 → F1 → F2+F3 → F4+F5+F6 → F7+F8 → (F9 in M1; F10–F15 wired
 - 2026-12-04 — M1-S2: permission matrix (screens × actions) + 12 `Admin` codes, categories tables (7 from the old roles), user columns (type, status, super admin, must-change, category, last login), roles removed from DB and code; D69–D73. Commits `840409f`, `2d5e1d2`.
 - 2026-12-04 — M1-S3: `UserPermissionOverrides` (Grant/Revoke) + effective permissions on `HybridCache` `perm:{userId}`; token = sub + jti + stamp, check in `OnTokenValidated` (D76); login §2.1 (`identifier`, HttpOnly `sr_rt` cookie, logout-all); `GET /api/me/permissions`, `/api/permission-catalog`, `/api/permission-categories`, `/api/users/{id}/permissions|history|category`, `/api/permission-requests` + `PermissionRequestHandler`; old `PermissionController` removed; frontend `core/auth/` on the cookie (D75); D74–D76. Commits `a69bbfa` `4c4f95e` `71e8baf` `360aeb9` `947b9d4` `03b00cf` `7bd3d11` `5398a65`. Back 202/202, front 108/108, e2e 149 checks, browser 8/8. Next: M1-S4.
 - 2026-12-04/10 — M1-S4: `GET /api/users` + export, suspend/reactivate/revoke-sessions, forgot + temporary password (`PasswordResetHandler`), `UserPreferences` (migration `M1UserPreferences`), `/api/me`, `/api/me/password|preferences|badges`; old `ProfileController` removed; D77–D81. Commits `4fec8c0`…`51c44f5`. 215/215. Closed by Belal 2026-12-10. Next: M1-S5.
-- 2026-12-10 — M1-S5: the sign-in pages, forgot/change password, profile and preferences, badges in one call; backend `isSaved` + `currentPassword`; browser check in Edge; D82–D87. Commits `efbb907`…`de28993`. Left: Belal's confirmation; D86 + D87 at the start of M1-S6.
+- 2026-12-10 — M1-S5: the sign-in pages, forgot/change password, profile and preferences, badges in one call; backend `isSaved` + `currentPassword`; browser check in Edge; D82–D87. Commits `efbb907`…`de28993`. Confirmed by Belal 2026-12-10. Next: M1-S6 (D86 + D87 first).
