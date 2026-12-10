@@ -340,6 +340,6 @@ describe('UserPermissionsPage (screen 11)', () => {
     expect(entry).toContain('من «مندوب» لـ «محاسب»');
     expect(entry).toContain('اتضافتله: الأصناف · عرض');
     expect(entry).not.toContain('فواتير البيع'); // it was there before
-    expect(entry).toContain('رجعتله: Gone.Screen.View');
+    expect(entry).toContain('اتلغى استثناء الشيل: Gone.Screen.View');
   });
 });

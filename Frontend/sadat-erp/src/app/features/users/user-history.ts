@@ -15,9 +15,9 @@ interface HistoryLine {
 
 const lineLabels = {
   granted: $localize`:@@userHistory.granted:اتضافتله:`,
-  grantUndone: $localize`:@@userHistory.grantUndone:اتشالت الزيادة:`,
+  grantUndone: $localize`:@@userHistory.grantUndone:اتلغى استثناء الزيادة:`,
   revoked: $localize`:@@userHistory.revoked:اتشالت منه:`,
-  revokeUndone: $localize`:@@userHistory.revokeUndone:رجعتله:`,
+  revokeUndone: $localize`:@@userHistory.revokeUndone:اتلغى استثناء الشيل:`,
   category: $localize`:@@userHistory.category:الفئة:`,
 };
 

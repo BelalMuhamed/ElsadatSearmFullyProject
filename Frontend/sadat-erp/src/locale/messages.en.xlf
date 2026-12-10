@@ -1724,8 +1724,8 @@
         <note category="location">src/app/features/users/user-history.ts:18</note>
       </notes>
       <segment>
-        <source>اتشالت الزيادة:</source>
-        <target>No longer added:</target>
+        <source>اتلغى استثناء الزيادة:</source>
+        <target>Added exception dropped:</target>
       </segment>
     </unit>
     <unit id="userHistory.revoked">
@@ -1742,8 +1742,8 @@
         <note category="location">src/app/features/users/user-history.ts:20</note>
       </notes>
       <segment>
-        <source>رجعتله:</source>
-        <target>Given back:</target>
+        <source>اتلغى استثناء الشيل:</source>
+        <target>Removal dropped:</target>
       </segment>
     </unit>
     <unit id="userHistory.category">
@@ -2087,8 +2087,8 @@
         <note category="location">src/app/features/users/user-permissions-page.ts:204</note>
       </notes>
       <segment>
-        <source>هو زي الفئة</source>
-        <target>Already like the category</target>
+        <source>مفيش استثناءات تقدر تشيلها</source>
+        <target>No exceptions you can drop</target>
       </segment>
     </unit>
     <unit id="userPermissions.saved">
@@ -2261,7 +2261,7 @@
       </notes>
       <segment>
         <source>+<ph id="0" equiv="INTERPOLATION" disp="{{ row.overrideCount | srNumber }}"/> استثناء</source>
-        <target>+<ph id="0" equiv="INTERPOLATION" disp="{{ row.overrideCount | srNumber }}"/> exceptions</target>
+        <target>+<ph id="0" equiv="INTERPOLATION" disp="{{ row.overrideCount | srNumber }}"/> custom</target>
       </segment>
     </unit>
     <unit id="users.active">
@@ -2317,7 +2317,7 @@
       </notes>
       <segment>
         <source>علامة «استثناء» يعني الصلاحيات مختلفة عن الفئة · اضغط «الصلاحيات» تشوف الفرق</source>
-        <target>“Exception” means the permissions differ from the category · press “Permissions” to see the difference</target>
+        <target>“Custom” means the permissions differ from the category · press “Permissions” to see the difference</target>
       </segment>
     </unit>
     <unit id="users.sub">

@@ -201,7 +201,7 @@ export class UserPermissionsPage implements HasUnsavedChanges {
 
   protected readonly categoryLocked = $localize`:@@userPermissions.categoryLocked:احفظ تعديلات الصلاحيات الأول`;
   protected readonly nothingToSave = $localize`:@@userPermissions.nothingToSave:مفيش تعديلات`;
-  protected readonly nothingToRestore = $localize`:@@userPermissions.nothingToRestore:هو زي الفئة`;
+  protected readonly nothingToRestore = $localize`:@@userPermissions.nothingToRestore:مفيش استثناءات تقدر تشيلها`;
 
   /** The temporary password just made here; gone with the page. */
   protected readonly password = signal<string | null>(null);

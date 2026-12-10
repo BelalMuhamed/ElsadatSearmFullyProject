@@ -1535,7 +1535,7 @@
         <note category="location">src/app/features/users/user-history.ts:18</note>
       </notes>
       <segment>
-        <source>اتشالت الزيادة:</source>
+        <source>اتلغى استثناء الزيادة:</source>
       </segment>
     </unit>
     <unit id="userHistory.revoked">
@@ -1551,7 +1551,7 @@
         <note category="location">src/app/features/users/user-history.ts:20</note>
       </notes>
       <segment>
-        <source>رجعتله:</source>
+        <source>اتلغى استثناء الشيل:</source>
       </segment>
     </unit>
     <unit id="userHistory.category">
@@ -1859,7 +1859,7 @@
         <note category="location">src/app/features/users/user-permissions-page.ts:204</note>
       </notes>
       <segment>
-        <source>هو زي الفئة</source>
+        <source>مفيش استثناءات تقدر تشيلها</source>
       </segment>
     </unit>
     <unit id="userPermissions.saved">

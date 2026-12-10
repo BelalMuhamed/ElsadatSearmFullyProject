@@ -28,6 +28,15 @@ tbody th {
   text-align: center;
 }
 
+// Each module is a `tbody`, so its first row has no line of its own over it.
+tbody + tbody .grp td {
+  border-block-start: 1px solid var(--sr-line);
+}
+
+tbody tr:hover th {
+  background: var(--sr-tbl-row-hover);
+}
+
 .grp td {
   padding-block: 0;
 }
@@ -66,6 +75,7 @@ tbody th {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  vertical-align: middle;
   inline-size: 34px;
   block-size: 30px;
   padding: 0;

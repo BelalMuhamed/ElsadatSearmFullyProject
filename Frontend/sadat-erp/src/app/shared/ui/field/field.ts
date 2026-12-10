@@ -123,7 +123,9 @@ export class InputControl {
   readonly invalid = input(false, { transform: booleanAttribute });
 
   protected readonly field = inject(Field, { optional: true });
-  protected readonly isInvalid = computed(() => this.invalid() || !!this.field?.error());
+  // In a field, its error text decides: Signal Forms also sets `invalid`, from the first moment, and an
+  // empty required box must not start red.
+  protected readonly isInvalid = computed(() => (this.field ? !!this.field.error() : this.invalid()));
 
   constructor() {
     const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;

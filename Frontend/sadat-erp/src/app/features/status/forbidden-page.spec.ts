@@ -75,12 +75,14 @@ describe('ForbiddenPage (screen 14)', () => {
     await open();
     expect(text()).toContain('الصفحة دي محتاجة صلاحية «فواتير الشراء · عرض»');
     expect(text()).toContain('إنت على فئة «محاسب مبيعات»');
+    expect(root().querySelector('textarea')!.classList).not.toContain('err'); // empty, but not touched yet
   });
 
   it('sends the request with its reason', async () => {
     await open();
     await ask('   ');
     expect(errors()).toEqual(['اكتب محتاجها في إيه، علشان اللي هيوافق يعرف.']);
+    expect(root().querySelector('textarea')!.classList).toContain('err');
     await ask(' محتاج أراجع الأسعار ');
     const call = backend.expectOne('/api/permission-requests');
     expect(call.request.body).toEqual({ permissionCode: 'Purchases.Invoices.View', reason: 'محتاج أراجع الأسعار' });

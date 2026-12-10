@@ -155,7 +155,7 @@ public sealed class UserPermissionService(
 
         var items = rows.Items
             .Select(a => new UserPermissionHistoryItemDto(
-                a.Id, a.OccurredAt, a.UserName, localization.Resolve(a.EventKey!),
+                a.Id, DateTime.SpecifyKind(a.OccurredAt, DateTimeKind.Utc), a.UserName, localization.Resolve(a.EventKey!),
                 ReadChanges(a.Changes), a.Note))
             .ToList();
         return Result<PagedResult<UserPermissionHistoryItemDto>>.Success(
