@@ -74,6 +74,10 @@ import { InputControl } from '../field/field';
     :host-context([dir='rtl']) .sr-inp {
       padding-inline: 52px 16px;
     }
+    /* Edge's own eye: there is one already. */
+    .sr-inp::-ms-reveal {
+      display: none;
+    }
     .eye {
       position: absolute;
       inset-block: 1px;

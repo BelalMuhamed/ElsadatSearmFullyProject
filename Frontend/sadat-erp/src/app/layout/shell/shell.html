@@ -7,7 +7,7 @@
     [class.open]="drawerOpen()"
     [attr.inert]="drawerMode() && !drawerOpen() ? '' : null"
     [cdkTrapFocus]="drawerMode() && drawerOpen()"
-    [cdkTrapFocusAutoCapture]="true"
+    [cdkTrapFocusAutoCapture]="drawerMode() && drawerOpen()"
   >
     <sr-sidebar [collapsed]="collapsed() && !drawerMode()" (collapseToggled)="toggleCollapsed()" (linkFollowed)="drawerOpen.set(false)" />
   </aside>

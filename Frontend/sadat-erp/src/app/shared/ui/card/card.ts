@@ -50,7 +50,8 @@ import { ChangeDetectionStrategy, Component, booleanAttribute, input } from '@an
       gap: 12px;
       flex-wrap: wrap;
     }
-    :host(.flush) header {
+    /* Its own header only: a card inside it keeps its padding. */
+    :host(.flush) > header {
       padding: 16px 20px 6px;
     }
   `,
