@@ -131,6 +131,19 @@ ul {
   min-inline-size: 0;
 }
 
+.badge {
+  min-inline-size: 20px;
+  padding-inline: 5px;
+  box-sizing: border-box;
+  border-radius: var(--sr-radius-chip);
+  background: var(--sr-count-bg);
+  color: var(--sr-count-text);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+}
+
 .chev {
   color: var(--sr-text-muted);
   stroke-width: 2;

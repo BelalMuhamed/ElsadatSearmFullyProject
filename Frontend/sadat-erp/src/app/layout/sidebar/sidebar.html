@@ -39,6 +39,9 @@
           >
             <span class="chip"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="visible.group.icon" /></svg></span>
             <span class="label">{{ visible.group.label }}</span>
+            @if (!current && !collapsed() && counts.groups()[visible.group.path]; as count) {
+              <span class="badge">{{ count | srNumber }}</span>
+            }
             <svg class="chev" [class.up]="open" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
           </button>
           @if (open) {

@@ -3,7 +3,9 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { AuthService } from '../../core/auth/auth.service';
+import { SrNumberPipe } from '../../shared/pipes/format.pipes';
 import { initials } from '../../shared/text/initials';
+import { TopCounts } from '../topbar/top-counts.service';
 import { NavGroup, NavItem, navGroups, navUrl } from '../nav/nav-items';
 
 /** A group as shown: only the items the user may open. */
@@ -20,7 +22,7 @@ interface VisibleGroup {
  */
 @Component({
   selector: 'sr-sidebar',
-  imports: [RouterLink],
+  imports: [RouterLink, SrNumberPipe],
   templateUrl: './sidebar.html',
   styleUrl: './sidebar.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -28,6 +30,8 @@ interface VisibleGroup {
 export class Sidebar {
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
+  /** The groups' numbers (`GET /api/me/badges`). */
+  protected readonly counts = inject(TopCounts);
 
   /** Icons only (the user's choice, kept by the shell). */
   readonly collapsed = input(false);

@@ -35,12 +35,13 @@ function fakeAuth(user: SessionUser) {
 const allPaths = navGroups.flatMap((g) => (g.items.length ? g.items.map((i) => `${g.path}/${i.path}`) : [g.path]));
 
 describe('Sidebar', () => {
-  async function render(user: SessionUser, url = '/') {
+  async function render(user: SessionUser, url = '/', groups: Record<string, number> = {}) {
     TestBed.configureTestingModule({
       imports: [Sidebar],
       providers: [
         provideRouter(allPaths.map((path) => ({ path, component: Blank }))),
         { provide: AuthService, useValue: fakeAuth(user) },
+        { provide: TopCounts, useValue: { groups: signal(groups) } },
       ],
     });
     await TestBed.inject(Router).navigateByUrl(url);
@@ -77,6 +78,14 @@ describe('Sidebar', () => {
     const current = [...element.querySelectorAll('[aria-current="page"]')].map((a) => a.getAttribute('href'));
     expect(current).toEqual(['/sales/invoices/new']);
   });
+
+  it('shows the number of a group that has one, but not of the open group (mockup)', async () => {
+    const element = await render(userWith([]), '/reps/list', { sales: 3, reps: 4 });
+    const badge = (group: string) => element.querySelector(`button[aria-controls="nav-${group}"] .badge`)?.textContent?.trim();
+    expect(badge('sales')).toBe('٣');
+    expect(badge('reps')).toBeUndefined();
+    expect(badge('hr')).toBeUndefined();
+  });
 });
 
 describe('Topbar counts', () => {
@@ -88,8 +97,7 @@ describe('Topbar counts', () => {
     const backend = TestBed.inject(HttpTestingController);
     const fixture = TestBed.createComponent(Topbar);
     fixture.detectChanges();
-    backend.expectOne('/api/approvals/summary').flush({ isSuccess: true, data: { total: 12, overdue: 0, byType: [] } });
-    backend.expectOne('/api/notifications/unread-count').flush({ isSuccess: true, data: { count: 0 } });
+    backend.expectOne('/api/me/badges').flush({ isSuccess: true, data: { approvals: 12, notifications: 0, groups: {} } });
     fixture.detectChanges();
     await fixture.whenStable();
     const element = fixture.nativeElement as HTMLElement;
