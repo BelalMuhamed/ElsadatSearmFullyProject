@@ -1,14 +1,14 @@
 # Sadat Searm ERP — Project Context
-_Last updated: 2026-12-10 (M1-S4 done, M1-S5 started) · Read this first in any new session · Update it with `/handoff` at the end of every session._
+_Last updated: 2026-12-10 (M1-S5 coded, waiting for Belal) · Read this first in any new session · Update it with `/handoff` at the end of every session._
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
 - **Step:** M1-S5 (frontend: login, forgot password, my profile & preferences) — Belal approved the plan on 2026-12-10 (6 parts, README › M1-S5).
-- **Done in this step:** M1-S4 closed; D82–D85 (`ac8a40f`). Paths from `Frontend/sadat-erp/src/app/`. ✅ Part 1 (`efbb907`) session base. ✅ Part 2 (`306b989`) `features/auth/auth-layout.*`, `auth-page.scss`, `forgot-password-page.*`, login on Signal Forms, `shared/forms/forms.ts`, `shared/ui/password/`. ✅ Part 3 (`632f0db`) `features/me/password-form.ts`, real `change-password-page.ts`. ✅ Part 4 (`4f17382`) `core/preferences/*`, Topbar saves on the account, backend `isSaved` + `currentPassword`. ✅ Part 5 (this commit) screen 7: `features/me/profile-page.*`, `profile-details.ts`, `profile-preferences.*`, `me.service.ts`; `screens` map in `app.routes.ts` (a module adds its screen there).
-- **In progress / next part:** Part 6 — `GET /api/me/badges` in `layout/topbar/top-counts.service.ts` + group numbers in the Sidebar; then run the real API + app in the browser (scratch port), e2e of the M1-S5 flows, README › M1-S5 as «اتنفذ».
-- **Uncommitted changes:** none (Belal's own `Frontend/sadat-erp/angular.json` left untouched). Backend 0 errors, 215/215; frontend 140 tests, lint clean, both languages build.
+- **Done in this step:** all 6 parts, committed and pushed: 1 `efbb907`, 2 `306b989`, 3 `632f0db`, 4 `4f17382`, 5 `eb84a0b`, 6 `e9abea2` + `de28993` (details in README › M1-S5). Browser + real-API check passed in Edge on a throwaway DB (dropped).
+- **In progress / next part:** Wait for Belal: (1) confirm M1-S5 so it becomes «خلص», (2) the two open questions below. Then M1-S6 (users list, user permissions, forbidden page) — explain first.
+- **Uncommitted changes:** none (Belal's own `Frontend/sadat-erp/angular.json` left untouched). Backend 0 errors, 215/215; frontend 141 tests, lint clean, both languages build.
 - **Decisions taken in this step:** D82 (a), D83 (b), D84 (a), D85 (b) — see the Decisions table.
 - **Gotcha:** Belal's API on 5036 locks the Debug `bin`: build/test with `--artifacts-path <scratchpad>/artifacts`; migrations with `--configuration Release`. `dotnet run` without a launch profile is Production → old DB; use `--launch-profile http`. e2e: global rate limit 100/min, forgot-password 5 per 15 min per IP.
-- **Open questions:** Hosting: Huawei Cloud Egypt instead of Azure — not decided, revisit at the deploy session. `company.json` `TaxCard` = "14" (VAT rate?) — Belal to correct. Draft vs confirm numbering — decide in M6/M7.
+- **Open questions:** M1-S5 — (1) the global rate limit is 100/min per IP, so an office shares one bucket: per user (a, recommended) / raise the number (b) / leave until deploy (c). (2) refuse a new password equal to the current (temporary) one: yes (a, recommended) / no (b). Hosting: Huawei Cloud Egypt instead of Azure — not decided, revisit at the deploy session. `company.json` `TaxCard` = "14" (VAT rate?) — Belal to correct. Draft vs confirm numbering — decide in M6/M7.
 
 ## Overview
 ERP for Sadat Searm (sanitary-ware / plumbing products manufacturer & distributor): sales/purchase invoices, stock & warehouses,
