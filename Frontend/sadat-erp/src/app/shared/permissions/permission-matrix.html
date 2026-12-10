@@ -1,0 +1,58 @@
+<div class="sr-tbl-wrap">
+  <table class="sr-tbl">
+    <caption class="sr-only" i18n="@@matrix.caption">الصلاحيات</caption>
+    <thead>
+      <tr>
+        <th scope="col" i18n="@@matrix.screen">الشاشة</th>
+        @for (action of actions(); track action.action) {
+          <th scope="col" class="c">{{ action.label }}</th>
+        }
+      </tr>
+    </thead>
+    @for (group of groups(); track group.module.code) {
+      <tbody>
+        <tr class="grp">
+          <td [attr.colspan]="actions().length + 1">
+            <button type="button" class="module" [attr.aria-expanded]="group.open" (click)="toggleModule(group.module.code)">
+              <span class="arrow" aria-hidden="true">{{ group.open ? '▾' : '▸' }}</span>
+              {{ group.module.name }}
+              <span class="sum">· {{ group.summary }}</span>
+            </button>
+          </td>
+        </tr>
+        @for (row of group.rows; track row.screen.code) {
+          <tr>
+            <th scope="row">{{ row.screen.name }}</th>
+            @for (cell of row.cells; track $index) {
+              <td class="c">
+                @if (cell) {
+                  <button
+                    type="button"
+                    class="cell {{ cell.state }}"
+                    [class.locked]="cell.lock"
+                    [attr.aria-label]="cell.label"
+                    [attr.aria-disabled]="cell.lock ? 'true' : null"
+                    [attr.title]="cell.lock || null"
+                    (click)="press(cell)"
+                  >
+                    @switch (cell.state) {
+                      @case ('Granted') {
+                        +
+                      }
+                      @case ('None') {}
+                      @default {
+                        ✓
+                      }
+                    }
+                  </button>
+                } @else {
+                  <span class="na" aria-hidden="true">·</span>
+                }
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    }
+  </table>
+</div>

@@ -1,0 +1,157 @@
+@if (error(); as failure) {
+  <sr-card>
+    @if (notFound()) {
+      <sr-state kind="notFound" i18n-heading="@@userPermissions.notFound" heading="المستخدم ده مش موجود" level="1" />
+    } @else {
+      <sr-state kind="error" i18n-heading="@@userPermissions.loadFailed" heading="مقدرناش نجيب الصلاحيات" [error]="failure" level="1" (retry)="reload()" />
+    }
+  </sr-card>
+} @else if (data(); as page) {
+  <sr-page-header [crumbs]="crumbs()" />
+
+  <sr-card class="head">
+    <div class="who">
+      <span class="avatar" aria-hidden="true">{{ initials() }}</span>
+      <div class="text">
+        <h1 class="h1"><bdi>{{ page.user.fullName }}</bdi></h1>
+        <span class="dim">
+          {{ place() }}
+          @if (page.user.login) {
+            · <bdi class="mono">{{ page.user.login }}</bdi>
+          }
+        </span>
+      </div>
+    </div>
+    @if (page.user.isSuperAdmin) {
+      <sr-chip tone="gold" i18n="@@sidebar.allPermissions">كل الصلاحيات</sr-chip>
+    }
+    <div class="category">
+      @if (canChangeCategory()) {
+        <sr-field i18n-label="@@users.category" label="الفئة" [hint]="dirty() ? categoryLocked : ''">
+          <select #box srInput [disabled]="dirty() || saving()" (change)="changeCategory(box)">
+            @if (!page.category) {
+              <option value="" selected>—</option>
+            }
+            @for (category of categories(); track category.id) {
+              <option [value]="category.id" [selected]="category.id === page.category?.id" i18n="@@userPermissions.categoryOption">{{ category.name }} · {{ category.permissionCount | srNumber }} صلاحية</option>
+            }
+          </select>
+        </sr-field>
+      } @else if (page.category) {
+        <span class="lbl" i18n="@@users.category">الفئة</span>
+        <b i18n="@@userPermissions.categoryShown">{{ page.category.name }} · {{ page.category.permissionCount | srNumber }} صلاحية</b>
+      }
+    </div>
+  </sr-card>
+
+  @if (readOnlyReason()) {
+    <sr-note class="read-only">{{ readOnlyReason() }}</sr-note>
+  } @else if (page.user.isSuperAdmin) {
+    <sr-note tone="warn" i18n="@@userPermissions.admin">ده مسؤول نظام: معاه كل الصلاحيات مهما كانت الخانات اللي هنا.</sr-note>
+  }
+
+  <div class="split">
+    <sr-card flush class="main">
+      <sr-tabs #list i18n-ariaLabel="@@userPermissions.tabs" ariaLabel="صلاحيات المستخدم" [tabs]="tabs()" [selected]="section()" (selectedChange)="open($event)" />
+      <div role="tabpanel" [id]="list.panelId(section())" [attr.aria-labelledby]="list.tabId(section())">
+        @if (section() === 'permissions') {
+          <div class="legend">
+            <span><i class="key Category" aria-hidden="true">✓</i><ng-container i18n="@@userPermissions.keyCategory">جاية من الفئة</ng-container></span>
+            <span><i class="key Granted" aria-hidden="true">+</i><ng-container i18n="@@userPermissions.keyGranted">متضافة ليه هو</ng-container></span>
+            <span><i class="key Revoked" aria-hidden="true">✓</i><ng-container i18n="@@userPermissions.keyRevoked">متشالة منه هو</ng-container></span>
+            @if (canEdit()) {
+              <button
+                srButton
+                class="restore"
+                type="button"
+                size="sm"
+                variant="ghost"
+                [disabledReason]="canRestore() ? '' : nothingToRestore"
+                (click)="restore()"
+                i18n="@@userPermissions.restore"
+              >
+                رجّعه لصلاحيات الفئة
+              </button>
+            }
+          </div>
+          @if (catalog(); as all) {
+            <sr-permission-matrix [catalog]="all" [states]="states()" [editable]="editable()" [lockedReason]="lockedReason()" (toggled)="flip($event)" />
+          }
+          @if (canEdit()) {
+            <div class="sr-tfoot">
+              <span i18n="@@userPermissions.how">اضغط الخانة تقلب بين: زي الفئة ← زيادة أو شيل ← زي الفئة</span>
+              <span i18n="@@userPermissions.notify">هيوصله إشعار إن صلاحياته اتغيرت</span>
+            </div>
+          }
+        } @else {
+          <sr-user-history
+            [page]="history()"
+            [error]="historyError()"
+            [catalog]="catalog()"
+            [pageSize]="historyPageSize"
+            (pageChange)="historyPage.set($event)"
+            (retry)="reloadHistory()"
+          />
+        }
+      </div>
+    </sr-card>
+
+    <aside>
+      <sr-card highlight i18n-heading="@@userPermissions.summary" heading="ملخص">
+        <dl aria-live="polite">
+          <div>
+            <dt i18n="@@matrix.category">من الفئة</dt>
+            <dd>{{ summary().fromCategory | srNumber }}</dd>
+          </div>
+          <div class="ok">
+            <dt i18n="@@matrix.granted">متضافة ليه</dt>
+            <dd>+{{ summary().granted | srNumber }}</dd>
+          </div>
+          <div class="bad">
+            <dt i18n="@@matrix.revoked">متشالة منه</dt>
+            <dd>−{{ summary().revoked | srNumber }}</dd>
+          </div>
+          <div class="total">
+            <dt i18n="@@userPermissions.total">الإجمالي</dt>
+            <dd>{{ summary().total | srNumber }}</dd>
+          </div>
+        </dl>
+        @if (canEdit()) {
+          <button
+            srButton
+            class="save"
+            type="button"
+            variant="primary"
+            block
+            [loading]="saving()"
+            [disabledReason]="dirty() ? '' : nothingToSave"
+            (click)="save()"
+            i18n="@@userPermissions.save"
+          >
+            احفظ صلاحيات {{ firstName() }}
+          </button>
+        }
+      </sr-card>
+
+      @if (canResetPassword()) {
+        <sr-card class="password" i18n-heading="@@userPermissions.password" heading="كلمة المرور">
+          @if (password(); as made) {
+            <sr-temporary-password [password]="made" />
+          } @else {
+            <p class="sub">
+              @if (page.pendingPasswordReset; as request) {
+                <ng-container i18n="@@userPermissions.resetAsked">طلب استرجاع من {{ firstName() }} — {{ request.requestedAt | srWhen }}. اعمله كلمة مرور مؤقتة وابعتهاله بنفسك.</ng-container>
+              } @else {
+                <ng-container i18n="@@userPermissions.resetHint">لو نسي كلمة المرور، اعمله واحدة مؤقتة وابعتهاله بنفسك.</ng-container>
+              }
+            </p>
+            <button srButton type="button" block [variant]="page.pendingPasswordReset ? 'primary' : 'secondary'" (click)="makePassword()" i18n="@@users.tempMake">اعمل كلمة مرور مؤقتة</button>
+          }
+        </sr-card>
+      }
+    </aside>
+  </div>
+} @else {
+  <sr-card><sr-skeleton [lines]="2" /></sr-card>
+  <sr-card><sr-skeleton [lines]="8" /></sr-card>
+}

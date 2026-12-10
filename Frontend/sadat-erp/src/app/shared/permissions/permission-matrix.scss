@@ -1,0 +1,113 @@
+// The permission grid — UserPermissions.dc.html (`.mx`, `.cell`).
+
+:host {
+  display: block;
+}
+
+.sr-tbl {
+  min-inline-size: 760px;
+  font-size: 13px;
+}
+
+// Row headers are cells here, not sticky column headers.
+tbody th {
+  position: static;
+  padding: 8px 12px;
+  padding-inline-start: 36px;
+  border-block-start: 1px solid var(--sr-line);
+  border-block-end: 0;
+  background: none;
+  color: var(--sr-text);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: normal;
+}
+
+.c {
+  padding: 8px 4px;
+  text-align: center;
+}
+
+.grp td {
+  padding-block: 0;
+}
+
+.module {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.arrow {
+  inline-size: 14px;
+  color: var(--sr-text-muted);
+}
+
+:host-context([dir='rtl']) .module[aria-expanded='false'] .arrow {
+  transform: scaleX(-1);
+}
+
+.sum {
+  color: var(--sr-text-muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.cell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 34px;
+  block-size: 30px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  font: 700 14px var(--sr-font);
+  cursor: pointer;
+
+  &.Category,
+  &.Baseline {
+    background: var(--sr-gold-bg);
+    color: var(--sr-gold);
+  }
+
+  &.Granted {
+    border-color: var(--sr-ok-border);
+    background: var(--sr-ok-bg);
+    color: var(--sr-ok);
+  }
+
+  &.Revoked {
+    border-color: var(--sr-bad-border);
+    background: var(--sr-bad-bg);
+    color: var(--sr-bad);
+    text-decoration: line-through;
+  }
+
+  &.None {
+    border-color: var(--sr-control-border);
+  }
+
+  &:hover:not(.locked) {
+    border-color: var(--sr-control-border-hover);
+  }
+
+  &.locked {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+}
+
+.na {
+  color: var(--sr-text-faint);
+}

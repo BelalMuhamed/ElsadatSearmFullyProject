@@ -1,7 +1,9 @@
 import { isDevMode } from '@angular/core';
 import { Route, Routes } from '@angular/router';
 import { authGuard, guestGuard, permissionGuard } from './core/auth/auth.guards';
+import { AdminPermissions } from './core/permissions/permission-codes';
 import { navGroups } from './layout/nav/nav-items';
+import { unsavedChangesGuard } from './shared/forms/unsaved-changes';
 
 /** Development-only pages (FE-S1 tokens, FE-S3 components, FE-S4 lists): not present in production builds. */
 const devRoutes: Routes = [
@@ -14,6 +16,7 @@ const statusPage = () => import('./features/status/status-page').then((m) => m.S
 /** The screens built so far, by the Sidebar path whose placeholder they replace. */
 const screens: Readonly<Record<string, Route['loadComponent']>> = {
   'admin/users': () => import('./features/users/users-page').then((m) => m.UsersPage),
+  'admin/users/:id': () => import('./features/users/user-permissions-page').then((m) => m.UserPermissionsPage),
   'me/profile': () => import('./features/me/profile-page').then((m) => m.ProfilePage),
 };
 
@@ -64,6 +67,10 @@ export const routes: Routes = [
     loadComponent: () => import('./layout/shell/shell').then((m) => m.Shell),
     children: [
       ...navRoutes,
+      {
+        ...page('admin/users/:id', $localize`:@@route.userPermissions:صلاحيات مستخدم`, AdminPermissions.userPermissionsView),
+        canDeactivate: [unsavedChangesGuard],
+      },
       page('approvals', $localize`:@@route.approvals:مركز الموافقات`),
       page('notifications', $localize`:@@route.notifications:الإشعارات`),
       {

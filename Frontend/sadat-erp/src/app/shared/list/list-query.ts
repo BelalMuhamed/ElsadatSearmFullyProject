@@ -2,8 +2,8 @@ import { Signal, computed, inject, linkedSignal } from '@angular/core';
 import { rxResource, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { ApiClient } from '../../core/api/api-client';
-import { generalMessage } from '../../core/api/api.interceptor';
-import { ApiError, ClientErrorCodes, PagedResult } from '../../core/api/api.models';
+import { ApiError, PagedResult } from '../../core/api/api.models';
+import { resourceError } from '../../core/api/resource-error';
 import { DEFAULT_PAGE_SIZE, PAGE_SIZES } from '../ui/table/table.models';
 
 /** What a list screen tells `createListQuery`. */
@@ -106,7 +106,7 @@ export function createListQuery<T, R extends PagedResult<T> = PagedResult<T>>(op
     page,
     pageSize,
     loading: resource.isLoading,
-    error: computed(() => toApiError(resource.error())),
+    error: computed(() => resourceError(resource.error())),
     filters,
     filter: (key) => filters()[key] ?? '',
     setFilter: (key, value) => navigate({ [key]: value || null, page: null }),
@@ -125,19 +125,4 @@ function positive(value: string | null): number | null {
 function sameValues(a: Readonly<Record<string, string>>, b: Readonly<Record<string, string>>): boolean {
   const keys = Object.keys(a);
   return keys.length === Object.keys(b).length && keys.every((key) => a[key] === b[key]);
-}
-
-/**
- * The interceptor already turns failures into `ApiError`; the resource wraps it (it is not an
- * `Error`), so it is read back from `cause`. Anything else is a client bug.
- */
-function toApiError(error: unknown): ApiError | null {
-  if (!error) {
-    return null;
-  }
-  if (error instanceof ApiError) {
-    return error;
-  }
-  const cause = (error as { cause?: unknown }).cause;
-  return cause instanceof ApiError ? cause : new ApiError(-1, ClientErrorCodes.unexpected, generalMessage(500));
 }
