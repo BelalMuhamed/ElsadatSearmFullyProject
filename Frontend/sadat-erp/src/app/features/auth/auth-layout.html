@@ -1,0 +1,29 @@
+<div class="page">
+  <section class="brand" aria-label="Sadat Searm">
+    <ng-content select="[authBrandTop]" />
+    <div class="brand-hero">
+      <div class="emblem" [class.plain]="plain()" aria-hidden="true">
+        <div class="emblem-inner"><img src="logo.svg" alt="" [width]="plain() ? 128 : 150" [height]="plain() ? 96 : 112" /></div>
+      </div>
+      <div class="brand-copy"><ng-content select="[authHero]" /></div>
+    </div>
+    <ng-content select="[authBrandFoot]" />
+  </section>
+
+  <section class="panel">
+    <div class="panel-top"><ng-content select="[authTop]" /></div>
+
+    <div class="form-wrap">
+      <div class="mobile-brand" aria-hidden="true">
+        <img src="logo.svg" alt="" width="40" height="30" />
+        <span dir="ltr">Sadat Searm</span>
+      </div>
+      <ng-content />
+    </div>
+
+    <div class="panel-foot">
+      <span>© {{ year() }} <span dir="ltr">Sadat Searm</span></span>
+      <ng-content select="[authFoot]" />
+    </div>
+  </section>
+</div>

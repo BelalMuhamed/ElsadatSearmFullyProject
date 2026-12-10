@@ -1,0 +1,143 @@
+// What screens 1 and 2 project into sr-auth-layout (Main.dc.html, ForgotPassword.dc.html).
+
+h1[authHero] {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.35;
+  font-weight: 700;
+}
+
+p[authHero] {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--sr-text-soft);
+}
+
+.brand-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  img {
+    object-fit: contain;
+  }
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-title {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.brand-sub {
+  font-size: var(--sr-fs-sm);
+  color: var(--sr-text-dim);
+}
+
+.brand-version {
+  font-size: var(--sr-fs-sm);
+  color: var(--sr-text-muted);
+}
+
+.brand-areas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12.5px;
+  color: var(--sr-text-muted);
+
+  li + li::before {
+    content: '·';
+    margin-inline-end: 22px;
+  }
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  h1,
+  h2 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--sr-text-dim);
+  }
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.trace {
+  display: block;
+  font-size: 11px;
+  color: var(--sr-text-muted);
+}
+
+// Screen 1 has taller fields than the rest of the system (Main.dc.html).
+.sr-inp {
+  block-size: 48px;
+  padding-inline: 16px;
+  font-size: 15px;
+}
+
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--sr-gold);
+  font: 600 12.5px var(--sr-font);
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  color: var(--sr-text-soft);
+  cursor: pointer;
+
+  input {
+    inline-size: 18px;
+    block-size: 18px;
+    margin: 0;
+    accent-color: var(--sr-gold);
+  }
+}
+
+.note {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--sr-text-muted);
+}

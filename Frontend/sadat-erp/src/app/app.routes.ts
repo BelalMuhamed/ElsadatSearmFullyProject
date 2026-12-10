@@ -39,6 +39,12 @@ export const routes: Routes = [
     loadComponent: () => import('./features/auth/login-page').then((m) => m.LoginPage),
   },
   {
+    path: 'forgot-password',
+    title: $localize`:@@route.forgotPassword:نسيت كلمة المرور`,
+    canActivate: [guestGuard],
+    loadComponent: () => import('./features/auth/forgot-password-page').then((m) => m.ForgotPasswordPage),
+  },
+  {
     path: 'change-password',
     title: $localize`:@@route.changePassword:تغيير كلمة المرور`,
     canActivate: [authGuard],

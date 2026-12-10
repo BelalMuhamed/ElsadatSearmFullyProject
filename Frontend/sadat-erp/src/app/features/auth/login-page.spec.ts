@@ -55,7 +55,7 @@ describe('LoginPage (screen 1)', () => {
   it('shows the server message and trace id, and clears the password', async () => {
     const { element, type, submit, fixture } = create();
     type('#identifier', 'nobody');
-    type('#password', 'wrong');
+    type('sr-password input', 'wrong');
     await submit();
     backend
       .expectOne('/api/auth/login')
@@ -64,14 +64,14 @@ describe('LoginPage (screen 1)', () => {
     fixture.detectChanges();
     expect(element.querySelector('.alert')?.textContent).toContain('بيانات الدخول غير صحيحة');
     expect(element.querySelector('.trace')?.textContent).toContain('00-t');
-    expect(element.querySelector<HTMLInputElement>('#password')!.value).toBe('');
+    expect(element.querySelector<HTMLInputElement>('sr-password input')!.value).toBe('');
     expect(element.querySelectorAll('.errt').length).toBe(0);
   });
 
   it('returns to the asked page after sign-in', async () => {
     const { type, submit } = create('/sales/invoices');
     type('#identifier', 'mohamed');
-    type('#password', 'secret');
+    type('sr-password input', 'secret');
     await submit();
     backend.expectOne('/api/auth/login').flush({ isSuccess: true, statusCode: 200, data: authData(false) });
     backend.expectOne('/api/me/permissions').flush({ isSuccess: true, statusCode: 200, data: permissionsData(false) });
@@ -82,7 +82,7 @@ describe('LoginPage (screen 1)', () => {
   it('sends a user with a temporary password to change it first (D17)', async () => {
     const { type, submit } = create('/sales/invoices');
     type('#identifier', 'mohamed');
-    type('#password', 'secret');
+    type('sr-password input', 'secret');
     await submit();
     backend.expectOne('/api/auth/login').flush({ isSuccess: true, statusCode: 200, data: authData(true) });
     backend.expectOne('/api/me/permissions').flush({ isSuccess: true, statusCode: 200, data: permissionsData(true) });

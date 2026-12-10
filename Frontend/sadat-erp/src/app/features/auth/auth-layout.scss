@@ -1,0 +1,148 @@
+// Screens 1 and 2 — Main.dc.html, ForgotPassword.dc.html. Tokens only; logical properties so RTL
+// and LTR mirror each other (the brand panel sits at the start side).
+
+:host {
+  display: block;
+  min-block-size: 100dvh;
+  background: var(--sr-bg-image), var(--sr-bg);
+}
+
+.page {
+  display: flex;
+  min-block-size: 100dvh;
+  box-sizing: border-box;
+  padding: 28px;
+}
+
+.brand {
+  flex: 1 1 480px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 44px 48px;
+  border-start-start-radius: 28px;
+  border-end-start-radius: 28px;
+  background: radial-gradient(520px 420px at 50% 42%, var(--sr-gold-bg), transparent 70%), var(--sr-surface);
+  border: 1px solid var(--sr-surface-border);
+  border-inline-end: 0;
+  overflow: hidden;
+}
+
+.brand-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  margin-block: auto;
+  padding-block: 24px;
+}
+
+.emblem {
+  display: grid;
+  place-items: center;
+  inline-size: 236px;
+  block-size: 236px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 7px solid var(--sr-gold);
+  box-shadow: 0 0 0 10px var(--sr-gold-bg), 0 0 80px var(--sr-gold-border);
+}
+
+.emblem.plain {
+  inline-size: 200px;
+  block-size: 200px;
+  border-width: 6px;
+
+  .emblem-inner {
+    inline-size: 100%;
+    block-size: 100%;
+    border: 0;
+  }
+}
+
+.emblem-inner {
+  display: grid;
+  place-items: center;
+  inline-size: 196px;
+  block-size: 196px;
+  border-radius: 50%;
+  border: 1.5px solid var(--sr-gold-border);
+
+  img {
+    object-fit: contain;
+  }
+}
+
+.panel {
+  flex: 1 1 420px;
+  display: flex;
+  flex-direction: column;
+  padding: 40px 56px;
+  border-start-end-radius: 28px;
+  border-end-end-radius: 28px;
+  background: var(--sr-pop);
+  border: 1px solid var(--sr-surface-border);
+}
+
+.panel-top {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.form-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 26px;
+  inline-size: 100%;
+  max-inline-size: 420px;
+  margin-inline: auto;
+  padding-block: 40px;
+}
+
+.mobile-brand {
+  display: none;
+}
+
+.panel-foot {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--sr-fs-sm);
+  color: var(--sr-text-faint);
+}
+
+.brand-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-inline-size: 380px;
+  text-align: center;
+}
+
+// ---- Tablet and phone: the form alone, with a small brand row --------------------------------
+
+@media (max-width: 900px) {
+  .page {
+    padding: 0;
+  }
+
+  .brand {
+    display: none;
+  }
+
+  .panel {
+    border-radius: 0;
+    border: 0;
+    padding: 24px 20px;
+  }
+
+  .mobile-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+  }
+}
