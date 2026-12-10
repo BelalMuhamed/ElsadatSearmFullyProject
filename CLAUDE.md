@@ -24,6 +24,7 @@ Inside the docs, a path written as `docs/...` means `Docs/docs/...`, and code pa
 - **Replies go to an HTML page** (the console breaks Arabic; agreed 2026-11-25): write every full reply to `claude-reply/index.html` (git-ignored, RTL, `code` isolated LTR) and change the version in both that page and `claude-reply/version.js`, so the open page reloads itself. In the console leave only a short English summary, the page path, and how to answer (e.g. `ok 1a 2b`).
 - Reply in **Egyptian Arabic**; keep technical terms, code, file paths and identifiers in English.
 - Explain step by step, in simple words. Give exact file paths for every change. Prefer surgical edits anchored to existing lines over whole-file rewrites.
+- **When a session's work is done, hand it over running** (fixed rule, 2026-12-10): start the backend (`dotnet run --project AlSadat-Seram.Api --launch-profile http`, port 5036) and the frontend (`npx ng serve --port 4400`; 4200 and 4300 belong to Belal's other projects), check that both answer, and send **only the test scenarios** (steps + what should happen), no summary of what was coded. Belal does the testing in the browser. Build, unit tests and lint still run before handing over. Stop only the servers Claude started, before the next change that needs their files.
 
 ### Before starting ANY part (an F-step, a module, or a sub-part of one) — explain first, then wait
 Before touching code, send Belal a short explanation and wait for his OK:
