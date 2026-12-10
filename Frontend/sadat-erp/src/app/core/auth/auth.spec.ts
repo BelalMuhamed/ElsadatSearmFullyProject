@@ -205,6 +205,42 @@ describe('auth (M1-S3, D50 b, D3)', () => {
     expect(router.navigateByUrl).toHaveBeenCalledWith('/login');
   });
 
+  it.each([true, false])('changes the password, keeping «افتكرني» = %s, and lifts «must change» (D17)', async (remember) => {
+    await signIn(remember, { mustChangePassword: true });
+    const change = firstValueFrom(auth.changePassword('old', 'new-1'), { defaultValue: undefined });
+    const request = backend.expectOne('/api/me/password');
+    expect(request.request.method).toBe('PUT');
+    expect(request.request.withCredentials).toBe(true);
+    expect(request.request.body).toEqual({ currentPassword: 'old', newPassword: 'new-1', client: 'web', rememberMe: remember });
+    request.flush(ok(response({ accessToken: 'access-2' })));
+    await change;
+    expect(auth.accessToken).toBe('access-2');
+    expect(auth.user()?.mustChangePassword).toBe(false);
+    expect((remember ? localStorage : sessionStorage).getItem('sr.session')).toBe('1');
+  });
+
+  it('leaves the session as it was when the current password is wrong', async () => {
+    await signIn(true, { mustChangePassword: true });
+    const change = firstValueFrom(auth.changePassword('bad', 'new-1')).catch((e: unknown) => e);
+    backend
+      .expectOne('/api/me/password')
+      .flush({ isSuccess: false, statusCode: 400, code: 'Auth.WrongPassword' }, { status: 400, statusText: 'x' });
+    expect(((await change) as ApiError).code).toBe('Auth.WrongPassword');
+    expect(auth.accessToken).toBe('access-1');
+    expect(auth.user()?.mustChangePassword).toBe(true);
+  });
+
+  it('asks for a temporary password without a token, and a refusal there never refreshes', async () => {
+    await signIn();
+    const call = firstValueFrom(auth.forgotPassword(' 0100 ')).catch((e: unknown) => e);
+    const request = backend.expectOne('/api/auth/forgot-password');
+    expect(request.request.body).toEqual({ identifier: '0100' });
+    expect(request.request.headers.has('Authorization')).toBe(false);
+    unauthorized(request);
+    await call;
+    backend.expectNone('/api/auth/refresh');
+  });
+
   describe('guards', () => {
     const route = { data: { label: 'المرتبات' } } as unknown as ActivatedRouteSnapshot;
     const at = (url: string): RouterStateSnapshot => ({ url }) as RouterStateSnapshot;

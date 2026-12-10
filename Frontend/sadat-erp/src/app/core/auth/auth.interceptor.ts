@@ -6,7 +6,7 @@ import { isApiUrl } from '../api/api.interceptor';
 import { AuthService, authApi } from './auth.service';
 
 /** Calls made without a session: they never carry a token and never trigger a refresh. */
-const anonymousPaths: readonly string[] = [authApi.login, authApi.refresh];
+const anonymousPaths: readonly string[] = [authApi.login, authApi.refresh, authApi.forgotPassword];
 
 /**
  * Made right after a new access token, inside the sign-in or the refresh: a 401 there means the

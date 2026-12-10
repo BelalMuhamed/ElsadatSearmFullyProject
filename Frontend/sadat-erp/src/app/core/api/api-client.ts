@@ -37,9 +37,9 @@ export class ApiClient {
     return this.unwrap(this.http.post<ApiResult<T>>(this.url(path), body, options));
   }
 
-  /** PUT `body` to `path`. */
-  put<T>(path: string, body: unknown = {}): Observable<T> {
-    return this.unwrap(this.http.put<ApiResult<T>>(this.url(path), body));
+  /** PUT `body` to `path`; `withCredentials` as in `post`. */
+  put<T>(path: string, body: unknown = {}, options: { readonly withCredentials?: boolean } = {}): Observable<T> {
+    return this.unwrap(this.http.put<ApiResult<T>>(this.url(path), body, options));
   }
 
   /** DELETE `path`. */

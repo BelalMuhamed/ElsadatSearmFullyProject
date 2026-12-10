@@ -9,6 +9,7 @@ import { TokenStore } from './token-store';
 /** The app's own pages for the session. */
 export const authPaths = {
   login: '/login',
+  forgotPassword: '/forgot-password',
   changePassword: '/change-password',
   forbidden: '/forbidden',
 } as const;
@@ -18,6 +19,8 @@ export const authApi = {
   login: 'auth/login',
   refresh: 'auth/refresh',
   logout: 'auth/logout',
+  forgotPassword: 'auth/forgot-password',
+  password: 'me/password',
   permissions: 'me/permissions',
 } as const;
 
@@ -149,12 +152,34 @@ export class AuthService {
     void this.router.navigate([authPaths.login], { queryParams: { returnUrl: safeReturnUrl(returnUrl) } });
   }
 
-  /** The user changed the initial password (M1 screen): the app opens normally from now on. */
-  passwordChanged(): void {
-    const user = this.current();
-    if (user) {
-      this.current.set({ ...user, mustChangePassword: false });
-    }
+  /**
+   * Asks the administrator for a temporary password (screen 2). The server gives the same answer
+   * whether the account exists or not, so there is nothing to tell the screen apart from «sent».
+   */
+  forgotPassword(identifier: string): Observable<void> {
+    return this.api.post<unknown>(authApi.forgotPassword, { identifier: identifier.trim() }).pipe(map(() => undefined));
+  }
+
+  /**
+   * Changes my password (M1-S4): every other session ends and this one gets new tokens, kept as
+   * «افتكرني» was at sign-in. Also lifts the initial password's «must change» (D17).
+   */
+  changePassword(currentPassword: string, newPassword: string): Observable<void> {
+    return this.api
+      .put<AuthResponse>(
+        authApi.password,
+        { currentPassword, newPassword, client: 'web', rememberMe: this.tokens.remembered },
+        withCookie,
+      )
+      .pipe(
+        map((response) => {
+          this.tokens.replace(response.accessToken);
+          const user = this.current();
+          if (user) {
+            this.current.set({ ...user, mustChangePassword: false });
+          }
+        }),
+      );
   }
 
   /** Reads the user's permissions with the new access token and makes them the session's user. */

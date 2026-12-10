@@ -40,6 +40,11 @@ export class TokenStore {
     return this.active || read(this.local()) !== null || read(this.session()) !== null;
   }
 
+  /** True when «افتكرني» was ticked: the session outlives the browser. */
+  get remembered(): boolean {
+    return read(this.local()) !== null;
+  }
+
   /** Keeps the access token after sign-in; `remember` picks where the marker goes. */
   save(accessToken: string, remember: boolean): void {
     this.access = accessToken;
