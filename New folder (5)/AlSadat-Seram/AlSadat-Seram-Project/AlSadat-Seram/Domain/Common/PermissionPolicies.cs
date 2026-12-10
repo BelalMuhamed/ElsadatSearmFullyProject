@@ -12,4 +12,11 @@ public static class PermissionPolicies
     /// <summary>The codes behind <see cref="CatalogRead"/>.</summary>
     public static readonly string[] CatalogReadCodes =
         [AdminPermissions.UserPermissionsView, AdminPermissions.PermissionCategoriesView];
+
+    /// <summary><c>GET /api/permission-categories</c>: screen 12, and the category filter of the users list (D89).</summary>
+    public const string CategoryListRead = "Policy.PermissionCategories.List";
+
+    /// <summary>The codes behind <see cref="CategoryListRead"/>.</summary>
+    public static readonly string[] CategoryListReadCodes =
+        [AdminPermissions.UsersView, AdminPermissions.PermissionCategoriesView];
 }

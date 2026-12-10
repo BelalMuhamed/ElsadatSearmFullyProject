@@ -91,6 +91,11 @@ select.sr-inp {
     font: 600 13px var(--sr-font);
     cursor: pointer;
 
+    &[aria-disabled='true'] {
+      color: var(--sr-text-faint);
+      cursor: not-allowed;
+    }
+
     &[aria-pressed='true'] {
       background: var(--sr-seg-active-bg);
       color: var(--sr-seg-active-text);

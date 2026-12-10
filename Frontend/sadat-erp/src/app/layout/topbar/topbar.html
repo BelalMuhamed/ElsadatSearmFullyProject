@@ -41,6 +41,8 @@
           [attr.lang]="option.id"
           [attr.aria-label]="option.name"
           [attr.aria-pressed]="language.language === option.id"
+          [attr.aria-disabled]="language.lockReason(option.id) ? 'true' : null"
+          [attr.title]="language.lockReason(option.id) || null"
           (click)="pickLanguage(option.id)"
         >
           {{ option.label }}

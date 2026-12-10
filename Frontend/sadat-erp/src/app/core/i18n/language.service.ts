@@ -41,15 +41,32 @@ export class LanguageService {
   /** The `Intl` locale for numbers and dates, e.g. `ar-EG-u-nu-arab` or `en-GB-u-nu-latn`. */
   readonly intlLocale = computed(() => `${this.language === 'ar' ? 'ar-EG' : 'en-GB'}-u-nu-${this.digits()}`);
 
+  /**
+   * True when the other language's build is reachable: the page is served under this build's own
+   * segment (`/ar/…`). The dev server has one build and no segment, so there is nothing to switch to.
+   */
+  get canSwitch(): boolean {
+    const path = this.document.defaultView?.location.pathname ?? '';
+    return path === `/${this.language}` || path.startsWith(`/${this.language}/`);
+  }
+
+  /** Why `language` can't be picked here, for its button; empty = it can. */
+  lockReason(language: Language): string {
+    return language === this.language || this.canSwitch ? '' : $localize`:@@language.oneOnly:النسخة دي شغالة بلغة واحدة بس.`;
+  }
+
   /** Changes and remembers the number style (Arabic interface only). */
   setDigits(digits: Digits): void {
     this.digitsChoice.set(digits);
     this.store.write(digitsKey, digits);
   }
 
-  /** Remembers the language and loads its build at the same page; does nothing for the current one. */
+  /**
+   * Remembers the language and loads its build at the same page; does nothing for the current one,
+   * or when there is no other build here (`canSwitch`).
+   */
   switchTo(language: Language): void {
-    if (language === this.language) {
+    if (language === this.language || !this.canSwitch) {
       return;
     }
     this.store.write(languageKey, language);
@@ -65,8 +82,7 @@ export class LanguageService {
    * the same build again, forever.
    */
   adopt(language: Language): void {
-    const path = this.document.defaultView?.location.pathname ?? '';
-    if (path === `/${this.language}` || path.startsWith(`/${this.language}/`)) {
+    if (this.canSwitch) {
       this.switchTo(language);
     }
   }

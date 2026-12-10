@@ -24,12 +24,14 @@ public sealed record UserPermissionsDto(
 public sealed record PendingPasswordResetDto(int requestId, DateTime requestedAt);
 
 /// <summary>The user at the top of screen 11; <c>login</c> = username for an employee, phone for the rest.</summary>
+/// <param name="department">The employee's department; null for other user types.</param>
 public sealed record PermissionUserDto(
     string id,
     string fullName,
     [property: JsonConverter(typeof(JsonStringEnumConverter<UserType>))] UserType userType,
     string? login,
-    bool isSuperAdmin);
+    bool isSuperAdmin,
+    string? department);
 
 /// <summary>The user's category with how many cells it holds.</summary>
 public sealed record UserCategoryDto(int id, string name, int permissionCount);

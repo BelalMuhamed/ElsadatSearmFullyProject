@@ -3,12 +3,12 @@ _Last updated: 2026-12-10 (M1-S5 done and confirmed; M1-S6 starting) · Read thi
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
 - **Step:** M1-S6 (frontend: users list, user permissions, forbidden page). M1-S5 closed by Belal 2026-12-10.
-- **Done in this step:** part 1 `9169cb9` — D86 (`Infrastructure/Authorization/RateLimitKey.cs`, `Program.cs`) + D87 (`AuthenticationService.ChangePasswordAsync`, key `Password.SameAsCurrent`); 221/221 and checked on a real API with a throwaway DB (dropped).
-- **In progress / next part:** the plan (parts 2–8, README › M1-S6) and decisions D88–D90 were sent to Belal on `claude-reply/index.html`; **no screen code before his answer** (e.g. `ok 1a 2a 3a`). Then part 2.
-- **Uncommitted changes:** none (Belal's own `Frontend/sadat-erp/angular.json` left untouched). Backend 0 errors, 221/221; frontend unchanged since M1-S5 (141 tests).
-- **Decisions taken in this step:** none yet.
+- **Done in this step:** 1 `9169cb9` D86 + D87. 2 groundwork: D89 policy + `department` in `GET /api/users/{id}/permissions` (backend), nav codes, D90 (`AuthService.reloadAccess`, `permissionGuard`), language button locked on the dev server (`LanguageService.canSwitch`), `sr-menu-button`, `sr-page-header`.
+- **In progress / next part:** part 3 — users list (screen 10) in `Frontend/sadat-erp/src/app/features/users/`; then 4 actions, 5 user permissions, 6 category/history/password card, 7 forbidden page, 8 browser check + docs (README › M1-S6).
+- **Uncommitted changes:** none (Belal's own `Frontend/sadat-erp/angular.json` left untouched). Backend 224/224; frontend 144/144, lint clean, both languages build.
+- **Decisions taken in this step:** D88 (a), D89 (a), D90 (a) — 2026-12-10.
 - **Gotcha:** Belal's API on 5036 locks the Debug `bin`: build/test with `--artifacts-path <scratchpad>/artifacts`; `dotnet test` on the `.slnx` does not build `AlSadat-Seram.Api`, so run `dotnet build` too. Migrations with `--configuration Release`. `dotnet run` without a launch profile is Production → old DB; use `--launch-profile http`. e2e: rate limit 100/min per signed-in user (per IP when anonymous), forgot-password 5 per 15 min per IP.
-- **Open questions:** D88–D90. Hosting: Huawei Cloud Egypt instead of Azure — not decided, revisit at the deploy session. `company.json` `TaxCard` = "14" (VAT rate?) — Belal to correct. Draft vs confirm numbering — decide in M6/M7.
+- **Open questions:** Hosting: Huawei Cloud Egypt instead of Azure — not decided, revisit at the deploy session. `company.json` `TaxCard` = "14" (VAT rate?) — Belal to correct. Draft vs confirm numbering — decide in M6/M7.
 
 ## Overview
 ERP for Sadat Searm (sanitary-ware / plumbing products manufacturer & distributor): sales/purchase invoices, stock & warehouses,
@@ -156,6 +156,9 @@ Plan: `Docs/docs/refactor/PLAN.md` (online original: https://claude.ai/artifact/
 | 2026-12-10 | **D85** Changing my username or phone (`PUT /api/me`) needs the current password | an open session could move the phone, then «forgot password» sends the temporary password to the attacker | a confirm only |
 | 2026-12-10 | **D86** The API's 100 requests/minute count per signed-in user, per IP only for anonymous requests (coded in M1-S6, `9169cb9`) | a whole office shares one IP, so it shared one bucket | raise the number; leave until the deploy |
 | 2026-12-10 | **D87** A new password equal to the current one (so the temporary one) is refused (coded in M1-S6, `9169cb9`) | the admin who sent the temporary password would keep knowing it | allow it |
+| 2026-12-10 | **D88** Changing a user's category saves by itself after a confirm, apart from the permission cells | a big change deserves its own confirm; no new endpoint | saved with the cells in one button |
+| 2026-12-10 | **D89** `GET /api/permission-categories` (the list) is readable with `Admin.Users.View` too | the users list's category filter; the names already show next to each user | hide the filter without the categories permission |
+| 2026-12-10 | **D90** The frontend reads the permissions again before the forbidden page; SignalR updates come with M13 | a just-approved request opens the page at once | SignalR now; wait up to 15 min |
 
 ## Pending decisions (decide when their module comes)
 D6 BackgroundService jobs · D10 tax · D11 wallet+ledger · D12 HR questions · D13 loyalty cash expense account · D14 warranty duration · D15 purchases before sales.

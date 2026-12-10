@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { Button, Card, Chip, Kpi, Note } from '.';
+import { Button, Card, Chip, Kpi, MenuButton, MenuItem, Note } from '.';
 
 @Component({
   imports: [Button],
@@ -140,5 +140,46 @@ describe('Chip, Card, Kpi, Note', () => {
     expect(note.classList).toContain('bad');
     expect(note.querySelector('svg')!.getAttribute('aria-hidden')).toBe('true');
     expect(note.textContent?.trim()).toBe('مينفعش');
+  });
+});
+
+@Component({
+  imports: [MenuButton],
+  template: `<sr-menu-button compact label="إجراءات" [items]="items" (picked)="picked = $event" />`,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class MenuHost {
+  readonly items: MenuItem[] = [
+    { id: 'stop', label: 'أوقف', danger: true },
+    { id: 'self', label: 'كلمة مرور', disabledReason: 'مينفعش لحسابك' },
+  ];
+  picked = '';
+}
+
+describe('sr-menu-button', () => {
+  it('opens its actions, runs the picked one, and keeps a locked one with its reason', async () => {
+    const fixture = TestBed.createComponent(MenuHost);
+    await fixture.whenStable();
+    const trigger = (fixture.nativeElement as HTMLElement).querySelector<HTMLButtonElement>('button')!;
+    expect(trigger.getAttribute('aria-label')).toBe('إجراءات');
+    const items = () => [...document.querySelectorAll<HTMLButtonElement>('.sr-menu button')];
+    const open = async () => {
+      trigger.click();
+      await fixture.whenStable();
+    };
+
+    await open();
+    expect(items().length).toBe(2);
+    expect(items()[1].textContent).toContain('مينفعش لحسابك');
+    expect(items()[1].getAttribute('aria-disabled')).toBe('true');
+    items()[1].click();
+    await fixture.whenStable();
+    expect(fixture.componentInstance.picked).toBe('');
+
+    if (!items().length) await open();
+    items()[0].click();
+    await fixture.whenStable();
+    expect(fixture.componentInstance.picked).toBe('stop');
+    expect(items().length).toBe(0);
   });
 });

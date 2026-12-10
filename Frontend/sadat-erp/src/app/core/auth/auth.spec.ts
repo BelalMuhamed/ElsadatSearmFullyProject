@@ -2,7 +2,7 @@ import { HttpClient, provideHttpClient, withInterceptors } from '@angular/common
 import { HttpTestingController, TestRequest, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRouteSnapshot, Router, RouterStateSnapshot, UrlTree, provideRouter } from '@angular/router';
-import { firstValueFrom } from 'rxjs';
+import { Observable, firstValueFrom } from 'rxjs';
 import { apiInterceptor } from '../api/api.interceptor';
 import { ApiError } from '../api/api.models';
 import { AuthResponse, MyPermissions } from './auth.models';
@@ -264,9 +264,29 @@ describe('auth (M1-S3, D50 b, D3)', () => {
       await signIn();
       expect(run(permissionGuard('Sales.Invoices.View'))).toBe(true);
       expect(run(permissionGuard(undefined))).toBe(true);
-      expect(serialized(run(permissionGuard('Hr.Payroll.View')))).toBe(
-        '/forbidden?page=' + encodeURIComponent('المرتبات'),
-      );
+    });
+
+    it('reads the permissions again before refusing a page, so a new one opens it (D90)', async () => {
+      await signIn();
+      const granted = firstValueFrom(run(permissionGuard('Hr.Payroll.View')) as Observable<unknown>);
+      backend.expectOne('/api/me/permissions').flush(ok(access({ permissions: ['Hr.Payroll.View'] })));
+      expect(await granted).toBe(true);
+      expect(auth.can('Hr.Payroll.View')).toBe(true);
+    });
+
+    it('refuses a page still not allowed, saying which one and what it needs', async () => {
+      await signIn();
+      const forbidden = { page: 'المرتبات', permission: 'Hr.Payroll.View', url: '/hr/payroll?x=1' };
+      const refused = async (answer: (request: TestRequest) => void) => {
+        const result = firstValueFrom(run(permissionGuard('Hr.Payroll.View'), '/hr/payroll?x=1') as Observable<UrlTree>);
+        answer(backend.expectOne('/api/me/permissions'));
+        return result;
+      };
+      const asked = await refused((request) => request.flush(ok(access())));
+      expect(serialized(asked)).toMatch(/^\/forbidden\?/);
+      expect(asked.queryParams).toEqual(forbidden);
+      const offline = await refused((request) => request.error(new ProgressEvent('error'), { status: 0 }));
+      expect(offline.queryParams).toEqual(forbidden);
     });
   });
 

@@ -149,8 +149,8 @@ export const navGroups: readonly NavGroup[] = [
     label: $localize`:@@nav.admin:الإدارة`,
     icon: 'M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6zM9 12l2 2 4-4',
     items: [
-      { path: 'users', label: $localize`:@@nav.admin.users:المستخدمين` },
-      { path: 'permission-categories', label: $localize`:@@nav.admin.categories:فئات الصلاحيات` },
+      { path: 'users', label: $localize`:@@nav.admin.users:المستخدمين`, permission: 'Admin.Users.View' },
+      { path: 'permission-categories', label: $localize`:@@nav.admin.categories:فئات الصلاحيات`, permission: 'Admin.PermissionCategories.View' },
       { path: 'offers', label: $localize`:@@nav.admin.offers:العروض` },
       { path: 'company', label: $localize`:@@nav.admin.company:بيانات الشركة` },
       { path: 'regions', label: $localize`:@@nav.admin.regions:المناطق`, permission: 'GeneralSettings.Governorates.View' },

@@ -59,6 +59,15 @@ public class AuthorizationHandlersTests
     public async Task A_super_admin_passes_every_policy()
         => Assert.True(await PassesAsync(new PermissionAuthorizationHandler(With(Access(superAdmin: true))), UsersView));
 
+    [Theory]
+    [InlineData("Admin.Users.View", true)]
+    [InlineData("Admin.PermissionCategories.View", true)]
+    [InlineData("Admin.UserPermissions.View", false)]
+    public async Task The_category_list_is_read_by_the_users_screen_too(string code, bool passes)
+        => Assert.Equal(passes, await PassesAsync(
+            new PermissionAuthorizationHandler(With(Access(codes: code))),
+            new PermissionRequirement(Domain.Common.PermissionPolicies.CategoryListReadCodes)));
+
     [Fact]
     public async Task A_request_without_a_session_passes_nothing()
         => Assert.False(await PassesAsync(new PermissionAuthorizationHandler(With(null)), UsersView));

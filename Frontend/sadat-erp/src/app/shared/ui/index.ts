@@ -22,3 +22,5 @@ export * from './table/pager';
 export * from './table/table';
 export * from './filters/filters';
 export * from './stepper/stepper';
+export * from './menu/menu-button';
+export * from './page-header/page-header';

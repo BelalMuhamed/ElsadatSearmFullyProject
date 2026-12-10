@@ -105,6 +105,14 @@
         <source>الطلب ده مينفعش يتنفذ.</source>
       </segment>
     </unit>
+    <unit id="language.oneOnly">
+      <notes>
+        <note category="location">src/app/core/i18n/language.service.ts:55</note>
+      </notes>
+      <segment>
+        <source>النسخة دي شغالة بلغة واحدة بس.</source>
+      </segment>
+    </unit>
     <unit id="changePassword.hero">
       <notes>
         <note category="location">src/app/features/auth/change-password-page.ts:18,20</note>
@@ -189,7 +197,7 @@
     <unit id="login.identifier">
       <notes>
         <note category="location">src/app/features/auth/forgot-password-page.html:21</note>
-        <note category="location">src/app/features/auth/login-page.html:59</note>
+        <note category="location">src/app/features/auth/login-page.html:61</note>
       </notes>
       <segment>
         <source>اسم المستخدم أو الموبايل</source>
@@ -318,7 +326,7 @@
     </unit>
     <unit id="login.themeGroup">
       <notes>
-        <note category="location">src/app/features/auth/login-page.html:36</note>
+        <note category="location">src/app/features/auth/login-page.html:38</note>
       </notes>
       <segment>
         <source>الثيم</source>
@@ -326,7 +334,7 @@
     </unit>
     <unit id="login.title">
       <notes>
-        <note category="location">src/app/features/auth/login-page.html:45,46</note>
+        <note category="location">src/app/features/auth/login-page.html:47,48</note>
       </notes>
       <segment>
         <source>تسجيل الدخول</source>
@@ -334,7 +342,7 @@
     </unit>
     <unit id="login.subtitle">
       <notes>
-        <note category="location">src/app/features/auth/login-page.html:46,49</note>
+        <note category="location">src/app/features/auth/login-page.html:48,51</note>
       </notes>
       <segment>
         <source>ادخل بالحساب اللي اداهولك مسؤول النظام.</source>
@@ -342,7 +350,7 @@
     </unit>
     <unit id="login.password">
       <notes>
-        <note category="location">src/app/features/auth/login-page.html:72</note>
+        <note category="location">src/app/features/auth/login-page.html:74</note>
       </notes>
       <segment>
         <source>كلمة المرور</source>
@@ -350,7 +358,7 @@
     </unit>
     <unit id="login.forgot">
       <notes>
-        <note category="location">src/app/features/auth/login-page.html:73,74</note>
+        <note category="location">src/app/features/auth/login-page.html:75,76</note>
       </notes>
       <segment>
         <source>نسيت كلمة المرور؟</source>
@@ -358,7 +366,7 @@
     </unit>
     <unit id="login.remember">
       <notes>
-        <note category="location">src/app/features/auth/login-page.html:79,82</note>
+        <note category="location">src/app/features/auth/login-page.html:81,84</note>
       </notes>
       <segment>
         <source>افتكرني على الجهاز ده</source>
@@ -366,7 +374,7 @@
     </unit>
     <unit id="login.sending">
       <notes>
-        <note category="location">src/app/features/auth/login-page.html:84,86</note>
+        <note category="location">src/app/features/auth/login-page.html:86,88</note>
       </notes>
       <segment>
         <source>بيدخل…</source>
@@ -374,7 +382,7 @@
     </unit>
     <unit id="login.submit">
       <notes>
-        <note category="location">src/app/features/auth/login-page.html:86,88</note>
+        <note category="location">src/app/features/auth/login-page.html:88,90</note>
       </notes>
       <segment>
         <source>دخول</source>
@@ -382,7 +390,7 @@
     </unit>
     <unit id="login.lockNote">
       <notes>
-        <note category="location">src/app/features/auth/login-page.html:91,93</note>
+        <note category="location">src/app/features/auth/login-page.html:93,95</note>
       </notes>
       <segment>
         <source>بعد ٥ محاولات غلط الحساب بيتقفل ١٥ دقيقة. لو محتاج مساعدة، كلّم مسؤول النظام في شركتك.</source>
@@ -390,7 +398,7 @@
     </unit>
     <unit id="login.secure">
       <notes>
-        <note category="location">src/app/features/auth/login-page.html:93,95</note>
+        <note category="location">src/app/features/auth/login-page.html:95,97</note>
       </notes>
       <segment>
         <source>الاتصال آمن</source>
@@ -853,7 +861,7 @@
     <unit id="sidebar.allPermissions">
       <notes>
         <note category="location">src/app/features/me/profile-page.html:20,21</note>
-        <note category="location">src/app/layout/sidebar/sidebar.ts:116</note>
+        <note category="location">src/app/layout/sidebar/sidebar.ts:120</note>
       </notes>
       <segment>
         <source>كل الصلاحيات</source>
@@ -1725,8 +1733,8 @@
     </unit>
     <unit id="sidebar.logout">
       <notes>
-        <note category="location">src/app/layout/sidebar/sidebar.html:71</note>
-        <note category="location">src/app/layout/sidebar/sidebar.html:71,72</note>
+        <note category="location">src/app/layout/sidebar/sidebar.html:74</note>
+        <note category="location">src/app/layout/sidebar/sidebar.html:74,75</note>
       </notes>
       <segment>
         <source>تسجيل الخروج</source>
@@ -1734,7 +1742,7 @@
     </unit>
     <unit id="sidebar.collapse">
       <notes>
-        <note category="location">src/app/layout/sidebar/sidebar.ts:114</note>
+        <note category="location">src/app/layout/sidebar/sidebar.ts:118</note>
       </notes>
       <segment>
         <source>تصغير القائمة</source>
@@ -1742,7 +1750,7 @@
     </unit>
     <unit id="sidebar.expand">
       <notes>
-        <note category="location">src/app/layout/sidebar/sidebar.ts:115</note>
+        <note category="location">src/app/layout/sidebar/sidebar.ts:119</note>
       </notes>
       <segment>
         <source>تكبير القائمة</source>
@@ -2198,6 +2206,14 @@
         <source>الكل</source>
       </segment>
     </unit>
+    <unit id="crumbs.label">
+      <notes>
+        <note category="location">src/app/shared/ui/page-header/page-header.ts:28,29</note>
+      </notes>
+      <segment>
+        <source>المسار</source>
+      </segment>
+    </unit>
     <unit id="login.capsLock">
       <notes>
         <note category="location">src/app/shared/ui/password/password.ts:52,55</note>
@@ -2208,7 +2224,7 @@
     </unit>
     <unit id="login.showPassword">
       <notes>
-        <note category="location">src/app/shared/ui/password/password.ts:121</note>
+        <note category="location">src/app/shared/ui/password/password.ts:125</note>
       </notes>
       <segment>
         <source>إظهار كلمة المرور</source>
@@ -2216,7 +2232,7 @@
     </unit>
     <unit id="login.hidePassword">
       <notes>
-        <note category="location">src/app/shared/ui/password/password.ts:122</note>
+        <note category="location">src/app/shared/ui/password/password.ts:126</note>
       </notes>
       <segment>
         <source>إخفاء كلمة المرور</source>

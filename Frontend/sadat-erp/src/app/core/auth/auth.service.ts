@@ -182,6 +182,26 @@ export class AuthService {
       );
   }
 
+  /**
+   * Reads the signed-in user's permissions again (D90): an administrator may have changed them since
+   * the sign-in. The Sidebar follows by itself.
+   */
+  reloadAccess(): Observable<void> {
+    return this.api.get<MyPermissions>(authApi.permissions).pipe(
+      map((access) => {
+        const user = this.current();
+        if (user) {
+          this.current.set({
+            ...user,
+            isSuperAdmin: access.isSuperAdmin,
+            permissions: new Set(access.permissions),
+            mustChangePassword: access.mustChangePassword,
+          });
+        }
+      }),
+    );
+  }
+
   /** Reads the user's permissions with the new access token and makes them the session's user. */
   private loadUser(response: AuthResponse): Observable<SessionUser> {
     return this.api.get<MyPermissions>(authApi.permissions).pipe(

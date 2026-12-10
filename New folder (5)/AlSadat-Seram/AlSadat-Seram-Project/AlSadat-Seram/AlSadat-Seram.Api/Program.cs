@@ -138,6 +138,8 @@ internal class Program
             }
             options.AddPolicy(Domain.Common.PermissionPolicies.CatalogRead, policy =>
                 policy.Requirements.Add(new Infrastructure.Authorization.PermissionRequirement(Domain.Common.PermissionPolicies.CatalogReadCodes)));
+            options.AddPolicy(Domain.Common.PermissionPolicies.CategoryListRead, policy =>
+                policy.Requirements.Add(new Infrastructure.Authorization.PermissionRequirement(Domain.Common.PermissionPolicies.CategoryListReadCodes)));
         });
         builder.Services.AddSingleton<IAuthorizationHandler, Infrastructure.Authorization.PermissionAuthorizationHandler>();
         builder.Services.AddSingleton<IAuthorizationHandler, Infrastructure.Authorization.SuperAdminRolesHandler>();

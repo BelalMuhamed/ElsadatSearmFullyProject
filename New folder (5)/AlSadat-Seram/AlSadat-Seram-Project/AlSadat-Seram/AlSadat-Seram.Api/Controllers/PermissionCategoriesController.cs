@@ -15,9 +15,9 @@ public sealed class PermissionCategoriesController(
     ILocalizationService localization,
     ICurrentUserService currentUser) : BaseApiController(localization, currentUser)
 {
-    /// <summary>Every category with its counts.</summary>
+    /// <summary>Every category with its counts; the users list reads it too, for its filter (D89).</summary>
     [HttpGet]
-    [Authorize(Policy = AdminPermissions.PermissionCategoriesView)]
+    [Authorize(Policy = PermissionPolicies.CategoryListRead)]
     public async Task<IActionResult> List(CancellationToken cancellationToken)
         => HandleResult(await categories.ListAsync(cancellationToken));
 

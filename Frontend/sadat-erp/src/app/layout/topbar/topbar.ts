@@ -47,7 +47,7 @@ export class Topbar {
   }
 
   protected pickLanguage(language: Language): void {
-    if (language === this.language.language) {
+    if (language === this.language.language || !this.language.canSwitch) {
       return;
     }
     this.preferences.setLanguage(language).subscribe({ error: (error: ApiError) => this.toast.error(error.message) });

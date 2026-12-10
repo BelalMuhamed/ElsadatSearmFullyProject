@@ -308,6 +308,10 @@ public sealed class UserPermissionService(
                 u.PermissionCategoryId,
                 CategoryNameAr = u.PermissionCategory == null ? null : u.PermissionCategory.NameAr,
                 CategoryNameEn = u.PermissionCategory == null ? null : u.PermissionCategory.NameEn,
+                Department = context.Employee
+                    .Where(e => e.UserId == u.Id && e.Department != null)
+                    .Select(e => e.Department!.Name)
+                    .FirstOrDefault(),
                 u.ConcurrencyStamp
             })
             .FirstOrDefaultAsync(cancellationToken);
@@ -350,7 +354,7 @@ public sealed class UserPermissionService(
         var language = localization.CurrentLanguage;
         return new UserPermissionsDto(
             new PermissionUserDto(user.Id, user.FullName, user.UserType,
-                user.UserType == UserType.Employee ? user.UserName : user.PhoneNumber, user.IsSuperAdmin),
+                user.UserType == UserType.Employee ? user.UserName : user.PhoneNumber, user.IsSuperAdmin, user.Department),
             user.PermissionCategoryId is { } categoryId
                 ? new UserCategoryDto(categoryId, LocalizedNames.Pick(user.CategoryNameAr!, user.CategoryNameEn, language), category.Count)
                 : null,

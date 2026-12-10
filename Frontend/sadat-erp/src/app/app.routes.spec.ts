@@ -1,6 +1,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { signal } from '@angular/core';
+import { of } from 'rxjs';
 import { TestBed } from '@angular/core/testing';
 import { Title } from '@angular/platform-browser';
 import { Router, TitleStrategy, provideRouter, withComponentInputBinding } from '@angular/router';
@@ -35,6 +36,7 @@ describe('app routes (FE-S2)', () => {
             user: signal(user),
             isSignedIn: signal(true),
             can: (code?: string) => !code,
+            reloadAccess: () => of(undefined),
             logout: vi.fn(),
           },
         },
@@ -55,7 +57,7 @@ describe('app routes (FE-S2)', () => {
 
   it('sends a page without its permission to «ممنوع», naming the page', async () => {
     await harness.navigateByUrl('/hr/employees');
-    expect(router.url).toBe('/forbidden?page=' + encodeURIComponent('الموظفين'));
+    expect(router.parseUrl(router.url).queryParams).toEqual({ page: 'الموظفين', permission: 'HR.Employees.View', url: '/hr/employees' });
     expect(text()).toContain('الصفحة دي محتاجة صلاحية «الموظفين»');
   });
 

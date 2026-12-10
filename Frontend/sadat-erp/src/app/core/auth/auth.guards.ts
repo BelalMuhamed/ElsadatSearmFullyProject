@@ -1,5 +1,6 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
+import { catchError, map, of } from 'rxjs';
 import { AuthService, authPaths, safeReturnUrl } from './auth.service';
 
 /**
@@ -20,18 +21,27 @@ export const authGuard: CanActivateFn = (_route, state) => {
 };
 
 /**
- * A page that needs `permission` (D51: no code = everyone signed in). Without it → the forbidden
- * page, naming the page (route data `label`); the API refuses the data anyway.
+ * A page that needs `permission` (D51: no code = everyone signed in). Before refusing, the
+ * permissions are read again, so one granted a minute ago opens the page (D90). Still without it →
+ * the forbidden page, told which page (route data `label`), which permission and what was asked for;
+ * the API refuses the data anyway.
  */
 export function permissionGuard(permission: string | null | undefined): CanActivateFn {
-  return (route) => {
-    if (inject(AuthService).can(permission)) {
+  return (route, state) => {
+    const auth = inject(AuthService);
+    if (auth.can(permission)) {
       return true;
     }
-    const page: unknown = route.data['label'];
-    return inject(Router).createUrlTree([authPaths.forbidden], {
-      queryParams: typeof page === 'string' && page ? { page } : {},
-    });
+    const router = inject(Router);
+    const label: unknown = route.data['label'];
+    const refuse = () =>
+      router.createUrlTree([authPaths.forbidden], {
+        queryParams: { page: typeof label === 'string' && label ? label : null, permission, url: state.url },
+      });
+    return auth.reloadAccess().pipe(
+      map(() => auth.can(permission) || refuse()),
+      catchError(() => of(refuse())),
+    );
   };
 }
 
