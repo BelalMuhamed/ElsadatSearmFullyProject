@@ -32,6 +32,9 @@ export class LanguageService {
 
   private readonly digitsChoice = signal<Digits>(this.storedDigits());
 
+  /** The user's number style, whatever the interface language. */
+  readonly digitsPreference = this.digitsChoice.asReadonly();
+
   /** The digits in effect. */
   readonly digits = computed<Digits>(() => (this.language === 'en' ? 'latn' : this.digitsChoice()));
 
@@ -53,6 +56,18 @@ export class LanguageService {
     const location = this.document.defaultView?.location;
     if (location) {
       location.assign(LanguageService.urlFor(location.href, this.language, language));
+    }
+  }
+
+  /**
+   * Moves to the account's language after sign-in (D48). Only from a page served under this build's
+   * own segment (`/ar/…`): on the dev server there is one build and no segment, so moving would load
+   * the same build again, forever.
+   */
+  adopt(language: Language): void {
+    const path = this.document.defaultView?.location.pathname ?? '';
+    if (path === `/${this.language}` || path.startsWith(`/${this.language}/`)) {
+      this.switchTo(language);
     }
   }
 

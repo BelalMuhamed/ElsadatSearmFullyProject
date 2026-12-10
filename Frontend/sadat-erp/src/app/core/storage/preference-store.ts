@@ -1,8 +1,8 @@
 import { DOCUMENT, Injectable, inject } from '@angular/core';
 
 /**
- * The user's look-and-feel choices kept in the browser (theme, language, digits) until M1 saves
- * them in the user's profile. Storage can be unavailable (private mode, blocked): reads then give
+ * The look-and-feel choices kept in the browser (theme, language, digits): what shows before sign-in,
+ * and at startup until the account's settings arrive (`PreferencesService`). Storage can be unavailable (private mode, blocked): reads then give
  * null and writes are skipped, so the app falls back to its defaults instead of failing.
  */
 @Injectable({ providedIn: 'root' })

@@ -7,10 +7,12 @@ using System.Text.Json.Serialization;
 namespace Application.DTOs.Users;
 
 /// <summary><c>GET /api/me/preferences</c> (screen 7, contract M1 §1.5): the defaults when nothing was saved.</summary>
+/// <param name="isSaved">False until the first save: the rest are defaults, not the user's choice (D83).</param>
 /// <param name="language"><c>ar</c> or <c>en</c>.</param>
 /// <param name="lastPaperByDocument">Last paper per document type: <c>{ "SalesInvoice": "A5" }</c>.</param>
 /// <param name="dashboardLayout">The dashboard's card order and hidden cards, as M14 writes it; null when never saved.</param>
 public sealed record MyPreferencesDto(
+    bool isSaved,
     string language,
     [property: JsonConverter(typeof(JsonStringEnumConverter<ThemePreference>))] ThemePreference theme,
     [property: JsonConverter(typeof(JsonStringEnumConverter<DigitStyle>))] DigitStyle digits,
@@ -92,6 +94,13 @@ public sealed class UpdateMyProfileRequest
     [StringLength(NameMaxLength, ErrorMessage = "Common.TooLong")]
     [EmailAddress(ErrorMessage = "User.InvalidEmail")]
     public string email { get; set; } = string.Empty;
+
+    /// <summary>
+    /// Needed only when the username or the phone changes (D85): whoever finds the session open can't
+    /// move the account to their own phone.
+    /// </summary>
+    [StringLength(ChangeMyPasswordRequest.PasswordMaxLength, ErrorMessage = "Common.TooLong")]
+    public string? currentPassword { get; set; }
 }
 
 /// <param name="signedOut">True when the username or phone changed: every session ended, sign in again.</param>

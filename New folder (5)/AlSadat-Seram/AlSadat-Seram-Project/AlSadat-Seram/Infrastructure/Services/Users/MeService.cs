@@ -23,6 +23,7 @@ public sealed class MeService(
     UserManager<ApplicationUser> userManager,
     TimeProvider clock) : IMeService
 {
+    private const string Required = "Common.Required";
     private const string InvalidValue = "Common.InvalidValue";
     private const string TooLong = "Common.TooLong";
 
@@ -68,6 +69,17 @@ public sealed class MeService(
         var normalizedName = userManager.NormalizeName(userName);
         var normalizedEmail = userManager.NormalizeEmail(email);
 
+        // Signing in matches the username case-insensitively, so «Mona» → «mona» is no new login id.
+        var loginChanged = user.NormalizedUserName != normalizedName || user.PhoneNumber != phone;
+        if (loginChanged)
+        {
+            if (string.IsNullOrEmpty(request.currentPassword))
+                return Result<UpdateMyProfileResultDto>.ValidationFailure(
+                    new Dictionary<string, string[]> { [nameof(request.currentPassword)] = [Required] });
+            if (!await userManager.CheckPasswordAsync(user, request.currentPassword))
+                return Result<UpdateMyProfileResultDto>.FailureKey("Auth.WrongPassword", HttpStatusCode.BadRequest);
+        }
+
         var others = context.Users.Where(u => u.Id != userId);
         if (await others.AnyAsync(u => u.NormalizedUserName == normalizedName, cancellationToken))
             return Result<UpdateMyProfileResultDto>.FailureKey("User.UserNameTaken", HttpStatusCode.Conflict);
@@ -76,8 +88,6 @@ public sealed class MeService(
         if (await others.AnyAsync(u => u.NormalizedEmail == normalizedEmail, cancellationToken))
             return Result<UpdateMyProfileResultDto>.FailureKey("User.EmailTaken", HttpStatusCode.Conflict);
 
-        // Signing in matches the username case-insensitively, so «Mona» → «mona» is no new login id.
-        var loginChanged = user.NormalizedUserName != normalizedName || user.PhoneNumber != phone;
         user.UserName = userName;
         user.NormalizedUserName = normalizedName;
         user.PhoneNumber = phone;
@@ -96,7 +106,7 @@ public sealed class MeService(
     {
         var userId = currentUser.RequireUserId();
         var saved = await context.UserPreferences.AsNoTracking().FirstOrDefaultAsync(p => p.UserId == userId, cancellationToken);
-        return Result<MyPreferencesDto>.Success(ToDto(saved ?? new UserPreferences { UserId = userId }));
+        return Result<MyPreferencesDto>.Success(ToDto(saved ?? new UserPreferences { UserId = userId }, isSaved: saved is not null));
     }
 
     /// <inheritdoc />
@@ -151,10 +161,11 @@ public sealed class MeService(
         row.UpdatedAt = clock.GetUtcNow().UtcDateTime;
 
         await context.SaveChangesAsync(cancellationToken);
-        return Result<MyPreferencesDto>.SuccessKey("Preferences.Saved", ToDto(row));
+        return Result<MyPreferencesDto>.SuccessKey("Preferences.Saved", ToDto(row, isSaved: true));
     }
 
-    private static MyPreferencesDto ToDto(UserPreferences row) => new(
+    private static MyPreferencesDto ToDto(UserPreferences row, bool isSaved) => new(
+        isSaved,
         row.Language,
         row.Theme,
         row.Digits,

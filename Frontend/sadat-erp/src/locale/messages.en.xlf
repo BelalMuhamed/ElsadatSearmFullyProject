@@ -1503,7 +1503,7 @@
     </unit>
     <unit id="topbar.dark">
       <notes>
-        <note category="location">src/app/layout/topbar/topbar.ts:31</note>
+        <note category="location">src/app/layout/topbar/topbar.ts:36</note>
       </notes>
       <segment>
         <source>داكن</source>
@@ -1512,7 +1512,7 @@
     </unit>
     <unit id="topbar.light">
       <notes>
-        <note category="location">src/app/layout/topbar/topbar.ts:32</note>
+        <note category="location">src/app/layout/topbar/topbar.ts:37</note>
       </notes>
       <segment>
         <source>فاتح</source>
@@ -1521,7 +1521,7 @@
     </unit>
     <unit id="topbar.bellCount">
       <notes>
-        <note category="location">src/app/layout/topbar/topbar.ts:41</note>
+        <note category="location">src/app/layout/topbar/topbar.ts:58</note>
       </notes>
       <segment>
         <source>الإشعارات، <ph id="0" equiv="count" disp="count"/> جديدة</source>
@@ -1530,7 +1530,7 @@
     </unit>
     <unit id="topbar.bell">
       <notes>
-        <note category="location">src/app/layout/topbar/topbar.ts:42</note>
+        <note category="location">src/app/layout/topbar/topbar.ts:59</note>
       </notes>
       <segment>
         <source>الإشعارات</source>

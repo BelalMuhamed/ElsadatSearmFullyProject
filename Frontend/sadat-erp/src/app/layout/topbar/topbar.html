@@ -30,7 +30,7 @@
 
     <div class="seg" role="group" i18n-aria-label="@@topbar.themeGroup" aria-label="الثيم">
       @for (option of themes; track option.id) {
-        <button type="button" [attr.aria-pressed]="theme.theme() === option.id" (click)="theme.set(option.id)">{{ option.label }}</button>
+        <button type="button" [attr.aria-pressed]="theme.theme() === option.id" (click)="pickTheme(option.id)">{{ option.label }}</button>
       }
     </div>
 
@@ -41,7 +41,7 @@
           [attr.lang]="option.id"
           [attr.aria-label]="option.name"
           [attr.aria-pressed]="language.language === option.id"
-          (click)="language.switchTo(option.id)"
+          (click)="pickLanguage(option.id)"
         >
           {{ option.label }}
         </button>

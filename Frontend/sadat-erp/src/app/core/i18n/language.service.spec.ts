@@ -40,4 +40,22 @@ describe('LanguageService', () => {
   ])('switching keeps the page: %s', (from, to) => {
     expect(LanguageService.urlFor(from, 'ar', 'en')).toBe(to);
   });
+
+  it('moves to the account language only from a page under its own segment, so it can never loop', () => {
+    const service = create('ar');
+    const switchTo = vi.spyOn(service, 'switchTo').mockImplementation(() => undefined);
+    const before = location.pathname;
+    try {
+      history.replaceState(null, '', '/sales/invoices'); // the dev server
+      service.adopt('en');
+      history.replaceState(null, '', '/en/sales'); // the wrong build answered
+      service.adopt('en');
+      expect(switchTo).not.toHaveBeenCalled();
+      history.replaceState(null, '', '/ar/sales');
+      service.adopt('en');
+      expect(switchTo).toHaveBeenCalledExactlyOnceWith('en');
+    } finally {
+      history.replaceState(null, '', before);
+    }
+  });
 });

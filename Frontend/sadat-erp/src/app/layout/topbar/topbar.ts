@@ -1,13 +1,16 @@
 import { ChangeDetectionStrategy, Component, inject, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { ApiError } from '../../core/api/api.models';
 import { Language, LanguageService } from '../../core/i18n/language.service';
+import { PreferencesService } from '../../core/preferences/preferences.service';
 import { Theme, ThemeService } from '../../core/theme/theme.service';
 import { SrNumberPipe } from '../../shared/pipes/format.pipes';
+import { ToastService } from '../../shared/ui/toast/toast';
 import { TopCounts } from './top-counts.service';
 
 /**
  * The Topbar (FE-S2, `Topbar.dc.html`): search (disabled until M14), «مستني موافقتك» with its
- * count, the bell with the unread count, theme and language. Messages stay hidden until M13.
+ * count, the bell with the unread count, theme and language (both saved on the account, D82). Messages stay hidden until M13.
  * On tablets and phones it also opens the Sidebar drawer.
  */
 @Component({
@@ -21,6 +24,8 @@ export class Topbar {
   protected readonly counts = inject(TopCounts);
   protected readonly theme = inject(ThemeService);
   protected readonly language = inject(LanguageService);
+  private readonly preferences = inject(PreferencesService);
+  private readonly toast = inject(ToastService);
 
   /** Shows the menu button (the Sidebar is a drawer). */
   readonly drawerMode = input(false);
@@ -35,6 +40,18 @@ export class Topbar {
     { id: 'ar', label: 'ع', name: 'العربية' },
     { id: 'en', label: 'EN', name: 'English' },
   ];
+
+  protected pickTheme(theme: Theme): void {
+    // The theme already shows and stays on this device; not reaching the account isn't worth a message.
+    this.preferences.setTheme(theme).subscribe({ error: () => undefined });
+  }
+
+  protected pickLanguage(language: Language): void {
+    if (language === this.language.language) {
+      return;
+    }
+    this.preferences.setLanguage(language).subscribe({ error: (error: ApiError) => this.toast.error(error.message) });
+  }
 
   protected bellLabel(count: number): string {
     return count > 0
