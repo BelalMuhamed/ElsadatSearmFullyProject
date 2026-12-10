@@ -116,6 +116,9 @@
             <dd>{{ summary().total | srNumber }}</dd>
           </div>
         </dl>
+        @if (dirty()) {
+          <p class="pending" role="status" i18n="@@userPermissions.pending">لسه متحفظش: هتدّيله {{ pending().added | srNumber }} · هتشيل منه {{ pending().removed | srNumber }}</p>
+        }
         @if (canEdit()) {
           <button
             srButton

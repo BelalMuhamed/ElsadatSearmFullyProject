@@ -178,6 +178,19 @@ export class UserPermissionsPage implements HasUnsavedChanges {
     const { grants, revokes } = this.draft();
     return { fromCategory, granted: grants.size, revoked: revokes.size, total: fromCategory + grants.size - revokes.size };
   });
+  /**
+   * What «احفظ» will give the user and take from them, whatever it comes from: taking back an added
+   * permission shows here, while the summary only counts one exception less.
+   */
+  protected readonly pending = computed(() => {
+    const draft = this.draft();
+    const saved = savedDraft(this.data());
+    const without = (ids: ReadonlySet<number>, others: ReadonlySet<number>) => [...ids].filter((id) => !others.has(id)).length;
+    return {
+      added: without(draft.grants, saved.grants) + without(saved.revokes, draft.revokes),
+      removed: without(saved.grants, draft.grants) + without(draft.revokes, saved.revokes),
+    };
+  });
   /** Some exception of mine to undo. */
   protected readonly canRestore = computed(() => {
     const { grants, revokes } = this.draft();

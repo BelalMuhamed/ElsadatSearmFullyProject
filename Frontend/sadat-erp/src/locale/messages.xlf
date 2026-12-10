@@ -1516,7 +1516,7 @@
     <unit id="users.tempMake">
       <notes>
         <note category="location">src/app/features/users/user-actions.ts:71</note>
-        <note category="location">src/app/features/users/user-permissions-page.html:148,150</note>
+        <note category="location">src/app/features/users/user-permissions-page.html:151,153</note>
       </notes>
       <segment>
         <source>اعمل كلمة مرور مؤقتة</source>
@@ -1736,9 +1736,17 @@
         <source>الإجمالي</source>
       </segment>
     </unit>
+    <unit id="userPermissions.pending">
+      <notes>
+        <note category="location">src/app/features/users/user-permissions-page.html:120,122</note>
+      </notes>
+      <segment>
+        <source>لسه متحفظش: هتدّيله <ph id="0" equiv="INTERPOLATION" disp="{{ pending().added | srNumber }}"/> · هتشيل منه <ph id="1" equiv="INTERPOLATION_1" disp="{{ pending().removed | srNumber }}"/></source>
+      </segment>
+    </unit>
     <unit id="userPermissions.save">
       <notes>
-        <note category="location">src/app/features/users/user-permissions-page.html:131,132</note>
+        <note category="location">src/app/features/users/user-permissions-page.html:134,135</note>
       </notes>
       <segment>
         <source> احفظ صلاحيات <ph id="0" equiv="INTERPOLATION" disp="{{ firstName() }}"/> </source>
@@ -1746,7 +1754,7 @@
     </unit>
     <unit id="userPermissions.password">
       <notes>
-        <note category="location">src/app/features/users/user-permissions-page.html:137,138</note>
+        <note category="location">src/app/features/users/user-permissions-page.html:140,141</note>
       </notes>
       <segment>
         <source>كلمة المرور</source>
@@ -1754,7 +1762,7 @@
     </unit>
     <unit id="userPermissions.resetAsked">
       <notes>
-        <note category="location">src/app/features/users/user-permissions-page.html:143,144</note>
+        <note category="location">src/app/features/users/user-permissions-page.html:146,147</note>
       </notes>
       <segment>
         <source>طلب استرجاع من <ph id="0" equiv="INTERPOLATION" disp="{{ firstName() }}"/> — <ph id="1" equiv="INTERPOLATION_1" disp="{{ request.requestedAt | srWhen }}"/>. اعمله كلمة مرور مؤقتة وابعتهاله بنفسك.</source>
@@ -1762,7 +1770,7 @@
     </unit>
     <unit id="userPermissions.resetHint">
       <notes>
-        <note category="location">src/app/features/users/user-permissions-page.html:145,147</note>
+        <note category="location">src/app/features/users/user-permissions-page.html:148,150</note>
       </notes>
       <segment>
         <source>لو نسي كلمة المرور، اعمله واحدة مؤقتة وابعتهاله بنفسك.</source>
@@ -1823,7 +1831,7 @@
     </unit>
     <unit id="users.permissions">
       <notes>
-        <note category="location">src/app/features/users/user-permissions-page.ts:193</note>
+        <note category="location">src/app/features/users/user-permissions-page.ts:206</note>
         <note category="location">src/app/features/users/users-page.html:118,120</note>
       </notes>
       <segment>
@@ -1832,7 +1840,7 @@
     </unit>
     <unit id="userPermissions.history">
       <notes>
-        <note category="location">src/app/features/users/user-permissions-page.ts:196</note>
+        <note category="location">src/app/features/users/user-permissions-page.ts:209</note>
       </notes>
       <segment>
         <source>السجل</source>
@@ -1840,7 +1848,7 @@
     </unit>
     <unit id="userPermissions.categoryLocked">
       <notes>
-        <note category="location">src/app/features/users/user-permissions-page.ts:202</note>
+        <note category="location">src/app/features/users/user-permissions-page.ts:215</note>
       </notes>
       <segment>
         <source>احفظ تعديلات الصلاحيات الأول</source>
@@ -1848,7 +1856,7 @@
     </unit>
     <unit id="userPermissions.nothingToSave">
       <notes>
-        <note category="location">src/app/features/users/user-permissions-page.ts:203</note>
+        <note category="location">src/app/features/users/user-permissions-page.ts:216</note>
       </notes>
       <segment>
         <source>مفيش تعديلات</source>
@@ -1856,7 +1864,7 @@
     </unit>
     <unit id="userPermissions.nothingToRestore">
       <notes>
-        <note category="location">src/app/features/users/user-permissions-page.ts:204</note>
+        <note category="location">src/app/features/users/user-permissions-page.ts:217</note>
       </notes>
       <segment>
         <source>مفيش استثناءات تقدر تشيلها</source>
@@ -1864,7 +1872,7 @@
     </unit>
     <unit id="userPermissions.saved">
       <notes>
-        <note category="location">src/app/features/users/user-permissions-page.ts:262</note>
+        <note category="location">src/app/features/users/user-permissions-page.ts:275</note>
       </notes>
       <segment>
         <source>صلاحيات <ph id="0" equiv="name" disp="this.user().fullName"/> اتحفظت.</source>
@@ -1872,7 +1880,7 @@
     </unit>
     <unit id="userPermissions.categoryChanged">
       <notes>
-        <note category="location">src/app/features/users/user-permissions-page.ts:278</note>
+        <note category="location">src/app/features/users/user-permissions-page.ts:291</note>
       </notes>
       <segment>
         <source>فئة <ph id="0" equiv="name" disp="this.user().fullName"/> بقت «<ph id="1" equiv="category" disp="category.name"/>».</source>
@@ -1880,7 +1888,7 @@
     </unit>
     <unit id="userPermissions.categoryTitle">
       <notes>
-        <note category="location">src/app/features/users/user-permissions-page.ts:298</note>
+        <note category="location">src/app/features/users/user-permissions-page.ts:311</note>
       </notes>
       <segment>
         <source>تغيّر فئة <ph id="0" equiv="name" disp="this.user().fullName"/> لـ «<ph id="1" equiv="category" disp="name"/>»؟</source>
@@ -1888,7 +1896,7 @@
     </unit>
     <unit id="userPermissions.categoryText">
       <notes>
-        <note category="location">src/app/features/users/user-permissions-page.ts:299</note>
+        <note category="location">src/app/features/users/user-permissions-page.ts:312</note>
       </notes>
       <segment>
         <source>صلاحياته هتبقى صلاحيات الفئة الجديدة من دلوقتي، وهيوصله إشعار. الاستثناءات اللي بقت زي الفئة الجديدة هتتشال.</source>
@@ -1896,7 +1904,7 @@
     </unit>
     <unit id="userPermissions.categoryConfirm">
       <notes>
-        <note category="location">src/app/features/users/user-permissions-page.ts:300</note>
+        <note category="location">src/app/features/users/user-permissions-page.ts:313</note>
       </notes>
       <segment>
         <source>غيّر الفئة</source>
@@ -1904,7 +1912,7 @@
     </unit>
     <unit id="userPermissions.conflictTitle">
       <notes>
-        <note category="location">src/app/features/users/user-permissions-page.ts:339</note>
+        <note category="location">src/app/features/users/user-permissions-page.ts:352</note>
       </notes>
       <segment>
         <source>حد تاني عدّل المستخدم ده</source>
@@ -1912,7 +1920,7 @@
     </unit>
     <unit id="userPermissions.conflictText">
       <notes>
-        <note category="location">src/app/features/users/user-permissions-page.ts:340</note>
+        <note category="location">src/app/features/users/user-permissions-page.ts:353</note>
       </notes>
       <segment>
         <source>اتعدّل بعد ما فتحت الصفحة. حمّل النسخة الجديدة وعدّل عليها؛ تعديلاتك اللي متحفظتش هتروح.</source>
@@ -1920,7 +1928,7 @@
     </unit>
     <unit id="userPermissions.conflictReload">
       <notes>
-        <note category="location">src/app/features/users/user-permissions-page.ts:341</note>
+        <note category="location">src/app/features/users/user-permissions-page.ts:354</note>
       </notes>
       <segment>
         <source>حمّل النسخة الجديدة</source>

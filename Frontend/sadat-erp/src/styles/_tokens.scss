@@ -75,6 +75,16 @@
   --sr-bad: #f28683;
   --sr-bad-bg: rgba(239, 100, 97, 0.1);
   --sr-bad-border: rgba(239, 100, 97, 0.35);
+  // The permission grid's cells: solid, so each state stands out from across the room
+  --sr-cell-cat-bg: #e8bd45;
+  --sr-cell-cat-text: #1a1408;
+  --sr-cell-add-bg: #3cc98a;
+  --sr-cell-add-text: #05231a;
+  --sr-cell-rm-bg: #f0605c;
+  --sr-cell-rm-text: #2b0705;
+  --sr-cell-off-bg: rgba(255, 240, 210, 0.06);
+  --sr-cell-off-border: rgba(255, 232, 190, 0.45);
+
   --sr-info: #7dbbf4;
   --sr-info-bg: rgba(90, 169, 240, 0.12);
   --sr-info-border: rgba(90, 169, 240, 0.38);
@@ -200,6 +210,15 @@
   --sr-bad: #b42f2a;
   --sr-bad-bg: #fdebea;
   --sr-bad-border: #f2b5b2;
+  --sr-cell-cat-bg: #e3ac1f;
+  --sr-cell-cat-text: #1e1a12;
+  --sr-cell-add-bg: #157a4e;
+  --sr-cell-add-text: #ffffff;
+  --sr-cell-rm-bg: #c23631;
+  --sr-cell-rm-text: #ffffff;
+  --sr-cell-off-bg: #ffffff;
+  --sr-cell-off-border: #9c8f76;
+
   --sr-info: #1a5fa8;
   --sr-info-bg: #e6f1fc;
   --sr-info-border: #a9cdf1;

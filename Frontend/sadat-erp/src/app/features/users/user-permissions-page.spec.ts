@@ -193,6 +193,18 @@ describe('UserPermissionsPage (screen 11)', () => {
     expect(state('الرئيسية · عرض')).toBe('أساسية لكل الناس');
   });
 
+  it('taking back an added permission says so, though it is one exception less', async () => {
+    await open({ ...saved, cells: [...saved.cells, { permissionId: 5, source: 'Granted' }] });
+    expect(root().querySelector('.pending')).toBeNull();
+    expect(summary()).toEqual(['٣', '+١', '−١', '٣']);
+    await press('الأصناف · عرض');
+    expect(summary()).toEqual(['٣', '+٠', '−١', '٢']);
+    expect(find('.pending').textContent).toContain('هتدّيله ٠ · هتشيل منه ١');
+    await press('فواتير البيع · حذف'); // gives back what was taken away
+    await press('فواتير البيع · عرض');
+    expect(find('.pending').textContent).toContain('هتدّيله ١ · هتشيل منه ٢');
+  });
+
   it('saves all the exceptions with the version it read', async () => {
     await open();
     root().querySelectorAll<HTMLButtonElement>('.module')[1].click();

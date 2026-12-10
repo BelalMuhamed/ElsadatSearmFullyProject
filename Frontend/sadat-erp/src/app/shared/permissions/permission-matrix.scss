@@ -76,40 +76,39 @@ tbody tr:hover th {
   align-items: center;
   justify-content: center;
   vertical-align: middle;
-  inline-size: 34px;
-  block-size: 30px;
+  inline-size: 36px;
+  block-size: 32px;
   padding: 0;
-  border: 1px solid transparent;
+  border: 2px solid transparent;
   border-radius: 8px;
   background: transparent;
-  font: 700 14px var(--sr-font);
+  font: 700 17px var(--sr-font);
   cursor: pointer;
 
   &.Category,
   &.Baseline {
-    background: var(--sr-gold-bg);
-    color: var(--sr-gold);
+    background: var(--sr-cell-cat-bg);
+    color: var(--sr-cell-cat-text);
   }
 
   &.Granted {
-    border-color: var(--sr-ok-border);
-    background: var(--sr-ok-bg);
-    color: var(--sr-ok);
+    background: var(--sr-cell-add-bg);
+    color: var(--sr-cell-add-text);
   }
 
   &.Revoked {
-    border-color: var(--sr-bad-border);
-    background: var(--sr-bad-bg);
-    color: var(--sr-bad);
-    text-decoration: line-through;
+    background: var(--sr-cell-rm-bg);
+    color: var(--sr-cell-rm-text);
+    text-decoration: line-through 2px;
   }
 
   &.None {
-    border-color: var(--sr-control-border);
+    border-color: var(--sr-cell-off-border);
+    background: var(--sr-cell-off-bg);
   }
 
   &:hover:not(.locked) {
-    border-color: var(--sr-control-border-hover);
+    border-color: var(--sr-text);
   }
 
   &.locked {
