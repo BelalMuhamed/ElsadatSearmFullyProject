@@ -25,6 +25,6 @@ export function serverErrors<T extends object>(form: FieldTree<T>, error: ApiErr
   const fields = form as unknown as Record<string, FieldTree<unknown> | undefined>;
   return Object.entries(error.fieldErrors).flatMap(([name, messages]) => {
     const field = fields[name];
-    return field && messages.length > 0 ? [{ kind: 'server', message: messages[0], fieldTree: field }] : [];
+    return field && messages.length > 0 ? [{ kind: 'server', message: messages.join(' '), fieldTree: field }] : [];
   });
 }

@@ -118,9 +118,27 @@
         <target>This request can&apos;t be carried out.</target>
       </segment>
     </unit>
+    <unit id="changePassword.hero">
+      <notes>
+        <note category="location">src/app/features/auth/change-password-page.ts:18,20</note>
+      </notes>
+      <segment>
+        <source>كلمة المرور المؤقتة بتشتغل مرة واحدة. بعد ما تغيّرها محدش غيرك هيعرف الجديدة.</source>
+        <target>The temporary password works once. After you change it, nobody but you knows the new one.</target>
+      </segment>
+    </unit>
+    <unit id="changePassword.logout">
+      <notes>
+        <note category="location">src/app/features/auth/change-password-page.ts:20,22</note>
+      </notes>
+      <segment>
+        <source>تسجيل الخروج</source>
+        <target>Sign out</target>
+      </segment>
+    </unit>
     <unit id="changePassword.title">
       <notes>
-        <note category="location">src/app/features/auth/change-password-page.ts:14,15</note>
+        <note category="location">src/app/features/auth/change-password-page.ts:23,24</note>
       </notes>
       <segment>
         <source>لازم تغيّر كلمة المرور الأول</source>
@@ -129,20 +147,29 @@
     </unit>
     <unit id="changePassword.text">
       <notes>
-        <note category="location">src/app/features/auth/change-password-page.ts:16,18</note>
+        <note category="location">src/app/features/auth/change-password-page.ts:24,27</note>
       </notes>
       <segment>
-        <source> دي كلمة مرور مؤقتة. شاشة تغيير كلمة المرور لسه بتتبني، فكلّم مسؤول النظام في شركتك يغيّرها معاك. </source>
-        <target>This is a temporary password. The change-password screen is still being built, so ask your company&apos;s system administrator to change it with you.</target>
+        <source>إنت داخل بكلمة مرور مؤقتة. اختار كلمة مرور جديدة علشان تكمّل.</source>
+        <target>You signed in with a temporary password. Choose a new one to continue.</target>
       </segment>
     </unit>
-    <unit id="changePassword.logout">
+    <unit id="changePassword.temporary">
       <notes>
-        <note category="location">src/app/features/auth/change-password-page.ts:19,22</note>
+        <note category="location">src/app/features/auth/change-password-page.ts:38</note>
       </notes>
       <segment>
-        <source> تسجيل الخروج </source>
-        <target>Sign out</target>
+        <source>كلمة المرور المؤقتة</source>
+        <target>Temporary password</target>
+      </segment>
+    </unit>
+    <unit id="password.changed">
+      <notes>
+        <note category="location">src/app/features/auth/change-password-page.ts:41</note>
+      </notes>
+      <segment>
+        <source>كلمة المرور اتغيرت.</source>
+        <target>Password changed.</target>
       </segment>
     </unit>
     <unit id="forgot.hero">
@@ -687,6 +714,78 @@
       <segment>
         <source>مسودة</source>
         <target>Draft</target>
+      </segment>
+    </unit>
+    <unit id="password.new">
+      <notes>
+        <note category="location">src/app/features/me/password-form.ts:42</note>
+      </notes>
+      <segment>
+        <source>كلمة المرور الجديدة</source>
+        <target>New password</target>
+      </segment>
+    </unit>
+    <unit id="password.hint">
+      <notes>
+        <note category="location">src/app/features/me/password-form.ts:42</note>
+      </notes>
+      <segment>
+        <source>٦ حروف على الأقل، فيهم رقم وحرف إنجليزي صغير.</source>
+        <target>At least 6 characters, with a digit and a lowercase English letter.</target>
+      </segment>
+    </unit>
+    <unit id="password.confirm">
+      <notes>
+        <note category="location">src/app/features/me/password-form.ts:45</note>
+      </notes>
+      <segment>
+        <source>اكتب الجديدة تاني</source>
+        <target>New password again</target>
+      </segment>
+    </unit>
+    <unit id="password.submit">
+      <notes>
+        <note category="location">src/app/features/me/password-form.ts:49,52</note>
+      </notes>
+      <segment>
+        <source>غيّر كلمة المرور</source>
+        <target>Change password</target>
+      </segment>
+    </unit>
+    <unit id="password.current">
+      <notes>
+        <note category="location">src/app/features/me/password-form.ts:73</note>
+      </notes>
+      <segment>
+        <source>كلمة المرور الحالية</source>
+        <target>Current password</target>
+      </segment>
+    </unit>
+    <unit id="password.currentRequired">
+      <notes>
+        <note category="location">src/app/features/me/password-form.ts:86</note>
+      </notes>
+      <segment>
+        <source>اكتب كلمة المرور الحالية.</source>
+        <target>Enter your current password.</target>
+      </segment>
+    </unit>
+    <unit id="password.newRequired">
+      <notes>
+        <note category="location">src/app/features/me/password-form.ts:87</note>
+      </notes>
+      <segment>
+        <source>اكتب كلمة المرور الجديدة.</source>
+        <target>Enter the new password.</target>
+      </segment>
+    </unit>
+    <unit id="password.mismatch">
+      <notes>
+        <note category="location">src/app/features/me/password-form.ts:88</note>
+      </notes>
+      <segment>
+        <source>مش زي كلمة المرور الجديدة.</source>
+        <target>Doesn't match the new password.</target>
       </segment>
     </unit>
     <unit id="comingSoon.text">
