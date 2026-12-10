@@ -1,14 +1,14 @@
 # Sadat Searm ERP — Project Context
-_Last updated: 2026-12-10 (M1-S5 coded, waiting for Belal) · Read this first in any new session · Update it with `/handoff` at the end of every session._
+_Last updated: 2026-12-10 (M1-S5 coded, Belal testing) · Read this first in any new session · Update it with `/handoff` at the end of every session._
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
 - **Step:** M1-S5 (frontend: login, forgot password, my profile & preferences) — Belal approved the plan on 2026-12-10 (6 parts, README › M1-S5).
 - **Done in this step:** all 6 parts, committed and pushed: 1 `efbb907`, 2 `306b989`, 3 `632f0db`, 4 `4f17382`, 5 `eb84a0b`, 6 `e9abea2` + `de28993` (details in README › M1-S5). Browser + real-API check passed in Edge on a throwaway DB (dropped).
-- **In progress / next part:** Wait for Belal: (1) confirm M1-S5 so it becomes «خلص», (2) the two open questions below. Then M1-S6 (users list, user permissions, forbidden page) — explain first.
+- **In progress / next part:** Belal is still testing M1-S5; when he confirms, mark it «خلص». Then M1-S6 (users list, user permissions, forbidden page): explain first. Its first part is D86 + D87 (approved, not coded).
 - **Uncommitted changes:** none (Belal's own `Frontend/sadat-erp/angular.json` left untouched). Backend 0 errors, 215/215; frontend 141 tests, lint clean, both languages build.
-- **Decisions taken in this step:** D82 (a), D83 (b), D84 (a), D85 (b) — see the Decisions table.
+- **Decisions taken in this step:** D82 (a), D83 (b), D84 (a), D85 (b) done; D86 (a), D87 (a) approved 2026-12-10, to be coded at the start of M1-S6.
 - **Gotcha:** Belal's API on 5036 locks the Debug `bin`: build/test with `--artifacts-path <scratchpad>/artifacts`; migrations with `--configuration Release`. `dotnet run` without a launch profile is Production → old DB; use `--launch-profile http`. e2e: global rate limit 100/min, forgot-password 5 per 15 min per IP.
-- **Open questions:** M1-S5 — (1) the global rate limit is 100/min per IP, so an office shares one bucket: per user (a, recommended) / raise the number (b) / leave until deploy (c). (2) refuse a new password equal to the current (temporary) one: yes (a, recommended) / no (b). Hosting: Huawei Cloud Egypt instead of Azure — not decided, revisit at the deploy session. `company.json` `TaxCard` = "14" (VAT rate?) — Belal to correct. Draft vs confirm numbering — decide in M6/M7.
+- **Open questions:** Hosting: Huawei Cloud Egypt instead of Azure — not decided, revisit at the deploy session. `company.json` `TaxCard` = "14" (VAT rate?) — Belal to correct. Draft vs confirm numbering — decide in M6/M7.
 
 ## Overview
 ERP for Sadat Searm (sanitary-ware / plumbing products manufacturer & distributor): sales/purchase invoices, stock & warehouses,
@@ -154,6 +154,8 @@ Plan: `Docs/docs/refactor/PLAN.md` (online original: https://claude.ai/artifact/
 | 2026-12-10 | **D83** Until the user saves preferences for the first time, the device's choice stays (`GET /api/me/preferences` returns `isSaved`); the first save stores all current choices | a new user who picked English on the login page isn't flipped to Arabic | the defaults win |
 | 2026-12-10 | **D84** Forms in the whole app use Angular **Signal Forms** (`@angular/forms/signals`, stable in 22) — settles D55 | fits signals/zoneless, least code | Reactive Forms; by hand |
 | 2026-12-10 | **D85** Changing my username or phone (`PUT /api/me`) needs the current password | an open session could move the phone, then «forgot password» sends the temporary password to the attacker | a confirm only |
+| 2026-12-10 | **D86** The API's 100 requests/minute count per signed-in user, per IP only for anonymous requests (coded at the start of M1-S6) | a whole office shares one IP, so it shared one bucket | raise the number; leave until the deploy |
+| 2026-12-10 | **D87** A new password equal to the current one (so the temporary one) is refused (coded at the start of M1-S6) | the admin who sent the temporary password would keep knowing it | allow it |
 
 ## Pending decisions (decide when their module comes)
 D6 BackgroundService jobs · D10 tax · D11 wallet+ledger · D12 HR questions · D13 loyalty cash expense account · D14 warranty duration · D15 purchases before sales.
@@ -182,7 +184,7 @@ Order: F0 → F1 → F2+F3 → F4+F5+F6 → F7+F8 → (F9 in M1; F10–F15 wired
 - [x] **M1-S2 — permission matrix, categories tables, roles removed** (2026-12-04)
 - [x] **M1-S3 — categories + overrides + D3 cache/token + login cookie + permissions endpoints** (2026-12-04)
 - [x] **M1-S4 — users list, suspend, password reset, `/me`, preferences, badges** (2026-12-10)
-- [ ] **M1-S5 — frontend: login, forgot password, my profile & preferences** ← in progress
+- [ ] **M1-S5 — frontend: login, forgot password, my profile & preferences** ← coded and pushed, Belal testing
 
 ## Modules / features status
 | Module | Backend | Frontend | Notes |
@@ -202,18 +204,14 @@ Order: F0 → F1 → F2+F3 → F4+F5+F6 → F7+F8 → (F9 in M1; F10–F15 wired
 
 ## Known issues & tech debt
 - **Access cache (M1-S3, D3):** `HybridCache` L1 is per process: with several API instances and no Redis, another instance may serve a stale `perm:{userId}` until the 5-minute TTL (one instance today; Redis in prod). A change made with raw SQL (not through EF `SaveChanges`) is not evicted either: wait 5 minutes or change the user's `SecurityStamp` too. Category-cell changes are evicted by `PermissionCategoryService` itself (the interceptor doesn't watch `CategoryPermissions`).
-- Uncommitted revoke-sessions diff (2026-10-21 review):
-  - `Domain/Common/EmployeePermissions.cs`: `namespace Domain.Common;` was replaced by `using Domain.Common;` → class in global namespace; XML doc removed.
-  - `ServiceManager.cs`: `_UserSessionService` news up its own `UserSessionService` while the injected `userSessionService` ctor parameter is unused.
-  - `UserSessionService.AdminRevokeSessionsAsync`: `IdentityResult` of `UpdateSecurityStampAsync` ignored.
-  - `AuthController.RevokeSessions`: no `CancellationToken`; `RemoteIpAddress` is the proxy IP unless forwarded headers are configured.
+- Dev server (`ng serve`) has one language build: the Topbar/login language button opens a wrong URL (`/en/…`) and the page stays as it was. Try English with `npm run start:en -- --port 4301`, or on the full build. Fix the button in M1-S6.
+- Belal's other project (Ghana Inventory) may be running on port 4200: run ours with `npx ng serve --port 4300`. The API has Swagger (`http://localhost:5036/swagger`, Development only), not Scalar.
 - `ExecuteUpdate`/`ExecuteDelete` bypass the audit interceptors (F3-S1): never use them on `[Audited]` entities or on entities with `CreateBy`/`UpdateBy` columns.
 - F6-S1 (D35/D36): `PostedJournalGuardInterceptor` blocks modifying/deleting posted entries and their lines, but not **adding** a line to a posted entry (old writers save the header, then the lines) — close it in M3. Old `DeletePurchaseInvoice` on an invoice with a posted entry now fails with 500 instead of deleting the ledger (C10) until M6. Old writers still use code strings / `Random` refs and leave `EntryNumber`/`SourceType` null until M6/M7/M9 move them to `IJournalPostingService`; `ExecuteUpdate` on journal tables bypasses the guard. Screen testing of posting/reversal deferred to M3 (manual-entry screen), Belal's call 2026-11-27.
 - F7-S1 (D39–D42): approvals engine has no real request type yet, so the center is empty until M1; per-type permission is read from JWT claims (`ApprovalService.AllowedTypes`) until M1 moves it to the cache (D3); the rejection reason is stored but no notification is sent until F8. The approve race check passes, but which guard catches it (status check or `RowVersion`) depends on timing.
 - F8-S1: no module sends notifications yet except approvals (F7); others come with their modules. One API instance only: a second one needs a SignalR backplane (Azure SignalR Service or Redis). Old notifications are never deleted until F14. Frontend: SignalR client with `withCredentials: false` (CORS has no `AllowCredentials`).
 - `ProductService.EditProduct`/`FromDto` still copy `deleteBy`/`deleteAt`/`createBy` from the DTO; the interceptor overwrites them (D27) — remove the copies in M4.
 - Sales/purchase numbers are still `SO{Id}`/`PO{Id}` and journal references `Random` (`EmployeePayrollService`, `EmployeeLoanService`): switch to `IDocumentNumberService` when M6/M7/F6 rewrite them; add a unique index on `InvoiceNumber` then. Decide there whether drafts get their number at save (UI) or at confirm (PLAN).
-- `ProfileService` returns hardcoded Arabic messages — `ProfileController` doesn't use `HandleResult`; switch both together in M1 (D26).
 - `PayrollDeductionService.cs` lines 84/96: CS8619 nullability warnings.
 - Build has ~108 warnings (mostly nullability) — not blocking; to be cleaned per module.
 - Swashbuckle stays 9.0.6 (Microsoft.OpenApi 1.x); moving to 10.x needs the Swagger setup in `Program.cs` rewritten for Microsoft.OpenApi 2.
@@ -261,3 +259,4 @@ Order: F0 → F1 → F2+F3 → F4+F5+F6 → F7+F8 → (F9 in M1; F10–F15 wired
 - 2026-12-04 — M1-S2: permission matrix (screens × actions) + 12 `Admin` codes, categories tables (7 from the old roles), user columns (type, status, super admin, must-change, category, last login), roles removed from DB and code; D69–D73. Commits `840409f`, `2d5e1d2`.
 - 2026-12-04 — M1-S3: `UserPermissionOverrides` (Grant/Revoke) + effective permissions on `HybridCache` `perm:{userId}`; token = sub + jti + stamp, check in `OnTokenValidated` (D76); login §2.1 (`identifier`, HttpOnly `sr_rt` cookie, logout-all); `GET /api/me/permissions`, `/api/permission-catalog`, `/api/permission-categories`, `/api/users/{id}/permissions|history|category`, `/api/permission-requests` + `PermissionRequestHandler`; old `PermissionController` removed; frontend `core/auth/` on the cookie (D75); D74–D76. Commits `a69bbfa` `4c4f95e` `71e8baf` `360aeb9` `947b9d4` `03b00cf` `7bd3d11` `5398a65`. Back 202/202, front 108/108, e2e 149 checks, browser 8/8. Next: M1-S4.
 - 2026-12-04/10 — M1-S4: `GET /api/users` + export, suspend/reactivate/revoke-sessions, forgot + temporary password (`PasswordResetHandler`), `UserPreferences` (migration `M1UserPreferences`), `/api/me`, `/api/me/password|preferences|badges`; old `ProfileController` removed; D77–D81. Commits `4fec8c0`…`51c44f5`. 215/215. Closed by Belal 2026-12-10. Next: M1-S5.
+- 2026-12-10 — M1-S5: the sign-in pages, forgot/change password, profile and preferences, badges in one call; backend `isSaved` + `currentPassword`; browser check in Edge; D82–D87. Commits `efbb907`…`de28993`. Left: Belal's confirmation; D86 + D87 at the start of M1-S6.

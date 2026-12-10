@@ -1233,7 +1233,7 @@ SELECT name FROM sys.tables WHERE name LIKE 'AspNet%Role%';   -- فاضي
 **إزاي تتأكد (بلال):**
 1. `dotnet build AlSadat-Seram.slnx` و`dotnet test AlSadat-Seram.slnx` من `BACKEND` ← 0 errors و215 test.
 2. شغّل الـ API: الـ migration `M1UserPreferences` بتتطبق لوحدها (D20). في الـ DB: جدول `UserPreferences` موجود و`AspNetUsers.PreferredLanguage` مش موجود.
-3. من Scalar بحساب سوبر أدمن:
+3. من Swagger (`http://localhost:5036/swagger`) بحساب سوبر أدمن:
    - `GET /api/users?type=Employee&status=Active` ← القايمة و`typeCounts`. `GET /api/users/export?format=excel&columns=fullName,login,status` ← ملف Excel بالعربي.
    - `POST /api/users/{id}/suspend` `{ "reason": "تجربة" }` على حساب تجربة ← الدخول بيه بيرجع 401، وأي token قديم ليه 401. بعدين `POST /api/users/{id}/reactivate`.
    - من غير token: `POST /api/auth/forgot-password` `{ "identifier": "<username>" }` ← 200 دايمًا. `GET /api/approvals?type=PasswordReset` ← الكارت ومعاه `link`. `POST /api/users/{id}/temporary-password` ← الكلمة مرة واحدة، والدخول بيها بيقول `mustChangePassword: true`.
@@ -1248,6 +1248,8 @@ SELECT name FROM sys.tables WHERE name LIKE 'AspNet%Role%';   -- فاضي
 
 **القرارات:** D82 (أ) أزرار الثيم واللغة في الـ Topbar بتتحفظ على الحساب فورًا. D83 (ب) لحد أول حفظ اختيار الجهاز يفضل (`isSaved`). D84 (أ) الفورمات كلها Signal Forms. D85 (ب) تغيير اسم المستخدم أو الموبايل محتاج كلمة المرور الحالية.
 
+**قرارات اتوافق عليها ومتنفذتش (أول M1-S6):** D86 (أ) حد الـ 100 طلب في الدقيقة لكل مستخدم، ولكل IP للي مدخلش. D87 (أ) كلمة المرور الجديدة متبقاش هي الحالية.
+
 **اللي اتعمل (المسارات من `Frontend/sadat-erp/src/app/`):**
 1. ✅ (`efbb907`) **أساس الجلسة:** `core/auth/*`: `forgotPassword()` من غير token، و`changePassword()` بيفضّل «افتكرني» زي ما هي.
 2. ✅ (`306b989`) **نسيت كلمة المرور:** `features/auth/forgot-password-page.*` على `/forgot-password`، والإطار المشترك `auth-layout.*` + `auth-page.scss` (فـ `login-page.scss` اتمسح)، وشاشة الدخول على Signal Forms. جديد مشترك: `shared/forms/forms.ts` (`errorOf`، `serverErrors`) و`shared/ui/password/` (`sr-password`).
@@ -1261,9 +1263,9 @@ SELECT name FROM sys.tables WHERE name LIKE 'AspNet%Role%';   -- فاضي
 **اتجرب إزاي:** الفرونت 141 test ✓ والـ lint نضيف والـ build باللغتين (297 نص مترجم). الباك 0 errors و215 test ✓. وفي متصفح Edge حقيقي على API حقيقي و DB مؤقتة (اتمسحت): الدخول الغلط والصح، ونسيت كلمة المرور لحد رقم الأدمن في الـ Topbar، والكلمة المؤقتة لحد الدخول، وتغيير الإيميل، والموبايل المستخدم، وD85 بكلمة غلط وصح، وتغيير كلمة المرور، والتفضيلات بعد F5 وعلى جهاز تاني، والموبايل 390px — كله نجح.
 
 **إزاي تتأكد (بلال):**
-1. شغّل الـ API من `BACKEND` بـ `dotnet run --project AlSadat-Seram.Api --launch-profile http`، والفرونت من `Frontend/sadat-erp` بـ `npx ng serve`، وافتح `http://localhost:4200`.
+1. شغّل الـ API من `BACKEND` بـ `dotnet run --project AlSadat-Seram.Api --launch-profile http`، والفرونت من `Frontend/sadat-erp` بـ `npx ng serve --port 4300`، وافتح `http://localhost:4300` (4200 ممكن يكون عليه مشروع تاني).
 2. من شاشة الدخول ← «نسيت كلمة المرور؟» ← اكتب اسم مستخدم تجربة ← رسالة «اتبعت». ادخل بالأدمن ← الرقم فوق جنب «مستني موافقتك».
-3. من Scalar بالأدمن: `POST /api/users/{id}/temporary-password` ← ادخل بالكلمة دي ← شاشة «لازم تغيّر كلمة المرور الأول» ← غيّرها وهتكمّل.
+3. من Swagger (`http://localhost:5036/swagger` في نافذة InPrivate علشان الـ cookie) بالأدمن: `POST /api/users/{id}/temporary-password` ← ادخل بالكلمة دي ← شاشة «لازم تغيّر كلمة المرور الأول» ← غيّرها وهتكمّل.
 4. من «مساحتي» ← «ملفي وتفضيلاتي»: غيّر الإيميل (من غير سؤال)، وبعدين الموبايل (كلمة المرور + تأكيد + خروج).
 5. من تاب «التفضيلات»: غيّر الثيم (بيبان فورًا)، واخرج من غير حفظ (بيرجع)، وبعدين احفظ وادخل من متصفح تاني.
-6. **تغيير اللغة مبيبانش على `ng serve`** لأن فيه لغة واحدة بس؛ اتجرب على الـ build الكامل.
+6. **تغيير اللغة مبيبانش على `ng serve`** لأن فيه لغة واحدة بس، والزرار هناك بيفتح لينك غلط (هيتصلح في M1-S6). للتجربة: `npm run start:en -- --port 4301`.
