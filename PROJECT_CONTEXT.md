@@ -1,12 +1,12 @@
 # Sadat Searm ERP — Project Context
-_Last updated: 2026-12-11 (M1-S7 coded, waiting for Belal's test) · Read this first in any new session · Update it with `/handoff` at the end of every session._
+_Last updated: 2026-12-11 (M1-S7 closed, M1-S8 plan sent) · Read this first in any new session · Update it with `/handoff` at the end of every session._
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
-- **Step:** M1-S7 (frontend: permission categories, screens 12 and 13). M1-S6 closed by Belal 2026-12-10.
-- **Done in this step:** 1 backend D91: `PermissionCategoryService.DropRedundantExceptionsAsync` + `Application/Common/PermissionExceptionChanges.cs` (checked on a throwaway DB). 2 shared grid: search, whole module, ▲ (`shared/permissions/{permission-matrix,permission-set,matrix-key}`). 3–5 screen 12 `features/categories/categories-page.*` (list, editing, save bar, rename modal, delete) + backend lock on deleting the categories new accounts start in (`Category.ForNewAccounts`). 6 screen 13 `features/categories/new-category-page.*`. 7 full tests (227 backend, 203 frontend), real-browser check, README.
-- **In progress / next part:** all parts done and pushed; both servers started (5036, 4400) and the test scenarios sent. Waiting for Belal's test: if OK, set M1-S7 «خلص» in the tracker (`/handoff`), then `python tools/tracker.py next`; otherwise fix what Belal reports.
-- **Uncommitted changes:** none (Belal's own `Frontend/sadat-erp/angular.json` left untouched). Backend 227/227.
-- **Decisions taken in this step:** D91 (a), D92 (a), D93 (a) — 2026-12-11.
+- **Step:** M1-S8 (frontend: approvals center, screen 9). M1-S7 closed by Belal 2026-12-11.
+- **Done in this step:** nothing yet; the plan (6 parts) is in README › M1-S8 and was sent to Belal.
+- **In progress / next part:** waiting for Belal's OK and 3 decisions (D94–D96), then part 1 (backend: `PermissionRequestHandler.DescribeAsync` card text, decided list, sensitive permissions in bulk). The servers Claude started on 5036 and 4400 may still run: stop them before building.
+- **Uncommitted changes:** none (Belal's own `Frontend/sadat-erp/angular.json` left untouched).
+- **Decisions taken in this step:** none yet.
 - **Gotcha:** Belal's API on 5036 locks the Debug `bin`: build/test with `--artifacts-path <scratchpad>/artifacts`; `dotnet test` on the `.slnx` does not build `AlSadat-Seram.Api`, so run `dotnet build` too. Migrations with `--configuration Release`. `dotnet run` without a launch profile is Production → old DB; use `--launch-profile http`. e2e: rate limit 100/min per signed-in user (per IP when anonymous), forgot-password 5 per 15 min per IP.
 - **Open questions:** Hosting: Huawei Cloud Egypt instead of Azure — not decided, revisit at the deploy session. `company.json` `TaxCard` = "14" (VAT rate?) — Belal to correct. Draft vs confirm numbering — decide in M6/M7.
 
@@ -191,7 +191,9 @@ Order: F0 → F1 → F2+F3 → F4+F5+F6 → F7+F8 → (F9 in M1; F10–F15 wired
 - [x] **M1-S3 — categories + overrides + D3 cache/token + login cookie + permissions endpoints** (2026-12-04)
 - [x] **M1-S4 — users list, suspend, password reset, `/me`, preferences, badges** (2026-12-10)
 - [x] **M1-S5 — frontend: login, forgot password, my profile & preferences** (2026-12-10)
-- [ ] **M1-S6 — frontend: users list, user permissions, forbidden page** ← current
+- [x] **M1-S6 — frontend: users list, user permissions, forbidden page** (2026-12-10)
+- [x] **M1-S7 — frontend: permission categories** (2026-12-11)
+- [ ] **M1-S8 — frontend: approvals center** ← current
 
 ## Modules / features status
 | Module | Backend | Frontend | Notes |
@@ -268,3 +270,4 @@ Order: F0 → F1 → F2+F3 → F4+F5+F6 → F7+F8 → (F9 in M1; F10–F15 wired
 - 2026-12-04/10 — M1-S4: `GET /api/users` + export, suspend/reactivate/revoke-sessions, forgot + temporary password (`PasswordResetHandler`), `UserPreferences` (migration `M1UserPreferences`), `/api/me`, `/api/me/password|preferences|badges`; old `ProfileController` removed; D77–D81. Commits `4fec8c0`…`51c44f5`. 215/215. Closed by Belal 2026-12-10. Next: M1-S5.
 - 2026-12-10 — M1-S5: the sign-in pages, forgot/change password, profile and preferences, badges in one call; backend `isSaved` + `currentPassword`; browser check in Edge; D82–D87. Commits `efbb907`…`de28993`. Confirmed by Belal 2026-12-10. Next: M1-S6 (D86 + D87 first).
 - 2026-12-10 — M1-S6 closed (Belal confirmed): users list, user permissions and forbidden pages; D86–D90; commits `9169cb9` → `a741498`. New rule: hand over running, with test scenarios only.
+- 2026-12-11 — M1-S7 closed (Belal confirmed): permission categories (screens 12, 13), saving a category drops its users' pointless exceptions, the 4 categories new accounts start in cannot be deleted; D91–D93; commits `6600ec3` → `ed028a3`. Backend 227/227, frontend 203/203. Next: M1-S8.
