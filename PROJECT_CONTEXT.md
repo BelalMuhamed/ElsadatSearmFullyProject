@@ -3,7 +3,7 @@ _Last updated: 2026-12-11 (M1 closed, M2-S1 plan sent) · Read this first in any
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
 - **Step:** M2-S1 (M2 spec + contract, paper only). M1-S8 closed by Belal 2026-12-11, so M1 is complete.
-- **Done in this step:** Belal approved the plan and D97–D101. Contract part 1 (tables + permissions) is written in `Docs/docs/contracts/M2.md`; parts 2 and 3 are left.
+- **Done in this step:** Belal approved the plan and D97–D101. Contract parts 1 (tables + permissions) and 2 (endpoints) are written in `Docs/docs/contracts/M2.md`; part 3 (messages + review points) is left.
 - **In progress / next part:** writing `Docs/docs/contracts/M2.md` in 3 parts: (1) tables + permissions, (2) endpoints, (3) messages + points for Belal's review (same shape as `contracts/M1.md`). The servers on 5036 and 4400 still run from an earlier session: stop them before building M2-S2.
 - **Uncommitted changes:** none (Belal's own `Frontend/sadat-erp/angular.json` left untouched).
 - **Decisions taken in this step:** D97 a, D98 a, D99 a, D100 a, D101 a (2026-12-11).
