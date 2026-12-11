@@ -19,10 +19,10 @@ public sealed class ApprovalsController(
     ILocalizationService localization,
     ICurrentUserService currentUser) : BaseApiController(localization, currentUser)
 {
-    /// <summary>Pending requests the user can decide, oldest first; filter by tab or by one type.</summary>
+    /// <summary>Requests the user can decide, oldest first, or (<c>view=Decided</c>) those already decided; filter by tab or by one type.</summary>
     [HttpGet]
     public async Task<IActionResult> List([FromQuery] ApprovalListQuery query, CancellationToken cancellationToken)
-        => HandleResult(await approvals.ListPendingAsync(query, cancellationToken));
+        => HandleResult(await approvals.ListAsync(query, cancellationToken));
 
     /// <summary>The counts of the tabs, the top-bar badge and the «over 24 hours» notice.</summary>
     [HttpGet("summary")]

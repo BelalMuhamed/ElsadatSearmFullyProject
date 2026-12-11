@@ -66,6 +66,19 @@ public sealed class PermissionRequestHandler(
             .Select(p => new { p.Id, p.Code, p.Action, p.IsSensitive, p.Screen.NameAr, p.Screen.NameEn })
             .ToDictionaryAsync(p => p.Id, cancellationToken);
 
+        var requesterIds = requests.Select(r => r.RequestedBy).OfType<string>().Distinct().ToList();
+        var requesters = await context.Users
+            .AsNoTracking()
+            .Where(u => requesterIds.Contains(u.Id))
+            .Select(u => new
+            {
+                u.Id,
+                u.FullName,
+                CategoryAr = u.PermissionCategory == null ? null : u.PermissionCategory.NameAr,
+                CategoryEn = u.PermissionCategory == null ? null : u.PermissionCategory.NameEn
+            })
+            .ToDictionaryAsync(u => u.Id, cancellationToken);
+
         var language = localization.CurrentLanguage;
         var cards = new Dictionary<int, ApprovalCard>();
         foreach (var request in requests)
@@ -75,10 +88,15 @@ public sealed class PermissionRequestHandler(
                 cards[request.Id] = new ApprovalCard(localization.Resolve("Permission.Unknown"));
                 continue;
             }
-            var title = $"{LocalizedNames.Pick(permission.NameAr, permission.NameEn, language)} · {localization.Resolve($"PermissionAction.{permission.Action}")}";
-            var details = localization.Resolve(permission.IsSensitive ? "Permission.RequestCardSensitive" : "Permission.RequestCard", permission.Code);
+            var requester = request.RequestedBy is { } by ? requesters.GetValueOrDefault(by) : null;
+            var wanted = $"{LocalizedNames.Pick(permission.NameAr, permission.NameEn, language)} · {localization.Resolve($"PermissionAction.{permission.Action}")}";
+            var title = localization.Resolve(
+                "Permission.RequestCardTitle", requester?.FullName ?? localization.Resolve(NotificationErrorCodes.Someone), wanted);
+            var details = requester?.CategoryAr is { } category
+                ? localization.Resolve("Permission.RequestCardCategory", LocalizedNames.Pick(category, requester.CategoryEn, language))
+                : null;
             var blocked = currentUser.HasPermission(permission.Code) ? null : localization.Resolve("Permission.CannotGrantUnheld");
-            cards[request.Id] = new ApprovalCard(title, details, blocked);
+            cards[request.Id] = new ApprovalCard(title, details, blocked, IsSensitive: permission.IsSensitive);
         }
         return cards;
     }

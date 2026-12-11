@@ -19,8 +19,11 @@ public interface IApprovalService
     /// </summary>
     Task<Result<ApprovalDecisionDto>> SubmitAsync(ApprovalSubmission submission, CancellationToken cancellationToken = default);
 
-    /// <summary>The pending requests the current user can decide, oldest first, without their own (D40).</summary>
-    Task<Result<PagedResult<ApprovalItemDto>>> ListPendingAsync(ApprovalListQuery query, CancellationToken cancellationToken = default);
+    /// <summary>
+    /// The requests of the types the current user decides: those waiting, oldest first, without their
+    /// own (D40); or those approved and rejected, newest decision first (D95).
+    /// </summary>
+    Task<Result<PagedResult<ApprovalItemDto>>> ListAsync(ApprovalListQuery query, CancellationToken cancellationToken = default);
 
     /// <summary>The numbers of screen 9 and the top bar for the current user.</summary>
     Task<Result<ApprovalSummaryDto>> GetSummaryAsync(CancellationToken cancellationToken = default);

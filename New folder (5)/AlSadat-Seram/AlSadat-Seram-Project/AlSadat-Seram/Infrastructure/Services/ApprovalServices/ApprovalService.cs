@@ -125,7 +125,7 @@ public sealed class ApprovalService : IApprovalService
     }
 
     /// <inheritdoc />
-    public async Task<Result<PagedResult<ApprovalItemDto>>> ListPendingAsync(ApprovalListQuery query, CancellationToken cancellationToken = default)
+    public async Task<Result<PagedResult<ApprovalItemDto>>> ListAsync(ApprovalListQuery query, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(query);
         var types = AllowedTypes()
@@ -135,26 +135,35 @@ public sealed class ApprovalService : IApprovalService
         if (types.Count == 0)
             return Result<PagedResult<ApprovalItemDto>>.Success(new PagedResult<ApprovalItemDto>([], 0, query.Page, query.PageSize));
 
-        var page = await PendingFor(types)
-            .OrderBy(r => r.CreatedAt)
-            .ThenBy(r => r.Id)
-            .Select(r => new RequestRow(
-                r.Id, r.Type, r.SubjectId, r.Payload, r.Reason, r.CreatedBy,
-                _context.Users.Where(u => u.Id == r.CreatedBy).Select(u => u.FullName).FirstOrDefault(),
-                r.CreatedAt))
+        var ordered = query.View == ApprovalListView.Decided
+            ? DecidedOf(types).OrderByDescending(r => r.DecidedAt).ThenByDescending(r => r.Id)
+            : PendingFor(types).OrderBy(r => r.CreatedAt).ThenBy(r => r.Id);
+        var page = await ordered
+            .Select(r => new ListRow(
+                new RequestRow(
+                    r.Id, r.Type, r.SubjectId, r.Payload, r.Reason, r.CreatedBy,
+                    _context.Users.Where(u => u.Id == r.CreatedBy).Select(u => u.FullName).FirstOrDefault(),
+                    r.CreatedAt),
+                r.Status,
+                _context.Users.Where(u => u.Id == r.DecidedBy).Select(u => u.FullName).FirstOrDefault(),
+                r.DecidedAt,
+                r.DecisionReason))
             .ToPagedResultAsync(query, cancellationToken);
 
-        var cards = await DescribeAsync(page.Items, cancellationToken);
+        var cards = await DescribeAsync([.. page.Items.Select(i => i.Request)], cancellationToken);
         var now = _clock.GetUtcNow().UtcDateTime;
         var items = page.Items
-            .Select(r =>
+            .Select(item =>
             {
+                var r = item.Request;
                 var card = cards[r.Id];
+                var pending = item.Status == ApprovalStatus.Pending;
                 return new ApprovalItemDto(
                     r.Id, r.Type, ApprovalTypes.GroupOf(r.Type), r.SubjectId,
-                    card.Title, card.Details, card.BlockedReason,
-                    r.Reason, r.RequestedBy, r.RequestedByName, r.RequestedAt,
-                    ApprovalRules.IsOverdue(r.RequestedAt, now), card.Link);
+                    card.Title, card.Details, pending ? card.BlockedReason : null,
+                    r.Reason, r.RequestedBy, r.RequestedByName, AsUtc(r.RequestedAt),
+                    pending && ApprovalRules.IsOverdue(r.RequestedAt, now), card.Link, card.IsSensitive,
+                    item.Status, item.DecidedByName, AsUtc(item.DecidedAt), item.DecisionReason);
             })
             .ToList();
 
@@ -175,9 +184,9 @@ public sealed class ApprovalService : IApprovalService
             .Select(g => new { Type = g.Key, Count = g.Count(), Overdue = g.Count(r => r.CreatedAt < overdueBefore) })
             .ToListAsync(cancellationToken);
 
-        var byType = counts
-            .OrderBy(c => c.Type)
-            .Select(c => new ApprovalCountDto(c.Type, ApprovalTypes.GroupOf(c.Type), c.Count))
+        var byType = types
+            .Order()
+            .Select(t => new ApprovalCountDto(t, ApprovalTypes.GroupOf(t), counts.FirstOrDefault(c => c.Type == t)?.Count ?? 0))
             .ToList();
 
         return Result<ApprovalSummaryDto>.Success(
@@ -213,8 +222,8 @@ public sealed class ApprovalService : IApprovalService
         return Result<ApprovalDetailsDto>.Success(new ApprovalDetailsDto(
             r.Id, r.Type, ApprovalTypes.GroupOf(r.Type), row.Status, r.SubjectId,
             card.Title, card.Details, card.BlockedReason,
-            r.Reason, r.RequestedBy, r.RequestedByName, r.RequestedAt,
-            row.DecidedBy, row.DecidedByName, row.DecidedAt, row.DecisionReason, card.Link));
+            r.Reason, r.RequestedBy, r.RequestedByName, AsUtc(r.RequestedAt),
+            row.DecidedBy, row.DecidedByName, AsUtc(row.DecidedAt), row.DecisionReason, card.Link));
     }
 
     /// <inheritdoc />
@@ -446,6 +455,12 @@ public sealed class ApprovalService : IApprovalService
         return query.Where(r => r.CreatedBy == null || r.CreatedBy != userId);
     }
 
+    /// <summary>The requests of these types that got an answer (D95); one its requester took back isn't one.</summary>
+    private IQueryable<ApprovalRequest> DecidedOf(List<ApprovalType> types) =>
+        _context.ApprovalRequests
+            .AsNoTracking()
+            .Where(r => (r.Status == ApprovalStatus.Approved || r.Status == ApprovalStatus.Rejected) && types.Contains(r.Type));
+
     /// <summary>Asks each type's handler for its cards, one call per type (D39).</summary>
     private async Task<Dictionary<int, ApprovalCard>> DescribeAsync(IReadOnlyList<RequestRow> rows, CancellationToken cancellationToken)
     {
@@ -482,6 +497,11 @@ public sealed class ApprovalService : IApprovalService
         Errors = failure.Errors
     };
 
+    /// <summary>The saved time marked as UTC, so it goes out with its «Z» and the screen shows Cairo time.</summary>
+    private static DateTime AsUtc(DateTime saved) => DateTime.SpecifyKind(saved, DateTimeKind.Utc);
+
+    private static DateTime? AsUtc(DateTime? saved) => saved is { } at ? AsUtc(at) : null;
+
     private static bool IsUniqueViolation(DbUpdateException exception)
         => exception.InnerException is SqlException { Number: UniqueIndexViolation or UniqueConstraintViolation };
 
@@ -489,4 +509,8 @@ public sealed class ApprovalService : IApprovalService
     private sealed record RequestRow(
         int Id, ApprovalType Type, int? SubjectId, string? Payload, string Reason,
         string? RequestedBy, string? RequestedByName, DateTime RequestedAt);
+
+    /// <summary>A request in the list, with its decision.</summary>
+    private sealed record ListRow(
+        RequestRow Request, ApprovalStatus Status, string? DecidedByName, DateTime? DecidedAt, string? DecisionReason);
 }

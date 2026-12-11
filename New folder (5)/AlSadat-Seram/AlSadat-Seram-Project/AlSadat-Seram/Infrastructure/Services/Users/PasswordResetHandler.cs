@@ -66,7 +66,7 @@ public sealed class PasswordResetHandler(AppDbContext context, ILocalizationServ
                 localization.Resolve("PasswordReset.CardTitle", user.FullName),
                 login is null ? null : localization.Resolve("PasswordReset.CardDetails", login),
                 blocked,
-                new ApprovalLink(ApprovalLinkKind.User, user.Id));
+                new ApprovalLink(ApprovalLinkKind.User, user.Id, user.FullName));
         }
         return cards;
     }

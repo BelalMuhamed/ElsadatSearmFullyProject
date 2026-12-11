@@ -3,10 +3,10 @@ _Last updated: 2026-12-11 (M1-S7 closed, M1-S8 plan sent) · Read this first in 
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
 - **Step:** M1-S8 (frontend: approvals center, screen 9). M1-S7 closed by Belal 2026-12-11.
-- **Done in this step:** nothing yet; the plan (6 parts) is in README › M1-S8 and was sent to Belal.
-- **In progress / next part:** waiting for Belal's OK and 3 decisions (D94–D96), then part 1 (backend: `PermissionRequestHandler.DescribeAsync` card text, decided list, sensitive permissions in bulk). The servers Claude started on 5036 and 4400 may still run: stop them before building.
+- **Done in this step:** 1 backend: `GET /api/approvals?view=Decided`, `isSensitive`, `link.name`, the permission-request card text, UTC times (`ApprovalService`, `PermissionRequestHandler`, contract M1 §2.6.1).
+- **In progress / next part:** 2 the list: `Frontend/sadat-erp/src/app/features/approvals/approvals-page.*` (tabs, waiting/answered, overdue, empty). Then 3 approve/reject, 4 temporary password, 5 bulk, 6 browser check and hand over (start 5036 + 4400, test scenarios only).
 - **Uncommitted changes:** none (Belal's own `Frontend/sadat-erp/angular.json` left untouched).
-- **Decisions taken in this step:** none yet.
+- **Decisions taken in this step:** D94 (a), D95 (a), D96 (b) — 2026-12-11.
 - **Gotcha:** Belal's API on 5036 locks the Debug `bin`: build/test with `--artifacts-path <scratchpad>/artifacts`; `dotnet test` on the `.slnx` does not build `AlSadat-Seram.Api`, so run `dotnet build` too. Migrations with `--configuration Release`. `dotnet run` without a launch profile is Production → old DB; use `--launch-profile http`. e2e: rate limit 100/min per signed-in user (per IP when anonymous), forgot-password 5 per 15 min per IP.
 - **Open questions:** Hosting: Huawei Cloud Egypt instead of Azure — not decided, revisit at the deploy session. `company.json` `TaxCard` = "14" (VAT rate?) — Belal to correct. Draft vs confirm numbering — decide in M6/M7.
 
@@ -162,6 +162,9 @@ Plan: `Docs/docs/refactor/PLAN.md` (online original: https://claude.ai/artifact/
 | 2026-12-11 | **D91** Saving a category deletes its users' exceptions that became pointless | what the screen shows is what the user has; same as changing a user's category | keep the hidden rows and not count them |
 | 2026-12-11 | **D92** A category is renamed / deleted from a «⋯» menu on its card (screen 12) | everything in one screen, like the users list | a full edit page |
 | 2026-12-11 | **D93** A category has an optional English name | the English version has no Arabic names; the column exists | Arabic only |
+| 2026-12-11 | **D94** A forgotten-password request makes the temporary password from its own row | the user's page needs another permission | a link to the user's page (D66) |
+| 2026-12-11 | **D95** The approvals center lists answered requests too (`view=Decided`) | the design has it; who approved what in one place | pending only |
+| 2026-12-11 | **D96** Sensitive permissions may be in a bulk approve, and the confirm names them | Belal's choice: fewer clicks | one by one |
 
 ## Pending decisions (decide when their module comes)
 D6 BackgroundService jobs · D10 tax · D11 wallet+ledger · D12 HR questions · D13 loyalty cash expense account · D14 warranty duration · D15 purchases before sales.

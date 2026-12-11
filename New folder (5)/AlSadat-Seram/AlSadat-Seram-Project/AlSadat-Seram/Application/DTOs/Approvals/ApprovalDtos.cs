@@ -30,14 +30,18 @@ public sealed record ApprovalSubject(int Id, int? SubjectId, string? Payload, st
 /// <param name="Details">The grey line: what approving will do.</param>
 /// <param name="BlockedReason">Why approve is disabled right now; null when it can be approved.</param>
 /// <param name="Link">The page the card opens, e.g. the user of a password reset (D78); null = none.</param>
-public sealed record ApprovalCard(string Title, string? Details = null, string? BlockedReason = null, ApprovalLink? Link = null);
+/// <param name="IsSensitive">Approving it deserves care (▲): a bulk approve names it before it goes ahead (D96).</param>
+public sealed record ApprovalCard(
+    string Title, string? Details = null, string? BlockedReason = null, ApprovalLink? Link = null, bool IsSensitive = false);
 
 /// <summary>What a card links to (D78). The client maps <see cref="Kind"/> to its own route.</summary>
 /// <param name="Kind">The kind of page.</param>
 /// <param name="Id">That page's id, e.g. the user's id.</param>
+/// <param name="Name">What that page is about, e.g. the user's name.</param>
 public sealed record ApprovalLink(
     [property: JsonConverter(typeof(JsonStringEnumConverter<ApprovalLinkKind>))] ApprovalLinkKind Kind,
-    string Id);
+    string Id,
+    string Name);
 
 /// <summary>The pages an approval card can open. Only add members; the client maps each to a route.</summary>
 public enum ApprovalLinkKind : byte
@@ -54,9 +58,23 @@ public enum ApprovalLinkKind : byte
 /// <param name="Args">Its arguments.</param>
 public sealed record ApprovalNotificationText(string MessageKey, IReadOnlyList<NotificationArg> Args);
 
-/// <summary>Filters for the pending list; oldest first.</summary>
+/// <summary>Which requests the approvals center lists (D95).</summary>
+public enum ApprovalListView : byte
+{
+    /// <summary>«مستنية»: waiting for a decision, oldest first.</summary>
+    Pending = 0,
+
+    /// <summary>«اتردّ عليها»: approved or rejected, newest decision first.</summary>
+    Decided = 1
+}
+
+/// <summary>Filters for the approvals center's list.</summary>
 public sealed class ApprovalListQuery : PageRequest
 {
+    /// <summary>Waiting (the default) or already decided.</summary>
+    [EnumDataType(typeof(ApprovalListView))]
+    public ApprovalListView View { get; set; }
+
     /// <summary>One type only (the bulk-approve view).</summary>
     public ApprovalType? Type { get; set; }
 
@@ -64,7 +82,10 @@ public sealed class ApprovalListQuery : PageRequest
     public ApprovalGroup? Group { get; set; }
 }
 
-/// <summary>A pending request in the approvals center (screen 9).</summary>
+/// <summary>
+/// A request in the approvals center (screen 9). The <c>Decided…</c> fields and
+/// <c>DecisionReason</c> are null while it waits; <c>BlockedReason</c> is null once it is decided.
+/// </summary>
 public sealed record ApprovalItemDto(
     int Id,
     ApprovalType Type,
@@ -78,7 +99,12 @@ public sealed record ApprovalItemDto(
     string? RequestedByName,
     DateTime RequestedAt,
     bool IsOverdue,
-    ApprovalLink? Link);
+    ApprovalLink? Link,
+    bool IsSensitive,
+    ApprovalStatus Status,
+    string? DecidedByName,
+    DateTime? DecidedAt,
+    string? DecisionReason);
 
 /// <summary>One count on the screen's tabs.</summary>
 public sealed record ApprovalCountDto(ApprovalType Type, ApprovalGroup Group, int Count);
@@ -86,7 +112,7 @@ public sealed record ApprovalCountDto(ApprovalType Type, ApprovalGroup Group, in
 /// <summary>The numbers of screen 9 and the top bar: what the user can decide.</summary>
 /// <param name="Total">«مستني موافقتك».</param>
 /// <param name="Overdue">Waiting longer than 24 hours.</param>
-/// <param name="ByType">Per type; the client sums them per tab.</param>
+/// <param name="ByType">Every type the user decides, zero when nothing waits; the client sums them per tab.</param>
 public sealed record ApprovalSummaryDto(int Total, int Overdue, IReadOnlyList<ApprovalCountDto> ByType);
 
 /// <summary>One request with its decision, for its own page or the requester.</summary>
