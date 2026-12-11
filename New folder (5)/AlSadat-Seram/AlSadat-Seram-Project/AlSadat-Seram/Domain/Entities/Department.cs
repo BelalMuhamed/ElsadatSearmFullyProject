@@ -1,26 +1,8 @@
-﻿using Domain.Entities.Commonitems;
-using Domain.Entities.Users;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Domain.Common;
+using Domain.Entities.Commonitems;
 
-namespace Domain.Entities
-{
-    public class Department : BaseEntity
-    {
-        public string Name { get; set; } = string.Empty;
-        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
-        public string? CreateBy { get; set; }
-        public DateTime? CreateAt { get; set; } = DateTime.UtcNow;
-        public string? UpdateBy { get; set; }
-        public DateTime? UpdateAt { get; set; }
-        public bool IsDeleted { get; set; }
-        public string? DeleteBy { get; set; }
-        public DateTime? DeleteAt { get; set; }
+namespace Domain.Entities;
 
-        //------------- ICollection From Employee ------------------------------
-        public virtual ICollection<ApplicationUser> Employee { get; set; } = [];
-    }
-}
+/// <summary>A department employees belong to (D100, contract M2 §1.6).</summary>
+[Audited(AuditAreas.Departments, ReferenceProperty = nameof(NameAr))]
+public class Department : ReferenceEntity;

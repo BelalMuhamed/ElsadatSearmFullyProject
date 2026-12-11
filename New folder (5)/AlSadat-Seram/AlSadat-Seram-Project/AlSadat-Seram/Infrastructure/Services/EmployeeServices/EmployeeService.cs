@@ -128,7 +128,7 @@ internal class EmployeeService : IEmployeeService
             SNO = e.SNO,
             OvertimeRatePerHour = e.OvertimeRatePerHour,
             DeductionRatePerHour = e.DeductionRatePerHour,
-            DepartmentName = e.Department != null ? e.Department.Name : null,
+            DepartmentName = e.Department != null ? e.Department.NameAr : null,
             DepartmentID = e.DepartmentID,
             BirthDate = e.BirthDate,
             HireDate = e.HireDate,
@@ -177,8 +177,8 @@ internal class EmployeeService : IEmployeeService
 
         if (!string.IsNullOrEmpty(search.DepartmentName))
             query = query.Where(e => e.Department != null &&
-                                     e.Department.Name != null &&
-                                     e.Department.Name.Contains(search.DepartmentName));
+                                     e.Department.NameAr != null &&
+                                     e.Department.NameAr.Contains(search.DepartmentName));
 
         if (!string.IsNullOrEmpty(search.CityName))
             query = query.Where(e => e.User != null &&
@@ -202,7 +202,7 @@ internal class EmployeeService : IEmployeeService
             SNO = e.SNO,
             OvertimeRatePerHour = e.OvertimeRatePerHour,
             DeductionRatePerHour = e.DeductionRatePerHour,
-            DepartmentName = e.Department != null ? e.Department.Name : null,
+            DepartmentName = e.Department != null ? e.Department.NameAr : null,
             DepartmentID = e.DepartmentID,
             BirthDate = e.BirthDate,
             HireDate = e.HireDate,
@@ -260,7 +260,7 @@ internal class EmployeeService : IEmployeeService
             SNO = e.SNO,
             OvertimeRatePerHour = e.OvertimeRatePerHour,
             DeductionRatePerHour = e.DeductionRatePerHour,
-            DepartmentName = e.Department != null ? e.Department.Name : null,
+            DepartmentName = e.Department != null ? e.Department.NameAr : null,
             DepartmentID = e.DepartmentID,
             BirthDate = e.BirthDate,
             HireDate = e.HireDate,
@@ -619,7 +619,7 @@ internal class EmployeeService : IEmployeeService
             EmployeeId = employee.UserId,
             EmployeeCode = employee.EmployeeCode,
             EmployeeName = employee.User!.FullName,
-            DepartmentName = employee.Department?.Name,
+            DepartmentName = employee.Department?.NameAr,
             SelectedMonth = selectedMonth,
             SelectedYear = selectedYear,
 

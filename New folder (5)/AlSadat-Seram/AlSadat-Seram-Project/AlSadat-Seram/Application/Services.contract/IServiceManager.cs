@@ -5,7 +5,6 @@ using Application.Services.contract.CollectionRepresentiveRateService;
 using Application.Services.contract.CoponCollectionRepresentiveRateService;
 using Application.Services.contract.CopounServiceContract;
 using Application.Services.contract.CurrentUserService;
-using Application.Services.contract.DepartmentService;
 using Application.Services.contract.EmployeeAttendanceService;
 using Application.Services.contract.EmployeeBonus;
 using Application.Services.contract.EmployeeLeave;
@@ -39,7 +38,6 @@ namespace Application.Services.contract
         public IDistributorsAndMerchantsService DistributorsAndMerchantsService { get; }
         public ICollectionRepresentiveRateService CollectionRepresentiveRateService { get; }
         public IStoreTransactionService storeTransactionService { get; }
-        public IDepartmentService DepartmentService { get; }
         public IStore storeService { get; }
         public IStockService stockService { get; }
         public ITreeAccounts treeService { get; }

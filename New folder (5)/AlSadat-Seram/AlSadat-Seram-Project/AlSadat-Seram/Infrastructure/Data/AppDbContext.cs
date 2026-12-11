@@ -133,11 +133,6 @@ namespace Infrastructure.Data
                     .OnDelete(DeleteBehavior.NoAction);
             });
 
-            // ── ApplicationUser.DepartmentId shadow FK: dropped (D-2) ───────────
-            // The existing HasOne(Department, null).WithMany("Employee").HasForeignKey("DepartmentId")
-            // configuration is REMOVED, not added — delete that block wherever it currently
-            // appears in this file (it configures a shadow property, not a declared one).
-
             // ── Employee / Representatives: enforce true 1:1 with ApplicationUser (D-1) ─
             builder.Entity<Domain.Entities.Users.Employee>()
                 .HasIndex(e => e.UserId)
@@ -423,6 +418,11 @@ namespace Infrastructure.Data
             ConfigureRegions(builder);
             ConfigureCompanyProfile(builder);
             ConfigureLeaveTypesAndHolidays(builder);
+            builder.Entity<Department>(department =>
+            {
+                ConfigureReference(department);
+                department.HasIndex(d => d.NameAr).IsUnique();
+            });
             ConfigureDocumentSequences(builder);
             ConfigureJournalPosting(builder);
             ConfigureApprovals(builder);

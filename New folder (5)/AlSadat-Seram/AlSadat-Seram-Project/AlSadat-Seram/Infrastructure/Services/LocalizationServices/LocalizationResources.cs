@@ -250,6 +250,14 @@ namespace Infrastructure.Services.LocalizationServices
             ["Holiday.Duplicate"] = ("العطلة دي متسجلة قبل كده في نفس اليوم", "This holiday is already recorded on that day"),
             ["Holiday.Saved"] = ("العطلة اتحفظت", "Holiday saved"),
             ["Holiday.Deleted"] = ("العطلة اتمسحت", "Holiday deleted"),
+            // Departments (M2 §3)
+            ["Department.NotFound"] = ("القسم ده مش موجود", "Department not found"),
+            ["Department.NameTaken"] = ("فيه قسم بنفس الاسم", "A department with this name already exists"),
+            ["Department.InUse"] = ("القسم ده عليه موظفين، فمينفعش يتمسح. وقّفه بدل كده", "Employees belong to this department, so it can't be deleted. Deactivate it instead"),
+            ["Department.Saved"] = ("القسم اتحفظ", "Department saved"),
+            ["Department.Deleted"] = ("القسم اتمسح", "Department deleted"),
+            ["Department.Deactivated"] = ("القسم اتوقف", "Department deactivated"),
+            ["Department.Activated"] = ("القسم رجع", "Department reactivated"),
             // ---- Example: Supplier module (add the rest as you migrate it) ----
             // ["Supplier.DuplicatePhone"] = ("رقم الهاتف مستخدم بالفعل", "Phone number already in use"),
         };

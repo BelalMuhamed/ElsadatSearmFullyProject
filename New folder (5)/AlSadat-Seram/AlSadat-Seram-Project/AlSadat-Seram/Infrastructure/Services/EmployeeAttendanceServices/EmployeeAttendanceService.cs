@@ -52,7 +52,7 @@ namespace Infrastructure.Services.EmployeeAttendanceServices
                 a.Employee.User != null ? a.Employee.User.FullName ?? "Unknown" : "Unknown",
                 a.Employee.User != null ? a.Employee.User.Id ?? string.Empty : string.Empty,
                 a.Employee.Department != null ? a.Employee.Department.Id : 0,
-                a.Employee.Department != null ? a.Employee.Department.Name ?? "Unknown" : "Unknown",
+                a.Employee.Department != null ? a.Employee.Department.NameAr ?? "Unknown" : "Unknown",
                 a.AttendanceDate!.Value,
                 a.CheckInTime,
                 a.CheckOutTime,
@@ -82,7 +82,7 @@ namespace Infrastructure.Services.EmployeeAttendanceServices
                a.Employee.User != null ? a.Employee.User.FullName ?? "Unknown" : "Unknown",
                a.Employee.User != null ? a.Employee.User.Id ?? string.Empty : string.Empty,
                a.Employee.Department != null ? a.Employee.Department.Id : 0,
-               a.Employee.Department != null ? a.Employee.Department.Name ?? "Unknown" : "Unknown",
+               a.Employee.Department != null ? a.Employee.Department.NameAr ?? "Unknown" : "Unknown",
                a.AttendanceDate!.Value,
                a.CheckInTime,
                a.CheckOutTime,
@@ -112,7 +112,7 @@ namespace Infrastructure.Services.EmployeeAttendanceServices
                a.Employee.User != null ? a.Employee.User.FullName ?? "Unknown" : "Unknown",
                a.Employee.User != null ? a.Employee.User.Id ?? string.Empty : string.Empty,
                a.Employee.Department != null ? a.Employee.Department.Id : 0,
-               a.Employee.Department != null ? a.Employee.Department.Name ?? "Unknown" : "Unknown",
+               a.Employee.Department != null ? a.Employee.Department.NameAr ?? "Unknown" : "Unknown",
                a.AttendanceDate!.Value,
                a.CheckInTime,
                a.CheckOutTime,
@@ -143,7 +143,7 @@ namespace Infrastructure.Services.EmployeeAttendanceServices
                a.Employee.User != null ? a.Employee.User.FullName ?? "Unknown" : "Unknown",
                a.Employee.User != null ? a.Employee.User.Id ?? string.Empty : string.Empty,
                a.Employee.Department != null ? a.Employee.Department.Id : 0,
-               a.Employee.Department != null ? a.Employee.Department.Name ?? "Unknown" : "Unknown",
+               a.Employee.Department != null ? a.Employee.Department.NameAr ?? "Unknown" : "Unknown",
                a.AttendanceDate!.Value,
                a.CheckInTime,
                a.CheckOutTime,
@@ -176,7 +176,7 @@ namespace Infrastructure.Services.EmployeeAttendanceServices
               a.Employee.User != null ? a.Employee.User.FullName ?? "Unknown" : "Unknown",
               a.Employee.User != null ? a.Employee.User.Id ?? string.Empty : string.Empty,
               a.Employee.Department != null ? a.Employee.Department.Id : 0,
-              a.Employee.Department != null ? a.Employee.Department.Name ?? "Unknown" : "Unknown",
+              a.Employee.Department != null ? a.Employee.Department.NameAr ?? "Unknown" : "Unknown",
               a.AttendanceDate!.Value,
               a.CheckInTime,
               a.CheckOutTime,
@@ -480,7 +480,7 @@ namespace Infrastructure.Services.EmployeeAttendanceServices
                a.Employee.User != null ? a.Employee.User.FullName ?? "Unknown" : "Unknown",
                a.Employee.User != null ? a.Employee.User.Id ?? string.Empty : string.Empty,
                a.Employee.Department != null ? a.Employee.Department.Id : 0,
-               a.Employee.Department != null ? a.Employee.Department.Name ?? "Unknown" : "Unknown",
+               a.Employee.Department != null ? a.Employee.Department.NameAr ?? "Unknown" : "Unknown",
                a.AttendanceDate!.Value,
                a.CheckInTime,
                a.CheckOutTime,
@@ -513,7 +513,7 @@ namespace Infrastructure.Services.EmployeeAttendanceServices
                    a.Employee.User != null ? a.Employee.User.FullName ?? "Unknown" : "Unknown",
                    a.Employee.User != null ? a.Employee.User.Id ?? string.Empty : string.Empty,
                    a.Employee.Department != null ? a.Employee.Department.Id : 0,
-                   a.Employee.Department != null ? a.Employee.Department.Name ?? "Unknown" : "Unknown",
+                   a.Employee.Department != null ? a.Employee.Department.NameAr ?? "Unknown" : "Unknown",
                    a.AttendanceDate!.Value,
                    a.CheckInTime,
                    a.CheckOutTime,
@@ -540,7 +540,7 @@ namespace Infrastructure.Services.EmployeeAttendanceServices
                    a.Employee.User != null ? a.Employee.User.FullName ?? "Unknown" : "Unknown",
                    a.Employee.User != null ? a.Employee.User.Id ?? string.Empty : string.Empty,
                    a.Employee.Department != null ? a.Employee.Department.Id : 0,
-                   a.Employee.Department != null ? a.Employee.Department.Name ?? "Unknown" : "Unknown",
+                   a.Employee.Department != null ? a.Employee.Department.NameAr ?? "Unknown" : "Unknown",
                    a.AttendanceDate!.Value,
                    a.CheckInTime,
                    a.CheckOutTime,
@@ -592,8 +592,8 @@ namespace Infrastructure.Services.EmployeeAttendanceServices
             {
                 query = query.Where(a => a.Employee != null &&
                          a.Employee.Department != null &&
-                         a.Employee.Department.Name != null &&
-                         a.Employee.Department.Name.Contains(Pramter.DepartmentName));
+                         a.Employee.Department.NameAr != null &&
+                         a.Employee.Department.NameAr.Contains(Pramter.DepartmentName));
             }
 
             if(Pramter.StartDate != null)
@@ -622,7 +622,7 @@ namespace Infrastructure.Services.EmployeeAttendanceServices
                   a.Employee.User != null ? a.Employee.User.FullName ?? "Unknown" : "Unknown",
                   a.Employee.User != null ? a.Employee.User.Id ?? string.Empty : string.Empty,
                   a.Employee.Department != null ? a.Employee.Department.Id : 0,
-                  a.Employee.Department != null ? a.Employee.Department.Name ?? "Unknown" : "Unknown",
+                  a.Employee.Department != null ? a.Employee.Department.NameAr ?? "Unknown" : "Unknown",
                   a.AttendanceDate!.Value,
                   a.CheckInTime,
                   a.CheckOutTime,

@@ -41,7 +41,7 @@ public sealed class MeService(
                 CategoryEn = u.PermissionCategory == null ? null : u.PermissionCategory.NameEn,
                 Department = context.Employee
                     .Where(e => e.UserId == u.Id && e.Department != null)
-                    .Select(e => e.Department!.Name)
+                    .Select(e => e.Department!.NameAr)
                     .FirstOrDefault()
             })
             .FirstOrDefaultAsync(cancellationToken);

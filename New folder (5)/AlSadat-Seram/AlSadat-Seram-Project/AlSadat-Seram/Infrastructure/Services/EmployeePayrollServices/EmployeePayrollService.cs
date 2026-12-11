@@ -84,7 +84,7 @@ namespace Infrastructure.Services.EmployeePayrollServices
                     .GetQueryable()
                     .Include(e => e.Department)
                     .FirstOrDefaultAsync(e => e.EmployeeCode == employeeCode && !e.IsDeleted);
-                return employee?.Department?.Name ?? "غير محدد";
+                return employee?.Department?.NameAr ?? "غير محدد";
             }
             else if(!string.IsNullOrEmpty(representativeCode))
             {
@@ -239,7 +239,7 @@ namespace Infrastructure.Services.EmployeePayrollServices
             if(payroll.Employee != null)
             {
                 employeeName = payroll.Employee.User?.FullName ?? "غير معروف";
-                department = payroll.Employee.Department?.Name ?? "غير محدد";
+                department = payroll.Employee.Department?.NameAr ?? "غير محدد";
             }
             else if(payroll.Representative != null)
             {
@@ -715,7 +715,7 @@ namespace Infrastructure.Services.EmployeePayrollServices
                         {
                             EmployeeCode = employeeCode,
                             EmployeeName = employee.User?.FullName ?? "غير معروف",
-                            Department = employee.Department?.Name ?? "غير محدد",
+                            Department = employee.Department?.NameAr ?? "غير محدد",
                             Status = "Existing",
                             Message = "تم إنشاء كشف مرتب لهذا الشهر مسبقاً",
                             ExistingPayrollId = existing.Id
@@ -742,7 +742,7 @@ namespace Infrastructure.Services.EmployeePayrollServices
                             {
                                 EmployeeCode = employeeCode,
                                 EmployeeName = employee.User?.FullName ?? "غير معروف",
-                                Department = employee.Department?.Name ?? "غير محدد",
+                                Department = employee.Department?.NameAr ?? "غير محدد",
                                 Status = "Error",
                                 Message = previewResult.Message!
                             });
@@ -766,7 +766,7 @@ namespace Infrastructure.Services.EmployeePayrollServices
                         {
                             EmployeeCode = employeeCode,
                             EmployeeName = employee.User?.FullName ?? "غير معروف",
-                            Department = employee.Department?.Name ?? "غير محدد",
+                            Department = employee.Department?.NameAr ?? "غير محدد",
                             Status = "Error",
                             Message = $"خطأ في المعاينة: {ex.Message}"
                         });
@@ -1219,7 +1219,7 @@ namespace Infrastructure.Services.EmployeePayrollServices
                 if (filter.Departments != null && filter.Departments.Any())
                 {
                     query = query.Where(p =>
-                        (p.Employee != null && p.Employee.Department != null && filter.Departments.Contains(p.Employee.Department.Name)) ||
+                        (p.Employee != null && p.Employee.Department != null && filter.Departments.Contains(p.Employee.Department.NameAr)) ||
                         (p.Representative != null && filter.Departments.Contains("مندوب"))); 
                 }
 

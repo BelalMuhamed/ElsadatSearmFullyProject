@@ -720,7 +720,7 @@ namespace Infrastructure.Services.EmployeeLoanServices
                     {
                         userName = employee.User?.FullName ?? "";
                         maxLoanAmount = employee.MaxLoanAmount;
-                        department = employee.Department?.Name ?? "";
+                        department = employee.Department?.NameAr ?? "";
                     }
                 }
                 else
