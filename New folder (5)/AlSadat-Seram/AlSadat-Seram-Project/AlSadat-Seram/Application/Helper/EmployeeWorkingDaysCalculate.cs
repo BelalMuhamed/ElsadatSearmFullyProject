@@ -26,7 +26,7 @@ public class EmployeeWorkingDaysCalculate
             if(weeklyHoliday2.HasValue && day.DayOfWeek == weeklyHoliday2.Value)
                 continue;
 
-            if(publicHolidays.Any(ph => ph.Date == day))
+            if(publicHolidays.Any(ph => ph.Covers(day)))
                 continue;
 
             workingDays++;

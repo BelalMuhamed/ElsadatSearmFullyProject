@@ -103,6 +103,8 @@ internal class Program
         builder.Services.AddScoped<IImportService, ImportService>();
         builder.Services.AddScoped<IRegionService, RegionService>();
         builder.Services.AddScoped<RegionImportDefinition>();
+        builder.Services.AddScoped<ILeaveTypeService, LeaveTypeService>();
+        builder.Services.AddScoped<IHolidayService, HolidayService>();
         builder.Services.Configure<FileStorageOptions>(builder.Configuration.GetSection(FileStorageOptions.SectionName));
         builder.Services.AddSingleton<IFileStorage, LocalFileStorage>();
         builder.Services.AddScoped<IAttachmentService, AttachmentService>();

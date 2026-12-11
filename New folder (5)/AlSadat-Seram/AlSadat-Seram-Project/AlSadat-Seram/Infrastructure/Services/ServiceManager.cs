@@ -16,9 +16,7 @@ using Application.Services.contract.EmployeeSalaryAdjustment;
 using Application.Services.contract.EmployeeService;
 using Application.Services.contract.Finance;
 using Application.Services.contract.JwtService;
-using Application.Services.contract.LeaveType;
 using Application.Services.contract.PayrollDeduction;
-using Application.Services.contract.PublicHolidayService;
 using Application.Services.contract.RepresentativeAttendanceService;
 using Application.Services.contract.RepresentativeService;
 using Application.Services.contract.SalesInvoiceService;
@@ -43,9 +41,7 @@ using Infrastructure.Services.EmployeeSalaryAdjustmentServices;
 using Infrastructure.Services.EmployeeServices;
 using Infrastructure.Services.FinanceService;
 using Infrastructure.Services.JwtServices;
-using Infrastructure.Services.LeaveTypeServices;
 using Infrastructure.Services.PayrollDeductionServices;
-using Infrastructure.Services.PublicHolidayServices;
 using Infrastructure.Services.RepresentativeAttendanceServices;
 using Infrastructure.Services.RepresentativeServices;
 using Infrastructure.Services.SalesInvoiceService;
@@ -77,7 +73,6 @@ public class ServiceManager : IServiceManager
     private readonly Lazy<IDistributorsAndMerchantsService> _DistributorsAndMerchantsService;
     private readonly Lazy<IEmployeeService> _EmployeeService;
     private readonly Lazy<ICollectionRepresentiveRateService> _CollectionRepresentiveRateService;
-    private readonly Lazy<IPublicHolidayService> _PublicHolidayService;
     private readonly Lazy<IDepartmentService> _DepartmentService;
     private readonly Lazy<IStoreTransactionService> _StoreTransactionService;
     private readonly Lazy<IStore> _StoreService;
@@ -87,7 +82,6 @@ public class ServiceManager : IServiceManager
     private readonly Lazy<IPlumberContract> _PlumberService;
 
     private readonly Lazy<IPayrollDeductionService> _PayrollDeductionService; // خدمة استقطاعات الرواتب
-    private readonly Lazy<ILeaveTypeService> _LeaveTypeService; // خدمة أنواع الإجازات
     private readonly Lazy<IEmployeeSalaryAdjustmentService> _EmployeeSalaryAdjustmentService; // خدمة تعديل رواتب الموظفين
     private readonly Lazy<IEmployeePayrollService> _EmployeePayrollService; // خدمة الرواتب الموظفين
     private readonly Lazy<IEmployeeLoanService> _EmployeeLoanService; // خدمة قروض الموظفين
@@ -150,9 +144,7 @@ public class ServiceManager : IServiceManager
             _EmployeeService = new Lazy<IEmployeeService>(() => new EmployeeService(UserManager, _CurrentUserService.Value, UnitOfWork));
             _RepresentativeService = new Lazy<IRepresentativeService>(() => new RepresentativeService(UnitOfWork, _CurrentUserService.Value, UserManager));
             _CollectionRepresentiveRateService = new Lazy<ICollectionRepresentiveRateService>(() => new CollectionRepresentiveRateService(UnitOfWork, _CurrentUserService.Value));
-            _PublicHolidayService = new Lazy<IPublicHolidayService>(() => new PublicHolidayService(UnitOfWork, _CurrentUserService.Value));
             _DepartmentService = new Lazy<IDepartmentService>(() => new DepartmentService(UnitOfWork, _CurrentUserService.Value));
-            _LeaveTypeService = new Lazy<ILeaveTypeService>(() => new LeaveTypeService(UnitOfWork, _CurrentUserService.Value));
             _EmployeeSalaryAdjustmentService = new Lazy<IEmployeeSalaryAdjustmentService>(() => new EmployeeSalaryAdjustmentService(UnitOfWork, _CurrentUserService.Value));
             _EmployeePayrollService = new Lazy<IEmployeePayrollService>(() => new PayrollService(UnitOfWork, _CurrentUserService.Value, _EmployeeService.Value, loggerFactory.CreateLogger<PayrollService>(), _RepresentativeService.Value));
             _EmployeeLoanService = new Lazy<IEmployeeLoanService>(() => new EmployeeLoanService(UnitOfWork, _CurrentUserService.Value, loggerFactory.CreateLogger<EmployeeLoanService>()));
@@ -178,7 +170,6 @@ public class ServiceManager : IServiceManager
     public IDistributorsAndMerchantsService DistributorsAndMerchantsService => _DistributorsAndMerchantsService.Value;
     public IEmployeeService EmployeeService => _EmployeeService.Value;
     public ICollectionRepresentiveRateService CollectionRepresentiveRateService => _CollectionRepresentiveRateService.Value;
-    public IPublicHolidayService PublicHolidayService => _PublicHolidayService.Value;
     public IDepartmentService DepartmentService => _DepartmentService.Value;
     public IStoreTransactionService storeTransactionService => _StoreTransactionService.Value;
     public IStore storeService => _StoreService.Value;
@@ -204,7 +195,6 @@ public class ServiceManager : IServiceManager
 
     public IPayrollDeductionService PayrollDeductionService => _PayrollDeductionService.Value;
 
-    public ILeaveTypeService LeaveTypeService => _LeaveTypeService.Value;
 
     IRepresentativeService IServiceManager._RepresentativeService => _RepresentativeService.Value;
     public IRepresentativeAttendanceService RepresentativeAttendanceService => _RepresentativeAttendanceService.Value;

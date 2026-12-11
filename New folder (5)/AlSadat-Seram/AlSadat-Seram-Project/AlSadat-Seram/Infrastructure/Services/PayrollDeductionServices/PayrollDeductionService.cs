@@ -118,7 +118,7 @@ namespace Infrastructure.Services.PayrollDeductionServices
                 // جلب العطلات الرسمية
                 var publicHolidays = await _unitOfWork.GetRepository<PublicHoliday,int>()
                     .GetQueryable()
-                    .Where(ph => ph.Date.Year == deductionDate.Year && ph.Date.Month == deductionDate.Month)
+                    .Where(PublicHoliday.InMonth(deductionDate.Year, deductionDate.Month))
                     .ToListAsync();
 
                 // حساب أيام العمل

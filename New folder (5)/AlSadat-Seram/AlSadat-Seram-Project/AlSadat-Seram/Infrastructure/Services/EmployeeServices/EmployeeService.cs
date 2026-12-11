@@ -458,7 +458,7 @@ internal class EmployeeService : IEmployeeService
         var publicHolidays = await _UnitOfWork.GetRepository<PublicHoliday, int>()
             .GetQueryable()
             .AsNoTracking()
-            .Where(ph => ph.Date.Year == selectedYear && ph.Date.Month == selectedMonth && !ph.IsDeleted)
+            .Where(PublicHoliday.InMonth(selectedYear, selectedMonth))
             .ToListAsync();
 
         // حساب أيام العمل الإجمالية
@@ -1273,7 +1273,7 @@ internal class EmployeeService : IEmployeeService
         // الحصول على العطلات الرسمية
         var publicHolidays = await _UnitOfWork.GetRepository<PublicHoliday, int>()
             .GetQueryable()
-            .Where(ph => ph.Date.Year == year && ph.Date.Month == month && !ph.IsDeleted)
+            .Where(PublicHoliday.InMonth(year, month))
             .ToListAsync();
 
         // عدد أيام الشهر
@@ -1452,7 +1452,7 @@ internal class EmployeeService : IEmployeeService
 
             // التحقق إذا كان يوم عطلة رسمية
             DateOnly dateOnly = DateOnly.FromDateTime(currentDate);
-            if (publicHolidays.Any(ph => ph.Date == dateOnly))
+            if (publicHolidays.Any(ph => ph.Covers(dateOnly)))
                 continue;
 
             workingDays++;
@@ -1498,7 +1498,7 @@ internal class EmployeeService : IEmployeeService
                     continue;
 
                 // استبعاد العطلات الرسمية
-                if (publicHolidays.Any(ph => ph.Date == dateOnly))
+                if (publicHolidays.Any(ph => ph.Covers(dateOnly)))
                     continue;
 
                 workingDaysInLeave++;
@@ -1508,7 +1508,7 @@ internal class EmployeeService : IEmployeeService
             {
                 leaveDetails.Add(new LeaveDetailDto
                 {
-                    LeaveType = request.LeaveType?.Name ?? "غير معروف",
+                    LeaveType = request.LeaveType?.NameAr ?? "غير معروف",
                     FromDate = startDate,
                     ToDate = endDate,
                     Days = workingDaysInLeave,
@@ -1837,7 +1837,7 @@ internal class EmployeeService : IEmployeeService
             // 2. التحقق من العطلات الرسمية
             DateOnly dateOnly = DateOnly.FromDateTime(date);
 
-            if(publicHolidays.Any(ph => ph.Date == dateOnly))
+            if(publicHolidays.Any(ph => ph.Covers(dateOnly)))
                 return true;
 
 

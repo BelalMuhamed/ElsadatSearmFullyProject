@@ -15,9 +15,7 @@ using Application.Services.contract.EmployeeSalaryAdjustment;
 using Application.Services.contract.EmployeeService;
 using Application.Services.contract.Finance;
 using Application.Services.contract.JwtService;
-using Application.Services.contract.LeaveType;
 using Application.Services.contract.PayrollDeduction;
-using Application.Services.contract.PublicHolidayService;
 using Application.Services.contract.RepresentativeAttendanceService;
 using Application.Services.contract.RepresentativeService;
 using Application.Services.contract.SalesInvoiceService;
@@ -40,7 +38,6 @@ namespace Application.Services.contract
         public IProductService ProductService { get; }
         public IDistributorsAndMerchantsService DistributorsAndMerchantsService { get; }
         public ICollectionRepresentiveRateService CollectionRepresentiveRateService { get; }
-        public IPublicHolidayService PublicHolidayService { get; }
         public IStoreTransactionService storeTransactionService { get; }
         public IDepartmentService DepartmentService { get; }
         public IStore storeService { get; }
@@ -54,7 +51,6 @@ namespace Application.Services.contract
         public IEmployeePayrollService EmployeePayrollService { get; } // خدمة الرواتب الموظفين
         public IEmployeeSalaryAdjustmentService EmployeeSalaryAdjustmentService { get; } // خدمة تعديل رواتب الموظفين
         public IPayrollDeductionService PayrollDeductionService { get; } // خدمة استقطاعات الرواتب
-        public ILeaveTypeService LeaveTypeService { get; } // خدمة أنواع الإجازات
 
         public IRepresentativeService _RepresentativeService { get; }
         public IRepresentativeAttendanceService RepresentativeAttendanceService { get; }

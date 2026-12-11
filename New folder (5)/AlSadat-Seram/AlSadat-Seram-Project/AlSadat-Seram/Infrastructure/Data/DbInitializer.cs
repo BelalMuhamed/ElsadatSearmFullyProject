@@ -1,5 +1,6 @@
 ﻿using Domain.Common;
 using Domain.Entities;
+using Domain.Entities.HR;
 using Domain.Entities.Authorization;
 using Domain.Entities.copounModel;
 using Domain.Entities.Finance;
@@ -31,6 +32,7 @@ namespace Infrastructure.Data
             await SeedLocationsAsync(context);
 
             await SeedPermissionCatalogAsync(context, new PermissionCatalog());
+            await SeedLeaveTypesAsync(context);
             await SeedUsersAsync(context, configuration);
 
             await SeedAccountsAsync(context);
@@ -50,6 +52,20 @@ namespace Infrastructure.Data
             }).ToList();
 
             context.Governrate.AddRange(governrates);
+            await context.SaveChangesAsync();
+        }
+
+        /// <summary>The leave types of screen 77, for a database without any (contract M2 §1.4).</summary>
+        private static async Task SeedLeaveTypesAsync(AppDbContext context)
+        {
+            if (await context.LeaveType.AnyAsync())
+                return;
+
+            context.LeaveType.AddRange(
+                new LeaveType { NameAr = "اعتيادية", NameEn = "Annual", AnnualDays = 21, IsPaid = true },
+                new LeaveType { NameAr = "عارضة", NameEn = "Casual", AnnualDays = 6, IsPaid = true },
+                new LeaveType { NameAr = "مرضية", NameEn = "Sick", AnnualDays = 15, IsPaid = true },
+                new LeaveType { NameAr = "بدون مرتب", NameEn = "Unpaid" });
             await context.SaveChangesAsync();
         }
 

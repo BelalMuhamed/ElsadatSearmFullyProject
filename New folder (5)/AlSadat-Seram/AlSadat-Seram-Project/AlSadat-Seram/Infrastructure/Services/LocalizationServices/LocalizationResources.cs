@@ -235,6 +235,21 @@ namespace Infrastructure.Services.LocalizationServices
             ["Company.PreviewA4Title"] = ("فاتورة بيع", "Sales invoice"),
             ["Company.PreviewA5Title"] = ("إيصال", "Receipt"),
             ["Audit.LogoChanged"] = ("غيّر لوجو الشركة", "Changed the company logo"),
+            // Leave types and public holidays (M2 §3)
+            ["LeaveType.NotFound"] = ("نوع الإجازة ده مش موجود", "Leave type not found"),
+            ["LeaveType.NameTaken"] = ("فيه نوع إجازة بنفس الاسم", "A leave type with this name already exists"),
+            ["LeaveType.InvalidDays"] = ("الأيام لازم من 1 لـ 365. لو مفتوحة سيبها فاضية", "Days must be between 1 and 365. Leave it empty for no limit"),
+            ["LeaveType.InUse"] = ("فيه موظفين عندهم رصيد أو طلبات من النوع ده، فمينفعش يتمسح. وقّفه بدل كده", "Employees have balances or requests of this type, so it can't be deleted. Deactivate it instead"),
+            ["LeaveType.Saved"] = ("نوع الإجازة اتحفظ", "Leave type saved"),
+            ["LeaveType.Deleted"] = ("نوع الإجازة اتمسح", "Leave type deleted"),
+            ["LeaveType.Deactivated"] = ("نوع الإجازة اتوقف", "Leave type deactivated"),
+            ["LeaveType.Activated"] = ("نوع الإجازة رجع", "Leave type reactivated"),
+            ["Holiday.NotFound"] = ("العطلة دي مش موجودة", "Holiday not found"),
+            ["Holiday.InvalidRange"] = ("آخر يوم قبل أول يوم", "The last day is before the first day"),
+            ["Holiday.TooLong"] = ("العطلة أطول من 30 يوم. راجع التواريخ", "The holiday is longer than 30 days. Check the dates"),
+            ["Holiday.Duplicate"] = ("العطلة دي متسجلة قبل كده في نفس اليوم", "This holiday is already recorded on that day"),
+            ["Holiday.Saved"] = ("العطلة اتحفظت", "Holiday saved"),
+            ["Holiday.Deleted"] = ("العطلة اتمسحت", "Holiday deleted"),
             // ---- Example: Supplier module (add the rest as you migrate it) ----
             // ["Supplier.DuplicatePhone"] = ("رقم الهاتف مستخدم بالفعل", "Phone number already in use"),
         };

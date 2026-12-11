@@ -1,22 +1,21 @@
-﻿using Domain.Entities.Commonitems;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Domain.Common;
+using Domain.Entities.Commonitems;
 
-namespace Domain.Entities.HR
+namespace Domain.Entities.HR;
+
+/// <summary>A kind of leave, e.g. «اعتيادية» (screen 77, contract M2 §1.4).</summary>
+[Audited(AuditAreas.LeaveTypes, ReferenceProperty = nameof(NameAr))]
+public class LeaveType : ReferenceEntity
 {
-    public class LeaveType : BaseEntity
-    {
-        public string Name { get; set; } = string.Empty; // اسم نوع الإجازة (مثل: إجازة سنوية، إجازة مرضية، إجازة عارضة)
-        public bool IsPaid { get; set; } // هل هي مدفوعة الأجر؟
-        public DateTime CreatedAt { get; set; } = DateTime.Now;
-        public string? CreateBy { get; set; }
-        public string? UpdateBy { get; set; }
-        public DateTime? UpdateAt { get; set; }
-        public bool IsDeleted { get; set; }
-        public string? DeleteBy { get; set; }
-        public DateTime? DeleteAt { get; set; }
-    }
+    /// <summary>Fewest days a year.</summary>
+    public const int MinAnnualDays = 1;
+
+    /// <summary>Most days a year.</summary>
+    public const int MaxAnnualDays = 365;
+
+    /// <summary>Days a year; null = no limit. Only recorded until M9 uses it.</summary>
+    public short? AnnualDays { get; set; }
+
+    /// <summary>True when the employee is paid for these days.</summary>
+    public bool IsPaid { get; set; }
 }

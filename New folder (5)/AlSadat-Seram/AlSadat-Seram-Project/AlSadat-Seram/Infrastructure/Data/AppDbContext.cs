@@ -422,6 +422,7 @@ namespace Infrastructure.Data
             ConfigureAuditEntries(builder);
             ConfigureRegions(builder);
             ConfigureCompanyProfile(builder);
+            ConfigureLeaveTypesAndHolidays(builder);
             ConfigureDocumentSequences(builder);
             ConfigureJournalPosting(builder);
             ConfigureApprovals(builder);
@@ -730,6 +731,23 @@ namespace Infrastructure.Data
                 profile.Property(p => p.CreatedBy).HasMaxLength(450);
                 profile.Property(p => p.UpdatedBy).HasMaxLength(450);
                 profile.HasOne<Attachment>().WithMany().HasForeignKey(p => p.LogoAttachmentId).OnDelete(DeleteBehavior.NoAction);
+            });
+        }
+
+        /// <summary>Leave types and public holidays (contract M2 §1.4, §1.5).</summary>
+        private static void ConfigureLeaveTypesAndHolidays(ModelBuilder builder)
+        {
+            builder.Entity<LeaveType>(leaveType =>
+            {
+                ConfigureReference(leaveType);
+                leaveType.HasIndex(l => l.NameAr).IsUnique();
+            });
+            builder.Entity<PublicHoliday>(holiday =>
+            {
+                holiday.ToTable(table => table.HasCheckConstraint("CK_PublicHoliday_Range", "[ToDate] >= [FromDate]"));
+                holiday.Property(h => h.NameAr).HasMaxLength(ILocalizedName.MaxLength);
+                holiday.Property(h => h.NameEn).HasMaxLength(ILocalizedName.MaxLength);
+                holiday.HasIndex(h => new { h.NameAr, h.FromDate }).IsUnique();
             });
         }
 

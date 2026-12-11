@@ -171,7 +171,7 @@ namespace Infrastructure.Services.EmployeeLeaveServices
 
                 // استبعاد العطلات الرسمية
                 var dateOnly = DateOnly.FromDateTime(currentDate);
-                if(!holidays.Any(h => h.Date == dateOnly))
+                if(!holidays.Any(h => h.Covers(dateOnly)))
                 {
                     totalDays++;
                 }
@@ -258,7 +258,7 @@ namespace Infrastructure.Services.EmployeeLeaveServices
 
             return await _unitOfWork.GetRepository<PublicHoliday,int>()
                 .GetQueryable()
-                .Where(h => h.Date >= fromDateOnly && h.Date <= toDateOnly && !h.IsDeleted)
+                .Where(PublicHoliday.Touches(fromDateOnly, toDateOnly))
                 .ToListAsync();
         }
         // دالة لتطبيق الترتيب على الاستعلام بناءً على الحقل والاتجاه
@@ -327,7 +327,7 @@ namespace Infrastructure.Services.EmployeeLeaveServices
                     ? $"{lr.Employee.User.FullName}"
                     : "",
                 LeaveTypeId = lr.LeaveTypeId,
-                LeaveTypeName = lr.LeaveType != null ? lr.LeaveType.Name : "",
+                LeaveTypeName = lr.LeaveType != null ? lr.LeaveType.NameAr : "",
                 FromDate = lr.FromDate,
                 ToDate = lr.ToDate,
                 DaysRequested = lr.DaysRequested,
@@ -390,7 +390,7 @@ namespace Infrastructure.Services.EmployeeLeaveServices
                     ? $"{lr.Representative.User.FullName}"
                     : "",
                 LeaveTypeId = lr.LeaveTypeId,
-                LeaveTypeName = lr.LeaveType != null ? lr.LeaveType.Name : "",
+                LeaveTypeName = lr.LeaveType != null ? lr.LeaveType.NameAr : "",
                 FromDate = lr.FromDate,
                 ToDate = lr.ToDate,
                 DaysRequested = lr.DaysRequested,
@@ -433,7 +433,7 @@ namespace Infrastructure.Services.EmployeeLeaveServices
                     ? $"{leaveRequest.Representative.User.FullName}"
                     : "",
                 LeaveTypeId = leaveRequest.LeaveTypeId,
-                LeaveTypeName = leaveRequest.LeaveType?.Name ?? "",
+                LeaveTypeName = leaveRequest.LeaveType?.NameAr ?? "",
                 FromDate = leaveRequest.FromDate,
                 ToDate = leaveRequest.ToDate,
                 DaysRequested = leaveRequest.DaysRequested,
@@ -496,7 +496,7 @@ namespace Infrastructure.Services.EmployeeLeaveServices
                     .ThenInclude(e => e!.User)
                     .Where(b => b.Year == currentYear &&
                                !b.IsDeleted &&
-                               !b.LeaveType!.IsDeleted);
+                               b.LeaveType!.IsActive);
 
                 if(!string.IsNullOrEmpty(employeeCode))
                     query = query.Where(b => b.EmployeeCode == employeeCode);
@@ -526,7 +526,7 @@ namespace Infrastructure.Services.EmployeeLeaveServices
                     result.Add(new LeaveTypeBalanceDto
                     {
                         LeaveTypeId = balance.LeaveTypeId,
-                        LeaveTypeName = balance.LeaveType?.Name ?? "غير معروف",
+                        LeaveTypeName = balance.LeaveType?.NameAr ?? "غير معروف",
                         IsPaid = balance.LeaveType?.IsPaid ?? false,
                         OpeningBalance = balance.OpeningBalance,
                         Accrued = balance.Accrued,
@@ -589,7 +589,7 @@ namespace Infrastructure.Services.EmployeeLeaveServices
 
                 // التحقق من وجود نوع الإجازة
                 var leaveType = await _unitOfWork.GetRepository<LeaveType,int>()
-                    .FindAsync(lt => lt.Id == leaveRequest.LeaveTypeId && !lt.IsDeleted);
+                    .FindAsync(lt => lt.Id == leaveRequest.LeaveTypeId && lt.IsActive);
                 if(leaveType == null)
                     return Result<string>.Failure("نوع الإجازة غير موجود");
 
@@ -858,7 +858,7 @@ namespace Infrastructure.Services.EmployeeLeaveServices
                 var query = _unitOfWork.GetRepository<EmployeeLeaveBalance,int>()
                     .GetQueryable()
                     .Include(b => b.LeaveType)
-                    .Where(b => b.Year == year && !b.IsDeleted && !b.LeaveType!.IsDeleted);
+                    .Where(b => b.Year == year && !b.IsDeleted && b.LeaveType!.IsActive);
 
                 if(!string.IsNullOrEmpty(employeeCode))
                     query = query.Where(b => b.EmployeeCode == employeeCode);
@@ -890,7 +890,7 @@ namespace Infrastructure.Services.EmployeeLeaveServices
                     balanceSummary.Balances.Add(new LeaveTypeBalanceDto
                     {
                         LeaveTypeId = balance.LeaveTypeId,
-                        LeaveTypeName = balance.LeaveType!.Name,
+                        LeaveTypeName = balance.LeaveType!.NameAr,
                         IsPaid = balance.LeaveType.IsPaid,
                         OpeningBalance = balance.OpeningBalance,
                         Accrued = balance.Accrued,
@@ -924,7 +924,7 @@ namespace Infrastructure.Services.EmployeeLeaveServices
                 var query = _unitOfWork.GetRepository<EmployeeLeaveBalance,int>()
                     .GetQueryable()
                     .Include(b => b.LeaveType)
-                    .Where(b => b.Year == year && !b.IsDeleted && !b.LeaveType!.IsDeleted);
+                    .Where(b => b.Year == year && !b.IsDeleted && b.LeaveType!.IsActive);
 
                 if(codes.EmployeeCode != null)
                     query = query.Where(b => b.EmployeeCode == codes.EmployeeCode);
@@ -957,7 +957,7 @@ namespace Infrastructure.Services.EmployeeLeaveServices
                     balanceSummary.Balances.Add(new LeaveTypeBalanceDto
                     {
                         LeaveTypeId = balance.LeaveTypeId,
-                        LeaveTypeName = balance.LeaveType!.Name,
+                        LeaveTypeName = balance.LeaveType!.NameAr,
                         IsPaid = balance.LeaveType.IsPaid,
                         OpeningBalance = balance.OpeningBalance,
                         Accrued = balance.Accrued,
@@ -1003,7 +1003,7 @@ namespace Infrastructure.Services.EmployeeLeaveServices
                     try
                     {
                         var leaveType = await _unitOfWork.GetRepository<LeaveType,int>()
-                            .FindAsync(lt => lt.Id == balanceRequest.LeaveTypeId && !lt.IsDeleted);
+                            .FindAsync(lt => lt.Id == balanceRequest.LeaveTypeId && lt.IsActive);
 
                         if(leaveType == null)
                         {
@@ -1032,7 +1032,7 @@ namespace Infrastructure.Services.EmployeeLeaveServices
                             result.FailedBalances.Add(new FailedBalanceDto
                             {
                                 LeaveTypeId = balanceRequest.LeaveTypeId,
-                                LeaveTypeName = leaveType.Name,
+                                LeaveTypeName = leaveType.NameAr,
                                 Reason = "المحفظة موجودة بالفعل"
                             });
                             continue;
@@ -1058,7 +1058,7 @@ namespace Infrastructure.Services.EmployeeLeaveServices
                         result.CreatedBalances.Add(new LeaveBalanceDetailDto
                         {
                             LeaveTypeId = leaveType.Id,
-                            LeaveTypeName = leaveType.Name,
+                            LeaveTypeName = leaveType.NameAr,
                             OpeningBalance = newBalance.OpeningBalance,
                             Accrued = newBalance.Accrued,
                             Remaining = newBalance.Remaining
@@ -1125,7 +1125,7 @@ namespace Infrastructure.Services.EmployeeLeaveServices
                     EmployeeCode = balance.EmployeeCode ?? balance.RepresentativeCode,
                     EmployeeName = balance.Employee?.User?.FullName ?? balance.Representative?.User?.FullName ?? "",
                     LeaveTypeId = balance.LeaveTypeId,
-                    LeaveTypeName = balance.LeaveType?.Name ?? "",
+                    LeaveTypeName = balance.LeaveType?.NameAr ?? "",
                     Year = balance.Year,
                     OpeningBalance = balance.OpeningBalance,
                     Accrued = balance.Accrued,
@@ -1205,7 +1205,7 @@ namespace Infrastructure.Services.EmployeeLeaveServices
                     return Result<string>.Failure("الكود غير موجود للموظفين أو المناديب");
 
                 var leaveType = await _unitOfWork.GetRepository<LeaveType,int>()
-                    .FindAsync(lt => lt.Id == LeaveTypeId && !lt.IsDeleted);
+                    .FindAsync(lt => lt.Id == LeaveTypeId && lt.IsActive);
                 if(leaveType == null)
                     return Result<string>.Failure("نوع الإجازة غير موجود");
 
@@ -1266,7 +1266,7 @@ namespace Infrastructure.Services.EmployeeLeaveServices
 
                 var leaveTypes = await _unitOfWork.GetRepository<LeaveType,int>()
                     .GetQueryable()
-                    .Where(lt => !lt.IsDeleted)
+                    .Where(lt => lt.IsActive)
                     .ToListAsync();
 
                 foreach(var leaveType in leaveTypes)
@@ -1333,7 +1333,7 @@ namespace Infrastructure.Services.EmployeeLeaveServices
                             ? lr.Representative.User.FullName
                             : "",
                         LeaveTypeId = lr.LeaveTypeId,
-                        LeaveTypeName = lr.LeaveType != null ? lr.LeaveType.Name : "",
+                        LeaveTypeName = lr.LeaveType != null ? lr.LeaveType.NameAr : "",
                         FromDate = lr.FromDate,
                         ToDate = lr.ToDate,
                         DaysRequested = lr.DaysRequested,
