@@ -14,9 +14,15 @@ const devRoutes: Routes = [
 
 /** The screens built so far, by the Sidebar path whose placeholder they replace. */
 const screens: Readonly<Record<string, Route['loadComponent']>> = {
+  'admin/permission-categories': () => import('./features/categories/categories-page').then((m) => m.CategoriesPage),
   'admin/users': () => import('./features/users/users-page').then((m) => m.UsersPage),
   'admin/users/:id': () => import('./features/users/user-permissions-page').then((m) => m.UserPermissionsPage),
   'me/profile': () => import('./features/me/profile-page').then((m) => m.ProfilePage),
+};
+
+/** Screens that hold unsaved work: leaving them asks first, and so does picking another record in the URL's query. */
+const guarded: Readonly<Record<string, Partial<Route>>> = {
+  'admin/permission-categories': { canDeactivate: [unsavedChangesGuard], runGuardsAndResolvers: 'paramsOrQueryParamsChange' },
 };
 
 const comingSoon = () => import('./features/placeholder/coming-soon-page').then((m) => m.ComingSoonPage);
@@ -29,6 +35,7 @@ function page(path: string, label: string, permission?: string): Route {
     canActivate: [permissionGuard(permission)],
     loadComponent: screens[path] ?? comingSoon,
     data: { label },
+    ...guarded[path],
   };
 }
 

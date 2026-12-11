@@ -130,6 +130,7 @@ namespace Infrastructure.Services.LocalizationServices
             ["Category.NotFound"] = ("الفئة دي مش موجودة", "Category not found"),
             ["Category.NameTaken"] = ("فيه فئة بنفس الاسم", "A category with this name already exists"),
             ["Category.InUse"] = ("مينفعش تمسح فئة عليها مستخدمين ({0})", "A category with users ({0}) can't be deleted"),
+            ["Category.ForNewAccounts"] = ("مينفعش تمسح الفئة دي: الحسابات الجديدة بتبدأ بيها", "This category can't be deleted: new accounts start in it"),
             ["Category.CannotEditOwn"] = ("مينفعش تعدّل الفئة اللي إنت عليها", "You can't edit your own category"),
             ["Category.Saved"] = ("الفئة اتحفظت", "Category saved"),
             ["Category.Deleted"] = ("الفئة اتمسحت", "Category deleted"),

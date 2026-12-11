@@ -1,0 +1,155 @@
+// Screen 12 — Permissions.dc.html.
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.split {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.list {
+  display: flex;
+  flex: 0 0 250px;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px;
+  border: 1px solid var(--sr-surface-border);
+  border-radius: var(--sr-radius-card);
+  background: var(--sr-surface);
+  box-shadow: var(--sr-surface-shadow);
+
+  a {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    color: var(--sr-text-soft);
+    text-decoration: none;
+
+    &:hover {
+      background: var(--sr-tbl-row-hover);
+    }
+
+    &[aria-current] {
+      background: var(--sr-nav-on-bg);
+
+      b {
+        color: var(--sr-gold);
+      }
+    }
+  }
+
+  span {
+    color: var(--sr-text-muted);
+    font-size: 12px;
+  }
+}
+
+.main {
+  flex: 1;
+  gap: 0;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+}
+
+.names {
+  display: flex;
+  flex: 1 1 220px;
+  flex-direction: column;
+  gap: 2px;
+  min-inline-size: 0;
+  font-size: 12.5px;
+}
+
+sr-search {
+  flex: 0 1 260px;
+}
+
+.read-only {
+  margin: 0 20px 16px;
+}
+
+// The bar under the grid stays in view.
+sr-permission-matrix {
+  --sr-tbl-max-h: max(320px, calc(100dvh - 440px));
+}
+
+.loading {
+  padding: 0 20px 20px;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 12px 20px;
+  border-block-start: 1px solid var(--sr-line);
+  color: var(--sr-text-soft);
+  font-size: 12px;
+}
+
+.mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.warn {
+  color: var(--sr-warn);
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  border-block-start: 1px solid var(--sr-gold-border);
+  background: var(--sr-gold-bg);
+
+  p {
+    flex: 1 1 300px;
+    margin: 0;
+    color: var(--sr-text);
+    font-size: 13.5px;
+    line-height: 1.7;
+  }
+}
+
+// The list goes over the grid, in one row that scrolls sideways.
+@media (max-width: 1100px) {
+  .split {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .list {
+    flex: none;
+    flex-direction: row;
+    overflow-x: auto;
+
+    a {
+      flex: 0 0 auto;
+      white-space: nowrap;
+    }
+  }
+}
+
+@media (max-width: 700px) {
+  sr-search {
+    flex: 1 1 160px;
+  }
+}

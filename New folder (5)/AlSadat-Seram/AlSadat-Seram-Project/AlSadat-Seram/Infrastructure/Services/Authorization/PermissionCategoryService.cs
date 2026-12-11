@@ -50,7 +50,8 @@ public sealed class PermissionCategoryService(
         IReadOnlyList<PermissionCategoryListItemDto> list = rows
             .Select(r => new PermissionCategoryListItemDto(
                 r.Id, LocalizedNames.Pick(r.NameAr, r.NameEn, language), r.Description,
-                r.UserCount, r.PermissionCount, r.PermissionCount == 0))
+                r.UserCount, r.PermissionCount, r.PermissionCount == 0,
+                SeedPermissionCategories.IsForNewAccounts(r.Id)))
             .ToList();
         return Result<IReadOnlyList<PermissionCategoryListItemDto>>.Success(list, HttpStatusCode.OK);
     }
@@ -222,6 +223,9 @@ public sealed class PermissionCategoryService(
         var category = await context.PermissionCategories.FirstOrDefaultAsync(c => c.Id == id, cancellationToken);
         if (category is null)
             return Result<CreatedIdDto>.FailureKey(NotFound, HttpStatusCode.NotFound);
+
+        if (SeedPermissionCategories.IsForNewAccounts(id))
+            return Result<CreatedIdDto>.FailureKey("Category.ForNewAccounts", HttpStatusCode.Conflict);
 
         var userCount = await context.Users.CountAsync(u => u.PermissionCategoryId == id && !u.IsDeleted, cancellationToken);
         if (userCount > 0)

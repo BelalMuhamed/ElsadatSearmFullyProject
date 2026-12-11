@@ -29,3 +29,15 @@ public enum SeedPermissionCategory
     /// <summary>«سبّاك» (was <c>Plumber</c>).</summary>
     Plumber = 7
 }
+
+/// <summary>What the code relies on about the seed categories.</summary>
+public static class SeedPermissionCategories
+{
+    /// <summary>
+    /// The categories a new account of some type starts in (D72): they can be renamed and edited but
+    /// not deleted, or new accounts of that type could not be created.
+    /// </summary>
+    public static bool IsForNewAccounts(int categoryId) => (SeedPermissionCategory)categoryId is
+        SeedPermissionCategory.Employee or SeedPermissionCategory.Representative
+        or SeedPermissionCategory.Customer or SeedPermissionCategory.Plumber;
+}

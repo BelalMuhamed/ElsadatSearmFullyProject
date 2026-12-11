@@ -5,8 +5,9 @@ namespace Application.DTOs.Authorization;
 
 /// <summary>A row of screen 12 (contract M1 §2.5).</summary>
 /// <param name="baselineOnly">Holds nothing beyond the locked baseline.</param>
+/// <param name="forNewAccounts">New accounts of some type start in it, so it can't be deleted.</param>
 public sealed record PermissionCategoryListItemDto(
-    int id, string name, string? description, int userCount, int permissionCount, bool baselineOnly);
+    int id, string name, string? description, int userCount, int permissionCount, bool baselineOnly, bool forNewAccounts);
 
 /// <summary>One category for its edit screen (13).</summary>
 /// <param name="rowVersion">Send it back on save; someone else's save in between → 409.</param>

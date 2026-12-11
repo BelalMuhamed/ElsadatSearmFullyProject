@@ -1,0 +1,88 @@
+<sr-page-header
+  [crumbs]="crumbs"
+  [heading]="title"
+  i18n-sub="@@categories.sub"
+  sub="الفئة نقطة بداية — كل مستخدم بياخد فئة، وتقدر تزوّد أو تشيل له بعدها لوحده"
+>
+  @if (canCreate()) {
+    @if (chosen(); as item) {
+      <a srButton routerLink="/admin/permission-categories/new" [queryParams]="{ copy: item.id }" i18n="@@categories.copy">انسخ الفئة</a>
+    }
+    <a srButton variant="primary" routerLink="/admin/permission-categories/new" i18n="@@categories.new">+ فئة جديدة</a>
+  }
+</sr-page-header>
+
+@if (listError(); as failure) {
+  <sr-card>
+    <sr-state kind="error" i18n-heading="@@categories.listFailed" heading="مقدرناش نجيب الفئات" [error]="failure" (retry)="reloadList()" />
+  </sr-card>
+} @else if (list(); as items) {
+  <div class="split">
+    <nav class="list" i18n-aria-label="@@categories.list" aria-label="الفئات">
+      @for (item of items; track item.id) {
+        <a [routerLink]="[]" [queryParams]="{ id: item.id }" [attr.aria-current]="item.id === chosen()?.id ? 'page' : null">
+          <b>{{ item.name }}</b>
+          <span>{{ users(item) }} · {{ permissions(item) }}</span>
+        </a>
+      } @empty {
+        <sr-state kind="empty" i18n-heading="@@categories.none" heading="مفيش فئات لسه" />
+      }
+    </nav>
+
+    @if (chosen(); as item) {
+      <sr-card flush class="main">
+        <header>
+          <div class="names">
+            <h2 class="h2">{{ item.name }}</h2>
+            @if (item.description) {
+              <span class="dim">{{ item.description }}</span>
+            }
+          </div>
+          <sr-search i18n-label="@@categories.search" label="دوّر في الصلاحيات" [value]="search()" [delay]="150" (searched)="search.set($event)" />
+          @if (category() && actions().length) {
+            <sr-menu-button compact i18n-label="@@categories.more" label="إجراءات تانية على فئة {{ item.name }}" [items]="actions()" (picked)="run($event)" />
+          }
+        </header>
+        @if (readOnlyReason()) {
+          <sr-note class="read-only">{{ readOnlyReason() }}</sr-note>
+        }
+
+        @if (error(); as failure) {
+          <sr-state kind="error" i18n-heading="@@categories.loadFailed" heading="مقدرناش نجيب صلاحيات الفئة" [error]="failure" (retry)="reload()" />
+        } @else if (category() && catalog()) {
+          <sr-permission-matrix
+            kind="category"
+            [catalog]="catalog()!"
+            [states]="states()"
+            [editable]="editable()"
+            [lockedReason]="lockedReason()"
+            [search]="search()"
+            (toggled)="flip($event)"
+            (modulePicked)="pickModule($event)"
+          />
+          <div class="legend">
+            <sr-matrix-key state="Category" i18n="@@matrix.inCategory">في الفئة</sr-matrix-key>
+            <sr-matrix-key state="Granted" i18n="@@matrix.adding">هتتضاف</sr-matrix-key>
+            <sr-matrix-key state="Revoked" i18n="@@matrix.removing">هتتشال</sr-matrix-key>
+            <span class="mark"><b class="warn" aria-hidden="true">▲</b><ng-container i18n="@@matrix.sensitive">حساسة</ng-container></span>
+            <span class="mark"><b aria-hidden="true">·</b><ng-container i18n="@@matrix.meaningless">مالهاش معنى للشاشة دي</ng-container></span>
+          </div>
+        } @else {
+          <div class="loading"><sr-skeleton [lines]="8" /></div>
+        }
+
+        <div role="status">
+          @if (dirty()) {
+            <div class="bar">
+              <p><b>{{ change() }}</b> — {{ affected() }}</p>
+              <button srButton type="button" variant="ghost" (click)="undo()" i18n="@@categories.undo">تراجع عن التغييرات</button>
+              <button srButton class="save" type="button" variant="primary" [loading]="saving()" (click)="save()" i18n="@@categories.save">احفظ الفئة</button>
+            </div>
+          }
+        </div>
+      </sr-card>
+    }
+  </div>
+} @else {
+  <sr-card><sr-skeleton [lines]="8" /></sr-card>
+}

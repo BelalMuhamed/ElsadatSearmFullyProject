@@ -20,7 +20,7 @@
                 <span class="sum">· {{ group.summary }}</span>
               </button>
               @if (group.pick; as pick) {
-                <button srButton type="button" size="sm" variant="ghost" class="pick" (click)="modulePicked.emit(pick)">
+                <button srButton type="button" size="sm" variant="ghost" class="whole" (click)="modulePicked.emit(pick)">
                   @if (pick.held) {
                     <ng-container i18n="@@matrix.pickModule">حدد المجموعة كلها</ng-container>
                   } @else {

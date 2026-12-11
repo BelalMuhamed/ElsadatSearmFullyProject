@@ -45,7 +45,7 @@ describe('PermissionMatrix of a category', () => {
       picks: (): ModulePick[] => {
         const picked: ModulePick[] = [];
         fixture.componentInstance.modulePicked.subscribe((pick) => picked.push(pick));
-        root.querySelector<HTMLButtonElement>('.pick')!.click();
+        root.querySelector<HTMLButtonElement>('.whole')!.click();
         return picked;
       },
       search: (text: string) => {
@@ -70,19 +70,19 @@ describe('PermissionMatrix of a category', () => {
 
   it('picks what is missing of a module, without what I may not give', () => {
     const { picks, root } = create(new Set([1]), [1, 3]);
-    expect(root.querySelector('.pick')!.textContent).toContain('حدد المجموعة كلها');
+    expect(root.querySelector('.whole')!.textContent).toContain('حدد المجموعة كلها');
     expect(picks()).toEqual([{ ids: [1, 3], held: true }]);
     expect([...withAll(new Set([1]), [1, 3], true)]).toEqual([1, 3]);
   });
 
   it('drops a module that is all in', () => {
     const { picks, root } = create(new Set([1, 2, 3]));
-    expect(root.querySelector('.pick')!.textContent).toContain('شيل المجموعة كلها');
+    expect(root.querySelector('.whole')!.textContent).toContain('شيل المجموعة كلها');
     expect(picks()).toEqual([{ ids: [1, 2, 3], held: false }]);
   });
 
   it('has no such button when nothing can be changed', () => {
-    expect(create(new Set([1]), []).root.querySelector('.pick')).toBeNull();
+    expect(create(new Set([1]), []).root.querySelector('.whole')).toBeNull();
   });
 
   it('finds a screen or a whole module by its name', () => {

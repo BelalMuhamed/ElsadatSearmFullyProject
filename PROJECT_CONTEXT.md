@@ -3,8 +3,8 @@ _Last updated: 2026-12-10 (M1-S6 closed, M1-S7 plan sent) · Read this first in 
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
 - **Step:** M1-S7 (frontend: permission categories, screens 12 and 13). M1-S6 closed by Belal 2026-12-10.
-- **Done in this step:** 1 backend D91: `PermissionCategoryService.DropRedundantExceptionsAsync` + `Application/Common/PermissionExceptionChanges.cs` (checked on a throwaway DB).
-- **In progress / next part:** 2 the shared grid `shared/permissions/permission-matrix.*`: search, «حدد المجموعة كلها», ▲, the states «هتتضاف» / «هتتشال». Then 3 screen 12 (list + chosen category), 4 editing, 5 rename/delete (D92, D93), 6 screen 13 (new / copy), 7 browser check and hand over running.
+- **Done in this step:** 1 backend D91: `PermissionCategoryService.DropRedundantExceptionsAsync` + `Application/Common/PermissionExceptionChanges.cs` (checked on a throwaway DB). 2 shared grid: search, whole module, ▲ (`shared/permissions/{permission-matrix,permission-set,matrix-key}`). 3–5 screen 12 `features/categories/categories-page.*` (list, editing, save bar, rename modal, delete) + backend lock on deleting the categories new accounts start in (`Category.ForNewAccounts`).
+- **In progress / next part:** 6 screen 13: `features/categories/new-category-page.*`, route `admin/permission-categories/new?copy=ID` (empty or copied, summary card). Then 7 full tests, browser check, README/tracker, start both servers and send test scenarios only.
 - **Uncommitted changes:** none (Belal's own `Frontend/sadat-erp/angular.json` left untouched). Backend 227/227.
 - **Decisions taken in this step:** D91 (a), D92 (a), D93 (a) — 2026-12-11.
 - **Gotcha:** Belal's API on 5036 locks the Debug `bin`: build/test with `--artifacts-path <scratchpad>/artifacts`; `dotnet test` on the `.slnx` does not build `AlSadat-Seram.Api`, so run `dotnet build` too. Migrations with `--configuration Release`. `dotnet run` without a launch profile is Production → old DB; use `--launch-profile http`. e2e: rate limit 100/min per signed-in user (per IP when anonymous), forgot-password 5 per 15 min per IP.

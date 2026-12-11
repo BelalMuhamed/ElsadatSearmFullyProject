@@ -13,6 +13,9 @@ export const AdminPermissions = {
   userPermissionsView: 'Admin.UserPermissions.View',
   userPermissionsUpdate: 'Admin.UserPermissions.Update',
   categoriesView: 'Admin.PermissionCategories.View',
+  categoriesCreate: 'Admin.PermissionCategories.Create',
+  categoriesUpdate: 'Admin.PermissionCategories.Update',
+  categoriesDelete: 'Admin.PermissionCategories.Delete',
   /** Temporary passwords. */
   passwordResetsApprove: 'Admin.PasswordResets.Approve',
 } as const;

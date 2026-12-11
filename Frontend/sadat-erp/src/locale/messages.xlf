@@ -3,7 +3,7 @@
   <file id="ngi18n" original="ng.template">
     <unit id="route.login">
       <notes>
-        <note category="location">src/app/app.routes.ts:45</note>
+        <note category="location">src/app/app.routes.ts:52</note>
       </notes>
       <segment>
         <source>تسجيل الدخول</source>
@@ -11,7 +11,7 @@
     </unit>
     <unit id="route.forgotPassword">
       <notes>
-        <note category="location">src/app/app.routes.ts:51</note>
+        <note category="location">src/app/app.routes.ts:58</note>
       </notes>
       <segment>
         <source>نسيت كلمة المرور</source>
@@ -19,7 +19,7 @@
     </unit>
     <unit id="route.changePassword">
       <notes>
-        <note category="location">src/app/app.routes.ts:57</note>
+        <note category="location">src/app/app.routes.ts:64</note>
       </notes>
       <segment>
         <source>تغيير كلمة المرور</source>
@@ -27,7 +27,7 @@
     </unit>
     <unit id="route.userPermissions">
       <notes>
-        <note category="location">src/app/app.routes.ts:70</note>
+        <note category="location">src/app/app.routes.ts:77</note>
       </notes>
       <segment>
         <source>صلاحيات مستخدم</source>
@@ -35,7 +35,7 @@
     </unit>
     <unit id="route.approvals">
       <notes>
-        <note category="location">src/app/app.routes.ts:73</note>
+        <note category="location">src/app/app.routes.ts:80</note>
       </notes>
       <segment>
         <source>مركز الموافقات</source>
@@ -43,7 +43,7 @@
     </unit>
     <unit id="route.notifications">
       <notes>
-        <note category="location">src/app/app.routes.ts:74</note>
+        <note category="location">src/app/app.routes.ts:81</note>
       </notes>
       <segment>
         <source>الإشعارات</source>
@@ -51,7 +51,7 @@
     </unit>
     <unit id="route.forbidden">
       <notes>
-        <note category="location">src/app/app.routes.ts:77</note>
+        <note category="location">src/app/app.routes.ts:84</note>
       </notes>
       <segment>
         <source>مش معاك صلاحية</source>
@@ -59,7 +59,7 @@
     </unit>
     <unit id="route.notFound">
       <notes>
-        <note category="location">src/app/app.routes.ts:82</note>
+        <note category="location">src/app/app.routes.ts:89</note>
       </notes>
       <segment>
         <source>الصفحة مش موجودة</source>
@@ -500,6 +500,421 @@
       </notes>
       <segment>
         <source>فاتح</source>
+      </segment>
+    </unit>
+    <unit id="categories.sub">
+      <notes>
+        <note category="location">src/app/features/categories/categories-page.html:5,8</note>
+      </notes>
+      <segment>
+        <source>الفئة نقطة بداية — كل مستخدم بياخد فئة، وتقدر تزوّد أو تشيل له بعدها لوحده</source>
+      </segment>
+    </unit>
+    <unit id="categories.copy">
+      <notes>
+        <note category="location">src/app/features/categories/categories-page.html:9,11</note>
+      </notes>
+      <segment>
+        <source>انسخ الفئة</source>
+      </segment>
+    </unit>
+    <unit id="categories.new">
+      <notes>
+        <note category="location">src/app/features/categories/categories-page.html:11,15</note>
+      </notes>
+      <segment>
+        <source>+ فئة جديدة</source>
+      </segment>
+    </unit>
+    <unit id="categories.listFailed">
+      <notes>
+        <note category="location">src/app/features/categories/categories-page.html:17</note>
+      </notes>
+      <segment>
+        <source>مقدرناش نجيب الفئات</source>
+      </segment>
+    </unit>
+    <unit id="categories.list">
+      <notes>
+        <note category="location">src/app/features/categories/categories-page.html:22</note>
+      </notes>
+      <segment>
+        <source>الفئات</source>
+      </segment>
+    </unit>
+    <unit id="categories.none">
+      <notes>
+        <note category="location">src/app/features/categories/categories-page.html:28,32</note>
+      </notes>
+      <segment>
+        <source>مفيش فئات لسه</source>
+      </segment>
+    </unit>
+    <unit id="categories.search">
+      <notes>
+        <note category="location">src/app/features/categories/categories-page.html:41</note>
+      </notes>
+      <segment>
+        <source>دوّر في الصلاحيات</source>
+      </segment>
+    </unit>
+    <unit id="categories.more">
+      <notes>
+        <note category="location">src/app/features/categories/categories-page.html:43</note>
+      </notes>
+      <segment>
+        <source>إجراءات تانية على فئة <ph id="0" equiv="INTERPOLATION" disp="{{ item.name }}"/></source>
+      </segment>
+    </unit>
+    <unit id="categories.loadFailed">
+      <notes>
+        <note category="location">src/app/features/categories/categories-page.html:51</note>
+      </notes>
+      <segment>
+        <source>مقدرناش نجيب صلاحيات الفئة</source>
+      </segment>
+    </unit>
+    <unit id="matrix.inCategory">
+      <notes>
+        <note category="location">src/app/features/categories/categories-page.html:64,65</note>
+        <note category="location">src/app/shared/permissions/permission-matrix.ts:27</note>
+      </notes>
+      <segment>
+        <source>في الفئة</source>
+      </segment>
+    </unit>
+    <unit id="matrix.adding">
+      <notes>
+        <note category="location">src/app/features/categories/categories-page.html:65,66</note>
+        <note category="location">src/app/shared/permissions/permission-matrix.ts:28</note>
+      </notes>
+      <segment>
+        <source>هتتضاف</source>
+      </segment>
+    </unit>
+    <unit id="matrix.removing">
+      <notes>
+        <note category="location">src/app/features/categories/categories-page.html:66,67</note>
+        <note category="location">src/app/shared/permissions/permission-matrix.ts:29</note>
+      </notes>
+      <segment>
+        <source>هتتشال</source>
+      </segment>
+    </unit>
+    <unit id="matrix.sensitive">
+      <notes>
+        <note category="location">src/app/features/categories/categories-page.html:67,68</note>
+      </notes>
+      <segment>
+        <source>حساسة</source>
+      </segment>
+    </unit>
+    <unit id="matrix.meaningless">
+      <notes>
+        <note category="location">src/app/features/categories/categories-page.html:68,69</note>
+      </notes>
+      <segment>
+        <source>مالهاش معنى للشاشة دي</source>
+      </segment>
+    </unit>
+    <unit id="categories.undo">
+      <notes>
+        <note category="location">src/app/features/categories/categories-page.html:78,79</note>
+      </notes>
+      <segment>
+        <source>تراجع عن التغييرات</source>
+      </segment>
+    </unit>
+    <unit id="categories.save">
+      <notes>
+        <note category="location">src/app/features/categories/categories-page.html:79,81</note>
+      </notes>
+      <segment>
+        <source>احفظ الفئة</source>
+      </segment>
+    </unit>
+    <unit id="nav.admin.categories">
+      <notes>
+        <note category="location">src/app/features/categories/categories-page.ts:66</note>
+        <note category="location">src/app/layout/nav/nav-items.ts:153</note>
+      </notes>
+      <segment>
+        <source>فئات الصلاحيات</source>
+      </segment>
+    </unit>
+    <unit id="nav.admin">
+      <notes>
+        <note category="location">src/app/features/categories/categories-page.ts:67</note>
+        <note category="location">src/app/features/users/user-permissions-page.ts:118</note>
+        <note category="location">src/app/features/users/users-page.ts:85</note>
+        <note category="location">src/app/layout/nav/nav-items.ts:149</note>
+      </notes>
+      <segment>
+        <source>الإدارة</source>
+      </segment>
+    </unit>
+    <unit id="categories.own">
+      <notes>
+        <note category="location">src/app/features/categories/categories-page.ts:107</note>
+      </notes>
+      <segment>
+        <source>دي الفئة اللي إنت عليها، ومحدش بيعدّل فئته بنفسه.</source>
+      </segment>
+    </unit>
+    <unit id="categories.unheld">
+      <notes>
+        <note category="location">src/app/features/categories/categories-page.ts:108</note>
+      </notes>
+      <segment>
+        <source>الفئة دي فيها صلاحيات مش معاك إنت، فمينفعش تعدّلها.</source>
+      </segment>
+    </unit>
+    <unit id="userPermissions.unheld">
+      <notes>
+        <note category="location">src/app/features/categories/categories-page.ts:113</note>
+        <note category="location">src/app/features/users/user-permissions-page.ts:175</note>
+      </notes>
+      <segment>
+        <source>مينفعش تدّي أو تشيل صلاحية مش معاك إنت</source>
+      </segment>
+    </unit>
+    <unit id="userPermissions.viewOnly">
+      <notes>
+        <note category="location">src/app/features/categories/categories-page.ts:115</note>
+        <note category="location">src/app/features/users/user-permissions-page.ts:176</note>
+      </notes>
+      <segment>
+        <source>معاك صلاحية العرض بس</source>
+      </segment>
+    </unit>
+    <unit id="categories.changeBoth">
+      <notes>
+        <note category="location">src/app/features/categories/categories-page.ts:139</note>
+      </notes>
+      <segment>
+        <source>هتضيف <ph id="0" equiv="added" disp="adding"/> وتشيل <ph id="1" equiv="removed" disp="removing"/></source>
+      </segment>
+    </unit>
+    <unit id="categories.changeAdd">
+      <notes>
+        <note category="location">src/app/features/categories/categories-page.ts:141</note>
+      </notes>
+      <segment>
+        <source>هتضيف <ph id="0" equiv="added" disp="adding"/></source>
+      </segment>
+    </unit>
+    <unit id="categories.changeRemove">
+      <notes>
+        <note category="location">src/app/features/categories/categories-page.ts:141</note>
+      </notes>
+      <segment>
+        <source>هتشيل <ph id="0" equiv="removed" disp="removing"/></source>
+      </segment>
+    </unit>
+    <unit id="categories.affectsNone">
+      <notes>
+        <note category="location">src/app/features/categories/categories-page.ts:147</note>
+      </notes>
+      <segment>
+        <source>مفيش حد عليها دلوقتي.</source>
+      </segment>
+    </unit>
+    <unit id="categories.affectsOne">
+      <notes>
+        <note category="location">src/app/features/categories/categories-page.ts:150</note>
+      </notes>
+      <segment>
+        <source>ده هيأثر على <ph id="0" equiv="users" disp="users"/>، وهيوصله إشعار.</source>
+      </segment>
+    </unit>
+    <unit id="categories.affects">
+      <notes>
+        <note category="location">src/app/features/categories/categories-page.ts:151</note>
+      </notes>
+      <segment>
+        <source>ده هيأثر على <ph id="0" equiv="users" disp="users"/>، وكل واحد هيوصله إشعار.</source>
+      </segment>
+    </unit>
+    <unit id="userPermissions.categoryLocked">
+      <notes>
+        <note category="location">src/app/features/categories/categories-page.ts:156</note>
+        <note category="location">src/app/features/users/user-permissions-page.ts:217</note>
+      </notes>
+      <segment>
+        <source>احفظ تعديلات الصلاحيات الأول</source>
+      </segment>
+    </unit>
+    <unit id="categories.rename">
+      <notes>
+        <note category="location">src/app/features/categories/categories-page.ts:159</note>
+        <note category="location">src/app/features/categories/category-names-modal.ts:18,20</note>
+      </notes>
+      <segment>
+        <source>عدّل الاسم والوصف</source>
+      </segment>
+    </unit>
+    <unit id="categories.delete">
+      <notes>
+        <note category="location">src/app/features/categories/categories-page.ts:162</note>
+        <note category="location">src/app/features/categories/categories-page.ts:255</note>
+      </notes>
+      <segment>
+        <source>امسح الفئة</source>
+      </segment>
+    </unit>
+    <unit id="categories.baselineOnly">
+      <notes>
+        <note category="location">src/app/features/categories/categories-page.ts:172</note>
+      </notes>
+      <segment>
+        <source>الأساسية بس</source>
+      </segment>
+    </unit>
+    <unit id="categories.saved">
+      <notes>
+        <note category="location">src/app/features/categories/categories-page.ts:224</note>
+      </notes>
+      <segment>
+        <source>فئة «<ph id="0" equiv="name" disp="this.chosen()?.name"/>» اتحفظت.</source>
+      </segment>
+    </unit>
+    <unit id="categories.renamed">
+      <notes>
+        <note category="location">src/app/features/categories/categories-page.ts:244</note>
+      </notes>
+      <segment>
+        <source>بيانات الفئة اتحفظت.</source>
+      </segment>
+    </unit>
+    <unit id="categories.deleteTitle">
+      <notes>
+        <note category="location">src/app/features/categories/categories-page.ts:253</note>
+      </notes>
+      <segment>
+        <source>تمسح فئة «<ph id="0" equiv="name" disp="chosen.name"/>»؟</source>
+      </segment>
+    </unit>
+    <unit id="categories.deleteText">
+      <notes>
+        <note category="location">src/app/features/categories/categories-page.ts:254</note>
+      </notes>
+      <segment>
+        <source>مش هينفع ترجّعها. مفيش حد عليها، فمحدش صلاحياته هتتغير.</source>
+      </segment>
+    </unit>
+    <unit id="categories.deleted">
+      <notes>
+        <note category="location">src/app/features/categories/categories-page.ts:268</note>
+      </notes>
+      <segment>
+        <source>فئة «<ph id="0" equiv="name" disp="chosen.name"/>» اتمسحت.</source>
+      </segment>
+    </unit>
+    <unit id="categories.forNewAccounts">
+      <notes>
+        <note category="location">src/app/features/categories/categories-page.ts:280</note>
+      </notes>
+      <segment>
+        <source>الحسابات الجديدة بتبدأ بيها</source>
+      </segment>
+    </unit>
+    <unit id="categories.inUse">
+      <notes>
+        <note category="location">src/app/features/categories/categories-page.ts:283</note>
+      </notes>
+      <segment>
+        <source>عليها <ph id="0" equiv="users" disp="this.users(chosen)"/>. انقل اللي عليها لفئة تانية الأول.</source>
+      </segment>
+    </unit>
+    <unit id="categories.conflictTitle">
+      <notes>
+        <note category="location">src/app/features/categories/categories-page.ts:309</note>
+      </notes>
+      <segment>
+        <source>حد تاني عدّل الفئة دي</source>
+      </segment>
+    </unit>
+    <unit id="userPermissions.conflictText">
+      <notes>
+        <note category="location">src/app/features/categories/categories-page.ts:310</note>
+        <note category="location">src/app/features/users/user-permissions-page.ts:355</note>
+      </notes>
+      <segment>
+        <source>اتعدّل بعد ما فتحت الصفحة. حمّل النسخة الجديدة وعدّل عليها؛ تعديلاتك اللي متحفظتش هتروح.</source>
+      </segment>
+    </unit>
+    <unit id="userPermissions.conflictReload">
+      <notes>
+        <note category="location">src/app/features/categories/categories-page.ts:311</note>
+        <note category="location">src/app/features/users/user-permissions-page.ts:356</note>
+      </notes>
+      <segment>
+        <source>حمّل النسخة الجديدة</source>
+      </segment>
+    </unit>
+    <unit id="categories.nameRequired">
+      <notes>
+        <note category="location">src/app/features/categories/category-form.ts:23</note>
+      </notes>
+      <segment>
+        <source>اكتب اسم الفئة.</source>
+      </segment>
+    </unit>
+    <unit id="categories.tooLong">
+      <notes>
+        <note category="location">src/app/features/categories/category-form.ts:32</note>
+      </notes>
+      <segment>
+        <source>طويل أوي: <ph id="0" equiv="max" disp="length"/> حرف بالكتير.</source>
+      </segment>
+    </unit>
+    <unit id="categories.name">
+      <notes>
+        <note category="location">src/app/features/categories/category-names-modal.ts:23</note>
+      </notes>
+      <segment>
+        <source>اسم الفئة</source>
+      </segment>
+    </unit>
+    <unit id="categories.nameEn">
+      <notes>
+        <note category="location">src/app/features/categories/category-names-modal.ts:26</note>
+      </notes>
+      <segment>
+        <source>الاسم بالإنجليزي</source>
+      </segment>
+    </unit>
+    <unit id="categories.nameEnHint">
+      <notes>
+        <note category="location">src/app/features/categories/category-names-modal.ts:26,27</note>
+      </notes>
+      <segment>
+        <source>بيظهر في النسخة الإنجليزي. لو سبته فاضي هيظهر العربي.</source>
+      </segment>
+    </unit>
+    <unit id="categories.description">
+      <notes>
+        <note category="location">src/app/features/categories/category-names-modal.ts:29</note>
+      </notes>
+      <segment>
+        <source>وصف قصير</source>
+      </segment>
+    </unit>
+    <unit id="confirm.cancel">
+      <notes>
+        <note category="location">src/app/features/categories/category-names-modal.ts:34,35</note>
+        <note category="location">src/app/shared/ui/dialog/confirm.ts:95</note>
+      </notes>
+      <segment>
+        <source>رجوع</source>
+      </segment>
+    </unit>
+    <unit id="categories.saveNames">
+      <notes>
+        <note category="location">src/app/features/categories/category-names-modal.ts:35,36</note>
+      </notes>
+      <segment>
+        <source>احفظ</source>
       </segment>
     </unit>
     <unit id="devTokens.title">
@@ -1776,16 +2191,6 @@
         <source>لو نسي كلمة المرور، اعمله واحدة مؤقتة وابعتهاله بنفسك.</source>
       </segment>
     </unit>
-    <unit id="nav.admin">
-      <notes>
-        <note category="location">src/app/features/users/user-permissions-page.ts:118</note>
-        <note category="location">src/app/features/users/users-page.ts:85</note>
-        <note category="location">src/app/layout/nav/nav-items.ts:149</note>
-      </notes>
-      <segment>
-        <source>الإدارة</source>
-      </segment>
-    </unit>
     <unit id="nav.admin.users">
       <notes>
         <note category="location">src/app/features/users/user-permissions-page.ts:119</note>
@@ -1813,22 +2218,6 @@
         <source>حساب مسؤول النظام بيتعدّل من مسؤول نظام بس</source>
       </segment>
     </unit>
-    <unit id="userPermissions.unheld">
-      <notes>
-        <note category="location">src/app/features/users/user-permissions-page.ts:175</note>
-      </notes>
-      <segment>
-        <source>مينفعش تدّي أو تشيل صلاحية مش معاك إنت</source>
-      </segment>
-    </unit>
-    <unit id="userPermissions.viewOnly">
-      <notes>
-        <note category="location">src/app/features/users/user-permissions-page.ts:176</note>
-      </notes>
-      <segment>
-        <source>معاك صلاحية العرض بس</source>
-      </segment>
-    </unit>
     <unit id="users.permissions">
       <notes>
         <note category="location">src/app/features/users/user-permissions-page.ts:208</note>
@@ -1844,14 +2233,6 @@
       </notes>
       <segment>
         <source>السجل</source>
-      </segment>
-    </unit>
-    <unit id="userPermissions.categoryLocked">
-      <notes>
-        <note category="location">src/app/features/users/user-permissions-page.ts:217</note>
-      </notes>
-      <segment>
-        <source>احفظ تعديلات الصلاحيات الأول</source>
       </segment>
     </unit>
     <unit id="userPermissions.nothingToSave">
@@ -1916,22 +2297,6 @@
       </notes>
       <segment>
         <source>حد تاني عدّل المستخدم ده</source>
-      </segment>
-    </unit>
-    <unit id="userPermissions.conflictText">
-      <notes>
-        <note category="location">src/app/features/users/user-permissions-page.ts:355</note>
-      </notes>
-      <segment>
-        <source>اتعدّل بعد ما فتحت الصفحة. حمّل النسخة الجديدة وعدّل عليها؛ تعديلاتك اللي متحفظتش هتروح.</source>
-      </segment>
-    </unit>
-    <unit id="userPermissions.conflictReload">
-      <notes>
-        <note category="location">src/app/features/users/user-permissions-page.ts:356</note>
-      </notes>
-      <segment>
-        <source>حمّل النسخة الجديدة</source>
       </segment>
     </unit>
     <unit id="users.new">
@@ -2675,14 +3040,6 @@
         <source>تقاريري المحفوظة</source>
       </segment>
     </unit>
-    <unit id="nav.admin.categories">
-      <notes>
-        <note category="location">src/app/layout/nav/nav-items.ts:153</note>
-      </notes>
-      <segment>
-        <source>فئات الصلاحيات</source>
-      </segment>
-    </unit>
     <unit id="nav.admin.offers">
       <notes>
         <note category="location">src/app/layout/nav/nav-items.ts:154</note>
@@ -3262,30 +3619,6 @@
         <source>مش معاه</source>
       </segment>
     </unit>
-    <unit id="matrix.inCategory">
-      <notes>
-        <note category="location">src/app/shared/permissions/permission-matrix.ts:27</note>
-      </notes>
-      <segment>
-        <source>في الفئة</source>
-      </segment>
-    </unit>
-    <unit id="matrix.adding">
-      <notes>
-        <note category="location">src/app/shared/permissions/permission-matrix.ts:28</note>
-      </notes>
-      <segment>
-        <source>هتتضاف</source>
-      </segment>
-    </unit>
-    <unit id="matrix.removing">
-      <notes>
-        <note category="location">src/app/shared/permissions/permission-matrix.ts:29</note>
-      </notes>
-      <segment>
-        <source>هتتشال</source>
-      </segment>
-    </unit>
     <unit id="matrix.notInCategory">
       <notes>
         <note category="location">src/app/shared/permissions/permission-matrix.ts:31</note>
@@ -3358,6 +3691,86 @@
         <source>امبارح <ph id="0" equiv="time" disp="time"/></source>
       </segment>
     </unit>
+    <unit id="count.users.zero">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:29</note>
+      </notes>
+      <segment>
+        <source>مفيش مستخدمين</source>
+      </segment>
+    </unit>
+    <unit id="count.users.one">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:30</note>
+      </notes>
+      <segment>
+        <source>مستخدم واحد</source>
+      </segment>
+    </unit>
+    <unit id="count.users.two">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:31</note>
+      </notes>
+      <segment>
+        <source>مستخدمين اتنين</source>
+      </segment>
+    </unit>
+    <unit id="count.users.few">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:32</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="count" disp="n"/> مستخدمين</source>
+      </segment>
+    </unit>
+    <unit id="count.users.other">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:33</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="count" disp="n"/> مستخدم</source>
+      </segment>
+    </unit>
+    <unit id="count.permissions.zero">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:40</note>
+      </notes>
+      <segment>
+        <source>مفيش صلاحيات</source>
+      </segment>
+    </unit>
+    <unit id="count.permissions.one">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:41</note>
+      </notes>
+      <segment>
+        <source>صلاحية واحدة</source>
+      </segment>
+    </unit>
+    <unit id="count.permissions.two">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:42</note>
+      </notes>
+      <segment>
+        <source>صلاحيتين</source>
+      </segment>
+    </unit>
+    <unit id="count.permissions.few">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:43</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="count" disp="n"/> صلاحيات</source>
+      </segment>
+    </unit>
+    <unit id="count.permissions.other">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:44</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="count" disp="n"/> صلاحية</source>
+      </segment>
+    </unit>
     <unit id="userType.employee">
       <notes>
         <note category="location">src/app/shared/text/user-types.ts:5</note>
@@ -3388,14 +3801,6 @@
       </notes>
       <segment>
         <source>سبّاك</source>
-      </segment>
-    </unit>
-    <unit id="confirm.cancel">
-      <notes>
-        <note category="location">src/app/shared/ui/dialog/confirm.ts:95</note>
-      </notes>
-      <segment>
-        <source>رجوع</source>
       </segment>
     </unit>
     <unit id="confirm.reason">
