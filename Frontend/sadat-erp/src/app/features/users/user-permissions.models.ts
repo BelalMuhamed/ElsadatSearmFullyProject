@@ -1,4 +1,5 @@
 import { UserType } from '../../core/auth/auth.models';
+import { PermissionSet, sameSet } from '../../shared/permissions/permission-set';
 
 /** Where a held (or removed) permission comes from. */
 export type PermissionSource = 'Category' | 'Granted' | 'Revoked' | 'Baseline';
@@ -59,8 +60,8 @@ export interface PermissionHistoryItem {
 
 /** A user's exceptions as they are on the screen, saved or not. */
 export interface PermissionDraft {
-  readonly grants: ReadonlySet<number>;
-  readonly revokes: ReadonlySet<number>;
+  readonly grants: PermissionSet;
+  readonly revokes: PermissionSet;
 }
 
 /** The exceptions as they were saved. */
@@ -70,15 +71,5 @@ export function savedDraft(data: UserPermissions | null): PermissionDraft {
 }
 
 export function sameDraft(a: PermissionDraft, b: PermissionDraft): boolean {
-  const same = (x: ReadonlySet<number>, y: ReadonlySet<number>) => x.size === y.size && [...x].every((id) => y.has(id));
-  return same(a.grants, b.grants) && same(a.revokes, b.revokes);
-}
-
-/** A set with `id` put in, or taken out when it was in. */
-export function flipped(set: ReadonlySet<number>, id: number): ReadonlySet<number> {
-  const next = new Set(set);
-  if (!next.delete(id)) {
-    next.add(id);
-  }
-  return next;
+  return sameSet(a.grants, b.grants) && sameSet(a.revokes, b.revokes);
 }

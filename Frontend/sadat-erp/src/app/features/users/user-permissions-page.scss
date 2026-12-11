@@ -79,42 +79,10 @@ aside {
   border-block-end: 1px solid var(--sr-line);
   color: var(--sr-text-soft);
   font-size: 12px;
-
-  > span:not(.reason) {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
 }
 
 .restore {
   margin-inline-start: auto;
-}
-
-.key {
-  display: grid;
-  place-items: center;
-  inline-size: 22px;
-  block-size: 20px;
-  border: 1px solid transparent;
-  border-radius: 6px;
-  font: 700 13px var(--sr-font);
-
-  &.Category {
-    background: var(--sr-cell-cat-bg);
-    color: var(--sr-cell-cat-text);
-  }
-
-  &.Granted {
-    background: var(--sr-cell-add-bg);
-    color: var(--sr-cell-add-text);
-  }
-
-  &.Revoked {
-    background: var(--sr-cell-rm-bg);
-    color: var(--sr-cell-rm-text);
-    text-decoration: line-through 2px;
-  }
 }
 
 dl {

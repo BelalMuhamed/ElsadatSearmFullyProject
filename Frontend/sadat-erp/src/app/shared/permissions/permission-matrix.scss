@@ -41,11 +41,17 @@ tbody tr:hover th {
   padding-block: 0;
 }
 
-.module {
+.bar {
   display: flex;
   align-items: center;
+  gap: 12px;
+}
+
+.module {
+  display: flex;
+  flex: 1;
+  align-items: center;
   gap: 8px;
-  inline-size: 100%;
   min-block-size: 44px;
   padding: 0;
   border: 0;
@@ -69,6 +75,27 @@ tbody tr:hover th {
   color: var(--sr-text-muted);
   font-size: 12px;
   font-weight: 500;
+}
+
+// ▲ hangs beside the cell, so cells with and without it stay in line.
+.slot {
+  position: relative;
+  display: inline-flex;
+}
+
+.sensitive {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-start: 100%;
+  margin-inline-start: 3px;
+  color: var(--sr-warn);
+  font-size: 12px;
+  line-height: 1;
+}
+
+.none {
+  padding-block: 28px;
+  color: var(--sr-text-muted);
 }
 
 .cell {

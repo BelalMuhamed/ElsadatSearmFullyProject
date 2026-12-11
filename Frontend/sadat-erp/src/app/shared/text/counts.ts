@@ -1,0 +1,46 @@
+/** The forms a counted noun takes; each gets the number already in the reader's digits. */
+interface CountForms {
+  readonly zero: string;
+  readonly one: string;
+  readonly two: string;
+  /** 3 to 10. */
+  readonly few: (count: string) => string;
+  readonly other: (count: string) => string;
+}
+
+/** A number and its noun as they are said: «مستخدم واحد», «٧ مستخدمين», «١٢ مستخدم». */
+function counted(locale: string, count: number, forms: CountForms): string {
+  if (count === 0) {
+    return forms.zero;
+  }
+  const text = new Intl.NumberFormat(locale).format(count);
+  if (count === 1) {
+    return forms.one;
+  }
+  if (count === 2) {
+    return forms.two;
+  }
+  return count <= 10 ? forms.few(text) : forms.other(text);
+}
+
+/** «٧ مستخدمين». */
+export function countUsers(locale: string, count: number): string {
+  return counted(locale, count, {
+    zero: $localize`:@@count.users.zero:مفيش مستخدمين`,
+    one: $localize`:@@count.users.one:مستخدم واحد`,
+    two: $localize`:@@count.users.two:مستخدمين اتنين`,
+    few: (n) => $localize`:@@count.users.few:${n}:count: مستخدمين`,
+    other: (n) => $localize`:@@count.users.other:${n}:count: مستخدم`,
+  });
+}
+
+/** «٣٤ صلاحية». */
+export function countPermissions(locale: string, count: number): string {
+  return counted(locale, count, {
+    zero: $localize`:@@count.permissions.zero:مفيش صلاحيات`,
+    one: $localize`:@@count.permissions.one:صلاحية واحدة`,
+    two: $localize`:@@count.permissions.two:صلاحيتين`,
+    few: (n) => $localize`:@@count.permissions.few:${n}:count: صلاحيات`,
+    other: (n) => $localize`:@@count.permissions.other:${n}:count: صلاحية`,
+  });
+}

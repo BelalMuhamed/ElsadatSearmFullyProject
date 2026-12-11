@@ -9,14 +9,16 @@ import { LanguageService } from '../../core/i18n/language.service';
 import { PermissionCatalogService } from '../../core/permissions/permission-catalog';
 import { AdminPermissions } from '../../core/permissions/permission-codes';
 import { HasUnsavedChanges } from '../../shared/forms/unsaved-changes';
+import { MatrixKey } from '../../shared/permissions/matrix-key';
 import { CellState, PermissionMatrix } from '../../shared/permissions/permission-matrix';
+import { flipped, missingFrom } from '../../shared/permissions/permission-set';
 import { SrNumberPipe, SrWhenPipe, formatNumber } from '../../shared/pipes/format.pipes';
 import { initials } from '../../shared/text/initials';
 import { userTypeLabels } from '../../shared/text/user-types';
 import { Button, Card, Chip, ConfirmService, Crumb, Field, InputControl, Note, PageHeader, Skeleton, State, TabItem, Tabs, ToastService } from '../../shared/ui';
 import { TemporaryPassword } from './temporary-password';
 import { UserActions } from './user-actions';
-import { PermissionDraft, UserPermissions, flipped, sameDraft, savedDraft } from './user-permissions.models';
+import { PermissionDraft, UserPermissions, sameDraft, savedDraft } from './user-permissions.models';
 import { UserHistory } from './user-history';
 import { UserRef } from './users.models';
 import { UsersService } from './users.service';
@@ -42,6 +44,7 @@ const notFoundStatus = 404;
     Chip,
     Field,
     InputControl,
+    MatrixKey,
     Note,
     PageHeader,
     PermissionMatrix,
@@ -185,10 +188,9 @@ export class UserPermissionsPage implements HasUnsavedChanges {
   protected readonly pending = computed(() => {
     const draft = this.draft();
     const saved = savedDraft(this.data());
-    const without = (ids: ReadonlySet<number>, others: ReadonlySet<number>) => [...ids].filter((id) => !others.has(id)).length;
     return {
-      added: without(draft.grants, saved.grants) + without(saved.revokes, draft.revokes),
-      removed: without(saved.grants, draft.grants) + without(draft.revokes, saved.revokes),
+      added: missingFrom(saved.grants, draft.grants).length + missingFrom(draft.revokes, saved.revokes).length,
+      removed: missingFrom(draft.grants, saved.grants).length + missingFrom(saved.revokes, draft.revokes).length,
     };
   });
   /** Some exception of mine to undo. */

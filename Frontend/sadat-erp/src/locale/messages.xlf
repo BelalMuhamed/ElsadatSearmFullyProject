@@ -1704,7 +1704,7 @@
     <unit id="matrix.category">
       <notes>
         <note category="location">src/app/features/users/user-permissions-page.html:103,104</note>
-        <note category="location">src/app/shared/permissions/permission-matrix.ts:13</note>
+        <note category="location">src/app/shared/permissions/permission-matrix.ts:19</note>
       </notes>
       <segment>
         <source>من الفئة</source>
@@ -1713,7 +1713,7 @@
     <unit id="matrix.granted">
       <notes>
         <note category="location">src/app/features/users/user-permissions-page.html:107,108</note>
-        <note category="location">src/app/shared/permissions/permission-matrix.ts:14</note>
+        <note category="location">src/app/shared/permissions/permission-matrix.ts:20</note>
       </notes>
       <segment>
         <source>متضافة ليه</source>
@@ -1722,7 +1722,7 @@
     <unit id="matrix.revoked">
       <notes>
         <note category="location">src/app/features/users/user-permissions-page.html:111,112</note>
-        <note category="location">src/app/shared/permissions/permission-matrix.ts:15</note>
+        <note category="location">src/app/shared/permissions/permission-matrix.ts:21</note>
       </notes>
       <segment>
         <source>متشالة منه</source>
@@ -1778,7 +1778,7 @@
     </unit>
     <unit id="nav.admin">
       <notes>
-        <note category="location">src/app/features/users/user-permissions-page.ts:115</note>
+        <note category="location">src/app/features/users/user-permissions-page.ts:118</note>
         <note category="location">src/app/features/users/users-page.ts:85</note>
         <note category="location">src/app/layout/nav/nav-items.ts:149</note>
       </notes>
@@ -1788,7 +1788,7 @@
     </unit>
     <unit id="nav.admin.users">
       <notes>
-        <note category="location">src/app/features/users/user-permissions-page.ts:116</note>
+        <note category="location">src/app/features/users/user-permissions-page.ts:119</note>
         <note category="location">src/app/features/users/users-page.ts:84</note>
         <note category="location">src/app/layout/nav/nav-items.ts:152</note>
       </notes>
@@ -1798,7 +1798,7 @@
     </unit>
     <unit id="userPermissions.self">
       <notes>
-        <note category="location">src/app/features/users/user-permissions-page.ts:126</note>
+        <note category="location">src/app/features/users/user-permissions-page.ts:129</note>
       </notes>
       <segment>
         <source>محدش بيعدّل صلاحياته بنفسه. لو محتاج حاجة، اطلبها من مسؤول النظام.</source>
@@ -1806,7 +1806,7 @@
     </unit>
     <unit id="users.adminOnly">
       <notes>
-        <note category="location">src/app/features/users/user-permissions-page.ts:129</note>
+        <note category="location">src/app/features/users/user-permissions-page.ts:132</note>
         <note category="location">src/app/features/users/users-page.ts:177</note>
       </notes>
       <segment>
@@ -1815,7 +1815,7 @@
     </unit>
     <unit id="userPermissions.unheld">
       <notes>
-        <note category="location">src/app/features/users/user-permissions-page.ts:172</note>
+        <note category="location">src/app/features/users/user-permissions-page.ts:175</note>
       </notes>
       <segment>
         <source>مينفعش تدّي أو تشيل صلاحية مش معاك إنت</source>
@@ -1823,7 +1823,7 @@
     </unit>
     <unit id="userPermissions.viewOnly">
       <notes>
-        <note category="location">src/app/features/users/user-permissions-page.ts:173</note>
+        <note category="location">src/app/features/users/user-permissions-page.ts:176</note>
       </notes>
       <segment>
         <source>معاك صلاحية العرض بس</source>
@@ -1831,7 +1831,7 @@
     </unit>
     <unit id="users.permissions">
       <notes>
-        <note category="location">src/app/features/users/user-permissions-page.ts:206</note>
+        <note category="location">src/app/features/users/user-permissions-page.ts:208</note>
         <note category="location">src/app/features/users/users-page.html:118,120</note>
       </notes>
       <segment>
@@ -1840,7 +1840,7 @@
     </unit>
     <unit id="userPermissions.history">
       <notes>
-        <note category="location">src/app/features/users/user-permissions-page.ts:209</note>
+        <note category="location">src/app/features/users/user-permissions-page.ts:211</note>
       </notes>
       <segment>
         <source>السجل</source>
@@ -1848,7 +1848,7 @@
     </unit>
     <unit id="userPermissions.categoryLocked">
       <notes>
-        <note category="location">src/app/features/users/user-permissions-page.ts:215</note>
+        <note category="location">src/app/features/users/user-permissions-page.ts:217</note>
       </notes>
       <segment>
         <source>احفظ تعديلات الصلاحيات الأول</source>
@@ -1856,7 +1856,7 @@
     </unit>
     <unit id="userPermissions.nothingToSave">
       <notes>
-        <note category="location">src/app/features/users/user-permissions-page.ts:216</note>
+        <note category="location">src/app/features/users/user-permissions-page.ts:218</note>
       </notes>
       <segment>
         <source>مفيش تعديلات</source>
@@ -1864,7 +1864,7 @@
     </unit>
     <unit id="userPermissions.nothingToRestore">
       <notes>
-        <note category="location">src/app/features/users/user-permissions-page.ts:217</note>
+        <note category="location">src/app/features/users/user-permissions-page.ts:219</note>
       </notes>
       <segment>
         <source>مفيش استثناءات تقدر تشيلها</source>
@@ -1872,7 +1872,7 @@
     </unit>
     <unit id="userPermissions.saved">
       <notes>
-        <note category="location">src/app/features/users/user-permissions-page.ts:275</note>
+        <note category="location">src/app/features/users/user-permissions-page.ts:277</note>
       </notes>
       <segment>
         <source>صلاحيات <ph id="0" equiv="name" disp="this.user().fullName"/> اتحفظت.</source>
@@ -1880,7 +1880,7 @@
     </unit>
     <unit id="userPermissions.categoryChanged">
       <notes>
-        <note category="location">src/app/features/users/user-permissions-page.ts:291</note>
+        <note category="location">src/app/features/users/user-permissions-page.ts:293</note>
       </notes>
       <segment>
         <source>فئة <ph id="0" equiv="name" disp="this.user().fullName"/> بقت «<ph id="1" equiv="category" disp="category.name"/>».</source>
@@ -1888,7 +1888,7 @@
     </unit>
     <unit id="userPermissions.categoryTitle">
       <notes>
-        <note category="location">src/app/features/users/user-permissions-page.ts:311</note>
+        <note category="location">src/app/features/users/user-permissions-page.ts:313</note>
       </notes>
       <segment>
         <source>تغيّر فئة <ph id="0" equiv="name" disp="this.user().fullName"/> لـ «<ph id="1" equiv="category" disp="name"/>»؟</source>
@@ -1896,7 +1896,7 @@
     </unit>
     <unit id="userPermissions.categoryText">
       <notes>
-        <note category="location">src/app/features/users/user-permissions-page.ts:312</note>
+        <note category="location">src/app/features/users/user-permissions-page.ts:314</note>
       </notes>
       <segment>
         <source>صلاحياته هتبقى صلاحيات الفئة الجديدة من دلوقتي، وهيوصله إشعار. الاستثناءات اللي بقت زي الفئة الجديدة هتتشال.</source>
@@ -1904,7 +1904,7 @@
     </unit>
     <unit id="userPermissions.categoryConfirm">
       <notes>
-        <note category="location">src/app/features/users/user-permissions-page.ts:313</note>
+        <note category="location">src/app/features/users/user-permissions-page.ts:315</note>
       </notes>
       <segment>
         <source>غيّر الفئة</source>
@@ -1912,7 +1912,7 @@
     </unit>
     <unit id="userPermissions.conflictTitle">
       <notes>
-        <note category="location">src/app/features/users/user-permissions-page.ts:352</note>
+        <note category="location">src/app/features/users/user-permissions-page.ts:354</note>
       </notes>
       <segment>
         <source>حد تاني عدّل المستخدم ده</source>
@@ -1920,7 +1920,7 @@
     </unit>
     <unit id="userPermissions.conflictText">
       <notes>
-        <note category="location">src/app/features/users/user-permissions-page.ts:353</note>
+        <note category="location">src/app/features/users/user-permissions-page.ts:355</note>
       </notes>
       <segment>
         <source>اتعدّل بعد ما فتحت الصفحة. حمّل النسخة الجديدة وعدّل عليها؛ تعديلاتك اللي متحفظتش هتروح.</source>
@@ -1928,7 +1928,7 @@
     </unit>
     <unit id="userPermissions.conflictReload">
       <notes>
-        <note category="location">src/app/features/users/user-permissions-page.ts:354</note>
+        <note category="location">src/app/features/users/user-permissions-page.ts:356</note>
       </notes>
       <segment>
         <source>حمّل النسخة الجديدة</source>
@@ -3222,9 +3222,33 @@
         <source>الشاشة</source>
       </segment>
     </unit>
+    <unit id="matrix.pickModule">
+      <notes>
+        <note category="location">src/app/shared/permissions/permission-matrix.html:25,26</note>
+      </notes>
+      <segment>
+        <source>حدد المجموعة كلها</source>
+      </segment>
+    </unit>
+    <unit id="matrix.dropModule">
+      <notes>
+        <note category="location">src/app/shared/permissions/permission-matrix.html:27,28</note>
+      </notes>
+      <segment>
+        <source>شيل المجموعة كلها</source>
+      </segment>
+    </unit>
+    <unit id="matrix.noMatch">
+      <notes>
+        <note category="location">src/app/shared/permissions/permission-matrix.html:75,77</note>
+      </notes>
+      <segment>
+        <source>مفيش شاشة بالاسم ده</source>
+      </segment>
+    </unit>
     <unit id="matrix.baseline">
       <notes>
-        <note category="location">src/app/shared/permissions/permission-matrix.ts:16</note>
+        <note category="location">src/app/shared/permissions/permission-matrix.ts:22</note>
       </notes>
       <segment>
         <source>أساسية لكل الناس</source>
@@ -3232,15 +3256,71 @@
     </unit>
     <unit id="matrix.none">
       <notes>
-        <note category="location">src/app/shared/permissions/permission-matrix.ts:17</note>
+        <note category="location">src/app/shared/permissions/permission-matrix.ts:23</note>
       </notes>
       <segment>
         <source>مش معاه</source>
       </segment>
     </unit>
+    <unit id="matrix.inCategory">
+      <notes>
+        <note category="location">src/app/shared/permissions/permission-matrix.ts:27</note>
+      </notes>
+      <segment>
+        <source>في الفئة</source>
+      </segment>
+    </unit>
+    <unit id="matrix.adding">
+      <notes>
+        <note category="location">src/app/shared/permissions/permission-matrix.ts:28</note>
+      </notes>
+      <segment>
+        <source>هتتضاف</source>
+      </segment>
+    </unit>
+    <unit id="matrix.removing">
+      <notes>
+        <note category="location">src/app/shared/permissions/permission-matrix.ts:29</note>
+      </notes>
+      <segment>
+        <source>هتتشال</source>
+      </segment>
+    </unit>
+    <unit id="matrix.notInCategory">
+      <notes>
+        <note category="location">src/app/shared/permissions/permission-matrix.ts:31</note>
+      </notes>
+      <segment>
+        <source>مش في الفئة</source>
+      </segment>
+    </unit>
+    <unit id="matrix.sensitiveLabel">
+      <notes>
+        <note category="location">src/app/shared/permissions/permission-matrix.ts:184</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="name" disp="name"/> (حساسة)</source>
+      </segment>
+    </unit>
+    <unit id="matrix.moduleCount">
+      <notes>
+        <note category="location">src/app/shared/permissions/permission-matrix.ts:207</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="held" disp="held"/> من <ph id="1" equiv="all" disp="this.number(permissions.length)"/></source>
+      </segment>
+    </unit>
+    <unit id="matrix.moduleCountBaseline">
+      <notes>
+        <note category="location">src/app/shared/permissions/permission-matrix.ts:209</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="count" disp="count"/> · أساسية، مقفولة</source>
+      </segment>
+    </unit>
     <unit id="matrix.moduleBaseline">
       <notes>
-        <note category="location">src/app/shared/permissions/permission-matrix.ts:132</note>
+        <note category="location">src/app/shared/permissions/permission-matrix.ts:217</note>
       </notes>
       <segment>
         <source>أساسية لكل الناس، مقفولة</source>
@@ -3248,7 +3328,7 @@
     </unit>
     <unit id="matrix.moduleSame">
       <notes>
-        <note category="location">src/app/shared/permissions/permission-matrix.ts:136</note>
+        <note category="location">src/app/shared/permissions/permission-matrix.ts:221</note>
       </notes>
       <segment>
         <source>زي الفئة بالظبط</source>
@@ -3256,7 +3336,7 @@
     </unit>
     <unit id="matrix.moduleCategory">
       <notes>
-        <note category="location">src/app/shared/permissions/permission-matrix.ts:138</note>
+        <note category="location">src/app/shared/permissions/permission-matrix.ts:223</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="count" disp="this.number(category)"/> من الفئة</source>

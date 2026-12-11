@@ -56,9 +56,9 @@
       <div role="tabpanel" [id]="list.panelId(section())" [attr.aria-labelledby]="list.tabId(section())">
         @if (section() === 'permissions') {
           <div class="legend">
-            <span><i class="key Category" aria-hidden="true">✓</i><ng-container i18n="@@userPermissions.keyCategory">جاية من الفئة</ng-container></span>
-            <span><i class="key Granted" aria-hidden="true">+</i><ng-container i18n="@@userPermissions.keyGranted">متضافة ليه هو</ng-container></span>
-            <span><i class="key Revoked" aria-hidden="true">✓</i><ng-container i18n="@@userPermissions.keyRevoked">متشالة منه هو</ng-container></span>
+            <sr-matrix-key state="Category" i18n="@@userPermissions.keyCategory">جاية من الفئة</sr-matrix-key>
+            <sr-matrix-key state="Granted" i18n="@@userPermissions.keyGranted">متضافة ليه هو</sr-matrix-key>
+            <sr-matrix-key state="Revoked" i18n="@@userPermissions.keyRevoked">متشالة منه هو</sr-matrix-key>
             @if (canEdit()) {
               <button
                 srButton
