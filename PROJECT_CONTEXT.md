@@ -3,10 +3,10 @@ _Last updated: 2026-12-11 (M1 closed, M2-S1 plan sent) · Read this first in any
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
 - **Step:** M2-S1 (M2 spec + contract, paper only). M1-S8 closed by Belal 2026-12-11, so M1 is complete.
-- **Done in this step:** nothing yet; the plan is in README › M2-S1 and was sent to Belal.
-- **In progress / next part:** waiting for Belal's OK and 5 decisions (D97–D101), then write `Docs/docs/contracts/M2.md` in 3 parts: tables + permissions, endpoints, messages + review (same shape as `contracts/M1.md`). The servers Claude started on 5036 and 4400 may still run: stop them before building.
+- **Done in this step:** Belal approved the plan and D97–D101. Contract part 1 (tables + permissions) is written in `Docs/docs/contracts/M2.md`; parts 2 and 3 are left.
+- **In progress / next part:** writing `Docs/docs/contracts/M2.md` in 3 parts: (1) tables + permissions, (2) endpoints, (3) messages + points for Belal's review (same shape as `contracts/M1.md`). The servers on 5036 and 4400 still run from an earlier session: stop them before building M2-S2.
 - **Uncommitted changes:** none (Belal's own `Frontend/sadat-erp/angular.json` left untouched).
-- **Decisions taken in this step:** none yet.
+- **Decisions taken in this step:** D97 a, D98 a, D99 a, D100 a, D101 a (2026-12-11).
 - **Gotcha:** Belal's API on 5036 locks the Debug `bin`: build/test with `--artifacts-path <scratchpad>/artifacts`; `dotnet test` on the `.slnx` does not build `AlSadat-Seram.Api`, so run `dotnet build` too. Migrations with `--configuration Release`. `dotnet run` without a launch profile is Production → old DB; use `--launch-profile http`. e2e: rate limit 100/min per signed-in user (per IP when anonymous), forgot-password 5 per 15 min per IP.
 - **Open questions:** Hosting: Huawei Cloud Egypt instead of Azure — not decided, revisit at the deploy session. `company.json` `TaxCard` = "14" (VAT rate?) — Belal to correct. Draft vs confirm numbering — decide in M6/M7.
 
@@ -165,6 +165,11 @@ Plan: `Docs/docs/refactor/PLAN.md` (online original: https://claude.ai/artifact/
 | 2026-12-11 | **D94** A forgotten-password request makes the temporary password from its own row | the user's page needs another permission | a link to the user's page (D66) |
 | 2026-12-11 | **D95** The approvals center lists answered requests too (`view=Decided`) | the design has it; who approved what in one place | pending only |
 | 2026-12-11 | **D96** Sensitive permissions may be in a bulk approve, and the confirm names them | Belal's choice: fewer clicks | one by one |
+| 2026-12-11 | **D97** One permission per M2 screen: Regions (instead of Governorates + Cities), CompanyProfile ▲, leave types & holidays, ChangeLog ▲ under «الإدارة»; Departments under HR. Holders of the 6 old codes get Regions by migration | the matrix matches the sidebar | keep the old codes and add the missing ones |
+| 2026-12-11 | **D98** A public holiday is one row with from/to dates | an Eid is edited once | a row per day |
+| 2026-12-11 | **D99** The change-log permission (sensitive) shows the whole log | full review; easy to narrow later | only the screens the user can open |
+| 2026-12-11 | **D100** Departments get a small page under HR (not in the design) | ready before M9's employees | wait for M9 |
+| 2026-12-11 | **D101** Seed the 27 governorates + main cities (with Sadat City) in both languages; the rest by import | usable from day one | translate the existing 22; every city in Egypt |
 
 ## Pending decisions (decide when their module comes)
 D6 BackgroundService jobs · D10 tax · D11 wallet+ledger · D12 HR questions · D13 loyalty cash expense account · D14 warranty duration · D15 purchases before sales.
