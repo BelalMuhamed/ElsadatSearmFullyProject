@@ -74,8 +74,6 @@ public class ServiceManager : IServiceManager
     private readonly Lazy<ICopounService> _CopounService;
     private readonly Lazy<IBillDiscount> _BillDiscountService;
     private readonly Lazy<IProductService> _ProductService;
-    private readonly Lazy<IGovernrateCaontract> _GovernrateService;
-    private readonly Lazy<ICityContract> _CityService;
     private readonly Lazy<IDistributorsAndMerchantsService> _DistributorsAndMerchantsService;
     private readonly Lazy<IEmployeeService> _EmployeeService;
     private readonly Lazy<ICollectionRepresentiveRateService> _CollectionRepresentiveRateService;
@@ -134,8 +132,6 @@ public class ServiceManager : IServiceManager
             _StoreTransactionValidator = new Lazy<IStoreTransactionValidator>(() => new StoreTransactionValidator(UnitOfWork));
             _StoreTransactionService = new Lazy<IStoreTransactionService>(() => new StoreTransactionService(UnitOfWork, _StoreTransactionValidator.Value));
             _StoreService = new Lazy<IStore>(() => new StoreService(UnitOfWork));
-            _GovernrateService = new Lazy<IGovernrateCaontract>(() => new GovernrateService(UnitOfWork));
-            _CityService = new Lazy<ICityContract>(() => new CityService(UnitOfWork));
             _stockService = new Lazy<IStockService>(() => new StockService(UnitOfWork));
             _systemGuard = new Lazy<ISystemAccountGuard>(() => new SystemAccountGuard(UnitOfWork));
             _financialReports = new Lazy<IFinancialReportsService>(
@@ -179,8 +175,6 @@ public class ServiceManager : IServiceManager
     public ICopounService CopounService => _CopounService.Value;
     public IBillDiscount BillService => _BillDiscountService.Value;
     public IProductService ProductService => _ProductService.Value;
-    public IGovernrateCaontract GovernrateService => _GovernrateService.Value;
-    public ICityContract CityContract => _CityService.Value;
     public IDistributorsAndMerchantsService DistributorsAndMerchantsService => _DistributorsAndMerchantsService.Value;
     public IEmployeeService EmployeeService => _EmployeeService.Value;
     public ICollectionRepresentiveRateService CollectionRepresentiveRateService => _CollectionRepresentiveRateService.Value;

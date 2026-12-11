@@ -1,6 +1,5 @@
 ﻿using AlSadatSeram.Services.contract;
 using Application.DTOs;
-using Application.DTOs.CityDtos;
 using Domain.Common;
 using System;
 using System.Collections.Generic;

@@ -96,7 +96,7 @@ namespace Infrastructure.Services
                             address = s.address,
                             cityId = s.cityId,
                             // Null-safe: suppliers without a city show a null cityName.
-                            cityName = s.city != null ? s.city.Name : null,
+                            cityName = s.city != null ? s.city.NameAr : null,
                             isDeleted = s.IsDeleted
                         })
                         .ToListAsync();
@@ -115,7 +115,7 @@ namespace Infrastructure.Services
                             address = s.address,
                             cityId = s.cityId,
                             // Null-safe: suppliers without a city show a null cityName.
-                            cityName = s.city != null ? s.city.Name : null,
+                            cityName = s.city != null ? s.city.NameAr : null,
                             isDeleted = s.IsDeleted
                         })
                         .ToListAsync();
@@ -166,7 +166,7 @@ namespace Infrastructure.Services
                     phoneNumbers = supplier.phoneNumbers,
                     address = supplier.address,
                     cityId = supplier.cityId,
-                    cityName = supplier.city?.Name,
+                    cityName = supplier.city?.NameAr,
                     isDeleted = supplier.IsDeleted
                 };
 

@@ -1,4 +1,5 @@
-﻿using Domain.Entities.Commonitems;
+﻿using Domain.Common;
+using Domain.Entities.Commonitems;
 using Domain.Entities.Users;
 using System;
 using System.Collections.Generic;
@@ -9,10 +10,10 @@ using System.Threading.Tasks;
 
 namespace Domain.Entities
 {
-    public class City : BaseEntity
+    /// <summary>A city of a governorate (contract M2 §1.2). It never moves to another governorate.</summary>
+    [Audited(AuditAreas.Regions, ReferenceProperty = nameof(NameAr))]
+    public class City : ReferenceEntity
     {
-        public string Name { get; set; } = string.Empty;
-
         [ForeignKey(nameof(Governrate))]
         public int GovernrateId { get; set; }
         public virtual Governrate Governrate { get; set; }

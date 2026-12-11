@@ -14,4 +14,8 @@ public static class AuditAreas
     public const string PermissionCategories = "PermissionCategories";
     public const string UserPermissions = "UserPermissions";
     public const string Users = "Users";
+    public const string Regions = "Regions";
+    public const string CompanyProfile = "CompanyProfile";
+    public const string LeaveTypes = "LeaveTypes";
+    public const string Departments = "Departments";
 }

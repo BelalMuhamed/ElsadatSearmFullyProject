@@ -38,8 +38,6 @@ namespace Application.Services.contract
         public IBillDiscount BillService { get; }
         public IEmployeeService EmployeeService { get; }
         public IProductService ProductService { get; }
-        public IGovernrateCaontract GovernrateService { get; }
-        public ICityContract CityContract { get; }
         public IDistributorsAndMerchantsService DistributorsAndMerchantsService { get; }
         public ICollectionRepresentiveRateService CollectionRepresentiveRateService { get; }
         public IPublicHolidayService PublicHolidayService { get; }

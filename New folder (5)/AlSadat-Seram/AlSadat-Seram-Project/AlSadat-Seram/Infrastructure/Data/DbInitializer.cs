@@ -19,32 +19,6 @@ namespace Infrastructure.Data
     {
         private static readonly PasswordHasher<ApplicationUser> PasswordHasher = new();
 
-        private static readonly List<(string Gov, List<string> Cities)> Egypt = new()
-        {
-            ("Cairo", new() { "Nasr City", "Heliopolis", "Maadi", "Shubra", "Downtown Cairo" }),
-            ("Giza", new() { "6th of October", "Sheikh Zayed", "Dokki", "Mohandessin", "Haram" }),
-            ("Alexandria", new() { "Smouha", "Sidi Gaber", "Miami", "Montaza", "Bolkly" }),
-            ("Dakahlia", new() { "Mansoura", "Talkha", "Mit Ghamr" }),
-            ("Sharqia", new() { "Zagazig", "10th of Ramadan", "Faqous" }),
-            ("Qalyubia", new() { "Banha", "Shubra El Kheima", "Qalyub" }),
-            ("Gharbia", new() { "Tanta", "El Mahalla El Kubra", "Kafr El Zayat" }),
-            ("Monufia", new() { "Shebin El Kom", "Menouf", "Ashmoun" }),
-            ("Beheira", new() { "Damanhur", "Kafr El Dawwar", "Rosetta" }),
-            ("Fayoum", new() { "Fayoum City", "Tamiya", "Sinnuris" }),
-            ("Beni Suef", new() { "Beni Suef City", "Nasser", "Ehnasia" }),
-            ("Minya", new() { "Minya City", "Maghagha", "Beni Mazar" }),
-            ("Assiut", new() { "Assiut City", "Dayrut", "Abnoub" }),
-            ("Sohag", new() { "Sohag City", "Akhmim", "Girga" }),
-            ("Qena", new() { "Qena City", "Nag Hammadi", "Dishna" }),
-            ("Luxor", new() { "Luxor City", "Karnak", "Esna" }),
-            ("Aswan", new() { "Aswan City", "Kom Ombo", "Edfu" }),
-            ("Red Sea", new() { "Hurghada", "Safaga", "El Quseir" }),
-            ("Suez", new() { "Suez City", "Ataqa", "Arbaeen" }),
-            ("Ismailia", new() { "Ismailia City", "Fayed", "Qantara" }),
-            ("North Sinai", new() { "Arish", "Sheikh Zuweid", "Rafah" }),
-            ("South Sinai", new() { "Sharm El Sheikh", "Dahab", "Nuweiba" })
-        };
-
         /// <summary>
         /// Orchestrates database seeding. Each step is independent and gated on its own
         /// "table empty" check, so re-running this after a partial seed only fills the gaps.
@@ -68,10 +42,11 @@ namespace Infrastructure.Data
             if (context.Governrate.Any())
                 return;
 
-            var governrates = Egypt.Select(g => new Governrate
+            var governrates = RegionSeed.Governorates.Select(g => new Governrate
             {
-                Name = g.Gov,
-                Cities = g.Cities.Select(c => new City { Name = c }).ToList()
+                NameAr = g.NameAr,
+                NameEn = g.NameEn,
+                Cities = g.Cities.Select(c => new City { NameAr = c.NameAr, NameEn = c.NameEn }).ToList()
             }).ToList();
 
             context.Governrate.AddRange(governrates);

@@ -178,7 +178,7 @@ namespace Infrastructure.Services
                 query = query.Where(x => x.User.PhoneNumber.Contains(req.phoneNumber));
 
             if (!string.IsNullOrWhiteSpace(req.cityName))
-                query = query.Where(x => x.User.City.Name.Contains(req.cityName));
+                query = query.Where(x => x.User.City.NameAr.Contains(req.cityName));
 
             if (req.type != null)
                 query = query.Where(x => (int)x.Type == req.type);
@@ -232,7 +232,7 @@ namespace Infrastructure.Services
                     deletedBy = x.User.DeleteBy,
 
                     cityId = x.User.CityID,
-                    cityName = x.User.City != null ? x.User.City.Name : null,
+                    cityName = x.User.City != null ? x.User.City.NameAr : null,
 
                     phoneNumber = x.User.PhoneNumber,
 
@@ -452,7 +452,7 @@ namespace Infrastructure.Services
                         deletedAt = u.DeleteAt,
                         deletedBy = u.DeleteBy,
                         cityId = u.CityID,
-                        cityName = u.City?.Name,
+                        cityName = u.City?.NameAr,
                         phoneNumber = u.PhoneNumber,
                         type = (int)distributor.Type,
                         PointsBalance = pointsBalance,

@@ -16,6 +16,8 @@ using Domain.Entities.Users;
 using Domain.Enums;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Domain.Entities.Commonitems;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Microsoft.EntityFrameworkCore;
 using System.Reflection.Emit;
 
@@ -415,6 +417,7 @@ namespace Infrastructure.Data
  .HasDatabaseName("IX_ChartOfAccounts_UserId");
 
             ConfigureAuditEntries(builder);
+            ConfigureRegions(builder);
             ConfigureDocumentSequences(builder);
             ConfigureJournalPosting(builder);
             ConfigureApprovals(builder);
@@ -690,6 +693,29 @@ namespace Infrastructure.Data
         /// The change log (D28–D30): indexes for screen 78's filters (time, user, area, document) and
         /// the append-only trigger, declared so EF Core doesn't use an OUTPUT clause on that table.
         /// </summary>
+        /// <summary>Governorates and cities (contract M2 §1.2): two names, unique within their parent.</summary>
+        private static void ConfigureRegions(ModelBuilder builder)
+        {
+            builder.Entity<Governrate>(governorate =>
+            {
+                ConfigureReference(governorate);
+                governorate.HasIndex(g => g.NameAr).IsUnique();
+            });
+            builder.Entity<City>(city =>
+            {
+                ConfigureReference(city);
+                city.HasIndex(c => new { c.GovernrateId, c.NameAr }).IsUnique();
+            });
+        }
+
+        /// <summary>The columns every reference record has (contract M2 §1.1).</summary>
+        private static void ConfigureReference<T>(EntityTypeBuilder<T> entity) where T : ReferenceEntity
+        {
+            entity.Property(e => e.NameAr).HasMaxLength(ILocalizedName.MaxLength);
+            entity.Property(e => e.NameEn).HasMaxLength(ILocalizedName.MaxLength);
+            entity.Property(e => e.IsActive).HasDefaultValue(true);
+        }
+
         private static void ConfigureAuditEntries(ModelBuilder builder)
         {
             builder.Entity<AuditEntry>(entry =>

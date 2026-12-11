@@ -92,7 +92,7 @@ namespace Infrastructure.Services
                             phoneNumbers = p.phoneNumbers,
                             address = p.address,
                             cityId = p.cityId,
-                            cityName = p.city != null ? p.city.Name : null,
+                            cityName = p.city != null ? p.city.NameAr : null,
                             licenseNumber = p.LicenseNumber,
                             specialty = p.Specialty,
                             isDeleted = p.IsDeleted
@@ -110,7 +110,7 @@ namespace Infrastructure.Services
                             phoneNumbers = p.phoneNumbers,
                             address = p.address,
                             cityId = p.cityId,
-                            cityName = p.city != null ? p.city.Name : null,
+                            cityName = p.city != null ? p.city.NameAr : null,
                             licenseNumber = p.LicenseNumber,
                             specialty = p.Specialty,
                             isDeleted = p.IsDeleted
@@ -163,7 +163,7 @@ namespace Infrastructure.Services
                     phoneNumbers = plumber.phoneNumbers,
                     address = plumber.address,
                     cityId = plumber.cityId,
-                    cityName = plumber.city?.Name,
+                    cityName = plumber.city?.NameAr,
                     licenseNumber = plumber.LicenseNumber,
                     specialty = plumber.Specialty,
                     isDeleted = plumber.IsDeleted

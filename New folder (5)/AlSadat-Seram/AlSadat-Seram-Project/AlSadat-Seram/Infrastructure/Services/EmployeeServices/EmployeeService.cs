@@ -137,7 +137,7 @@ internal class EmployeeService : IEmployeeService
             TimeOut = e.TimeOut,
             WeekHoliday1 = e.WeekHoliday1,
             WeekHoliday2 = e.WeekHoliday2,
-            CityName = e.User.City != null ? e.User.City.Name : null,
+            CityName = e.User.City != null ? e.User.City.NameAr : null,
             CreateBy = e.CreateBy,
             NameOfCreatedBy = _UserManager.Users
             .Where(u => u.Id == e.CreateBy)
@@ -183,8 +183,8 @@ internal class EmployeeService : IEmployeeService
         if (!string.IsNullOrEmpty(search.CityName))
             query = query.Where(e => e.User != null &&
                                      e.User.City != null &&
-                                     e.User.City.Name != null &&
-                                     e.User.City.Name.Contains(search.CityName));
+                                     e.User.City.NameAr != null &&
+                                     e.User.City.NameAr.Contains(search.CityName));
 
 
         // Project directly to DTO
@@ -211,7 +211,7 @@ internal class EmployeeService : IEmployeeService
             TimeOut = e.TimeOut,
             WeekHoliday1 = e.WeekHoliday1,
             WeekHoliday2 = e.WeekHoliday2,
-            CityName = e.User.City != null ? e.User.City.Name : null,
+            CityName = e.User.City != null ? e.User.City.NameAr : null,
             CreateBy = e.CreateBy,
             NameOfCreatedBy = _UserManager.Users
                 .Where(u => u.Id == e.CreateBy)
@@ -269,7 +269,7 @@ internal class EmployeeService : IEmployeeService
             TimeOut = e.TimeOut,
             WeekHoliday1 = e.WeekHoliday1,
             WeekHoliday2 = e.WeekHoliday2,
-            CityName = e.User.City != null ? e.User.City.Name : null,
+            CityName = e.User.City != null ? e.User.City.NameAr : null,
             CreateBy = e.CreateBy,
             NameOfCreatedBy = _UserManager.Users
             .Where(u => u.Id == e.CreateBy)

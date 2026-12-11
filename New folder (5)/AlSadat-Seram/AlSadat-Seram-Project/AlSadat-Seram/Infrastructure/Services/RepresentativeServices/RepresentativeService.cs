@@ -313,8 +313,8 @@ internal class RepresentativeService:IRepresentativeService
         if(!string.IsNullOrEmpty(search.CityName))
             query = query.Where(e => e.User != null &&
                                      e.User.City != null &&
-                                     e.User.City.Name != null &&
-                                     e.User.City.Name.Contains(search.CityName));
+                                     e.User.City.NameAr != null &&
+                                     e.User.City.NameAr.Contains(search.CityName));
 
         if(search.RepresentiveType != 0)
         {
@@ -348,7 +348,7 @@ internal class RepresentativeService:IRepresentativeService
             TimeOut = e.TimeOut,
             WeekHoliday1 = e.WeekHoliday1,
             WeekHoliday2 = e.WeekHoliday2,
-            CityName = e.User.City != null ? e.User.City.Name : null,
+            CityName = e.User.City != null ? e.User.City.NameAr : null,
             CreateBy = e.CreateBy,
             RepresentiveType=e.RepresentiveType,
             IsDeleted=e.IsDeleted,
@@ -363,7 +363,7 @@ internal class RepresentativeService:IRepresentativeService
             {
                 Id = sc.Id,
                 CityId = sc.CityID,
-                CityName = sc.City != null ? sc.City.Name : null
+                CityName = sc.City != null ? sc.City.NameAr : null
             })
             .ToList(),         
             

@@ -1,6 +1,5 @@
 ﻿using AlSadatSeram.Services.contract;
 using Application.DTOs;
-using Application.DTOs.CityDtos;
 using Application.Services.contract;
 using Domain.Common;
 using Domain.Entities;

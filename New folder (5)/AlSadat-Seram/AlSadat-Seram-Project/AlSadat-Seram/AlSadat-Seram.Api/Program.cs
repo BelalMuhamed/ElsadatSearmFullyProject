@@ -57,6 +57,8 @@ using QuestPDF.Infrastructure;
 using System.Net;
 using System.Security.Claims;
 using System.Text;
+using Application.Services.contract.Settings;
+using Infrastructure.Services.Settings;
 using System.Text.Encodings.Web;
 using System.Threading.RateLimiting;
 internal class Program
@@ -103,6 +105,8 @@ internal class Program
         builder.Services.AddScoped<IDocumentPrinter, DocumentPrinter>();
         builder.Services.AddScoped<IExportService, ExportService>();
         builder.Services.AddScoped<IImportService, ImportService>();
+        builder.Services.AddScoped<IRegionService, RegionService>();
+        builder.Services.AddScoped<RegionImportDefinition>();
         builder.Services.Configure<FileStorageOptions>(builder.Configuration.GetSection(FileStorageOptions.SectionName));
         builder.Services.AddSingleton<IFileStorage, LocalFileStorage>();
         builder.Services.AddScoped<IAttachmentService, AttachmentService>();
