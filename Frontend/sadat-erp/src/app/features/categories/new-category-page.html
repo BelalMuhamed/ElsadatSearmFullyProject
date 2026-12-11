@@ -1,0 +1,137 @@
+<sr-page-header [crumbs]="crumbs" [heading]="title" i18n-sub="@@categories.newSub" sub="اعمل الفئة مرة واحدة، وبعدها أي موظف جديد ياخدها بضغطة">
+  <a srButton routerLink="/admin/permission-categories" i18n="@@categories.back">رجوع للفئات</a>
+</sr-page-header>
+
+<div class="split">
+  <div class="main">
+    <sr-card i18n-heading="@@categories.details" heading="بيانات الفئة">
+      <form id="category-form" [formRoot]="form">
+        @if (error(); as failure) {
+          <sr-note class="alert" tone="bad" role="alert">{{ failure.message }}</sr-note>
+        }
+        <div class="grid">
+          <sr-field i18n-label="@@categories.name" label="اسم الفئة" required i18n-hint="@@categories.nameHint" hint="بيظهر في صفحة المستخدمين وفي ملف الموظف" [error]="errorOf(form.nameAr)">
+            <input class="name" srInput type="text" autocomplete="off" [formField]="form.nameAr" />
+          </sr-field>
+          <sr-field i18n-label="@@categories.nameEn" label="الاسم بالإنجليزي" i18n-hint="@@categories.nameEnHint" hint="بيظهر في النسخة الإنجليزي. لو سبته فاضي هيظهر العربي." [error]="errorOf(form.nameEn)">
+            <input srInput type="text" dir="ltr" autocomplete="off" [formField]="form.nameEn" />
+          </sr-field>
+        </div>
+        <sr-field i18n-label="@@categories.description" label="وصف قصير" [error]="errorOf(form.description)">
+          <input srInput type="text" autocomplete="off" [formField]="form.description" />
+        </sr-field>
+      </form>
+
+      <fieldset>
+        <legend i18n="@@categories.start">تبدأ منين؟</legend>
+        <div class="starts">
+          <label class="start" [class.on]="start() === 'empty'">
+            <input type="radio" name="start" value="empty" [checked]="start() === 'empty'" (change)="startFrom('empty')" />
+            <span>
+              <b i18n="@@categories.startEmpty">فاضية</b>
+              <small i18n="@@categories.startEmptyHint">مفيش ولا صلاحية غير الأساسية</small>
+            </span>
+          </label>
+          <label class="start" [class.on]="start() === 'copy'">
+            <input type="radio" name="start" value="copy" [checked]="start() === 'copy'" (change)="startFrom('copy')" />
+            <span>
+              <b i18n="@@categories.startCopy">انسخ من فئة موجودة</b>
+              <small i18n="@@categories.startCopyHint">وعدّل عليها</small>
+            </span>
+          </label>
+          @if (start() === 'copy') {
+            <sr-field i18n-label="@@categories.source" label="الفئة اللي هتتنسخ">
+              <select #box srInput (change)="copyFrom(box)">
+                @for (item of list(); track item.id) {
+                  <option [value]="item.id" [selected]="item.id === sourceId()">{{ item.name }} · {{ permissions(item) }}</option>
+                }
+              </select>
+            </sr-field>
+          }
+        </div>
+      </fieldset>
+    </sr-card>
+
+    <sr-card flush class="permissions">
+      <header>
+        <div class="names">
+          <h2 class="h2" i18n="@@matrix.caption">الصلاحيات</h2>
+          @if (sourceName()) {
+            <span class="dim" i18n="@@categories.greenHint">الخانة الخضرا = زيادة عن «{{ sourceName() }}» · النقطة = مالهاش معنى للشاشة دي</span>
+          } @else {
+            <span class="dim" i18n="@@categories.dotHint">النقطة = مالهاش معنى للشاشة دي</span>
+          }
+        </div>
+        <sr-search i18n-label="@@categories.search" label="دوّر في الصلاحيات" [value]="search()" [delay]="150" (searched)="search.set($event)" />
+      </header>
+      @if (notCopied() > 0) {
+        <sr-note class="not-copied" tone="warn" i18n="@@categories.notCopied">«{{ sourceName() }}» فيها صلاحيات مش معاك إنت، فمتنسختش هنا.</sr-note>
+      }
+      @if (loadError(); as failure) {
+        <sr-state kind="error" [error]="failure" (retry)="reload()" />
+      } @else if (catalog(); as all) {
+        <sr-permission-matrix
+          kind="category"
+          [catalog]="all"
+          [states]="states()"
+          [editable]="editable()"
+          i18n-lockedReason="@@categories.cannotGive"
+          lockedReason="مينفعش تدّي صلاحية مش معاك إنت"
+          [search]="search()"
+          (toggled)="flip($event)"
+          (modulePicked)="pickModule($event)"
+        />
+        <div class="legend">
+          <sr-matrix-key state="Category" i18n="@@matrix.inCategory">في الفئة</sr-matrix-key>
+          @if (start() === 'copy') {
+            <sr-matrix-key state="Granted" i18n="@@categories.keyAdded">زيادة عن المنسوخة</sr-matrix-key>
+            <sr-matrix-key state="Revoked" i18n="@@categories.keyRemoved">اتشالت</sr-matrix-key>
+          }
+          <span class="mark"><b class="warn" aria-hidden="true">▲</b><ng-container i18n="@@matrix.sensitive">حساسة</ng-container></span>
+        </div>
+      } @else {
+        <div class="loading"><sr-skeleton [lines]="8" /></div>
+      }
+    </sr-card>
+  </div>
+
+  <aside>
+    <sr-card highlight i18n-heading="@@categories.summary" heading="ملخص الفئة">
+      <div aria-live="polite" class="summary">
+        <p class="total">
+          <span i18n="@@matrix.caption">الصلاحيات</span>
+          <b>{{ summary().total | srNumber }}</b>
+        </p>
+        @if (sourceName() && summary().total > 0) {
+          <div class="meter" aria-hidden="true">
+            <i class="kept" [style.flex-grow]="summary().kept"></i>
+            <i class="added" [style.flex-grow]="summary().added"></i>
+          </div>
+        }
+        @if (sourceName()) {
+          <p class="parts">
+            <span><i class="dot kept" aria-hidden="true"></i><ng-container i18n="@@categories.kept">{{ summary().kept | srNumber }} من {{ sourceName() }}</ng-container></span>
+            <span><i class="dot added" aria-hidden="true"></i><ng-container i18n="@@categories.added">{{ summary().added | srNumber }} زيادة</ng-container></span>
+            @if (summary().removed > 0) {
+              <span><i class="dot removed" aria-hidden="true"></i><ng-container i18n="@@categories.removed">{{ summary().removed | srNumber }} اتشالت</ng-container></span>
+            }
+          </p>
+        }
+        @if (sensitive().length) {
+          <div class="sensitive">
+            <b i18n="@@categories.sensitive">الصلاحيات الحساسة: {{ sensitive().length | srNumber }}</b>
+            <ul>
+              @for (name of sensitive(); track name) {
+                <li>{{ name }}</li>
+              }
+            </ul>
+            <span class="dim" i18n="@@categories.sensitiveHint">اتأكد إن الفئة محتاجاها فعلًا.</span>
+          </div>
+        }
+      </div>
+    </sr-card>
+    <sr-note i18n="@@categories.after">بعد الحفظ، ادّي الفئة لأي مستخدم من صفحة «المستخدمين»، وتقدر تزوّد أو تشيل صلاحيات لكل واحد لوحده من غير ما تلمس الفئة.</sr-note>
+    <button srButton class="save" type="submit" form="category-form" variant="primary" size="lg" block [loading]="form().submitting()" i18n="@@categories.create">احفظ الفئة · {{ total() }}</button>
+    <a srButton block variant="ghost" routerLink="/admin/permission-categories" i18n="@@categories.cancel">إلغاء</a>
+  </aside>
+</div>

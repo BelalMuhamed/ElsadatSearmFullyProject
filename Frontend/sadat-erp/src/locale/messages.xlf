@@ -3,7 +3,7 @@
   <file id="ngi18n" original="ng.template">
     <unit id="route.login">
       <notes>
-        <note category="location">src/app/app.routes.ts:52</note>
+        <note category="location">src/app/app.routes.ts:55</note>
       </notes>
       <segment>
         <source>تسجيل الدخول</source>
@@ -11,7 +11,7 @@
     </unit>
     <unit id="route.forgotPassword">
       <notes>
-        <note category="location">src/app/app.routes.ts:58</note>
+        <note category="location">src/app/app.routes.ts:61</note>
       </notes>
       <segment>
         <source>نسيت كلمة المرور</source>
@@ -19,7 +19,7 @@
     </unit>
     <unit id="route.changePassword">
       <notes>
-        <note category="location">src/app/app.routes.ts:64</note>
+        <note category="location">src/app/app.routes.ts:67</note>
       </notes>
       <segment>
         <source>تغيير كلمة المرور</source>
@@ -27,15 +27,24 @@
     </unit>
     <unit id="route.userPermissions">
       <notes>
-        <note category="location">src/app/app.routes.ts:77</note>
+        <note category="location">src/app/app.routes.ts:79</note>
       </notes>
       <segment>
         <source>صلاحيات مستخدم</source>
       </segment>
     </unit>
-    <unit id="route.approvals">
+    <unit id="route.newCategory">
       <notes>
         <note category="location">src/app/app.routes.ts:80</note>
+        <note category="location">src/app/features/categories/new-category-page.ts:68</note>
+      </notes>
+      <segment>
+        <source>فئة صلاحيات جديدة</source>
+      </segment>
+    </unit>
+    <unit id="route.approvals">
+      <notes>
+        <note category="location">src/app/app.routes.ts:81</note>
       </notes>
       <segment>
         <source>مركز الموافقات</source>
@@ -43,7 +52,7 @@
     </unit>
     <unit id="route.notifications">
       <notes>
-        <note category="location">src/app/app.routes.ts:81</note>
+        <note category="location">src/app/app.routes.ts:82</note>
       </notes>
       <segment>
         <source>الإشعارات</source>
@@ -51,7 +60,7 @@
     </unit>
     <unit id="route.forbidden">
       <notes>
-        <note category="location">src/app/app.routes.ts:84</note>
+        <note category="location">src/app/app.routes.ts:85</note>
       </notes>
       <segment>
         <source>مش معاك صلاحية</source>
@@ -59,7 +68,7 @@
     </unit>
     <unit id="route.notFound">
       <notes>
-        <note category="location">src/app/app.routes.ts:89</note>
+        <note category="location">src/app/app.routes.ts:90</note>
       </notes>
       <segment>
         <source>الصفحة مش موجودة</source>
@@ -553,6 +562,7 @@
     <unit id="categories.search">
       <notes>
         <note category="location">src/app/features/categories/categories-page.html:41</note>
+        <note category="location">src/app/features/categories/new-category-page.html:65</note>
       </notes>
       <segment>
         <source>دوّر في الصلاحيات</source>
@@ -577,6 +587,7 @@
     <unit id="matrix.inCategory">
       <notes>
         <note category="location">src/app/features/categories/categories-page.html:64,65</note>
+        <note category="location">src/app/features/categories/new-category-page.html:85,86</note>
         <note category="location">src/app/shared/permissions/permission-matrix.ts:27</note>
       </notes>
       <segment>
@@ -604,6 +615,7 @@
     <unit id="matrix.sensitive">
       <notes>
         <note category="location">src/app/features/categories/categories-page.html:67,68</note>
+        <note category="location">src/app/features/categories/new-category-page.html:90,91</note>
       </notes>
       <segment>
         <source>حساسة</source>
@@ -636,6 +648,7 @@
     <unit id="nav.admin.categories">
       <notes>
         <note category="location">src/app/features/categories/categories-page.ts:66</note>
+        <note category="location">src/app/features/categories/new-category-page.ts:71</note>
         <note category="location">src/app/layout/nav/nav-items.ts:153</note>
       </notes>
       <segment>
@@ -645,6 +658,7 @@
     <unit id="nav.admin">
       <notes>
         <note category="location">src/app/features/categories/categories-page.ts:67</note>
+        <note category="location">src/app/features/categories/new-category-page.ts:70</note>
         <note category="location">src/app/features/users/user-permissions-page.ts:118</note>
         <note category="location">src/app/features/users/users-page.ts:85</note>
         <note category="location">src/app/layout/nav/nav-items.ts:149</note>
@@ -871,6 +885,7 @@
     <unit id="categories.name">
       <notes>
         <note category="location">src/app/features/categories/category-names-modal.ts:23</note>
+        <note category="location">src/app/features/categories/new-category-page.html:13</note>
       </notes>
       <segment>
         <source>اسم الفئة</source>
@@ -879,6 +894,7 @@
     <unit id="categories.nameEn">
       <notes>
         <note category="location">src/app/features/categories/category-names-modal.ts:26</note>
+        <note category="location">src/app/features/categories/new-category-page.html:16</note>
       </notes>
       <segment>
         <source>الاسم بالإنجليزي</source>
@@ -887,6 +903,7 @@
     <unit id="categories.nameEnHint">
       <notes>
         <note category="location">src/app/features/categories/category-names-modal.ts:26,27</note>
+        <note category="location">src/app/features/categories/new-category-page.html:16,17</note>
       </notes>
       <segment>
         <source>بيظهر في النسخة الإنجليزي. لو سبته فاضي هيظهر العربي.</source>
@@ -895,6 +912,7 @@
     <unit id="categories.description">
       <notes>
         <note category="location">src/app/features/categories/category-names-modal.ts:29</note>
+        <note category="location">src/app/features/categories/new-category-page.html:20</note>
       </notes>
       <segment>
         <source>وصف قصير</source>
@@ -915,6 +933,256 @@
       </notes>
       <segment>
         <source>احفظ</source>
+      </segment>
+    </unit>
+    <unit id="categories.newSub">
+      <notes>
+        <note category="location">src/app/features/categories/new-category-page.html:1,2</note>
+      </notes>
+      <segment>
+        <source>اعمل الفئة مرة واحدة، وبعدها أي موظف جديد ياخدها بضغطة</source>
+      </segment>
+    </unit>
+    <unit id="categories.back">
+      <notes>
+        <note category="location">src/app/features/categories/new-category-page.html:2,5</note>
+      </notes>
+      <segment>
+        <source>رجوع للفئات</source>
+      </segment>
+    </unit>
+    <unit id="categories.details">
+      <notes>
+        <note category="location">src/app/features/categories/new-category-page.html:7,8</note>
+      </notes>
+      <segment>
+        <source>بيانات الفئة</source>
+      </segment>
+    </unit>
+    <unit id="categories.nameHint">
+      <notes>
+        <note category="location">src/app/features/categories/new-category-page.html:13,14</note>
+      </notes>
+      <segment>
+        <source>بيظهر في صفحة المستخدمين وفي ملف الموظف</source>
+      </segment>
+    </unit>
+    <unit id="categories.start">
+      <notes>
+        <note category="location">src/app/features/categories/new-category-page.html:26,27</note>
+      </notes>
+      <segment>
+        <source>تبدأ منين؟</source>
+      </segment>
+    </unit>
+    <unit id="categories.startEmpty">
+      <notes>
+        <note category="location">src/app/features/categories/new-category-page.html:31,32</note>
+      </notes>
+      <segment>
+        <source>فاضية</source>
+      </segment>
+    </unit>
+    <unit id="categories.startEmptyHint">
+      <notes>
+        <note category="location">src/app/features/categories/new-category-page.html:32,34</note>
+      </notes>
+      <segment>
+        <source>مفيش ولا صلاحية غير الأساسية</source>
+      </segment>
+    </unit>
+    <unit id="categories.startCopy">
+      <notes>
+        <note category="location">src/app/features/categories/new-category-page.html:38,39</note>
+      </notes>
+      <segment>
+        <source>انسخ من فئة موجودة</source>
+      </segment>
+    </unit>
+    <unit id="categories.startCopyHint">
+      <notes>
+        <note category="location">src/app/features/categories/new-category-page.html:39,41</note>
+      </notes>
+      <segment>
+        <source>وعدّل عليها</source>
+      </segment>
+    </unit>
+    <unit id="categories.source">
+      <notes>
+        <note category="location">src/app/features/categories/new-category-page.html:43,44</note>
+      </notes>
+      <segment>
+        <source>الفئة اللي هتتنسخ</source>
+      </segment>
+    </unit>
+    <unit id="matrix.caption">
+      <notes>
+        <note category="location">src/app/features/categories/new-category-page.html:58,59</note>
+        <note category="location">src/app/features/categories/new-category-page.html:102,103</note>
+        <note category="location">src/app/shared/permissions/permission-matrix.html:3,5</note>
+      </notes>
+      <segment>
+        <source>الصلاحيات</source>
+      </segment>
+    </unit>
+    <unit id="categories.greenHint">
+      <notes>
+        <note category="location">src/app/features/categories/new-category-page.html:60,61</note>
+      </notes>
+      <segment>
+        <source>الخانة الخضرا = زيادة عن «<ph id="0" equiv="INTERPOLATION" disp="{{ sourceName() }}"/>» · النقطة = مالهاش معنى للشاشة دي</source>
+      </segment>
+    </unit>
+    <unit id="categories.dotHint">
+      <notes>
+        <note category="location">src/app/features/categories/new-category-page.html:62,64</note>
+      </notes>
+      <segment>
+        <source>النقطة = مالهاش معنى للشاشة دي</source>
+      </segment>
+    </unit>
+    <unit id="categories.notCopied">
+      <notes>
+        <note category="location">src/app/features/categories/new-category-page.html:68,69</note>
+      </notes>
+      <segment>
+        <source>«<ph id="0" equiv="INTERPOLATION" disp="{{ sourceName() }}"/>» فيها صلاحيات مش معاك إنت، فمتنسختش هنا.</source>
+      </segment>
+    </unit>
+    <unit id="categories.cannotGive">
+      <notes>
+        <note category="location">src/app/features/categories/new-category-page.html:79,81</note>
+      </notes>
+      <segment>
+        <source>مينفعش تدّي صلاحية مش معاك إنت</source>
+      </segment>
+    </unit>
+    <unit id="categories.keyAdded">
+      <notes>
+        <note category="location">src/app/features/categories/new-category-page.html:87,88</note>
+      </notes>
+      <segment>
+        <source>زيادة عن المنسوخة</source>
+      </segment>
+    </unit>
+    <unit id="categories.keyRemoved">
+      <notes>
+        <note category="location">src/app/features/categories/new-category-page.html:88,90</note>
+      </notes>
+      <segment>
+        <source>اتشالت</source>
+      </segment>
+    </unit>
+    <unit id="categories.summary">
+      <notes>
+        <note category="location">src/app/features/categories/new-category-page.html:99,100</note>
+      </notes>
+      <segment>
+        <source>ملخص الفئة</source>
+      </segment>
+    </unit>
+    <unit id="categories.kept">
+      <notes>
+        <note category="location">src/app/features/categories/new-category-page.html:113</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="INTERPOLATION" disp="{{ summary().kept | srNumber }}"/> من <ph id="1" equiv="INTERPOLATION_1" disp="{{ sourceName() }}"/></source>
+      </segment>
+    </unit>
+    <unit id="categories.added">
+      <notes>
+        <note category="location">src/app/features/categories/new-category-page.html:114</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="INTERPOLATION" disp="{{ summary().added | srNumber }}"/> زيادة</source>
+      </segment>
+    </unit>
+    <unit id="categories.removed">
+      <notes>
+        <note category="location">src/app/features/categories/new-category-page.html:116</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="INTERPOLATION" disp="{{ summary().removed | srNumber }}"/> اتشالت</source>
+      </segment>
+    </unit>
+    <unit id="categories.sensitive">
+      <notes>
+        <note category="location">src/app/features/categories/new-category-page.html:122,123</note>
+      </notes>
+      <segment>
+        <source>الصلاحيات الحساسة: <ph id="0" equiv="INTERPOLATION" disp="{{ sensitive().length | srNumber }}"/></source>
+      </segment>
+    </unit>
+    <unit id="categories.sensitiveHint">
+      <notes>
+        <note category="location">src/app/features/categories/new-category-page.html:128,131</note>
+      </notes>
+      <segment>
+        <source>اتأكد إن الفئة محتاجاها فعلًا.</source>
+      </segment>
+    </unit>
+    <unit id="categories.after">
+      <notes>
+        <note category="location">src/app/features/categories/new-category-page.html:133,134</note>
+      </notes>
+      <segment>
+        <source>بعد الحفظ، ادّي الفئة لأي مستخدم من صفحة «المستخدمين»، وتقدر تزوّد أو تشيل صلاحيات لكل واحد لوحده من غير ما تلمس الفئة.</source>
+      </segment>
+    </unit>
+    <unit id="categories.create">
+      <notes>
+        <note category="location">src/app/features/categories/new-category-page.html:134,135</note>
+      </notes>
+      <segment>
+        <source>احفظ الفئة · <ph id="0" equiv="INTERPOLATION" disp="{{ total() }}"/></source>
+      </segment>
+    </unit>
+    <unit id="categories.cancel">
+      <notes>
+        <note category="location">src/app/features/categories/new-category-page.html:135,138</note>
+      </notes>
+      <segment>
+        <source>إلغاء</source>
+      </segment>
+    </unit>
+    <unit id="categories.newCrumb">
+      <notes>
+        <note category="location">src/app/features/categories/new-category-page.ts:72</note>
+      </notes>
+      <segment>
+        <source>فئة جديدة</source>
+      </segment>
+    </unit>
+    <unit id="categories.startOverTitle">
+      <notes>
+        <note category="location">src/app/features/categories/new-category-page.ts:210</note>
+      </notes>
+      <segment>
+        <source>تبدأ الصلاحيات من الأول؟</source>
+      </segment>
+    </unit>
+    <unit id="categories.startOverText">
+      <notes>
+        <note category="location">src/app/features/categories/new-category-page.ts:211</note>
+      </notes>
+      <segment>
+        <source>الصلاحيات اللي علّمتها هتتبدّل. الاسم والوصف هيفضلوا.</source>
+      </segment>
+    </unit>
+    <unit id="categories.startOver">
+      <notes>
+        <note category="location">src/app/features/categories/new-category-page.ts:212</note>
+      </notes>
+      <segment>
+        <source>ابدأ من الأول</source>
+      </segment>
+    </unit>
+    <unit id="categories.created">
+      <notes>
+        <note category="location">src/app/features/categories/new-category-page.ts:223</note>
+      </notes>
+      <segment>
+        <source>فئة «<ph id="0" equiv="name" disp="names.nameAr"/>» اتعملت.</source>
       </segment>
     </unit>
     <unit id="devTokens.title">
@@ -3561,14 +3829,6 @@
       </notes>
       <segment>
         <source>الملف أكبر من <ph id="0" equiv="max" disp="max"/> ميجا. قسّمه على أكتر من ملف.</source>
-      </segment>
-    </unit>
-    <unit id="matrix.caption">
-      <notes>
-        <note category="location">src/app/shared/permissions/permission-matrix.html:3,5</note>
-      </notes>
-      <segment>
-        <source>الصلاحيات</source>
       </segment>
     </unit>
     <unit id="matrix.screen">

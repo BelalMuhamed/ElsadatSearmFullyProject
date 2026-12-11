@@ -14,6 +14,7 @@ const devRoutes: Routes = [
 
 /** The screens built so far, by the Sidebar path whose placeholder they replace. */
 const screens: Readonly<Record<string, Route['loadComponent']>> = {
+  'admin/permission-categories/new': () => import('./features/categories/new-category-page').then((m) => m.NewCategoryPage),
   'admin/permission-categories': () => import('./features/categories/categories-page').then((m) => m.CategoriesPage),
   'admin/users': () => import('./features/users/users-page').then((m) => m.UsersPage),
   'admin/users/:id': () => import('./features/users/user-permissions-page').then((m) => m.UserPermissionsPage),
@@ -23,6 +24,8 @@ const screens: Readonly<Record<string, Route['loadComponent']>> = {
 /** Screens that hold unsaved work: leaving them asks first, and so does picking another record in the URL's query. */
 const guarded: Readonly<Record<string, Partial<Route>>> = {
   'admin/permission-categories': { canDeactivate: [unsavedChangesGuard], runGuardsAndResolvers: 'paramsOrQueryParamsChange' },
+  'admin/permission-categories/new': { canDeactivate: [unsavedChangesGuard] },
+  'admin/users/:id': { canDeactivate: [unsavedChangesGuard] },
 };
 
 const comingSoon = () => import('./features/placeholder/coming-soon-page').then((m) => m.ComingSoonPage);
@@ -73,10 +76,8 @@ export const routes: Routes = [
     loadComponent: () => import('./layout/shell/shell').then((m) => m.Shell),
     children: [
       ...navRoutes,
-      {
-        ...page('admin/users/:id', $localize`:@@route.userPermissions:صلاحيات مستخدم`, AdminPermissions.userPermissionsView),
-        canDeactivate: [unsavedChangesGuard],
-      },
+      page('admin/users/:id', $localize`:@@route.userPermissions:صلاحيات مستخدم`, AdminPermissions.userPermissionsView),
+      page('admin/permission-categories/new', $localize`:@@route.newCategory:فئة صلاحيات جديدة`, AdminPermissions.categoriesCreate),
       page('approvals', $localize`:@@route.approvals:مركز الموافقات`),
       page('notifications', $localize`:@@route.notifications:الإشعارات`),
       {
