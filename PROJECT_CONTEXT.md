@@ -1,14 +1,14 @@
 # Sadat Searm ERP — Project Context
-_Last updated: 2026-12-11 (M1 closed, M2-S1 plan sent) · Read this first in any new session · Update it with `/handoff` at the end of every session._
+_Last updated: 2026-12-11 (M2-S1 closed, M2-S2 plan sent) · Read this first in any new session · Update it with `/handoff` at the end of every session._
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
-- **Step:** M2-S1 (M2 spec + contract, paper only). M1-S8 closed by Belal 2026-12-11, so M1 is complete.
-- **Done in this step:** Belal approved the plan and D97–D101; the whole contract is written in `Docs/docs/contracts/M2.md` (tables + permissions, endpoints, messages).
-- **In progress / next part:** waiting for Belal's review of the contract (its section 4, six points). After his OK: mark the contract approved, close M2-S1 in the tracker, then plan M2-S2 (the whole M2 backend; start with the tables and migration). The servers on 5036 and 4400 still run from an earlier session: stop them before building M2-S2.
+- **Step:** M2-S2 (the whole M2 backend). M2-S1 closed by Belal 2026-12-11; the contract `Docs/docs/contracts/M2.md` is approved.
+- **Done in this step:** nothing yet; the plan is in README › M2-S2 and was sent to Belal.
+- **In progress / next part:** waiting for Belal's OK on the M2-S2 plan and on stopping the servers on 5036 and 4400 (left from an earlier session). Then 6 parts, a commit each: (1) permission codes + the move of Governorates/Cities to `Admin.Regions`, (2) regions + import, (3) company profile, (4) leave types + holidays, (5) departments + lookups, (6) change log. Part 1 starts in `Domain/Common/AdminPermissions.cs`, `EmployeePermissions.cs`, `GeneralSettingsPermissions.cs` and one migration (contract §1.8).
 - **Uncommitted changes:** none (Belal's own `Frontend/sadat-erp/angular.json` left untouched).
-- **Decisions taken in this step:** D97 a, D98 a, D99 a, D100 a, D101 a (2026-12-11).
+- **Decisions taken in this step:** none yet.
 - **Gotcha:** Belal's API on 5036 locks the Debug `bin`: build/test with `--artifacts-path <scratchpad>/artifacts`; `dotnet test` on the `.slnx` does not build `AlSadat-Seram.Api`, so run `dotnet build` too. Migrations with `--configuration Release`. `dotnet run` without a launch profile is Production → old DB; use `--launch-profile http`. e2e: rate limit 100/min per signed-in user (per IP when anonymous), forgot-password 5 per 15 min per IP.
-- **Open questions:** Hosting: Huawei Cloud Egypt instead of Azure — not decided, revisit at the deploy session. `company.json` `TaxCard` = "14" (VAT rate?) — Belal to correct. Draft vs confirm numbering — decide in M6/M7.
+- **Open questions:** Hosting: Huawei Cloud Egypt instead of Azure — not decided, revisit at the deploy session. `TaxCard` = "14" stays on purpose (D102) — Belal edits it on screen 75. Draft vs confirm numbering — decide in M6/M7.
 
 ## Overview
 ERP for Sadat Searm (sanitary-ware / plumbing products manufacturer & distributor): sales/purchase invoices, stock & warehouses,
@@ -170,6 +170,7 @@ Plan: `Docs/docs/refactor/PLAN.md` (online original: https://claude.ai/artifact/
 | 2026-12-11 | **D99** The change-log permission (sensitive) shows the whole log | full review; easy to narrow later | only the screens the user can open |
 | 2026-12-11 | **D100** Departments get a small page under HR (not in the design) | ready before M9's employees | wait for M9 |
 | 2026-12-11 | **D101** Seed the 27 governorates + main cities (with Sadat City) in both languages; the rest by import | usable from day one | translate the existing 22; every city in Egypt |
+| 2026-12-11 | **D102** M2 contract review: HR category gets Departments + leaves/holidays automatically; `TaxCard` stays `14`; 4 leave types seeded; past holidays editable until M9; regions import adds cities only | Belal's choices (1a 2b 3a 4a 5a) | — |
 
 ## Pending decisions (decide when their module comes)
 D6 BackgroundService jobs · D10 tax · D11 wallet+ledger · D12 HR questions · D13 loyalty cash expense account · D14 warranty duration · D15 purchases before sales.
@@ -202,7 +203,8 @@ Order: F0 → F1 → F2+F3 → F4+F5+F6 → F7+F8 → (F9 in M1; F10–F15 wired
 - [x] **M1-S6 — frontend: users list, user permissions, forbidden page** (2026-12-10)
 - [x] **M1-S7 — frontend: permission categories** (2026-12-11)
 - [x] **M1-S8 — frontend: approvals center** (2026-12-11) — M1 complete
-- [ ] **M2-S1 — M2 spec + contract (`Docs/docs/contracts/M2.md`)** ← current
+- [x] **M2-S1 — M2 spec + contract (`Docs/docs/contracts/M2.md`)** (2026-12-11)
+- [ ] **M2-S2 — the whole M2 backend** ← current
 
 ## Modules / features status
 | Module | Backend | Frontend | Notes |
@@ -281,3 +283,4 @@ Order: F0 → F1 → F2+F3 → F4+F5+F6 → F7+F8 → (F9 in M1; F10–F15 wired
 - 2026-12-10 — M1-S6 closed (Belal confirmed): users list, user permissions and forbidden pages; D86–D90; commits `9169cb9` → `a741498`. New rule: hand over running, with test scenarios only.
 - 2026-12-11 — M1-S7 closed (Belal confirmed): permission categories (screens 12, 13), saving a category drops its users' pointless exceptions, the 4 categories new accounts start in cannot be deleted; D91–D93; commits `6600ec3` → `ed028a3`. Backend 227/227, frontend 203/203. Next: M1-S8.
 - 2026-12-11 — M1-S8 closed (Belal confirmed), so M1 is complete: approvals center (screen 9), answered requests, temporary password from the row, bulk approve; D94–D96; commits `c5a800f` → `c7907a3`. Backend 227/227, frontend 215/215. Next: M2-S1.
+- 2026-12-11 — M2-S1 closed (Belal approved the contract): `Docs/docs/contracts/M2.md`; D97–D102; commits `16a1f76` → `118d500`. Next: M2-S2.

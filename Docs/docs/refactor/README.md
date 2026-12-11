@@ -1350,7 +1350,7 @@ SELECT name FROM sys.tables WHERE name LIKE 'AspNet%Role%';   -- فاضي
 3. «نسيت كلمة المرور» ← «اعمل كلمة مرور مؤقتة» من السطر.
 4. كذا طلب في تاب «صلاحيات وكلمات مرور» ← علّم عليهم ← «وافق عليهم».
 
-### M2-S1 — تفصيص وعقد الإعدادات · جاري: العقد اتكتب، مستني مراجعة Belal · 2026-12-11
+### M2-S1 — تفصيص وعقد الإعدادات · خلص (Belal وافق على العقد) · 2026-12-11
 
 **الهدف:** عقد `Docs/docs/contracts/M2.md` (ورق بس، مفيش كود): المناطق (76)، وبيانات الشركة (75)، والإجازات والعطلات (77)، والأقسام، وسجل التغييرات (78).
 
@@ -1373,8 +1373,24 @@ SELECT name FROM sys.tables WHERE name LIKE 'AspNet%Role%';   -- فاضي
 
 **بيتشال في M2-S2:** `GovernrateController`، `CityController`، `LeaveTypeController`، `PublicHolidayController`، `DepartmentController` وخدماتهم.
 
-**القرارات:** D97 أ، D98 أ، D99 أ، D100 أ، D101 أ (2026-12-11).
+**القرارات:** D97 أ، D98 أ، D99 أ، D100 أ، D101 أ، وD102 (نقط المراجعة: كلها أ إلا البطاقة الضريبية ب، بتفضل `14`) (2026-12-11).
 
-**الـ commits:** `16a1f76`، `6dea03b`، والأخير بتاع الجزء 3.
+**الـ commits:** `16a1f76`، `6dea03b`، `118d500`.
 
-**إزاي تتأكد:** راجع القسم 4 في `Docs/docs/contracts/M2.md`. مفيش كود يتجرب.
+**إزاي تتأكد:** العقد في `Docs/docs/contracts/M2.md`. مفيش كود يتجرب.
+
+### M2-S2 — الباك إند كله للإعدادات · مخطط، مستني موافقة Belal · 2026-12-11
+
+**الهدف:** كود العقد `Docs/docs/contracts/M2.md` في الباك.
+
+**الـ business والوضع الحالي:** زي M2-S1.
+
+**الأجزاء (commit لكل جزء):**
+1. **الصلاحيات:** 16 كود، ونقل المحافظات والمدن لـ `Admin.Regions` (migration)، وسطر «المناطق» في `nav-items.ts`.
+2. **المناطق:** `Governrate`/`City` باللغتين و`IsActive`، الـ 27 محافظة والـ 90 مدينة، `RegionsController`، والاستيراد. بيتمسح `GovernrateController` و`CityController`.
+3. **بيانات الشركة:** `CompanyProfile`، `CompanyProfileController` (+ اللوجو والمعاينة). بيتمسح `company.json` و`ConfigCompanyProfileProvider`.
+4. **الإجازات والعطلات:** `LeaveType.AnnualDays`، `PublicHoliday` من/لحد، و14 سطر في 5 ملفات قديمة (وغلطة `PayrollDeductionService.cs:121`). بيتمسح `LeaveTypeController` و`PublicHolidayController`.
+5. **الأقسام والـ lookups:** `DepartmentsController`، `LookupsController`. بيتمسح `DepartmentController` (C11، C12).
+6. **سجل التغييرات:** `ChangeLogController` (قراية وفلاتر وتصدير).
+
+**القرارات المطلوبة:** مفيش.
