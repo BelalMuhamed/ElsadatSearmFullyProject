@@ -3,7 +3,7 @@
   <file id="ngi18n" original="ng.template">
     <unit id="route.login">
       <notes>
-        <note category="location">src/app/app.routes.ts:55</note>
+        <note category="location">src/app/app.routes.ts:56</note>
       </notes>
       <segment>
         <source>تسجيل الدخول</source>
@@ -11,7 +11,7 @@
     </unit>
     <unit id="route.forgotPassword">
       <notes>
-        <note category="location">src/app/app.routes.ts:61</note>
+        <note category="location">src/app/app.routes.ts:62</note>
       </notes>
       <segment>
         <source>نسيت كلمة المرور</source>
@@ -19,7 +19,7 @@
     </unit>
     <unit id="route.changePassword">
       <notes>
-        <note category="location">src/app/app.routes.ts:67</note>
+        <note category="location">src/app/app.routes.ts:68</note>
       </notes>
       <segment>
         <source>تغيير كلمة المرور</source>
@@ -27,7 +27,7 @@
     </unit>
     <unit id="route.userPermissions">
       <notes>
-        <note category="location">src/app/app.routes.ts:79</note>
+        <note category="location">src/app/app.routes.ts:80</note>
       </notes>
       <segment>
         <source>صلاحيات مستخدم</source>
@@ -35,7 +35,7 @@
     </unit>
     <unit id="route.newCategory">
       <notes>
-        <note category="location">src/app/app.routes.ts:80</note>
+        <note category="location">src/app/app.routes.ts:81</note>
         <note category="location">src/app/features/categories/new-category-page.ts:68</note>
       </notes>
       <segment>
@@ -44,7 +44,8 @@
     </unit>
     <unit id="route.approvals">
       <notes>
-        <note category="location">src/app/app.routes.ts:81</note>
+        <note category="location">src/app/app.routes.ts:82</note>
+        <note category="location">src/app/features/approvals/approvals-page.ts:116</note>
       </notes>
       <segment>
         <source>مركز الموافقات</source>
@@ -52,7 +53,7 @@
     </unit>
     <unit id="route.notifications">
       <notes>
-        <note category="location">src/app/app.routes.ts:82</note>
+        <note category="location">src/app/app.routes.ts:83</note>
       </notes>
       <segment>
         <source>الإشعارات</source>
@@ -60,7 +61,7 @@
     </unit>
     <unit id="route.forbidden">
       <notes>
-        <note category="location">src/app/app.routes.ts:85</note>
+        <note category="location">src/app/app.routes.ts:86</note>
       </notes>
       <segment>
         <source>مش معاك صلاحية</source>
@@ -68,7 +69,7 @@
     </unit>
     <unit id="route.notFound">
       <notes>
-        <note category="location">src/app/app.routes.ts:90</note>
+        <note category="location">src/app/app.routes.ts:91</note>
       </notes>
       <segment>
         <source>الصفحة مش موجودة</source>
@@ -192,6 +193,479 @@
       </notes>
       <segment>
         <source>طباعة</source>
+      </segment>
+    </unit>
+    <unit id="approvals.view">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals-page.html:5</note>
+      </notes>
+      <segment>
+        <source>الطلبات</source>
+      </segment>
+    </unit>
+    <unit id="approvals.type">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals-page.html:8</note>
+        <note category="location">src/app/features/approvals/approvals-page.ts:175</note>
+      </notes>
+      <segment>
+        <source>النوع</source>
+      </segment>
+    </unit>
+    <unit id="approvals.bulkFailed">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals-page.html:12,14</note>
+      </notes>
+      <segment>
+        <source>الطلبات دي متوافقش عليها:</source>
+      </segment>
+    </unit>
+    <unit id="approvals.loadFailed">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals-page.html:31,32</note>
+      </notes>
+      <segment>
+        <source>مقدرناش نجيب الطلبات</source>
+      </segment>
+    </unit>
+    <unit id="approvals.unpick">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals-page.html:50,51</note>
+      </notes>
+      <segment>
+        <source>شيل التعليم</source>
+      </segment>
+    </unit>
+    <unit id="approvals.bulkApprove">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals-page.html:51,53</note>
+        <note category="location">src/app/features/approvals/approvals-page.ts:304</note>
+      </notes>
+      <segment>
+        <source>وافق عليهم</source>
+      </segment>
+    </unit>
+    <unit id="matrix.sensitive">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals-page.html:70</note>
+        <note category="location">src/app/features/categories/categories-page.html:67,68</note>
+        <note category="location">src/app/features/categories/new-category-page.html:90,91</note>
+      </notes>
+      <segment>
+        <source>حساسة</source>
+      </segment>
+    </unit>
+    <unit id="approvals.reason">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals-page.html:81</note>
+      </notes>
+      <segment>
+        <source>سبب الرفض</source>
+      </segment>
+    </unit>
+    <unit id="approvals.backOut">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals-page.html:99,100</note>
+      </notes>
+      <segment>
+        <source>تراجع</source>
+      </segment>
+    </unit>
+    <unit id="approvals.rejectNow">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals-page.html:100,102</note>
+      </notes>
+      <segment>
+        <source>ارفض بالسبب ده</source>
+      </segment>
+    </unit>
+    <unit id="approvals.reject">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals-page.html:102,103</note>
+      </notes>
+      <segment>
+        <source>رفض</source>
+      </segment>
+    </unit>
+    <unit id="users.tempMake">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals-page.html:104,105</note>
+        <note category="location">src/app/features/users/user-actions.ts:71</note>
+        <note category="location">src/app/features/users/user-permissions-page.html:151,153</note>
+      </notes>
+      <segment>
+        <source>اعمل كلمة مرور مؤقتة</source>
+      </segment>
+    </unit>
+    <unit id="approvals.statusApproved">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals-page.html:115,117</note>
+      </notes>
+      <segment>
+        <source>اتوافق</source>
+      </segment>
+    </unit>
+    <unit id="approvals.statusRejected">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals-page.html:117,119</note>
+      </notes>
+      <segment>
+        <source>اترفض</source>
+      </segment>
+    </unit>
+    <unit id="approvals.bulkNote">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals-page.html:128,130</note>
+      </notes>
+      <segment>
+        <source>الموافقة الجماعية بتظهر لما تفتح تاب نوع واحد</source>
+      </segment>
+    </unit>
+    <unit id="approvals.pending">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals-page.ts:127</note>
+      </notes>
+      <segment>
+        <source>مستنية</source>
+      </segment>
+    </unit>
+    <unit id="approvals.decided">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals-page.ts:128</note>
+      </notes>
+      <segment>
+        <source>اتردّ عليها</source>
+      </segment>
+    </unit>
+    <unit id="approvals.sub">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals-page.ts:133</note>
+      </notes>
+      <segment>
+        <source>كل حاجة مستنياك في مكان واحد · الأقدم الأول</source>
+      </segment>
+    </unit>
+    <unit id="approvals.subDecided">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals-page.ts:134</note>
+      </notes>
+      <segment>
+        <source>الطلبات اللي اتردّ عليها · الأحدث الأول</source>
+      </segment>
+    </unit>
+    <unit id="filter.all">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals-page.ts:149</note>
+        <note category="location">src/app/features/users/users-page.ts:109</note>
+        <note category="location">src/app/shared/ui/filters/filters.ts:195</note>
+      </notes>
+      <segment>
+        <source>الكل</source>
+      </segment>
+    </unit>
+    <unit id="approvals.overdueOne">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals-page.ts:160</note>
+      </notes>
+      <segment>
+        <source>طلب واحد عدّى عليه أكتر من <ph id="0" equiv="hours" disp="hours"/> ساعة</source>
+      </segment>
+    </unit>
+    <unit id="approvals.overdue">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals-page.ts:161</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="requests" disp="this.requests(count)"/> عدّى عليها أكتر من <ph id="1" equiv="hours" disp="hours"/> ساعة</source>
+      </segment>
+    </unit>
+    <unit id="approvals.empty">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals-page.ts:165</note>
+      </notes>
+      <segment>
+        <source>مفيش حاجة مستنياك</source>
+      </segment>
+    </unit>
+    <unit id="approvals.noneDecided">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals-page.ts:165</note>
+      </notes>
+      <segment>
+        <source>مفيش طلبات اتردّ عليها</source>
+      </segment>
+    </unit>
+    <unit id="approvals.notDecider">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals-page.ts:169</note>
+      </notes>
+      <segment>
+        <source>مفيش نوع طلبات موافقته عليك دلوقتي.</source>
+      </segment>
+    </unit>
+    <unit id="approvals.emptyHint">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals-page.ts:171</note>
+      </notes>
+      <segment>
+        <source>كل الطلبات اتردّ عليها. أي طلب جديد هيظهر هنا.</source>
+      </segment>
+    </unit>
+    <unit id="approvals.request">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals-page.ts:176</note>
+      </notes>
+      <segment>
+        <source>الطلب</source>
+      </segment>
+    </unit>
+    <unit id="approvals.who">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals-page.ts:177</note>
+      </notes>
+      <segment>
+        <source>مين ومن إمتى</source>
+      </segment>
+    </unit>
+    <unit id="approvals.decide">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals-page.ts:181</note>
+      </notes>
+      <segment>
+        <source>القرار</source>
+      </segment>
+    </unit>
+    <unit id="approvals.answer">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals-page.ts:185</note>
+      </notes>
+      <segment>
+        <source>الرد</source>
+      </segment>
+    </unit>
+    <unit id="approvals.approved">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals-page.ts:220</note>
+      </notes>
+      <segment>
+        <source>اتوافق على الطلب.</source>
+      </segment>
+    </unit>
+    <unit id="approvals.reasonRequired">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals-page.ts:239</note>
+      </notes>
+      <segment>
+        <source>اكتب سبب الرفض.</source>
+      </segment>
+    </unit>
+    <unit id="forbidden.reasonLong">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals-page.ts:241</note>
+        <note category="location">src/app/features/status/forbidden-page.ts:146</note>
+      </notes>
+      <segment>
+        <source>السبب طويل، اختصره شوية.</source>
+      </segment>
+    </unit>
+    <unit id="approvals.reaches">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals-page.ts:251</note>
+      </notes>
+      <segment>
+        <source>السبب بيوصل لـ <ph id="0" equiv="name" disp="row.requestedByName"/> في إشعار</source>
+      </segment>
+    </unit>
+    <unit id="approvals.onlyLogged">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals-page.ts:252</note>
+      </notes>
+      <segment>
+        <source>صاحب الطلب مش داخل السيستم، فالسبب بيتسجل بس ومبيوصلوش</source>
+      </segment>
+    </unit>
+    <unit id="approvals.rejected">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals-page.ts:275</note>
+      </notes>
+      <segment>
+        <source>الطلب اترفض.</source>
+      </segment>
+    </unit>
+    <unit id="approvals.picked">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals-page.ts:288</note>
+      </notes>
+      <segment>
+        <source>اخترت <ph id="0" equiv="requests" disp="this.requests(this.picked().length)"/></source>
+      </segment>
+    </unit>
+    <unit id="approvals.pickHint">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals-page.ts:289</note>
+      </notes>
+      <segment>
+        <source>علّم على الطلبات اللي عايز توافق عليها مرة واحدة</source>
+      </segment>
+    </unit>
+    <unit id="approvals.bulkTitle">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals-page.ts:301</note>
+      </notes>
+      <segment>
+        <source>توافق على <ph id="0" equiv="requests" disp="this.requests(rows.length)"/>؟</source>
+      </segment>
+    </unit>
+    <unit id="approvals.bulkSensitive">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals-page.ts:302</note>
+      </notes>
+      <segment>
+        <source>فيهم صلاحيات حساسة ▲، اتأكد منها:</source>
+      </segment>
+    </unit>
+    <unit id="approvals.bulkDone">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals-page.ts:329</note>
+      </notes>
+      <segment>
+        <source>اتوافق على <ph id="0" equiv="requests" disp="this.requests(approved)"/>.</source>
+      </segment>
+    </unit>
+    <unit id="approvals.because">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals-page.ts:375</note>
+      </notes>
+      <segment>
+        <source>السبب: «<ph id="0" equiv="reason" disp="item.reason"/>»</source>
+      </segment>
+    </unit>
+    <unit id="approvals.noBulk">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals-page.ts:382</note>
+      </notes>
+      <segment>
+        <source>ده ملوش موافقة، بيتعمل له كلمة مرور مؤقتة</source>
+      </segment>
+    </unit>
+    <unit id="approvals.group.invoices">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals.models.ts:23</note>
+      </notes>
+      <segment>
+        <source>إلغاء فواتير</source>
+      </segment>
+    </unit>
+    <unit id="approvals.group.points">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals.models.ts:24</note>
+      </notes>
+      <segment>
+        <source>تحويل نقاط</source>
+      </segment>
+    </unit>
+    <unit id="approvals.group.treasury">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals.models.ts:25</note>
+      </notes>
+      <segment>
+        <source>تأكيدات الخزنة</source>
+      </segment>
+    </unit>
+    <unit id="approvals.group.leaves">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals.models.ts:26</note>
+      </notes>
+      <segment>
+        <source>إجازات وقروض</source>
+      </segment>
+    </unit>
+    <unit id="approvals.group.access">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals.models.ts:27</note>
+      </notes>
+      <segment>
+        <source>صلاحيات وكلمات مرور</source>
+      </segment>
+    </unit>
+    <unit id="approvals.approve">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals.models.ts:37</note>
+      </notes>
+      <segment>
+        <source>موافقة</source>
+      </segment>
+    </unit>
+    <unit id="approvals.type.cancel">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals.models.ts:38</note>
+      </notes>
+      <segment>
+        <source>طلب إلغاء</source>
+      </segment>
+    </unit>
+    <unit id="approvals.type.points">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals.models.ts:43</note>
+      </notes>
+      <segment>
+        <source>تحويل نقاط</source>
+      </segment>
+    </unit>
+    <unit id="approvals.type.treasury">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals.models.ts:45</note>
+      </notes>
+      <segment>
+        <source>تأكيد خزنة</source>
+      </segment>
+    </unit>
+    <unit id="approvals.confirm">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals.models.ts:47</note>
+      </notes>
+      <segment>
+        <source>تأكيد</source>
+      </segment>
+    </unit>
+    <unit id="approvals.type.leave">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals.models.ts:49</note>
+      </notes>
+      <segment>
+        <source>إجازة</source>
+      </segment>
+    </unit>
+    <unit id="approvals.type.loan">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals.models.ts:50</note>
+      </notes>
+      <segment>
+        <source>قرض</source>
+      </segment>
+    </unit>
+    <unit id="approvals.type.permission">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals.models.ts:52</note>
+      </notes>
+      <segment>
+        <source>طلب صلاحية</source>
+      </segment>
+    </unit>
+    <unit id="approvals.grant">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals.models.ts:54</note>
+      </notes>
+      <segment>
+        <source>اديله الصلاحية</source>
+      </segment>
+    </unit>
+    <unit id="approvals.type.password">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals.models.ts:56</note>
+      </notes>
+      <segment>
+        <source>كلمة مرور</source>
       </segment>
     </unit>
     <unit id="changePassword.hero">
@@ -610,15 +1084,6 @@
       </notes>
       <segment>
         <source>هتتشال</source>
-      </segment>
-    </unit>
-    <unit id="matrix.sensitive">
-      <notes>
-        <note category="location">src/app/features/categories/categories-page.html:67,68</note>
-        <note category="location">src/app/features/categories/new-category-page.html:90,91</note>
-      </notes>
-      <segment>
-        <source>حساسة</source>
       </segment>
     </unit>
     <unit id="matrix.meaningless">
@@ -1993,14 +2458,6 @@
         <source>اكتب محتاجها في إيه، علشان اللي هيوافق يعرف.</source>
       </segment>
     </unit>
-    <unit id="forbidden.reasonLong">
-      <notes>
-        <note category="location">src/app/features/status/forbidden-page.ts:146</note>
-      </notes>
-      <segment>
-        <source>السبب طويل، اختصره شوية.</source>
-      </segment>
-    </unit>
     <unit id="forbidden.sent">
       <notes>
         <note category="location">src/app/features/status/forbidden-page.ts:157</note>
@@ -2194,15 +2651,6 @@
       </notes>
       <segment>
         <source>كلمة المرور الحالية مش هتشتغل تاني، وهيطلع من كل الأجهزة.</source>
-      </segment>
-    </unit>
-    <unit id="users.tempMake">
-      <notes>
-        <note category="location">src/app/features/users/user-actions.ts:71</note>
-        <note category="location">src/app/features/users/user-permissions-page.html:151,153</note>
-      </notes>
-      <segment>
-        <source>اعمل كلمة مرور مؤقتة</source>
       </segment>
     </unit>
     <unit id="userHistory.granted">
@@ -2721,15 +3169,6 @@
       </notes>
       <segment>
         <source><ph id="0" equiv="count" disp="this.number(all)"/> حساب · <ph id="1" equiv="text" disp="text"/></source>
-      </segment>
-    </unit>
-    <unit id="filter.all">
-      <notes>
-        <note category="location">src/app/features/users/users-page.ts:109</note>
-        <note category="location">src/app/shared/ui/filters/filters.ts:195</note>
-      </notes>
-      <segment>
-        <source>الكل</source>
       </segment>
     </unit>
     <unit id="users.employees">
@@ -3951,6 +4390,110 @@
         <source>امبارح <ph id="0" equiv="time" disp="time"/></source>
       </segment>
     </unit>
+    <unit id="ago.now">
+      <notes>
+        <note category="location">src/app/shared/text/ago.ts:16</note>
+      </notes>
+      <segment>
+        <source>دلوقتي</source>
+      </segment>
+    </unit>
+    <unit id="ago.minutes.one">
+      <notes>
+        <note category="location">src/app/shared/text/ago.ts:20</note>
+      </notes>
+      <segment>
+        <source>من دقيقة</source>
+      </segment>
+    </unit>
+    <unit id="ago.minutes.two">
+      <notes>
+        <note category="location">src/app/shared/text/ago.ts:21</note>
+      </notes>
+      <segment>
+        <source>من دقيقتين</source>
+      </segment>
+    </unit>
+    <unit id="ago.minutes.few">
+      <notes>
+        <note category="location">src/app/shared/text/ago.ts:22</note>
+      </notes>
+      <segment>
+        <source>من <ph id="0" equiv="count" disp="n"/> دقايق</source>
+      </segment>
+    </unit>
+    <unit id="ago.minutes.other">
+      <notes>
+        <note category="location">src/app/shared/text/ago.ts:23</note>
+      </notes>
+      <segment>
+        <source>من <ph id="0" equiv="count" disp="n"/> دقيقة</source>
+      </segment>
+    </unit>
+    <unit id="ago.hours.one">
+      <notes>
+        <note category="location">src/app/shared/text/ago.ts:29</note>
+      </notes>
+      <segment>
+        <source>من ساعة</source>
+      </segment>
+    </unit>
+    <unit id="ago.hours.two">
+      <notes>
+        <note category="location">src/app/shared/text/ago.ts:30</note>
+      </notes>
+      <segment>
+        <source>من ساعتين</source>
+      </segment>
+    </unit>
+    <unit id="ago.hours.few">
+      <notes>
+        <note category="location">src/app/shared/text/ago.ts:31</note>
+      </notes>
+      <segment>
+        <source>من <ph id="0" equiv="count" disp="n"/> ساعات</source>
+      </segment>
+    </unit>
+    <unit id="ago.hours.other">
+      <notes>
+        <note category="location">src/app/shared/text/ago.ts:32</note>
+      </notes>
+      <segment>
+        <source>من <ph id="0" equiv="count" disp="n"/> ساعة</source>
+      </segment>
+    </unit>
+    <unit id="ago.days.one">
+      <notes>
+        <note category="location">src/app/shared/text/ago.ts:37</note>
+      </notes>
+      <segment>
+        <source>من يوم</source>
+      </segment>
+    </unit>
+    <unit id="ago.days.two">
+      <notes>
+        <note category="location">src/app/shared/text/ago.ts:38</note>
+      </notes>
+      <segment>
+        <source>من يومين</source>
+      </segment>
+    </unit>
+    <unit id="ago.days.few">
+      <notes>
+        <note category="location">src/app/shared/text/ago.ts:39</note>
+      </notes>
+      <segment>
+        <source>من <ph id="0" equiv="count" disp="n"/> أيام</source>
+      </segment>
+    </unit>
+    <unit id="ago.days.other">
+      <notes>
+        <note category="location">src/app/shared/text/ago.ts:40</note>
+      </notes>
+      <segment>
+        <source>من <ph id="0" equiv="count" disp="n"/> يوم</source>
+      </segment>
+    </unit>
     <unit id="count.users.zero">
       <notes>
         <note category="location">src/app/shared/text/counts.ts:29</note>
@@ -4029,6 +4572,46 @@
       </notes>
       <segment>
         <source><ph id="0" equiv="count" disp="n"/> صلاحية</source>
+      </segment>
+    </unit>
+    <unit id="count.requests.zero">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:51</note>
+      </notes>
+      <segment>
+        <source>مفيش طلبات</source>
+      </segment>
+    </unit>
+    <unit id="count.requests.one">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:52</note>
+      </notes>
+      <segment>
+        <source>طلب واحد</source>
+      </segment>
+    </unit>
+    <unit id="count.requests.two">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:53</note>
+      </notes>
+      <segment>
+        <source>طلبين</source>
+      </segment>
+    </unit>
+    <unit id="count.requests.few">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:54</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="count" disp="n"/> طلبات</source>
+      </segment>
+    </unit>
+    <unit id="count.requests.other">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:55</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="count" disp="n"/> طلب</source>
       </segment>
     </unit>
     <unit id="userType.employee">
@@ -4266,7 +4849,7 @@
     </unit>
     <unit id="table.totals">
       <notes>
-        <note category="location">src/app/shared/ui/table/table.ts:230</note>
+        <note category="location">src/app/shared/ui/table/table.ts:235</note>
       </notes>
       <segment>
         <source>الإجمالي</source>
@@ -4274,10 +4857,10 @@
     </unit>
     <unit id="table.selectRow">
       <notes>
-        <note category="location">src/app/shared/ui/table/table.ts:284</note>
+        <note category="location">src/app/shared/ui/table/table.ts:292</note>
       </notes>
       <segment>
-        <source>حدد الصف <ph id="0" equiv="key" disp="key"/></source>
+        <source>حدد الصف <ph id="0" equiv="key" disp="name"/></source>
       </segment>
     </unit>
     <unit id="toast.close">

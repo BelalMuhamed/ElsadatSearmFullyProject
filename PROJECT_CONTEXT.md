@@ -1,11 +1,11 @@
 # Sadat Searm ERP — Project Context
-_Last updated: 2026-12-11 (M1-S7 closed, M1-S8 plan sent) · Read this first in any new session · Update it with `/handoff` at the end of every session._
+_Last updated: 2026-12-11 (M1-S8 coded, waiting for Belal's test) · Read this first in any new session · Update it with `/handoff` at the end of every session._
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
 - **Step:** M1-S8 (frontend: approvals center, screen 9). M1-S7 closed by Belal 2026-12-11.
-- **Done in this step:** 1 backend: `GET /api/approvals?view=Decided`, `isSensitive`, `link.name`, the permission-request card text, UTC times (`ApprovalService`, `PermissionRequestHandler`, contract M1 §2.6.1).
-- **In progress / next part:** 2 the list: `Frontend/sadat-erp/src/app/features/approvals/approvals-page.*` (tabs, waiting/answered, overdue, empty). Then 3 approve/reject, 4 temporary password, 5 bulk, 6 browser check and hand over (start 5036 + 4400, test scenarios only).
-- **Uncommitted changes:** none (Belal's own `Frontend/sadat-erp/angular.json` left untouched).
+- **Done in this step:** 1 backend: `GET /api/approvals?view=Decided`, `isSensitive`, `link.name`, the permission-request card text, UTC times (`ApprovalService`, `PermissionRequestHandler`, contract M1 §2.6.1). 2–5 the screen `Frontend/sadat-erp/src/app/features/approvals/` (list, approve/reject, temporary password, bulk); `sr-table` `rowLock`/`rowName`, `shared/text/ago.ts`, `TopCounts.refresh`. 6 browser check on a throwaway DB.
+- **In progress / next part:** all parts done and pushed; both servers started (5036, 4400) and the test scenarios sent. Waiting for Belal's test: if OK, set M1-S8 «خلص» in the tracker (`/handoff`), then `python tools/tracker.py next`; otherwise fix what Belal reports.
+- **Uncommitted changes:** none (Belal's own `Frontend/sadat-erp/angular.json` left untouched). Backend 227/227, frontend 215/215.
 - **Decisions taken in this step:** D94 (a), D95 (a), D96 (b) — 2026-12-11.
 - **Gotcha:** Belal's API on 5036 locks the Debug `bin`: build/test with `--artifacts-path <scratchpad>/artifacts`; `dotnet test` on the `.slnx` does not build `AlSadat-Seram.Api`, so run `dotnet build` too. Migrations with `--configuration Release`. `dotnet run` without a launch profile is Production → old DB; use `--launch-profile http`. e2e: rate limit 100/min per signed-in user (per IP when anonymous), forgot-password 5 per 15 min per IP.
 - **Open questions:** Hosting: Huawei Cloud Egypt instead of Azure — not decided, revisit at the deploy session. `company.json` `TaxCard` = "14" (VAT rate?) — Belal to correct. Draft vs confirm numbering — decide in M6/M7.

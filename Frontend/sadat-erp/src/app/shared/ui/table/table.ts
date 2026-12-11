@@ -73,7 +73,7 @@ const SKELETON_ROWS = 5;
                   class="sr-check"
                   [checked]="allPicked()"
                   [indeterminate]="somePicked()"
-                  [disabled]="!rows().length"
+                  [disabled]="!pageKeys().length"
                   (change)="toggleAll()"
                   i18n-aria-label="@@table.selectPage"
                   aria-label="حدد كل الصفوف في الصفحة دي"
@@ -120,10 +120,11 @@ const SKELETON_ROWS = 5;
             @for (row of rows(); track keyOf(row, $index); let index = $index) {
               <tr [class]="rowTone()(row)" [class.sel]="isPicked(row, index)">
                 @if (selectable()) {
-                  <td class="pick">
+                  <td class="pick" [attr.title]="rowLock()(row) || null">
                     <input
                       type="checkbox"
                       class="sr-check"
+                      [disabled]="!!rowLock()(row)"
                       [checked]="isPicked(row, index)"
                       (change)="toggle(row, index)"
                       [attr.aria-label]="rowLabel(row, index)"
@@ -224,6 +225,10 @@ export class Table<T> {
   /** A check box on every row; the picked keys are in `selection` (they stay across pages). */
   readonly selectable = input(false, { transform: booleanAttribute });
   readonly selection = model<readonly RowKey[]>([]);
+  /** Why a row can't be picked; '' = it can. */
+  readonly rowLock = input<(row: T) => string>(() => '');
+  /** What a row's check box calls it; its key when left out. */
+  readonly rowName = input<(row: T) => RowKey>();
 
   /** Sums under the columns, by column key, formatted like the column. */
   readonly totals = input<Readonly<Record<string, unknown>> | null>(null);
@@ -261,7 +266,10 @@ export class Table<T> {
   protected readonly skeletonRows = Array.from({ length: SKELETON_ROWS });
   protected readonly hasFooter = computed(() => this.total() !== null || this.notes().length > 0);
 
-  private readonly pageKeys = computed(() => this.rows().map((row, index) => this.keyOf(row, index)));
+  /** The keys of the page's rows that may be picked. */
+  protected readonly pageKeys = computed(() =>
+    this.rows().flatMap((row, index) => (this.rowLock()(row) ? [] : [this.keyOf(row, index)])),
+  );
   private readonly picked = computed(() => new Set(this.selection()));
   protected readonly allPicked = computed(() => this.pageKeys().length > 0 && this.pageKeys().every((key) => this.picked().has(key)));
   protected readonly somePicked = computed(() => !this.allPicked() && this.pageKeys().some((key) => this.picked().has(key)));
@@ -278,10 +286,12 @@ export class Table<T> {
     return this.picked().has(this.keyOf(row, index));
   }
 
-  /** «حدد الصف INV-1038»: the check box names its row by its key. */
+  /** «حدد الصف INV-1038», and why it can't be picked. */
   protected rowLabel(row: T, index: number): string {
-    const key = this.keyOf(row, index);
-    return $localize`:@@table.selectRow:حدد الصف ${key}:key:`;
+    const name = this.rowName()?.(row) ?? this.keyOf(row, index);
+    const label = $localize`:@@table.selectRow:حدد الصف ${name}:key:`;
+    const lock = this.rowLock()(row);
+    return lock ? `${label}: ${lock}` : label;
   }
 
   protected toggle(row: T, index: number): void {

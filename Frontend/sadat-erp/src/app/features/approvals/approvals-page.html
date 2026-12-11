@@ -1,0 +1,132 @@
+<sr-page-header [heading]="title" [sub]="sub()">
+  @if (overdue()) {
+    <span class="overdue">{{ overdue() }}</span>
+  }
+  <sr-seg i18n-ariaLabel="@@approvals.view" ariaLabel="الطلبات" [options]="views" [value]="view()" (valueChange)="openView($event)" />
+</sr-page-header>
+
+<sr-tabs #sections i18n-ariaLabel="@@approvals.type" ariaLabel="النوع" [tabs]="tabs()" [selected]="tab()" (selectedChange)="openTab($event)" />
+
+@if (failures().length) {
+  <sr-note class="failures" tone="bad" role="alert">
+    <b i18n="@@approvals.bulkFailed">الطلبات دي متوافقش عليها:</b>
+    <ul>
+      @for (failure of failures(); track $index) {
+        <li>{{ failure.title }}: {{ failure.message }}</li>
+      }
+    </ul>
+  </sr-note>
+}
+
+<section role="tabpanel" [id]="sections.panelId(tab())" [attr.aria-labelledby]="sections.tabId(tab())">
+  <sr-table
+    [caption]="title"
+    [columns]="columns()"
+    [rows]="rows()"
+    [rowTone]="toneOf"
+    [loading]="list.loading()"
+    [error]="list.error()"
+    (retry)="reload()"
+    i18n-errorHeading="@@approvals.loadFailed"
+    errorHeading="مقدرناش نجيب الطلبات"
+    [emptyHeading]="emptyHeading()"
+    [emptyMessage]="emptyMessage()"
+    [page]="list.page()"
+    [pageSize]="list.pageSize()"
+    [total]="list.total()"
+    (pageChange)="list.setPage($event)"
+    (pageSizeChange)="list.setPageSize($event)"
+    [selectable]="canPick()"
+    [(selection)]="picked"
+    [rowLock]="bulkLockOf"
+    [rowName]="nameOf"
+    minWidth="820px"
+  >
+    @if (canPick()) {
+      <div class="bulk" srTableHead>
+        <span aria-live="polite">{{ pickedLabel() }}</span>
+        @if (picked().length) {
+          <span class="buttons">
+            <button srButton size="sm" type="button" variant="ghost" (click)="picked.set([])" i18n="@@approvals.unpick">شيل التعليم</button>
+            <button srButton size="sm" class="approve-picked" type="button" variant="primary" [loading]="approvingAll()" (click)="approvePicked()" i18n="@@approvals.bulkApprove">وافق عليهم</button>
+          </span>
+        }
+      </div>
+    }
+
+    <ng-template srCell="type" [srCellOf]="rows()" let-row>
+      <sr-chip [tone]="row.look.tone">{{ row.look.label }}</sr-chip>
+    </ng-template>
+
+    <ng-template srCell="request" [srCellOf]="rows()" let-row>
+      <div class="request">
+        <span class="line">
+          @if (row.page) {
+            <a class="title" [routerLink]="row.page">{{ row.title }}</a>
+          } @else {
+            <b class="title">{{ row.title }}</b>
+          }
+          @if (row.isSensitive) {
+            <sr-chip tone="warn"><ng-container i18n="@@matrix.sensitive">حساسة</ng-container> <span aria-hidden="true">▲</span></sr-chip>
+          }
+        </span>
+        @if (row.about) {
+          <span class="about">{{ row.about }}</span>
+        }
+        @if (row.blockedReason && !row.isPasswordReset) {
+          <span class="blocked">{{ row.blockedReason }}</span>
+        }
+        @if (rejecting() === row.id) {
+          <form id="reject-form" [formRoot]="form">
+            <sr-field i18n-label="@@approvals.reason" label="سبب الرفض" required [hint]="hintOf(row)" [error]="errorOf(form.reason)">
+              <textarea srInput rows="2" [formField]="form.reason"></textarea>
+            </sr-field>
+          </form>
+        }
+      </div>
+    </ng-template>
+
+    <ng-template srCell="who" [srCellOf]="rows()" let-row>
+      <span class="who">
+        <bdi>{{ row.requestedByName ?? row.link?.name }}</bdi>
+        <span class="since" [class.late]="row.isOverdue" [title]="row.requestedAt | srDate: 'dateTime'">{{ row.requestedAt | srAgo }}</span>
+      </span>
+    </ng-template>
+
+    <ng-template srCell="decide" [srCellOf]="rows()" let-row>
+      <span class="buttons">
+        @if (rejecting() === row.id) {
+          <button srButton size="sm" type="button" (click)="backOut(row)" i18n="@@approvals.backOut">تراجع</button>
+          <button srButton size="sm" class="reject-now" type="submit" form="reject-form" variant="danger" [loading]="form().submitting()" i18n="@@approvals.rejectNow">ارفض بالسبب ده</button>
+        } @else {
+          <button srButton size="sm" type="button" [attr.data-reject]="row.id" (click)="startRejecting(row)" i18n="@@approvals.reject">رفض</button>
+          @if (row.isPasswordReset) {
+            <button srButton size="sm" class="yes" type="button" variant="primary" (click)="makePassword(row)" i18n="@@users.tempMake">اعمل كلمة مرور مؤقتة</button>
+          } @else {
+            <button srButton size="sm" class="yes" type="button" variant="primary" [loading]="busy() === row.id" [disabledReason]="row.blockedReason ?? ''" (click)="approve(row)">{{ row.look.approve }}</button>
+          }
+        }
+      </span>
+    </ng-template>
+
+    <ng-template srCell="answer" [srCellOf]="rows()" let-row>
+      <span class="answer">
+        @if (row.status === approvedStatus) {
+          <sr-chip tone="ok" i18n="@@approvals.statusApproved">اتوافق</sr-chip>
+        } @else {
+          <sr-chip tone="bad" i18n="@@approvals.statusRejected">اترفض</sr-chip>
+        }
+        <span class="since"><bdi>{{ row.decidedByName }}</bdi> · {{ row.decidedAt | srWhen }}</span>
+        @if (row.decisionReason) {
+          <span class="about">«{{ row.decisionReason }}»</span>
+        }
+      </span>
+    </ng-template>
+
+    <span srTableNote>
+      @if (view() === 'Pending' && tab() === 'all' && rows().length) {
+        <ng-container i18n="@@approvals.bulkNote">الموافقة الجماعية بتظهر لما تفتح تاب نوع واحد</ng-container>
+      }
+    </span>
+  </sr-table>
+</section>

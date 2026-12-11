@@ -1,5 +1,5 @@
 /** The forms a counted noun takes; each gets the number already in the reader's digits. */
-interface CountForms {
+export interface CountForms {
   readonly zero: string;
   readonly one: string;
   readonly two: string;
@@ -9,7 +9,7 @@ interface CountForms {
 }
 
 /** A number and its noun as they are said: «مستخدم واحد», «٧ مستخدمين», «١٢ مستخدم». */
-function counted(locale: string, count: number, forms: CountForms): string {
+export function counted(locale: string, count: number, forms: CountForms): string {
   if (count === 0) {
     return forms.zero;
   }
@@ -42,5 +42,16 @@ export function countPermissions(locale: string, count: number): string {
     two: $localize`:@@count.permissions.two:صلاحيتين`,
     few: (n) => $localize`:@@count.permissions.few:${n}:count: صلاحيات`,
     other: (n) => $localize`:@@count.permissions.other:${n}:count: صلاحية`,
+  });
+}
+
+/** «٣ طلبات». */
+export function countRequests(locale: string, count: number): string {
+  return counted(locale, count, {
+    zero: $localize`:@@count.requests.zero:مفيش طلبات`,
+    one: $localize`:@@count.requests.one:طلب واحد`,
+    two: $localize`:@@count.requests.two:طلبين`,
+    few: (n) => $localize`:@@count.requests.few:${n}:count: طلبات`,
+    other: (n) => $localize`:@@count.requests.other:${n}:count: طلب`,
   });
 }

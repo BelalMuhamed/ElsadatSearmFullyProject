@@ -1,0 +1,87 @@
+// Screen 9 — Approvals.dc.html.
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.overdue {
+  color: var(--sr-warn);
+  font-size: 13px;
+}
+
+sr-tabs {
+  padding: 0;
+}
+
+section {
+  min-inline-size: 0;
+}
+
+.failures ul {
+  margin: 4px 0 0;
+  padding-inline-start: 18px;
+  line-height: 1.8;
+}
+
+.bulk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-block-size: 52px;
+  padding: 9px 20px;
+  border-block-end: 1px solid var(--sr-line);
+  color: var(--sr-text-soft);
+  font-size: 13px;
+}
+
+.request,
+.who,
+.answer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.line {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.title {
+  font-weight: 600;
+}
+
+.about,
+.since {
+  color: var(--sr-text-muted);
+  font-size: 12.5px;
+}
+
+.since.late {
+  color: var(--sr-warn);
+}
+
+.blocked {
+  color: var(--sr-bad);
+  font-size: 12.5px;
+}
+
+form {
+  inline-size: 100%;
+  max-inline-size: 520px;
+  margin-block-start: 8px;
+}
+
+.buttons {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}

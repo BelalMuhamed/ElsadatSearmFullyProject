@@ -18,6 +18,7 @@ const screens: Readonly<Record<string, Route['loadComponent']>> = {
   'admin/permission-categories': () => import('./features/categories/categories-page').then((m) => m.CategoriesPage),
   'admin/users': () => import('./features/users/users-page').then((m) => m.UsersPage),
   'admin/users/:id': () => import('./features/users/user-permissions-page').then((m) => m.UserPermissionsPage),
+  approvals: () => import('./features/approvals/approvals-page').then((m) => m.ApprovalsPage),
   'me/profile': () => import('./features/me/profile-page').then((m) => m.ProfilePage),
 };
 
