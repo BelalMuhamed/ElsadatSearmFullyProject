@@ -53,6 +53,7 @@ public class PermissionCatalogTests
     [Theory]
     [InlineData(typeof(AdminPermissions))]
     [InlineData(typeof(EmployeePermissions))]
+    [InlineData(typeof(DepartmentPermissions))]
     [InlineData(typeof(GeneralSettingsPermissions))]
     public void Every_policy_constant_is_in_the_catalog(Type permissionsClass)
     {
@@ -68,7 +69,7 @@ public class PermissionCatalogTests
     }
 
     [Fact]
-    public void Admin_module_has_the_twelve_codes_of_the_contract() // D64
+    public void Admin_module_has_the_codes_of_the_contracts() // D64, D97
     {
         var admin = Catalog.AllPermissions.Where(p => p.Code.StartsWith(AdminPermissions.ModuleCode + ".")).ToList();
 
@@ -80,6 +81,10 @@ public class PermissionCatalogTests
                 AdminPermissions.PermissionCategoriesView, AdminPermissions.PermissionCategoriesCreate,
                 AdminPermissions.PermissionCategoriesUpdate, AdminPermissions.PermissionCategoriesDelete,
                 AdminPermissions.PermissionRequestsApprove, AdminPermissions.PasswordResetsApprove,
+                AdminPermissions.CompanyProfileView, AdminPermissions.CompanyProfileUpdate,
+                AdminPermissions.RegionsView, AdminPermissions.RegionsCreate, AdminPermissions.RegionsUpdate, AdminPermissions.RegionsDelete,
+                AdminPermissions.LeaveTypesView, AdminPermissions.LeaveTypesCreate, AdminPermissions.LeaveTypesUpdate, AdminPermissions.LeaveTypesDelete,
+                AdminPermissions.ChangeLogView, AdminPermissions.ChangeLogExport,
             }.Order(),
             admin.Select(p => p.Code).Order());
 
@@ -89,6 +94,7 @@ public class PermissionCatalogTests
                 AdminPermissions.UsersDelete, AdminPermissions.UserPermissionsUpdate,
                 AdminPermissions.PermissionCategoriesUpdate, AdminPermissions.PermissionCategoriesDelete,
                 AdminPermissions.PermissionRequestsApprove, AdminPermissions.PasswordResetsApprove,
+                AdminPermissions.CompanyProfileUpdate, AdminPermissions.ChangeLogView, AdminPermissions.ChangeLogExport,
             }.Order(),
             admin.Where(p => p.Definition.IsSensitive).Select(p => p.Code).Order());
     }
@@ -102,13 +108,27 @@ public class PermissionCatalogTests
     }
 
     [Fact]
-    public void Hr_employee_category_starts_with_the_employees_screen() // contract §1.7
+    public void Governorates_and_cities_became_regions() // D97
+    {
+        var codes = Catalog.AllPermissions.Select(p => p.Code).ToList();
+        Assert.DoesNotContain(codes, code => code.StartsWith("GeneralSettings.Governorates") || code.StartsWith("GeneralSettings.Cities"));
+    }
+
+    [Fact]
+    public void Hr_employee_category_starts_with_employees_departments_and_leave_types() // contract M1 §1.7, D102
     {
         var seeded = Catalog.AllPermissions
             .Where(p => p.Definition.SeedCategories?.Contains(SeedPermissionCategory.HrEmployee) == true)
             .Select(p => p.Code)
             .Order();
 
-        Assert.Equal(new[] { EmployeePermissions.Create, EmployeePermissions.Delete, EmployeePermissions.Update, EmployeePermissions.View }.Order(), seeded);
+        Assert.Equal(
+            new[]
+            {
+                EmployeePermissions.View, EmployeePermissions.Create, EmployeePermissions.Update, EmployeePermissions.Delete,
+                DepartmentPermissions.View, DepartmentPermissions.Create, DepartmentPermissions.Update, DepartmentPermissions.Delete,
+                AdminPermissions.LeaveTypesView, AdminPermissions.LeaveTypesCreate, AdminPermissions.LeaveTypesUpdate, AdminPermissions.LeaveTypesDelete,
+            }.Order(),
+            seeded);
     }
 }

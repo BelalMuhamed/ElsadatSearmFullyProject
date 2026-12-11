@@ -3,8 +3,8 @@ _Last updated: 2026-12-11 (M2-S1 closed, M2-S2 plan sent) · Read this first in 
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
 - **Step:** M2-S2 (the whole M2 backend). M2-S1 closed by Belal 2026-12-11; the contract `Docs/docs/contracts/M2.md` is approved.
-- **Done in this step:** nothing yet; the plan is in README › M2-S2 and was sent to Belal.
-- **In progress / next part:** waiting for Belal's OK on the M2-S2 plan and on stopping the servers on 5036 and 4400 (left from an earlier session). Then 6 parts, a commit each: (1) permission codes + the move of Governorates/Cities to `Admin.Regions`, (2) regions + import, (3) company profile, (4) leave types + holidays, (5) departments + lookups, (6) change log. Part 1 starts in `Domain/Common/AdminPermissions.cs`, `EmployeePermissions.cs`, `GeneralSettingsPermissions.cs` and one migration (contract §1.8).
+- **Done in this step:** ✅ part 1, permissions (16 codes, migration `M2RegionPermissions`, tested on LocalDB; 229/229).
+- **In progress / next part:** part 2, regions (contract §1.2, §2.1): `Governrate`/`City` entities, migration + seed, `RegionsController`, import; delete `GovernrateController`/`CityController`. Belal said he stops the servers on 5036/4400 himself (`ok 2b`): build with `--artifacts-path`.
 - **Uncommitted changes:** none (Belal's own `Frontend/sadat-erp/angular.json` left untouched).
 - **Decisions taken in this step:** none yet.
 - **Gotcha:** Belal's API on 5036 locks the Debug `bin`: build/test with `--artifacts-path <scratchpad>/artifacts`; `dotnet test` on the `.slnx` does not build `AlSadat-Seram.Api`, so run `dotnet build` too. Migrations with `--configuration Release`. `dotnet run` without a launch profile is Production → old DB; use `--launch-profile http`. e2e: rate limit 100/min per signed-in user (per IP when anonymous), forgot-password 5 per 15 min per IP.

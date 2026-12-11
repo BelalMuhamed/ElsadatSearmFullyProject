@@ -1379,7 +1379,7 @@ SELECT name FROM sys.tables WHERE name LIKE 'AspNet%Role%';   -- فاضي
 
 **إزاي تتأكد:** العقد في `Docs/docs/contracts/M2.md`. مفيش كود يتجرب.
 
-### M2-S2 — الباك إند كله للإعدادات · مخطط، مستني موافقة Belal · 2026-12-11
+### M2-S2 — الباك إند كله للإعدادات · جاري · 2026-12-11
 
 **الهدف:** كود العقد `Docs/docs/contracts/M2.md` في الباك.
 

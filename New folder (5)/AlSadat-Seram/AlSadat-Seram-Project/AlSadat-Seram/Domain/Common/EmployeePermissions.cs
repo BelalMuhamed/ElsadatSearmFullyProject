@@ -35,6 +35,7 @@ public static class EmployeePermissions
                 new(PermissionAction.Update, SeedCategories: HrEmployee),
                 new(PermissionAction.Delete, SeedCategories: HrEmployee),
             ]),
+            DepartmentPermissions.Screen,
         ]
     };
 }
