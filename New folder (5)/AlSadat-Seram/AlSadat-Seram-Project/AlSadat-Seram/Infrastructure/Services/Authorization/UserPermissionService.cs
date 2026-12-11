@@ -76,9 +76,10 @@ public sealed class UserPermissionService(
         if (changed.Count > 0)
         {
             await using var transaction = await context.Database.BeginTransactionAsync(cancellationToken);
-            var before = Describe(rows.Select(r => (r.PermissionId, r.Kind)), catalog);
+            var changes = PermissionExceptionChanges.Between(
+                WithCodes(rows.Select(r => (r.PermissionId, r.Kind)), catalog),
+                WithCodes(wanted.Select(w => (w.Key, w.Value)), catalog));
             ApplyOverrides(user.Id, rows, wanted, caller.UserId);
-            var changes = Diff(before, Describe(wanted.Select(w => (w.Key, w.Value)), catalog));
             await SaveChangeAsync(user, request.rowVersion, PermissionsChangedEvent, changes, caller, cancellationToken);
             await transaction.CommitAsync(cancellationToken);
         }
@@ -119,7 +120,6 @@ public sealed class UserPermissionService(
                 rows.Where(r => r.Kind == PermissionOverrideKind.Revoke).Select(r => r.PermissionId));
 
             await using var transaction = await context.Database.BeginTransactionAsync(cancellationToken);
-            var before = Describe(rows.Select(r => (r.PermissionId, r.Kind)), catalog);
             // Exceptions that no longer change anything on the new category are dropped (contract §2.3).
             var useless = rows.Where(r => !grants.Contains(r.PermissionId) && !revokes.Contains(r.PermissionId)).ToList();
             context.UserPermissionOverrides.RemoveRange(useless);
@@ -127,7 +127,9 @@ public sealed class UserPermissionService(
             {
                 new("Category", user.PermissionCategoryId is { } old ? names.GetValueOrDefault(old) : null, names[categoryId])
             };
-            changes.AddRange(Diff(before, Describe(rows.Except(useless).Select(r => (r.PermissionId, r.Kind)), catalog)));
+            changes.AddRange(PermissionExceptionChanges.Between(
+                WithCodes(rows.Select(r => (r.PermissionId, r.Kind)), catalog),
+                WithCodes(rows.Except(useless).Select(r => (r.PermissionId, r.Kind)), catalog)));
             user.PermissionCategoryId = categoryId;
             await SaveChangeAsync(user, user.ConcurrencyStamp, CategoryChangedEvent, changes, caller, cancellationToken);
             await transaction.CommitAsync(cancellationToken);
@@ -263,26 +265,9 @@ public sealed class UserPermissionService(
             cancellationToken);
     }
 
-    /// <summary>The exceptions as two sorted code lists, for the change log.</summary>
-    private static (string Granted, string Revoked) Describe(IEnumerable<(int Id, PermissionOverrideKind Kind)> rows, Dictionary<int, CatalogCell> catalog)
-    {
-        var list = rows.ToList();
-        string Codes(PermissionOverrideKind kind) =>
-            string.Join(", ", list.Where(r => r.Kind == kind).Select(r => catalog[r.Id].Code).Order());
-        return (Codes(PermissionOverrideKind.Grant), Codes(PermissionOverrideKind.Revoke));
-    }
-
-    private static List<AuditFieldChange> Diff((string Granted, string Revoked) before, (string Granted, string Revoked) after)
-    {
-        var changes = new List<AuditFieldChange>();
-        if (before.Granted != after.Granted)
-            changes.Add(new AuditFieldChange("Granted", Empty(before.Granted), Empty(after.Granted)));
-        if (before.Revoked != after.Revoked)
-            changes.Add(new AuditFieldChange("Revoked", Empty(before.Revoked), Empty(after.Revoked)));
-        return changes;
-    }
-
-    private static string? Empty(string text) => text.Length == 0 ? null : text;
+    private static List<(PermissionOverrideKind Kind, string Code)> WithCodes(
+        IEnumerable<(int Id, PermissionOverrideKind Kind)> exceptions, Dictionary<int, CatalogCell> catalog) =>
+        exceptions.Select(e => (e.Kind, catalog[e.Id].Code)).ToList();
 
     private static IReadOnlyList<HistoryChangeDto> ReadChanges(string? json) =>
         json is null

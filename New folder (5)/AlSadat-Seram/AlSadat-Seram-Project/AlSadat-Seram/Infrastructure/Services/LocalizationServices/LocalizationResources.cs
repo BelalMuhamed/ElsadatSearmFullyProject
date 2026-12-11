@@ -126,6 +126,7 @@ namespace Infrastructure.Services.LocalizationServices
             ["User.DeletedReason"] = ("اتمسح من شاشة الموظفين أو المناديب", "Deleted from the employees or sales reps screen"),
             ["Audit.UserPermissionsChanged"] = ("غيّر صلاحيات المستخدم", "Changed the user's permissions"),
             ["Audit.UserCategoryChanged"] = ("غيّر فئة المستخدم", "Changed the user's category"),
+            ["Audit.UserExceptionsDropped"] = ("الفئة اتعدّلت، فاتشالت استثناءات بقت زيها", "The category changed, so exceptions that now match it were removed"),
             ["Category.NotFound"] = ("الفئة دي مش موجودة", "Category not found"),
             ["Category.NameTaken"] = ("فيه فئة بنفس الاسم", "A category with this name already exists"),
             ["Category.InUse"] = ("مينفعش تمسح فئة عليها مستخدمين ({0})", "A category with users ({0}) can't be deleted"),

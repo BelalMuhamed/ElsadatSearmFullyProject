@@ -3,10 +3,10 @@ _Last updated: 2026-12-10 (M1-S6 closed, M1-S7 plan sent) · Read this first in 
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
 - **Step:** M1-S7 (frontend: permission categories, screens 12 and 13). M1-S6 closed by Belal 2026-12-10.
-- **Done in this step:** nothing yet; plan and decisions sent (README › M1-S7, `claude-reply/index.html`).
-- **In progress / next part:** wait for Belal's answer on D91 (clean redundant exceptions when a category is saved), D92 (where a category is renamed/deleted), D93 (English name); Claude recommends 1a 2a 3a. Then part 1: `PermissionCategoryService.UpdateAsync`.
-- **Uncommitted changes:** none (Belal's own `Frontend/sadat-erp/angular.json` left untouched).
-- **Decisions taken in this step:** none yet.
+- **Done in this step:** 1 backend D91: `PermissionCategoryService.DropRedundantExceptionsAsync` + `Application/Common/PermissionExceptionChanges.cs` (checked on a throwaway DB).
+- **In progress / next part:** 2 the shared grid `shared/permissions/permission-matrix.*`: search, «حدد المجموعة كلها», ▲, the states «هتتضاف» / «هتتشال». Then 3 screen 12 (list + chosen category), 4 editing, 5 rename/delete (D92, D93), 6 screen 13 (new / copy), 7 browser check and hand over running.
+- **Uncommitted changes:** none (Belal's own `Frontend/sadat-erp/angular.json` left untouched). Backend 227/227.
+- **Decisions taken in this step:** D91 (a), D92 (a), D93 (a) — 2026-12-11.
 - **Gotcha:** Belal's API on 5036 locks the Debug `bin`: build/test with `--artifacts-path <scratchpad>/artifacts`; `dotnet test` on the `.slnx` does not build `AlSadat-Seram.Api`, so run `dotnet build` too. Migrations with `--configuration Release`. `dotnet run` without a launch profile is Production → old DB; use `--launch-profile http`. e2e: rate limit 100/min per signed-in user (per IP when anonymous), forgot-password 5 per 15 min per IP.
 - **Open questions:** Hosting: Huawei Cloud Egypt instead of Azure — not decided, revisit at the deploy session. `company.json` `TaxCard` = "14" (VAT rate?) — Belal to correct. Draft vs confirm numbering — decide in M6/M7.
 
@@ -159,6 +159,9 @@ Plan: `Docs/docs/refactor/PLAN.md` (online original: https://claude.ai/artifact/
 | 2026-12-10 | **D88** Changing a user's category saves by itself after a confirm, apart from the permission cells | a big change deserves its own confirm; no new endpoint | saved with the cells in one button |
 | 2026-12-10 | **D89** `GET /api/permission-categories` (the list) is readable with `Admin.Users.View` too | the users list's category filter; the names already show next to each user | hide the filter without the categories permission |
 | 2026-12-10 | **D90** The frontend reads the permissions again before the forbidden page; SignalR updates come with M13 | a just-approved request opens the page at once | SignalR now; wait up to 15 min |
+| 2026-12-11 | **D91** Saving a category deletes its users' exceptions that became pointless | what the screen shows is what the user has; same as changing a user's category | keep the hidden rows and not count them |
+| 2026-12-11 | **D92** A category is renamed / deleted from a «⋯» menu on its card (screen 12) | everything in one screen, like the users list | a full edit page |
+| 2026-12-11 | **D93** A category has an optional English name | the English version has no Arabic names; the column exists | Arabic only |
 
 ## Pending decisions (decide when their module comes)
 D6 BackgroundService jobs · D10 tax · D11 wallet+ledger · D12 HR questions · D13 loyalty cash expense account · D14 warranty duration · D15 purchases before sales.

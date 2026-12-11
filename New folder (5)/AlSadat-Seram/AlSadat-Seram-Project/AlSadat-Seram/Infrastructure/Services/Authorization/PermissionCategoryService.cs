@@ -9,6 +9,7 @@ using Application.Services.contract.LocalizationService;
 using Application.Services.contract.Notifications;
 using Domain.Common;
 using Domain.Entities.Authorization;
+using Domain.Entities.Users;
 using Domain.Enums;
 using Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
@@ -196,6 +197,7 @@ public sealed class PermissionCategoryService(
                 .Select(p => p.Code)
                 .ToListAsync(cancellationToken);
             RecordPermissionChange(category, added: addedIds.Select(p => permissions[p]), removed: removedCodes);
+            await DropRedundantExceptionsAsync(category, permissions.Keys.ToHashSet(), cancellationToken);
             usersToTell = await UsersOf(id).ToListAsync(cancellationToken);
         }
         await context.SaveChangesAsync(cancellationToken);
@@ -287,6 +289,37 @@ public sealed class PermissionCategoryService(
         context.Users
             .Where(u => u.PermissionCategoryId == categoryId && !u.IsDeleted && u.Status == UserStatus.Active)
             .Select(u => u.Id);
+
+    /// <summary>
+    /// Deletes the exceptions of the category's users that its new cells make pointless (D91): a grant
+    /// of what it now gives, a revoke of what it no longer has. Each user's history says so.
+    /// </summary>
+    private async Task DropRedundantExceptionsAsync(PermissionCategory category, HashSet<int> cells, CancellationToken cancellationToken)
+    {
+        var exceptions = await context.UserPermissionOverrides
+            .Include(o => o.Permission)
+            .Include(o => o.User)
+            .Where(o => o.User.PermissionCategoryId == category.Id)
+            .ToListAsync(cancellationToken);
+
+        foreach (var ofUser in exceptions.GroupBy(o => o.User))
+        {
+            var (grants, revokes) = EffectivePermissionRules.Normalize(
+                cells, baseline: new HashSet<int>(), // an exception is never saved for a baseline permission
+                ofUser.Where(o => o.Kind == PermissionOverrideKind.Grant).Select(o => o.PermissionId),
+                ofUser.Where(o => o.Kind == PermissionOverrideKind.Revoke).Select(o => o.PermissionId));
+            var redundant = ofUser.Where(o => !grants.Contains(o.PermissionId) && !revokes.Contains(o.PermissionId)).ToList();
+            if (redundant.Count == 0)
+                continue;
+
+            context.UserPermissionOverrides.RemoveRange(redundant);
+            auditTrail.Record(new AuditEvent(
+                AuditAreas.UserPermissions, "Audit.UserExceptionsDropped", nameof(ApplicationUser), ofUser.Key.Id, ofUser.Key.FullName,
+                Changes: PermissionExceptionChanges.Between(
+                    ofUser.Select(o => (o.Kind, o.Permission.Code)).ToList(),
+                    ofUser.Except(redundant).Select(o => (o.Kind, o.Permission.Code)).ToList())));
+        }
+    }
 
     /// <summary>One change-log line «added …, removed …» with the codes (the cells are not audited row by row).</summary>
     private void RecordPermissionChange(PermissionCategory category, IEnumerable<string> added, IEnumerable<string> removed)

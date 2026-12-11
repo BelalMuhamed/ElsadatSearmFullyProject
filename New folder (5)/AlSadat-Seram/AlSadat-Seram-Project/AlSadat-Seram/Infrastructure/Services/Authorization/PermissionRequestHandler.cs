@@ -107,7 +107,7 @@ public sealed class PermissionRequestHandler(
             .Select(o => new { Row = o, o.Permission.Code })
             .ToListAsync(cancellationToken);
         var row = rows.FirstOrDefault(r => r.Row.PermissionId == permission.Id)?.Row;
-        var before = Lists(rows.Select(r => (r.Row.Kind, r.Code)));
+        var before = rows.Select(r => (r.Row.Kind, r.Code)).ToList();
 
         var approverId = currentUser.RequireUserId();
         if (row?.Kind == PermissionOverrideKind.Revoke)
@@ -122,38 +122,23 @@ public sealed class PermissionRequestHandler(
         else
             return Result<bool>.Success(true, HttpStatusCode.OK); // they hold it already: nothing to change
 
-        var after = Lists(rows
+        var after = rows
             .Where(r => r.Row.PermissionId != permission.Id)
             .Select(r => (r.Row.Kind, r.Code))
-            .Concat(inCategory ? [] : [(PermissionOverrideKind.Grant, permission.Code)]));
-        var changes = new List<AuditFieldChange>();
-        if (before.Granted != after.Granted)
-            changes.Add(new AuditFieldChange("Granted", before.Granted, after.Granted));
-        if (before.Revoked != after.Revoked)
-            changes.Add(new AuditFieldChange("Revoked", before.Revoked, after.Revoked));
+            .Concat(inCategory ? [] : [(PermissionOverrideKind.Grant, permission.Code)])
+            .ToList();
 
         // Screen 11 open on this user now has an old version: its save gets 409 instead of undoing this.
         requester.ConcurrencyStamp = Guid.NewGuid().ToString();
         auditTrail.Record(new AuditEvent(
             AuditAreas.UserPermissions, "Audit.UserPermissionsChanged", nameof(ApplicationUser), requester.Id, requester.FullName,
             Note: $"#{request.Id}",
-            Changes: changes));
+            Changes: PermissionExceptionChanges.Between(before, after)));
         return Result<bool>.Success(true, HttpStatusCode.OK);
     }
 
     /// <inheritdoc />
     public Task ReleaseAsync(ApprovalSubject request, ApprovalStatus outcome, CancellationToken cancellationToken) => Task.CompletedTask;
-
-    /// <summary>The exceptions as the two sorted code lists screen 11's history shows (null when empty).</summary>
-    private static (string? Granted, string? Revoked) Lists(IEnumerable<(PermissionOverrideKind Kind, string Code)> rows)
-    {
-        var list = rows.ToList();
-        string? Codes(PermissionOverrideKind kind) =>
-            list.Where(r => r.Kind == kind).Select(r => r.Code).Order().ToList() is { Count: > 0 } codes
-                ? string.Join(", ", codes)
-                : null;
-        return (Codes(PermissionOverrideKind.Grant), Codes(PermissionOverrideKind.Revoke));
-    }
 
     private void AddGrant(string userId, int permissionId, int approvalRequestId, string approverId) =>
         context.UserPermissionOverrides.Add(new UserPermissionOverride
