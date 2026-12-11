@@ -1,10 +1,10 @@
 # Sadat Searm ERP — Project Context
-_Last updated: 2026-12-11 (M2-S1 closed, M2-S2 plan sent) · Read this first in any new session · Update it with `/handoff` at the end of every session._
+_Last updated: 2026-12-11 (M2-S2 coded, waiting for Belal's test) · Read this first in any new session · Update it with `/handoff` at the end of every session._
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
 - **Step:** M2-S2 (the whole M2 backend). M2-S1 closed by Belal 2026-12-11; the contract `Docs/docs/contracts/M2.md` is approved.
-- **Done in this step:** ✅ 1 permissions · ✅ 2 regions · ✅ 3 company profile · ✅ 4 leave types + holidays · ✅ 5 departments + lookups (`DepartmentsController`, `LookupsController`, migration `M2Departments`; tested on LocalDB, 243/243).
-- **In progress / next part:** part 6 (last), change log (contract §2.6, §3.2), then the final hand-over with test scenarios. Build with `--artifacts-path`; Belal stops 5036/4400 himself.
+- **Done in this step:** ✅ all 6 parts: 1 permissions · 2 regions · 3 company profile · 4 leave types + holidays · 5 departments + lookups · 6 change log (`ChangeLogController`, `ChangeLogService`, `AuditChangeReader`). Build 0 errors, 249/249, tested on LocalDB.
+- **In progress / next part:** Belal's test of M2-S2 (the new API must be restarted on 5036; it applies 5 migrations to the dev DB). After Belal confirms: close M2-S2 in the tracker, then M2-S3 (M2 screens) — explain first.
 - **Uncommitted changes:** none (Belal's own `Frontend/sadat-erp/angular.json` left untouched).
 - **Decisions taken in this step:** none yet.
 - **Gotcha:** Belal's API on 5036 locks the Debug `bin`: build/test with `--artifacts-path <scratchpad>/artifacts`; `dotnet test` on the `.slnx` does not build `AlSadat-Seram.Api`, so run `dotnet build` too. Migrations with `--configuration Release`. `dotnet run` without a launch profile is Production → old DB; use `--launch-profile http`. e2e: rate limit 100/min per signed-in user (per IP when anonymous), forgot-password 5 per 15 min per IP.
@@ -204,7 +204,7 @@ Order: F0 → F1 → F2+F3 → F4+F5+F6 → F7+F8 → (F9 in M1; F10–F15 wired
 - [x] **M1-S7 — frontend: permission categories** (2026-12-11)
 - [x] **M1-S8 — frontend: approvals center** (2026-12-11) — M1 complete
 - [x] **M2-S1 — M2 spec + contract (`Docs/docs/contracts/M2.md`)** (2026-12-11)
-- [ ] **M2-S2 — the whole M2 backend** ← current
+- [ ] **M2-S2 — the whole M2 backend** ← coded and pushed, waiting for Belal's test; next M2-S3
 
 ## Modules / features status
 | Module | Backend | Frontend | Notes |
@@ -223,6 +223,7 @@ Order: F0 → F1 → F2+F3 → F4+F5+F6 → F7+F8 → (F9 in M1; F10–F15 wired
   `ServiceManager` change. Fits D3 ("logout all devices" bumps the stamp). Finish or park it before F0 (see F0 step 0).
 
 ## Known issues & tech debt
+- **Weekly day off in payroll (found in M2-S2, fix in M9):** `Application/Helper/EmployeeWorkingDaysCalculate.cs` maps `WeekDays` (Saturday = 0) to `DayOfWeek` wrongly: a first day off on Saturday never matches, and a second day off counts as the following day. Wrong working days → wrong payroll figures.
 - **Access cache (M1-S3, D3):** `HybridCache` L1 is per process: with several API instances and no Redis, another instance may serve a stale `perm:{userId}` until the 5-minute TTL (one instance today; Redis in prod). A change made with raw SQL (not through EF `SaveChanges`) is not evicted either: wait 5 minutes or change the user's `SecurityStamp` too. Category-cell changes are evicted by `PermissionCategoryService` itself (the interceptor doesn't watch `CategoryPermissions`).
 - Dev server (`ng serve`) has one language build: the Topbar/login language button opens a wrong URL (`/en/…`) and the page stays as it was. Try English with `npm run start:en -- --port 4301`, or on the full build. Fix the button in M1-S6.
 - Belal's other project (Ghana Inventory) may be running on port 4200: run ours with `npx ng serve --port 4300`. The API has Swagger (`http://localhost:5036/swagger`, Development only), not Scalar.

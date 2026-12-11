@@ -35,9 +35,11 @@ public class ApprovalRequest : BaseEntity, IAuditedEntity
     public ApprovalStatus Status { get; set; } = ApprovalStatus.Pending;
 
     /// <summary><c>ApplicationUser.Id</c> of who approved, rejected or withdrew it.</summary>
+    [NotAudited]
     public string? DecidedBy { get; set; }
 
     /// <summary>When it was decided (UTC).</summary>
+    [NotAudited]
     public DateTime? DecidedAt { get; set; }
 
     /// <summary>The rejection reason (required on reject); it reaches the requester.</summary>

@@ -1379,18 +1379,31 @@ SELECT name FROM sys.tables WHERE name LIKE 'AspNet%Role%';   -- فاضي
 
 **إزاي تتأكد:** العقد في `Docs/docs/contracts/M2.md`. مفيش كود يتجرب.
 
-### M2-S2 — الباك إند كله للإعدادات · جاري · 2026-12-11
+### M2-S2 — الباك إند كله للإعدادات · الكود خلص، مستني تجربة Belal · 2026-12-11
 
 **الهدف:** كود العقد `Docs/docs/contracts/M2.md` في الباك.
 
-**الـ business والوضع الحالي:** زي M2-S1.
+**الـ business:** زي M2-S1: بيانات باقي الموديولات بتقرا منها (المناطق، بيانات الشركة، الإجازات والعطلات، الأقسام)، وسجل يقول مين غيّر إيه.
 
-**الأجزاء (commit لكل جزء):**
-1. **الصلاحيات:** 16 كود، ونقل المحافظات والمدن لـ `Admin.Regions` (migration)، وسطر «المناطق» في `nav-items.ts`.
-2. **المناطق:** `Governrate`/`City` باللغتين و`IsActive`، الـ 27 محافظة والـ 90 مدينة، `RegionsController`، والاستيراد. بيتمسح `GovernrateController` و`CityController`.
-3. **بيانات الشركة:** `CompanyProfile`، `CompanyProfileController` (+ اللوجو والمعاينة). بيتمسح `company.json` و`ConfigCompanyProfileProvider`.
-4. **الإجازات والعطلات:** `LeaveType.AnnualDays`، `PublicHoliday` من/لحد، و14 سطر في 5 ملفات قديمة (وغلطة `PayrollDeductionService.cs:121`). بيتمسح `LeaveTypeController` و`PublicHolidayController`.
-5. **الأقسام والـ lookups:** `DepartmentsController`، `LookupsController`. بيتمسح `DepartmentController` (C11، C12).
-6. **سجل التغييرات:** `ChangeLogController` (قراية وفلاتر وتصدير).
+**اللي اتعمل:**
+1. **الصلاحيات** (`6f5b447`): 16 كود جديد. «المناطق» شاشة واحدة (`Admin.Regions`) بدل كودات المحافظات والمدن الـ 6، واللي كانوا معاهم اتنقلوا (migration `M2RegionPermissions`). فئة «موظف HR» خدت الأقسام والإجازات (D102). `Domain/Common/AdminPermissions.cs`، `DepartmentPermissions.cs`، `nav-items.ts`.
+2. **المناطق** (`882449c`): `Governrate`/`City` باللغتين و`IsActive` على base جديد `Domain/Entities/Commonitems/ReferenceEntity.cs`؛ الـ 27 محافظة والـ 90 مدينة في `Infrastructure/Data/RegionSeed.cs`؛ `RegionsController` (`api/regions`) والاستيراد (مدن بس). migration `M2Regions`.
+3. **بيانات الشركة** (`3663670`): جدول `CompanyProfile` سطر واحد بـ `RowVersion`؛ `CompanyProfileController` (`api/company-profile`) للحفظ واللوجو ومعاينة رأس الورقة. رأس كل PDF بقى من الداتا بيز. migration `M2CompanyProfile`.
+4. **الإجازات والعطلات** (`0cbf6ad`): `LeaveType` باللغتين و`AnnualDays`؛ العطلة سطر واحد من/لحد (D98)؛ `LeaveTypesController` و`HolidaysController`. واتصلّح إن العطلات الممسوحة كانت بتتعدّ في الخصم (`PayrollDeductionService.cs`). migration `M2LeaveTypesAndHolidays`.
+5. **الأقسام والقوايم** (`37caba2`): `DepartmentsController` (`api/departments`) بصلاحيات، و`LookupsController` (`api/lookups`: المناطق وأنواع الإجازات والأقسام، الشغالين بس + القيمة المحفوظة في الفورم). العمود اليتيم `AspNetUsers.DepartmentId` اتشال. migration `M2Departments`. بيقفل C11 وC12.
+6. **سجل التغييرات:** `ChangeLogController` (`api/change-log`): السطور بالفلاتر، قوايم الفلاتر، والتصدير. القيم المتخزنة JSON بتتقرا من `Application/Common/AuditChangeReader.cs`، واليوم بتوقيت الشركة من `CompanyClock.StartOfDayUtc`. أسماء 11 شاشة والحقول باللغتين في `LocalizationResources.cs`. `ApprovalRequest.DecidedBy`/`DecidedAt` مبقوش يتكتبوا في التغييرات (السطر نفسه فيه مين وإمتى). وعمود الوقت في تصدير PDF اتوسّع (`ExportPdfDocument.cs`) عشان التاريخ كان بيتكسر على 3 سطور.
 
-**القرارات المطلوبة:** مفيش.
+**اللي اتشال:** `GovernrateController`، `CityController`، `LeaveTypeController`، `PublicHolidayController`، `DepartmentController` وخدماتهم والـ DTOs بتاعتهم، و`company.json` و`ConfigCompanyProfileProvider`.
+
+**القرارات:** مفيش جديد (D97–D102).
+
+**الاختبارات:** الـ build ‏0 errors، و249/249، وكل migration اتجرّب Up/Down على LocalDB، وكل endpoint اتجرّب.
+
+**غلطة قديمة لقيتها ومصلّحتهاش (M9):** `Application/Helper/EmployeeWorkingDaysCalculate.cs` بيحوّل يوم الإجازة الأسبوعية غلط: «السبت» كإجازة أولى مش بيتحسب، وأي يوم كإجازة تانية بيتحسب اليوم اللي بعده. بيأثر على أيام الشغل في المرتبات.
+
+**إزاي تتأكد:**
+- الباك لما يقوم بيعمل الـ migrations لوحده على الداتا بيز بتاعتك.
+- الإدارة ← فئات الصلاحيات ← «موظف HR»: الأقسام والإجازات متعلّمين، و«المناطق» سطر واحد.
+- المستخدمين ← تصدير PDF: رأس الورقة من جدول بيانات الشركة.
+- من Swagger (`http://localhost:5036/swagger`): `GET /api/change-log`، `GET /api/lookups/regions`.
+- شاشاتهم في M2-S3 وM2-S4.

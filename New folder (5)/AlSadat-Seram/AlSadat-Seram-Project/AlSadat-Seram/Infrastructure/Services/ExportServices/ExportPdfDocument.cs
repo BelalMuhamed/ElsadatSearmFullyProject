@@ -15,7 +15,8 @@ namespace Infrastructure.Services.ExportServices;
 internal sealed class ExportPdfDocument(PrintContext context, ExportTable table, string totalLabel) : PrintDocumentBase(context)
 {
     private const int PortraitMaxColumns = 6;
-    private const float TextColumnWeight = 2;
+    /// <summary>Text, and a date with its time, which would break over three lines in a narrow column.</summary>
+    private const float WideColumnWeight = 2;
     private const float OtherColumnWeight = 1;
     private const float CellPaddingVertical = 3;
     private const float CellPaddingHorizontal = 6;
@@ -42,7 +43,7 @@ internal sealed class ExportPdfDocument(PrintContext context, ExportTable table,
                 grid.ColumnsDefinition(columns =>
                 {
                     foreach (var definition in table.Columns)
-                        columns.RelativeColumn(definition.Kind == ExportColumnKind.Text ? TextColumnWeight : OtherColumnWeight);
+                        columns.RelativeColumn(definition.Kind is ExportColumnKind.Text or ExportColumnKind.DateTime ? WideColumnWeight : OtherColumnWeight);
                 });
 
                 grid.Header(header =>
