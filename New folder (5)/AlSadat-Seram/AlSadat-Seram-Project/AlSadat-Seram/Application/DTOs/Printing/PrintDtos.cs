@@ -3,8 +3,7 @@ using Domain.Enums;
 namespace Application.DTOs.Printing;
 
 /// <summary>
-/// The company data printed in the header of every document (screen 75). Until M2 adds
-/// <c>CompanyProfile</c> it comes from the <c>Company</c> configuration section.
+/// The company data printed in the header of every document (screen 75).
 /// </summary>
 /// <param name="NameAr">Arabic name (required).</param>
 /// <param name="NameEn">English name.</param>

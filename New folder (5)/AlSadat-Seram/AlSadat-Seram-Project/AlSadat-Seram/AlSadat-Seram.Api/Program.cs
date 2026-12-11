@@ -39,7 +39,6 @@ using Infrastructure.Services.ExportServices;
 using Infrastructure.Services.ImportServices;
 using Infrastructure.Services.FileServices;
 using Infrastructure.Printing;
-using Microsoft.Extensions.Configuration.Json;
 using Infrastructure.Services.FinanceService;
 using Infrastructure.Services.NumberingServices;
 using Infrastructure.Services.Badges;
@@ -95,11 +94,8 @@ internal class Program
         builder.Services.AddScoped<IApprovalService, ApprovalService>();
         builder.Services.AddScoped<INotificationPublisher, NotificationPublisher>();
         builder.Services.AddScoped<INotificationService, NotificationService>();
-        // Printed company header (F12) until M2 moves it to the CompanyProfile table. company.json is tracked
-        // (appsettings.json is not) and added first, so appsettings or environment variables still override it.
-        builder.Configuration.Sources.Insert(0, new JsonConfigurationSource { Path = "company.json", Optional = false });
-        builder.Services.Configure<CompanyProfileOptions>(builder.Configuration.GetSection(CompanyProfileOptions.SectionName));
-        builder.Services.AddSingleton<ICompanyProfileProvider, ConfigCompanyProfileProvider>();
+        builder.Services.AddScoped<ICompanyProfileProvider, CompanyProfileProvider>();
+        builder.Services.AddScoped<ICompanyProfileService, CompanyProfileService>();
         builder.Services.AddScoped<IPrintLogService, PrintLogService>();
         builder.Services.AddScoped<IPrintContextFactory, PrintContextFactory>();
         builder.Services.AddScoped<IDocumentPrinter, DocumentPrinter>();

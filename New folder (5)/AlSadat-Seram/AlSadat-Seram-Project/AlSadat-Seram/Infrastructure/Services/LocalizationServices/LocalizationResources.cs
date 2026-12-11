@@ -226,6 +226,15 @@ namespace Infrastructure.Services.LocalizationServices
             ["Region.ImportNameEn"] = ("المدينة بالإنجليزي", "City (English)"),
             ["Region.ImportUnknownGovernorate"] = ("المحافظة «{0}» مش موجودة. ضيفها من شاشة المناطق الأول", "Governorate \"{0}\" doesn't exist. Add it on the Regions screen first"),
             ["Region.ImportCityExists"] = ("المدينة دي موجودة أصلًا في {0}", "This city already exists in {0}"),
+            // Company details (M2 §3)
+            ["Company.InvalidPhone"] = ("رقم التليفون مش مظبوط", "The phone number isn't valid"),
+            ["Company.LogoUnreadable"] = ("الصورة دي مش بتفتح. جرّب صورة تانية", "This image can't be read. Try another one"),
+            ["Company.Saved"] = ("بيانات الشركة اتحفظت", "Company details saved"),
+            ["Company.LogoSaved"] = ("اللوجو اتغيّر", "Logo changed"),
+            ["Company.LogoRemoved"] = ("اللوجو الأصلي رجع", "Original logo restored"),
+            ["Company.PreviewA4Title"] = ("فاتورة بيع", "Sales invoice"),
+            ["Company.PreviewA5Title"] = ("إيصال", "Receipt"),
+            ["Audit.LogoChanged"] = ("غيّر لوجو الشركة", "Changed the company logo"),
             // ---- Example: Supplier module (add the rest as you migrate it) ----
             // ["Supplier.DuplicatePhone"] = ("رقم الهاتف مستخدم بالفعل", "Phone number already in use"),
         };

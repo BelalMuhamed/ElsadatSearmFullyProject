@@ -18,6 +18,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Domain.Entities.Commonitems;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Domain.Entities.Settings;
 using Microsoft.EntityFrameworkCore;
 using System.Reflection.Emit;
 
@@ -65,6 +66,8 @@ namespace Infrastructure.Data
         #endregion
        
         public DbSet<City> City { get; set; }
+
+        public DbSet<CompanyProfile> CompanyProfiles { get; set; }
         public DbSet<Department> Department { get; set; }
         public DbSet<Governrate> Governrate { get; set; }
         public DbSet<PreviewItems> PreviewItems { get; set; }
@@ -418,6 +421,7 @@ namespace Infrastructure.Data
 
             ConfigureAuditEntries(builder);
             ConfigureRegions(builder);
+            ConfigureCompanyProfile(builder);
             ConfigureDocumentSequences(builder);
             ConfigureJournalPosting(builder);
             ConfigureApprovals(builder);
@@ -705,6 +709,27 @@ namespace Infrastructure.Data
             {
                 ConfigureReference(city);
                 city.HasIndex(c => new { c.GovernrateId, c.NameAr }).IsUnique();
+            });
+        }
+
+        /// <summary>The company's details (contract M2 §1.3): one row, always id 1.</summary>
+        private static void ConfigureCompanyProfile(ModelBuilder builder)
+        {
+            builder.Entity<CompanyProfile>(profile =>
+            {
+                profile.ToTable(nameof(CompanyProfile), table => table.HasCheckConstraint("CK_CompanyProfile_SingleRow", $"[Id] = {CompanyProfile.SingleId}"));
+                profile.Property(p => p.Id).ValueGeneratedNever();
+                profile.Property(p => p.NameAr).HasMaxLength(CompanyProfile.NameMaxLength).IsRequired();
+                profile.Property(p => p.NameEn).HasMaxLength(CompanyProfile.NameMaxLength).IsRequired();
+                profile.Property(p => p.CommercialRegister).HasMaxLength(CompanyProfile.RegisterMaxLength);
+                profile.Property(p => p.TaxCard).HasMaxLength(CompanyProfile.RegisterMaxLength);
+                profile.Property(p => p.Address).HasMaxLength(CompanyProfile.LineMaxLength);
+                profile.Property(p => p.Phone).HasMaxLength(CompanyProfile.PhoneMaxLength);
+                profile.Property(p => p.Phone2).HasMaxLength(CompanyProfile.PhoneMaxLength);
+                profile.Property(p => p.InvoiceFooter).HasMaxLength(CompanyProfile.LineMaxLength);
+                profile.Property(p => p.CreatedBy).HasMaxLength(450);
+                profile.Property(p => p.UpdatedBy).HasMaxLength(450);
+                profile.HasOne<Attachment>().WithMany().HasForeignKey(p => p.LogoAttachmentId).OnDelete(DeleteBehavior.NoAction);
             });
         }
 

@@ -92,7 +92,7 @@ public sealed class PermissionCategoryService(
         return Result<PermissionCategoryDetailsDto>.Success(new PermissionCategoryDetailsDto(
             category.Id, category.NameAr, category.NameEn, category.Description,
             category.PermissionIds, category.UserCount, category.SensitiveCount,
-            Convert.ToBase64String(category.RowVersion), editable), HttpStatusCode.OK);
+            RowVersions.ToText(category.RowVersion), editable), HttpStatusCode.OK);
     }
 
     /// <inheritdoc />
@@ -160,7 +160,7 @@ public sealed class PermissionCategoryService(
             .FirstOrDefaultAsync(c => c.Id == id, cancellationToken);
         if (category is null)
             return Result<CreatedIdDto>.FailureKey(NotFound, HttpStatusCode.NotFound);
-        if (!TryReadRowVersion(request.rowVersion, out var rowVersion))
+        if (!RowVersions.TryRead(request.rowVersion, out var rowVersion))
             return Result<CreatedIdDto>.ValidationFailure(new Dictionary<string, string[]> { ["rowVersion"] = ["Common.InvalidBody"] });
 
         var caller = await CallerAsync(cancellationToken);
@@ -355,12 +355,6 @@ public sealed class PermissionCategoryService(
             new NotificationMessage(NotificationType.PermissionsChanged, "Notification.PermissionsChanged", [NotificationArg.Of(changerName)]),
             userIds.Where(u => u != changerId).ToList(),
             cancellationToken);
-    }
-
-    private static bool TryReadRowVersion(string text, out byte[] rowVersion)
-    {
-        rowVersion = new byte[8];
-        return Convert.TryFromBase64String(text, rowVersion, out var written) && written == rowVersion.Length;
     }
 
     private static string? Blank(string? text) => string.IsNullOrWhiteSpace(text) ? null : text.Trim();
