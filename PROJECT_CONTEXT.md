@@ -3,8 +3,8 @@ _Last updated: 2026-12-11 (M1 closed, M2-S1 plan sent) · Read this first in any
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
 - **Step:** M2-S1 (M2 spec + contract, paper only). M1-S8 closed by Belal 2026-12-11, so M1 is complete.
-- **Done in this step:** Belal approved the plan and D97–D101. Contract parts 1 (tables + permissions) and 2 (endpoints) are written in `Docs/docs/contracts/M2.md`; part 3 (messages + review points) is left.
-- **In progress / next part:** writing `Docs/docs/contracts/M2.md` in 3 parts: (1) tables + permissions, (2) endpoints, (3) messages + points for Belal's review (same shape as `contracts/M1.md`). The servers on 5036 and 4400 still run from an earlier session: stop them before building M2-S2.
+- **Done in this step:** Belal approved the plan and D97–D101; the whole contract is written in `Docs/docs/contracts/M2.md` (tables + permissions, endpoints, messages).
+- **In progress / next part:** waiting for Belal's review of the contract (its section 4, six points). After his OK: mark the contract approved, close M2-S1 in the tracker, then plan M2-S2 (the whole M2 backend; start with the tables and migration). The servers on 5036 and 4400 still run from an earlier session: stop them before building M2-S2.
 - **Uncommitted changes:** none (Belal's own `Frontend/sadat-erp/angular.json` left untouched).
 - **Decisions taken in this step:** D97 a, D98 a, D99 a, D100 a, D101 a (2026-12-11).
 - **Gotcha:** Belal's API on 5036 locks the Debug `bin`: build/test with `--artifacts-path <scratchpad>/artifacts`; `dotnet test` on the `.slnx` does not build `AlSadat-Seram.Api`, so run `dotnet build` too. Migrations with `--configuration Release`. `dotnet run` without a launch profile is Production → old DB; use `--launch-profile http`. e2e: rate limit 100/min per signed-in user (per IP when anonymous), forgot-password 5 per 15 min per IP.

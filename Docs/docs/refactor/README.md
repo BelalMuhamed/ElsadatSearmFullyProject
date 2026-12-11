@@ -1350,7 +1350,7 @@ SELECT name FROM sys.tables WHERE name LIKE 'AspNet%Role%';   -- فاضي
 3. «نسيت كلمة المرور» ← «اعمل كلمة مرور مؤقتة» من السطر.
 4. كذا طلب في تاب «صلاحيات وكلمات مرور» ← علّم عليهم ← «وافق عليهم».
 
-### M2-S1 — تفصيص وعقد الإعدادات · مخطط، مستني موافقة Belal · 2026-12-11
+### M2-S1 — تفصيص وعقد الإعدادات · جاري: العقد اتكتب، مستني مراجعة Belal · 2026-12-11
 
 **الهدف:** عقد `Docs/docs/contracts/M2.md` (ورق بس، مفيش كود): المناطق (76)، وبيانات الشركة (75)، والإجازات والعطلات (77)، والأقسام، وسجل التغييرات (78).
 
@@ -1364,13 +1364,17 @@ SELECT name FROM sys.tables WHERE name LIKE 'AspNet%Role%';   -- فاضي
 - `AuditEntries` شغال من F3 ومفيش endpoint عام يقراه.
 - الأقسام ملهاش شاشة في الديزاين (D100).
 
-**المخطط:**
-- `NameAr`/`NameEn` + `IsActive` للمحافظات والمدن وأنواع الإجازات والأقسام؛ اللي متستخدمش يتمسح، واللي اتستخدم يتوقف بس.
-- `CompanyProfile` سطر واحد بدل `company.json`، واللوجو بـ `IAttachmentService`، ومعاينة A4/A5 من قالب F12.
-- `LeaveType.AnnualDays` (فاضي = «مفتوح»)؛ بيتستخدم في الأرصدة لما M9 يتكتب.
-- قراية سجل التغييرات بالفلاتر والتصدير.
-- بيتشال: `GovernrateController`، `CityController`، `LeaveTypeController`، `PublicHolidayController`، `DepartmentController`.
+- `PayrollDeductionService.cs:121` بيعدّ العطلات الممسوحة في حساب الخصم (غلطة، بتتصلح مع D98).
 
-**القرارات المطلوبة:** D97 (الصلاحيات)، D98 (العطلة أكتر من يوم)، D99 (مين يشوف إيه في السجل)، D100 (مكان الأقسام)، D101 (المحافظات والمدن في الـ seed). التوصية «أ» في الخمسة.
+**اللي اتعمل:** `Docs/docs/contracts/M2.md`، ورق بس:
+1. **الجداول والصلاحيات:** الاسم باللغتين و`IsActive` و`IAuditedEntity` للمحافظات والمدن وأنواع الإجازات والأقسام؛ `CompanyProfile` سطر واحد بدل `company.json`؛ العطلة من/لحد (14 سطر قديم في 5 ملفات)؛ الـ 27 محافظة و90 مدينة؛ 16 كود صلاحية جديد، والـ 6 القدام بيتنقلوا لـ `Admin.Regions`.
+2. **الـ endpoints:** `api/regions` (+ الاستيراد)، `api/company-profile` (+ اللوجو والمعاينة)، `api/leave-types`، `api/holidays`، `api/departments`، `api/lookups`، `api/change-log` (+ التصدير).
+3. **الرسايل** ونصوص سجل التغييرات، و6 نقط لمراجعة Belal (القسم 4).
 
-**الأجزاء:** (1) الجداول والصلاحيات؛ (2) الـ endpoints؛ (3) الرسايل والأخطاء، ومراجعة Belal.
+**بيتشال في M2-S2:** `GovernrateController`، `CityController`، `LeaveTypeController`، `PublicHolidayController`، `DepartmentController` وخدماتهم.
+
+**القرارات:** D97 أ، D98 أ، D99 أ، D100 أ، D101 أ (2026-12-11).
+
+**الـ commits:** `16a1f76`، `6dea03b`، والأخير بتاع الجزء 3.
+
+**إزاي تتأكد:** راجع القسم 4 في `Docs/docs/contracts/M2.md`. مفيش كود يتجرب.
