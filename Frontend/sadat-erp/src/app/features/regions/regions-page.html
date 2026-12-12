@@ -1,0 +1,157 @@
+<sr-page-header [crumbs]="crumbs" [heading]="title" i18n-sub="@@regions.sub" sub="المحافظات وتحتها المدن في صفحة واحدة · كل اسم باللغتين">
+  @if (canCreate()) {
+    <sr-menu-button i18n-label="@@regions.import" label="استيراد ▾" [items]="importItems" (picked)="runImport($event)" />
+    <button srButton variant="primary" type="button" (click)="editGovernorate()" i18n="@@regions.addGovernorate">+ محافظة</button>
+  }
+</sr-page-header>
+
+@if (listError(); as failure) {
+  <sr-state kind="error" i18n-heading="@@regions.loadFailed" heading="مقدرناش نجيب المناطق" [error]="failure" (retry)="reload()" />
+} @else if (list(); as governorates) {
+  @if (!governorates.length) {
+    <sr-state kind="empty" i18n-heading="@@regions.none" heading="مفيش محافظات لسه" i18n-message="@@regions.noneHint" message="ضيف أول محافظة من «+ محافظة»." />
+  } @else {
+    <div class="split">
+      <nav class="list" i18n-aria-label="@@regions.governorates" aria-label="المحافظات">
+        @for (item of governorates; track item.id) {
+          <a [routerLink]="[]" [queryParams]="{ id: item.id }" [attr.aria-current]="item.id === chosen()?.id ? 'page' : null" [class.off]="!item.isActive">
+            <span class="names">
+              <b>{{ item.name }}</b>
+              @if (otherName(item); as other) {
+                <bdi class="other">{{ other }}</bdi>
+              }
+            </span>
+            <span class="count">
+              {{ citiesOf(item) }}
+              @if (!item.isActive) {
+                <sr-chip i18n="@@regions.stoppedF">موقوفة</sr-chip>
+              }
+            </span>
+          </a>
+        }
+      </nav>
+
+      @if (chosen(); as governorate) {
+        <sr-table
+          class="cities"
+          i18n-caption="@@regions.citiesOf"
+          caption="مدن {{ governorate.name }}"
+          [columns]="columns"
+          [rows]="rows()"
+          [rowKey]="rowKey"
+          [rowTone]="rowTone"
+          [loading]="listed.isLoading()"
+          i18n-emptyHeading="@@regions.noCities"
+          emptyHeading="مفيش مدن هنا لسه"
+          [emptyMessage]="canCreate() ? addCityHint : ''"
+          minWidth="620px"
+        >
+          <div srTableHead class="head">
+            <h2 class="h2" i18n="@@regions.citiesOf">مدن {{ governorate.name }}</h2>
+            @if (!governorate.isActive) {
+              <sr-chip i18n="@@regions.stoppedF">موقوفة</sr-chip>
+            }
+            @if (canUpdate()) {
+              <button srButton size="sm" variant="ghost" type="button" (click)="editGovernorate(governorate)" i18n="@@regions.editGovernorate">تعديل المحافظة</button>
+            }
+            @if (governorateActions(governorate); as actions) {
+              @if (actions.length) {
+                <sr-menu-button compact i18n-label="@@regions.moreGovernorate" label="إجراءات تانية على محافظة {{ governorate.name }}" [items]="actions" (picked)="runOnGovernorate($event, governorate)" />
+              }
+            }
+            <span class="grow"></span>
+            @if (canCreate()) {
+              <button srButton size="sm" variant="primary" type="button" [disabledReason]="editing() !== null ? saveFirstText : ''" (click)="startCity()" i18n="@@regions.addCity">+ مدينة</button>
+            }
+          </div>
+
+          <ng-template srCell="nameAr" [srCellOf]="rows()" let-row>
+            @if (row.id === editing()) {
+              <input
+                srInput
+                type="text"
+                autocomplete="off"
+                i18n-aria-label="@@regions.cityAr"
+                aria-label="اسم المدينة بالعربي"
+                [value]="cityValue('nameAr')"
+                [invalid]="!!errorOf(cityForm().nameAr)"
+                (input)="typeCity('nameAr', $event)"
+                (keydown)="keyInRow($event)"
+              />
+              @if (errorOf(cityForm().nameAr); as error) {
+                <span class="cell-error" role="alert">{{ error }}</span>
+              }
+              @if (cityError()) {
+                <span class="cell-error" role="alert">{{ cityError() }}</span>
+              }
+            } @else {
+              <span class="name" [class.off]="!row.isActive">
+                <b>{{ row.nameAr }}</b>
+                @if (!row.isActive) {
+                  <sr-chip i18n="@@regions.stoppedF">موقوفة</sr-chip>
+                }
+              </span>
+            }
+          </ng-template>
+
+          <ng-template srCell="nameEn" [srCellOf]="rows()" let-row>
+            @if (row.id === editing()) {
+              <input
+                srInput
+                type="text"
+                dir="ltr"
+                autocomplete="off"
+                i18n-aria-label="@@regions.cityEn"
+                aria-label="اسم المدينة بالإنجليزي"
+                [value]="cityValue('nameEn')"
+                [invalid]="!!errorOf(cityForm().nameEn)"
+                (input)="typeCity('nameEn', $event)"
+                (keydown)="keyInRow($event)"
+              />
+              @if (errorOf(cityForm().nameEn); as error) {
+                <span class="cell-error" role="alert">{{ error }}</span>
+              }
+            } @else if (row.nameEn) {
+              <bdi class="en" dir="ltr" [class.off]="!row.isActive">{{ row.nameEn }}</bdi>
+            } @else {
+              <span class="faint">—</span>
+            }
+          </ng-template>
+
+          <ng-template srCell="customers" [srCellOf]="rows()" let-row>
+            <span [class.faint]="!row.customers">{{ row.customers ? (row.customers | srNumber) : '—' }}</span>
+          </ng-template>
+
+          <ng-template srCell="representatives" [srCellOf]="rows()" let-row>
+            <span [class.faint]="!row.representatives">{{ row.representatives ? (row.representatives | srNumber) : '—' }}</span>
+          </ng-template>
+
+          <ng-template srCell="actions" [srCellOf]="rows()" let-row>
+            <span class="row-actions">
+              @if (row.id === editing()) {
+                <button srButton size="sm" variant="primary" type="button" [loading]="cityForm()().submitting()" (click)="saveCity()" i18n="@@regions.saveRow">حفظ</button>
+                <button srButton size="sm" variant="ghost" type="button" (click)="cancelCity()" i18n="@@regions.cancelRow">إلغاء</button>
+              } @else if (editing() === null) {
+                @if (canUpdate()) {
+                  <button srButton size="sm" variant="ghost" type="button" (click)="startCity(row)" i18n="@@regions.edit">تعديل</button>
+                }
+                @if (cityActions(row); as actions) {
+                  @if (actions.length) {
+                    <sr-menu-button compact i18n-label="@@regions.moreCity" label="إجراءات تانية على مدينة {{ row.name }}" [items]="actions" (picked)="runOnCity($event, row)" />
+                  }
+                }
+              }
+            </span>
+          </ng-template>
+
+          <span srTableNote i18n="@@regions.note">المدينة اللي عليها عملاء أو مناديب مينفعش تتمسح، ممكن تتوقف بس</span>
+        </sr-table>
+      }
+    </div>
+  }
+} @else {
+  <div class="split">
+    <div class="list"><sr-skeleton [lines]="6" /></div>
+    <div class="cities skeleton"><sr-skeleton [lines]="6" /></div>
+  </div>
+}

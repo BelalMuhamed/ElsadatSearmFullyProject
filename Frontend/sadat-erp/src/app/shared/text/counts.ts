@@ -55,3 +55,14 @@ export function countRequests(locale: string, count: number): string {
     other: (n) => $localize`:@@count.requests.other:${n}:count: طلب`,
   });
 }
+
+/** «٦ مدن». */
+export function countCities(locale: string, count: number): string {
+  return counted(locale, count, {
+    zero: $localize`:@@count.cities.zero:مفيش مدن`,
+    one: $localize`:@@count.cities.one:مدينة واحدة`,
+    two: $localize`:@@count.cities.two:مدينتين`,
+    few: (n) => $localize`:@@count.cities.few:${n}:count: مدن`,
+    other: (n) => $localize`:@@count.cities.other:${n}:count: مدينة`,
+  });
+}

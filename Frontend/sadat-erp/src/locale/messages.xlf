@@ -3,7 +3,7 @@
   <file id="ngi18n" original="ng.template">
     <unit id="route.login">
       <notes>
-        <note category="location">src/app/app.routes.ts:56</note>
+        <note category="location">src/app/app.routes.ts:59</note>
       </notes>
       <segment>
         <source>تسجيل الدخول</source>
@@ -11,7 +11,7 @@
     </unit>
     <unit id="route.forgotPassword">
       <notes>
-        <note category="location">src/app/app.routes.ts:62</note>
+        <note category="location">src/app/app.routes.ts:65</note>
       </notes>
       <segment>
         <source>نسيت كلمة المرور</source>
@@ -19,7 +19,7 @@
     </unit>
     <unit id="route.changePassword">
       <notes>
-        <note category="location">src/app/app.routes.ts:68</note>
+        <note category="location">src/app/app.routes.ts:71</note>
       </notes>
       <segment>
         <source>تغيير كلمة المرور</source>
@@ -27,7 +27,7 @@
     </unit>
     <unit id="route.userPermissions">
       <notes>
-        <note category="location">src/app/app.routes.ts:80</note>
+        <note category="location">src/app/app.routes.ts:83</note>
       </notes>
       <segment>
         <source>صلاحيات مستخدم</source>
@@ -35,16 +35,24 @@
     </unit>
     <unit id="route.newCategory">
       <notes>
-        <note category="location">src/app/app.routes.ts:81</note>
+        <note category="location">src/app/app.routes.ts:84</note>
         <note category="location">src/app/features/categories/new-category-page.ts:68</note>
       </notes>
       <segment>
         <source>فئة صلاحيات جديدة</source>
       </segment>
     </unit>
+    <unit id="route.regionsImport">
+      <notes>
+        <note category="location">src/app/app.routes.ts:85</note>
+      </notes>
+      <segment>
+        <source>استيراد مدن</source>
+      </segment>
+    </unit>
     <unit id="route.approvals">
       <notes>
-        <note category="location">src/app/app.routes.ts:82</note>
+        <note category="location">src/app/app.routes.ts:86</note>
         <note category="location">src/app/features/approvals/approvals-page.ts:116</note>
       </notes>
       <segment>
@@ -53,7 +61,7 @@
     </unit>
     <unit id="route.notifications">
       <notes>
-        <note category="location">src/app/app.routes.ts:83</note>
+        <note category="location">src/app/app.routes.ts:87</note>
       </notes>
       <segment>
         <source>الإشعارات</source>
@@ -61,7 +69,7 @@
     </unit>
     <unit id="route.forbidden">
       <notes>
-        <note category="location">src/app/app.routes.ts:86</note>
+        <note category="location">src/app/app.routes.ts:90</note>
       </notes>
       <segment>
         <source>مش معاك صلاحية</source>
@@ -69,7 +77,7 @@
     </unit>
     <unit id="route.notFound">
       <notes>
-        <note category="location">src/app/app.routes.ts:91</note>
+        <note category="location">src/app/app.routes.ts:95</note>
       </notes>
       <segment>
         <source>الصفحة مش موجودة</source>
@@ -1124,6 +1132,8 @@
       <notes>
         <note category="location">src/app/features/categories/categories-page.ts:67</note>
         <note category="location">src/app/features/categories/new-category-page.ts:70</note>
+        <note category="location">src/app/features/regions/regions-import-page.ts:35</note>
+        <note category="location">src/app/features/regions/regions-page.ts:76</note>
         <note category="location">src/app/features/users/user-permissions-page.ts:118</note>
         <note category="location">src/app/features/users/users-page.ts:85</note>
         <note category="location">src/app/layout/nav/nav-items.ts:149</note>
@@ -1386,6 +1396,7 @@
     <unit id="confirm.cancel">
       <notes>
         <note category="location">src/app/features/categories/category-names-modal.ts:34,35</note>
+        <note category="location">src/app/features/regions/governorate-modal.ts:42,43</note>
         <note category="location">src/app/shared/ui/dialog/confirm.ts:95</note>
       </notes>
       <segment>
@@ -2383,6 +2394,490 @@
       </notes>
       <segment>
         <source>الشاشة دي لسه بتتبني.</source>
+      </segment>
+    </unit>
+    <unit id="regions.nameAr">
+      <notes>
+        <note category="location">src/app/features/regions/governorate-modal.ts:28</note>
+      </notes>
+      <segment>
+        <source>الاسم بالعربي</source>
+      </segment>
+    </unit>
+    <unit id="regions.nameEn">
+      <notes>
+        <note category="location">src/app/features/regions/governorate-modal.ts:33,34</note>
+      </notes>
+      <segment>
+        <source>الاسم بالإنجليزي</source>
+      </segment>
+    </unit>
+    <unit id="regions.nameEnHint">
+      <notes>
+        <note category="location">src/app/features/regions/governorate-modal.ts:35,36</note>
+      </notes>
+      <segment>
+        <source>بيظهر في النسخة الإنجليزي. لو سبته فاضي هيظهر العربي.</source>
+      </segment>
+    </unit>
+    <unit id="regions.save">
+      <notes>
+        <note category="location">src/app/features/regions/governorate-modal.ts:43,44</note>
+      </notes>
+      <segment>
+        <source>احفظ</source>
+      </segment>
+    </unit>
+    <unit id="regions.editGovernorate">
+      <notes>
+        <note category="location">src/app/features/regions/governorate-modal.ts:62</note>
+        <note category="location">src/app/features/regions/regions-page.html:55,57</note>
+      </notes>
+      <segment>
+        <source>تعديل المحافظة</source>
+      </segment>
+    </unit>
+    <unit id="regions.newGovernorate">
+      <notes>
+        <note category="location">src/app/features/regions/governorate-modal.ts:63</note>
+      </notes>
+      <segment>
+        <source>محافظة جديدة</source>
+      </segment>
+    </unit>
+    <unit id="regionsImport.sub">
+      <notes>
+        <note category="location">src/app/features/regions/regions-import-page.ts:16,17</note>
+      </notes>
+      <segment>
+        <source>المدن بتتضاف تحت محافظات موجودة. اكتب المحافظة بالعربي أو بالإنجليزي.</source>
+      </segment>
+    </unit>
+    <unit id="regionsImport.note">
+      <notes>
+        <note category="location">src/app/features/regions/regions-import-page.ts:17,18</note>
+      </notes>
+      <segment>
+        <source>محافظة مش موجودة يبقى الصف غلط: ضيفها من شاشة المناطق الأول. ومدينة موجودة قبل كده متتضافش تاني.</source>
+      </segment>
+    </unit>
+    <unit id="regionsImport.title">
+      <notes>
+        <note category="location">src/app/features/regions/regions-import-page.ts:33</note>
+      </notes>
+      <segment>
+        <source>استيراد مدن من Excel</source>
+      </segment>
+    </unit>
+    <unit id="nav.admin.regions">
+      <notes>
+        <note category="location">src/app/features/regions/regions-import-page.ts:36</note>
+        <note category="location">src/app/features/regions/regions-page.ts:75</note>
+        <note category="location">src/app/layout/nav/nav-items.ts:156</note>
+      </notes>
+      <segment>
+        <source>المناطق</source>
+      </segment>
+    </unit>
+    <unit id="regionsImport.crumb">
+      <notes>
+        <note category="location">src/app/features/regions/regions-import-page.ts:37</note>
+      </notes>
+      <segment>
+        <source>استيراد</source>
+      </segment>
+    </unit>
+    <unit id="regions.sub">
+      <notes>
+        <note category="location">src/app/features/regions/regions-page.html:1,3</note>
+      </notes>
+      <segment>
+        <source>المحافظات وتحتها المدن في صفحة واحدة · كل اسم باللغتين</source>
+      </segment>
+    </unit>
+    <unit id="regions.import">
+      <notes>
+        <note category="location">src/app/features/regions/regions-page.html:3</note>
+      </notes>
+      <segment>
+        <source>استيراد ▾</source>
+      </segment>
+    </unit>
+    <unit id="regions.addGovernorate">
+      <notes>
+        <note category="location">src/app/features/regions/regions-page.html:4,8</note>
+      </notes>
+      <segment>
+        <source>+ محافظة</source>
+      </segment>
+    </unit>
+    <unit id="regions.loadFailed">
+      <notes>
+        <note category="location">src/app/features/regions/regions-page.html:9</note>
+      </notes>
+      <segment>
+        <source>مقدرناش نجيب المناطق</source>
+      </segment>
+    </unit>
+    <unit id="regions.none">
+      <notes>
+        <note category="location">src/app/features/regions/regions-page.html:12</note>
+      </notes>
+      <segment>
+        <source>مفيش محافظات لسه</source>
+      </segment>
+    </unit>
+    <unit id="regions.noneHint">
+      <notes>
+        <note category="location">src/app/features/regions/regions-page.html:12,14</note>
+      </notes>
+      <segment>
+        <source>ضيف أول محافظة من «+ محافظة».</source>
+      </segment>
+    </unit>
+    <unit id="regions.governorates">
+      <notes>
+        <note category="location">src/app/features/regions/regions-page.html:15,16</note>
+      </notes>
+      <segment>
+        <source>المحافظات</source>
+      </segment>
+    </unit>
+    <unit id="regions.stoppedF">
+      <notes>
+        <note category="location">src/app/features/regions/regions-page.html:27,29</note>
+        <note category="location">src/app/features/regions/regions-page.html:52,54</note>
+        <note category="location">src/app/features/regions/regions-page.html:91,93</note>
+      </notes>
+      <segment>
+        <source>موقوفة</source>
+      </segment>
+    </unit>
+    <unit id="regions.citiesOf">
+      <notes>
+        <note category="location">src/app/features/regions/regions-page.html:38,39</note>
+        <note category="location">src/app/features/regions/regions-page.html:50,51</note>
+      </notes>
+      <segment>
+        <source>مدن <ph id="0" equiv="INTERPOLATION" disp="{{ governorate.name }}"/></source>
+      </segment>
+    </unit>
+    <unit id="regions.noCities">
+      <notes>
+        <note category="location">src/app/features/regions/regions-page.html:45,46</note>
+      </notes>
+      <segment>
+        <source>مفيش مدن هنا لسه</source>
+      </segment>
+    </unit>
+    <unit id="regions.moreGovernorate">
+      <notes>
+        <note category="location">src/app/features/regions/regions-page.html:59</note>
+      </notes>
+      <segment>
+        <source>إجراءات تانية على محافظة <ph id="0" equiv="INTERPOLATION" disp="{{ governorate.name }}"/></source>
+      </segment>
+    </unit>
+    <unit id="regions.addCity">
+      <notes>
+        <note category="location">src/app/features/regions/regions-page.html:64,66</note>
+      </notes>
+      <segment>
+        <source>+ مدينة</source>
+      </segment>
+    </unit>
+    <unit id="regions.cityAr">
+      <notes>
+        <note category="location">src/app/features/regions/regions-page.html:75,76</note>
+      </notes>
+      <segment>
+        <source>اسم المدينة بالعربي</source>
+      </segment>
+    </unit>
+    <unit id="regions.cityEn">
+      <notes>
+        <note category="location">src/app/features/regions/regions-page.html:105,106</note>
+      </notes>
+      <segment>
+        <source>اسم المدينة بالإنجليزي</source>
+      </segment>
+    </unit>
+    <unit id="regions.saveRow">
+      <notes>
+        <note category="location">src/app/features/regions/regions-page.html:132,133</note>
+      </notes>
+      <segment>
+        <source>حفظ</source>
+      </segment>
+    </unit>
+    <unit id="regions.cancelRow">
+      <notes>
+        <note category="location">src/app/features/regions/regions-page.html:133,134</note>
+      </notes>
+      <segment>
+        <source>إلغاء</source>
+      </segment>
+    </unit>
+    <unit id="regions.edit">
+      <notes>
+        <note category="location">src/app/features/regions/regions-page.html:136,137</note>
+      </notes>
+      <segment>
+        <source>تعديل</source>
+      </segment>
+    </unit>
+    <unit id="regions.moreCity">
+      <notes>
+        <note category="location">src/app/features/regions/regions-page.html:140</note>
+      </notes>
+      <segment>
+        <source>إجراءات تانية على مدينة <ph id="0" equiv="INTERPOLATION" disp="{{ row.name }}"/></source>
+      </segment>
+    </unit>
+    <unit id="regions.note">
+      <notes>
+        <note category="location">src/app/features/regions/regions-page.html:147,148</note>
+      </notes>
+      <segment>
+        <source>المدينة اللي عليها عملاء أو مناديب مينفعش تتمسح، ممكن تتوقف بس</source>
+      </segment>
+    </unit>
+    <unit id="regions.importFile">
+      <notes>
+        <note category="location">src/app/features/regions/regions-page.ts:97</note>
+      </notes>
+      <segment>
+        <source>ارفع ملف مدن</source>
+      </segment>
+    </unit>
+    <unit id="import.template">
+      <notes>
+        <note category="location">src/app/features/regions/regions-page.ts:98</note>
+        <note category="location">src/app/shared/import/import-upload.ts:33,35</note>
+      </notes>
+      <segment>
+        <source>حمّل نموذج الملف</source>
+      </segment>
+    </unit>
+    <unit id="regions.saveFirst">
+      <notes>
+        <note category="location">src/app/features/regions/regions-page.ts:112</note>
+      </notes>
+      <segment>
+        <source>احفظ المدينة اللي بتعدّلها الأول</source>
+      </segment>
+    </unit>
+    <unit id="regions.noCitiesHint">
+      <notes>
+        <note category="location">src/app/features/regions/regions-page.ts:113</note>
+      </notes>
+      <segment>
+        <source>ضيف مدينة من «+ مدينة»، أو ارفع ملف من «استيراد».</source>
+      </segment>
+    </unit>
+    <unit id="regions.colAr">
+      <notes>
+        <note category="location">src/app/features/regions/regions-page.ts:123</note>
+      </notes>
+      <segment>
+        <source>بالعربي</source>
+      </segment>
+    </unit>
+    <unit id="regions.colEn">
+      <notes>
+        <note category="location">src/app/features/regions/regions-page.ts:124</note>
+      </notes>
+      <segment>
+        <source>بالإنجليزي</source>
+      </segment>
+    </unit>
+    <unit id="regions.customers">
+      <notes>
+        <note category="location">src/app/features/regions/regions-page.ts:125</note>
+      </notes>
+      <segment>
+        <source>عملاء</source>
+      </segment>
+    </unit>
+    <unit id="regions.reps">
+      <notes>
+        <note category="location">src/app/features/regions/regions-page.ts:126</note>
+      </notes>
+      <segment>
+        <source>مناديب</source>
+      </segment>
+    </unit>
+    <unit id="regions.actions">
+      <notes>
+        <note category="location">src/app/features/regions/regions-page.ts:127</note>
+      </notes>
+      <segment>
+        <source>إجراءات</source>
+      </segment>
+    </unit>
+    <unit id="regions.hasCities">
+      <notes>
+        <note category="location">src/app/features/regions/regions-page.ts:142</note>
+      </notes>
+      <segment>
+        <source>تحتها مدن. امسح مدنها الأول أو وقّف المحافظة.</source>
+      </segment>
+    </unit>
+    <unit id="regions.cityInUse">
+      <notes>
+        <note category="location">src/app/features/regions/regions-page.ts:149</note>
+      </notes>
+      <segment>
+        <source>عليها عملاء أو مناديب أو موردين. وقّفها بدل ما تمسحها.</source>
+      </segment>
+    </unit>
+    <unit id="regions.stop">
+      <notes>
+        <note category="location">src/app/features/regions/regions-page.ts:159</note>
+        <note category="location">src/app/features/regions/regions-page.ts:233</note>
+        <note category="location">src/app/features/regions/regions-page.ts:339</note>
+      </notes>
+      <segment>
+        <source>وقّف</source>
+      </segment>
+    </unit>
+    <unit id="regions.restart">
+      <notes>
+        <note category="location">src/app/features/regions/regions-page.ts:160</note>
+      </notes>
+      <segment>
+        <source>رجّع</source>
+      </segment>
+    </unit>
+    <unit id="regions.delete">
+      <notes>
+        <note category="location">src/app/features/regions/regions-page.ts:163</note>
+        <note category="location">src/app/features/regions/regions-page.ts:218</note>
+        <note category="location">src/app/features/regions/regions-page.ts:325</note>
+      </notes>
+      <segment>
+        <source>امسح</source>
+      </segment>
+    </unit>
+    <unit id="regions.governorateSaved">
+      <notes>
+        <note category="location">src/app/features/regions/regions-page.ts:205</note>
+      </notes>
+      <segment>
+        <source>المحافظة اتحفظت.</source>
+      </segment>
+    </unit>
+    <unit id="regions.deleteGovernorateTitle">
+      <notes>
+        <note category="location">src/app/features/regions/regions-page.ts:216</note>
+      </notes>
+      <segment>
+        <source>تمسح محافظة «<ph id="0" equiv="name" disp="name"/>»؟</source>
+      </segment>
+    </unit>
+    <unit id="regions.deleteText">
+      <notes>
+        <note category="location">src/app/features/regions/regions-page.ts:217</note>
+        <note category="location">src/app/features/regions/regions-page.ts:324</note>
+      </notes>
+      <segment>
+        <source>مش هينفع ترجّعها.</source>
+      </segment>
+    </unit>
+    <unit id="regions.governorateDeleted">
+      <notes>
+        <note category="location">src/app/features/regions/regions-page.ts:222</note>
+      </notes>
+      <segment>
+        <source>محافظة «<ph id="0" equiv="name" disp="name"/>» اتمسحت.</source>
+      </segment>
+    </unit>
+    <unit id="regions.stopGovernorateTitle">
+      <notes>
+        <note category="location">src/app/features/regions/regions-page.ts:231</note>
+      </notes>
+      <segment>
+        <source>توقف محافظة «<ph id="0" equiv="name" disp="name"/>»؟</source>
+      </segment>
+    </unit>
+    <unit id="regions.stopGovernorateText">
+      <notes>
+        <note category="location">src/app/features/regions/regions-page.ts:232</note>
+      </notes>
+      <segment>
+        <source>مدنها مش هتظهر في الاختيارات الجديدة. العملاء والمناديب اللي عليها يفضلوا زي ما هم، وتقدر ترجّعها في أي وقت.</source>
+      </segment>
+    </unit>
+    <unit id="regions.governorateStopped">
+      <notes>
+        <note category="location">src/app/features/regions/regions-page.ts:240</note>
+      </notes>
+      <segment>
+        <source>محافظة «<ph id="0" equiv="name" disp="name"/>» اتوقفت.</source>
+      </segment>
+    </unit>
+    <unit id="regions.governorateRestarted">
+      <notes>
+        <note category="location">src/app/features/regions/regions-page.ts:240</note>
+      </notes>
+      <segment>
+        <source>محافظة «<ph id="0" equiv="name" disp="name"/>» رجعت.</source>
+      </segment>
+    </unit>
+    <unit id="regions.citySaved">
+      <notes>
+        <note category="location">src/app/features/regions/regions-page.ts:303</note>
+      </notes>
+      <segment>
+        <source>المدينة اتحفظت.</source>
+      </segment>
+    </unit>
+    <unit id="regions.deleteCityTitle">
+      <notes>
+        <note category="location">src/app/features/regions/regions-page.ts:323</note>
+      </notes>
+      <segment>
+        <source>تمسح مدينة «<ph id="0" equiv="name" disp="name"/>»؟</source>
+      </segment>
+    </unit>
+    <unit id="regions.cityDeleted">
+      <notes>
+        <note category="location">src/app/features/regions/regions-page.ts:329</note>
+      </notes>
+      <segment>
+        <source>مدينة «<ph id="0" equiv="name" disp="name"/>» اتمسحت.</source>
+      </segment>
+    </unit>
+    <unit id="regions.stopCityTitle">
+      <notes>
+        <note category="location">src/app/features/regions/regions-page.ts:337</note>
+      </notes>
+      <segment>
+        <source>توقف مدينة «<ph id="0" equiv="name" disp="name"/>»؟</source>
+      </segment>
+    </unit>
+    <unit id="regions.stopCityText">
+      <notes>
+        <note category="location">src/app/features/regions/regions-page.ts:338</note>
+      </notes>
+      <segment>
+        <source>مش هتظهر في الاختيارات الجديدة. العملاء والمناديب اللي عليها يفضلوا زي ما هم، وتقدر ترجّعها في أي وقت.</source>
+      </segment>
+    </unit>
+    <unit id="regions.cityStopped">
+      <notes>
+        <note category="location">src/app/features/regions/regions-page.ts:345</note>
+      </notes>
+      <segment>
+        <source>مدينة «<ph id="0" equiv="name" disp="name"/>» اتوقفت.</source>
+      </segment>
+    </unit>
+    <unit id="regions.cityRestarted">
+      <notes>
+        <note category="location">src/app/features/regions/regions-page.ts:345</note>
+      </notes>
+      <segment>
+        <source>مدينة «<ph id="0" equiv="name" disp="name"/>» رجعت.</source>
       </segment>
     </unit>
     <unit id="forbidden.reason">
@@ -3763,14 +4258,6 @@
         <source>بيانات الشركة</source>
       </segment>
     </unit>
-    <unit id="nav.admin.regions">
-      <notes>
-        <note category="location">src/app/layout/nav/nav-items.ts:156</note>
-      </notes>
-      <segment>
-        <source>المناطق</source>
-      </segment>
-    </unit>
     <unit id="nav.admin.leaveTypes">
       <notes>
         <note category="location">src/app/layout/nav/nav-items.ts:157</note>
@@ -4070,6 +4557,22 @@
         <source>الملف نزل: <ph id="0" equiv="fileName" disp="file.fileName"/></source>
       </segment>
     </unit>
+    <unit id="names.arRequired">
+      <notes>
+        <note category="location">src/app/shared/forms/names.ts:31</note>
+      </notes>
+      <segment>
+        <source>اكتب الاسم بالعربي.</source>
+      </segment>
+    </unit>
+    <unit id="names.tooLong">
+      <notes>
+        <note category="location">src/app/shared/forms/names.ts:34</note>
+      </notes>
+      <segment>
+        <source>طويل أوي: <ph id="0" equiv="max" disp="NAME_MAX_LENGTH"/> حرف بالكتير.</source>
+      </segment>
+    </unit>
     <unit id="unsaved.title">
       <notes>
         <note category="location">src/app/shared/forms/unsaved-changes.ts:20</note>
@@ -4100,6 +4603,110 @@
       </notes>
       <segment>
         <source>كمّل تعديل</source>
+      </segment>
+    </unit>
+    <unit id="import.errorsFile">
+      <notes>
+        <note category="location">src/app/shared/import/import-flow.ts:69,71</note>
+      </notes>
+      <segment>
+        <source>حمّل ملف الأخطاء</source>
+      </segment>
+    </unit>
+    <unit id="import.another">
+      <notes>
+        <note category="location">src/app/shared/import/import-flow.ts:71,72</note>
+      </notes>
+      <segment>
+        <source>استيراد ملف تاني</source>
+      </segment>
+    </unit>
+    <unit id="import.finish">
+      <notes>
+        <note category="location">src/app/shared/import/import-flow.ts:72,73</note>
+      </notes>
+      <segment>
+        <source>خلصت</source>
+      </segment>
+    </unit>
+    <unit id="import.stepUpload">
+      <notes>
+        <note category="location">src/app/shared/import/import-flow.ts:118</note>
+      </notes>
+      <segment>
+        <source>رفع</source>
+      </segment>
+    </unit>
+    <unit id="import.stepReview">
+      <notes>
+        <note category="location">src/app/shared/import/import-flow.ts:119</note>
+      </notes>
+      <segment>
+        <source>مراجعة</source>
+      </segment>
+    </unit>
+    <unit id="import.stepDone">
+      <notes>
+        <note category="location">src/app/shared/import/import-flow.ts:120</note>
+      </notes>
+      <segment>
+        <source>تأكيد</source>
+      </segment>
+    </unit>
+    <unit id="import.added">
+      <notes>
+        <note category="location">src/app/shared/import/import-flow.ts:132</note>
+      </notes>
+      <segment>
+        <source>اتضاف <ph id="0" equiv="rows" disp="this.count()(this.language.intlLocale(), added)"/>.</source>
+      </segment>
+    </unit>
+    <unit id="import.addedNone">
+      <notes>
+        <note category="location">src/app/shared/import/import-flow.ts:133</note>
+      </notes>
+      <segment>
+        <source>متضافش حاجة.</source>
+      </segment>
+    </unit>
+    <unit id="count.rows.one">
+      <notes>
+        <note category="location">src/app/shared/import/import-flow.ts:139</note>
+      </notes>
+      <segment>
+        <source>صف واحد</source>
+      </segment>
+    </unit>
+    <unit id="count.rows.two">
+      <notes>
+        <note category="location">src/app/shared/import/import-flow.ts:140</note>
+      </notes>
+      <segment>
+        <source>صفين</source>
+      </segment>
+    </unit>
+    <unit id="count.rows.few">
+      <notes>
+        <note category="location">src/app/shared/import/import-flow.ts:141</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="count" disp="n"/> صفوف</source>
+      </segment>
+    </unit>
+    <unit id="count.rows.other">
+      <notes>
+        <note category="location">src/app/shared/import/import-flow.ts:142</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="count" disp="n"/> صف</source>
+      </segment>
+    </unit>
+    <unit id="import.skipped">
+      <notes>
+        <note category="location">src/app/shared/import/import-flow.ts:144</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="rows" disp="rows"/> متضافوش لأن فيهم أخطاء. حمّل ملف الأخطاء، صلّحه، وارفعه تاني.</source>
       </segment>
     </unit>
     <unit id="import.valid">
@@ -4236,14 +4843,6 @@
       </notes>
       <segment>
         <source> اختار ملف </source>
-      </segment>
-    </unit>
-    <unit id="import.template">
-      <notes>
-        <note category="location">src/app/shared/import/import-upload.ts:33,35</note>
-      </notes>
-      <segment>
-        <source>حمّل نموذج الملف</source>
       </segment>
     </unit>
     <unit id="import.uploadFixed">
@@ -4612,6 +5211,46 @@
       </notes>
       <segment>
         <source><ph id="0" equiv="count" disp="n"/> طلب</source>
+      </segment>
+    </unit>
+    <unit id="count.cities.zero">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:62</note>
+      </notes>
+      <segment>
+        <source>مفيش مدن</source>
+      </segment>
+    </unit>
+    <unit id="count.cities.one">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:63</note>
+      </notes>
+      <segment>
+        <source>مدينة واحدة</source>
+      </segment>
+    </unit>
+    <unit id="count.cities.two">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:64</note>
+      </notes>
+      <segment>
+        <source>مدينتين</source>
+      </segment>
+    </unit>
+    <unit id="count.cities.few">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:65</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="count" disp="n"/> مدن</source>
+      </segment>
+    </unit>
+    <unit id="count.cities.other">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:66</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="count" disp="n"/> مدينة</source>
       </segment>
     </unit>
     <unit id="userType.employee">

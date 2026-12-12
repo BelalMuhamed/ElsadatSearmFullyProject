@@ -57,6 +57,16 @@ export class ApiClient {
       .pipe(map((response: HttpResponse<Blob>) => ({ blob: response.body ?? new Blob(), fileName: fileNameOf(response) })));
   }
 
+  /**
+   * POST `body` to `path` and get a file back: an import's errors file (the file is sent again,
+   * D61), a print preview. Same answer and failures as `download`.
+   */
+  downloadPost(path: string, body: unknown): Observable<DownloadedFile> {
+    return this.http
+      .post(this.url(path), body, { responseType: 'blob', observe: 'response' })
+      .pipe(map((response: HttpResponse<Blob>) => ({ blob: response.body ?? new Blob(), fileName: fileNameOf(response) })));
+  }
+
   /** The absolute URL of `path`; also tells the interceptor which requests are API calls. */
   url(path: string): string {
     return `${this.baseUrl}/${path.replace(/^\/+/, '')}`;

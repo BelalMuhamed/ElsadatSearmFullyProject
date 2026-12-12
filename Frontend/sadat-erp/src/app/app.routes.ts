@@ -18,6 +18,8 @@ const screens: Readonly<Record<string, Route['loadComponent']>> = {
   'admin/permission-categories': () => import('./features/categories/categories-page').then((m) => m.CategoriesPage),
   'admin/users': () => import('./features/users/users-page').then((m) => m.UsersPage),
   'admin/users/:id': () => import('./features/users/user-permissions-page').then((m) => m.UserPermissionsPage),
+  'admin/regions': () => import('./features/regions/regions-page').then((m) => m.RegionsPage),
+  'admin/regions/import': () => import('./features/regions/regions-import-page').then((m) => m.RegionsImportPage),
   approvals: () => import('./features/approvals/approvals-page').then((m) => m.ApprovalsPage),
   'me/profile': () => import('./features/me/profile-page').then((m) => m.ProfilePage),
 };
@@ -27,6 +29,7 @@ const guarded: Readonly<Record<string, Partial<Route>>> = {
   'admin/permission-categories': { canDeactivate: [unsavedChangesGuard], runGuardsAndResolvers: 'paramsOrQueryParamsChange' },
   'admin/permission-categories/new': { canDeactivate: [unsavedChangesGuard] },
   'admin/users/:id': { canDeactivate: [unsavedChangesGuard] },
+  'admin/regions': { canDeactivate: [unsavedChangesGuard], runGuardsAndResolvers: 'paramsOrQueryParamsChange' },
 };
 
 const comingSoon = () => import('./features/placeholder/coming-soon-page').then((m) => m.ComingSoonPage);
@@ -79,6 +82,7 @@ export const routes: Routes = [
       ...navRoutes,
       page('admin/users/:id', $localize`:@@route.userPermissions:صلاحيات مستخدم`, AdminPermissions.userPermissionsView),
       page('admin/permission-categories/new', $localize`:@@route.newCategory:فئة صلاحيات جديدة`, AdminPermissions.categoriesCreate),
+      page('admin/regions/import', $localize`:@@route.regionsImport:استيراد مدن`, AdminPermissions.regionsCreate),
       page('approvals', $localize`:@@route.approvals:مركز الموافقات`),
       page('notifications', $localize`:@@route.notifications:الإشعارات`),
       {

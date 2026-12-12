@@ -118,7 +118,7 @@ const SKELETON_ROWS = 5;
             </tr>
           } @else {
             @for (row of rows(); track keyOf(row, $index); let index = $index) {
-              <tr [class]="rowTone()(row)" [class.sel]="isPicked(row, index)">
+              <tr [class]="rowTone()(row)" [class.sel]="rowTone()(row) === 'sel' || isPicked(row, index)">
                 @if (selectable()) {
                   <td class="pick" [attr.title]="rowLock()(row) || null">
                     <input

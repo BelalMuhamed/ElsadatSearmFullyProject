@@ -1,0 +1,156 @@
+// Screen 76 — Regions.dc.html.
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.split {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.list {
+  display: flex;
+  flex: 0 1 280px;
+  flex-direction: column;
+  gap: 2px;
+  min-inline-size: 220px;
+  padding: 10px;
+  border: 1px solid var(--sr-surface-border);
+  border-radius: var(--sr-radius-card);
+  background: var(--sr-surface);
+  box-shadow: var(--sr-surface-shadow);
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    color: var(--sr-text-soft);
+    text-decoration: none;
+
+    &:hover {
+      background: var(--sr-tbl-row-hover);
+    }
+
+    &[aria-current] {
+      background: var(--sr-nav-on-bg);
+      box-shadow: inset 0 0 0 1px var(--sr-gold-border);
+
+      b {
+        color: var(--sr-gold);
+      }
+    }
+  }
+}
+
+.names {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: 0;
+
+  b {
+    font-size: 13px;
+  }
+}
+
+.count {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  color: var(--sr-text-muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+// The other language's name, under the main one and lined up with it.
+.other {
+  align-self: flex-start;
+  color: var(--sr-text-muted);
+  font-size: 12px;
+}
+
+.en {
+  color: var(--sr-text-muted);
+  font-size: 12px;
+}
+
+.cities {
+  flex: 1;
+}
+
+.skeleton {
+  padding: 20px;
+  border: 1px solid var(--sr-surface-border);
+  border-radius: var(--sr-radius-card);
+  background: var(--sr-surface);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 20px;
+}
+
+.grow {
+  flex: 1;
+}
+
+.name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+// A stopped governorate or city stays in the list, faded.
+.off {
+  opacity: 0.6;
+}
+
+.row-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  inline-size: 100%;
+}
+
+input {
+  min-inline-size: 160px;
+  block-size: 36px;
+}
+
+.cell-error {
+  display: block;
+  margin-block-start: 4px;
+  color: var(--sr-bad);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+// The list goes over the table, in one row that scrolls sideways.
+@media (max-width: 1000px) {
+  .split {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .list {
+    flex: none;
+    flex-direction: row;
+    overflow-x: auto;
+
+    a {
+      flex: 0 0 auto;
+      white-space: nowrap;
+    }
+  }
+}
