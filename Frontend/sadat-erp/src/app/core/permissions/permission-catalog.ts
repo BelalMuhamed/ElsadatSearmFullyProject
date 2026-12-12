@@ -43,6 +43,8 @@ export const permissionActionLabels: Readonly<Record<string, string>> = {
   Approve: $localize`:@@permission.approve:موافقة`,
   Export: $localize`:@@permission.export:تصدير`,
   Print: $localize`:@@permission.print:طباعة`,
+  Post: $localize`:@@permission.post:ترحيل`,
+  Reverse: $localize`:@@permission.reverse:عكس`,
 };
 
 /** The word for an action; a new one the frontend doesn't know yet shows as the server wrote it. */

@@ -203,6 +203,22 @@
         <source>طباعة</source>
       </segment>
     </unit>
+    <unit id="permission.post">
+      <notes>
+        <note category="location">src/app/core/permissions/permission-catalog.ts:46</note>
+      </notes>
+      <segment>
+        <source>ترحيل</source>
+      </segment>
+    </unit>
+    <unit id="permission.reverse">
+      <notes>
+        <note category="location">src/app/core/permissions/permission-catalog.ts:47</note>
+      </notes>
+      <segment>
+        <source>عكس</source>
+      </segment>
+    </unit>
     <unit id="approvals.view">
       <notes>
         <note category="location">src/app/features/approvals/approvals-page.html:5</note>

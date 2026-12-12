@@ -2,12 +2,12 @@
 _Last updated: 2026-12-12 (M3-S1 closed, next M3-S2) · Read this first in any new session · Update it with `/handoff` at the end of every session._
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
-- **Step:** M3-S2 (backend: system accounts + chart of accounts). M3-S1 closed 2026-12-12 (contract `Docs/docs/contracts/M3.md` approved, D111).
-- **Done in this step:** nothing yet.
-- **In progress / next part:** start M3-S2 with `/start`: read `Docs/docs/contracts/M3.md` §1.1–§1.3, §1.7–§1.9, §2.1, §2.4–§2.7 and the M3-S2 row in the tracker; then explain the parts to Belal before coding: `SystemAccountCode` 30–42 + seed upsert by `SystemCode` (keep old ids; account 7 → `1.1.1.1` under new `1.1.1`), `ChartOfAccounts` (`NameAr`/`NameEn`, `CodeSortKey`, `Kind`, `IAuditedEntity`, `[Audited]`), party FKs (`AccountId`, `CustodyAccountId`) + backfill, `CompanyProfile.VatRate`, `Accounting.*` permissions (D109, accountant seed without Reverse), `api/accounts` tree/detail/create/rename/activate/export, lookups, `IAccountService`, old field renames (§1.9), deleting `TreeAccountsController` and most of `ITreeAccounts`. Journal entries/statement are M3-S3.
-- **Uncommitted changes:** none (Belal's own `Frontend/sadat-erp/angular.json` left untouched).
-- **Decisions taken in this step:** none yet.
-- **Gotcha:** an API on 5036 locks the Debug `bin`: build/test with `--artifacts-path <scratchpad>/artifacts`; `dotnet test` on the `.slnx` does not build `AlSadat-Seram.Api`, so run `dotnet build` too. Migrations with `--configuration Release`. `dotnet run` without a launch profile is Production → old DB; use `--launch-profile http`. Frontend: `npx ng serve --port 4400 --host 127.0.0.1` (plain `--port` binds IPv6 `[::1]` only). e2e: rate limit 100/min per signed-in user (per IP when anonymous), forgot-password 5 per 15 min per IP. The API (5036) and ng serve (4400) from M2-S4 are still running; stop them (by their PIDs) before M3-S2 changes files they use.
+- **Step:** M3-S2 (backend: system accounts + chart of accounts). Part 1 done (permissions).
+- **Done in this step:** [x] part 1: `Domain/Common/AccountingPermissions.cs`, `PermissionCatalog.cs`, `PermissionAction.Post/Reverse` (+ `LocalizationResources.cs`, frontend `core/permissions/permission-catalog.ts`, `locale/messages*.xlf`), `PermissionCatalogTests.cs`. Backend build 0 errors, 252/252; frontend `ng build` ok.
+- **In progress / next part:** part 2 = schema + migration `M3Accounts` (contract M3 §1.2, §1.3, §1.7, §1.9): `SystemAccountCode` 30–42 + `AccountKind` enum; `ChartOfAccounts` `AccountName`→`NameAr` + `NameEn` (`ILocalizedName`), `CodeSortKey` (4-digit segments, index), `Kind`, `IAuditedEntity`, `[Audited(AuditAreas.Accounting, ReferenceProperty = AccountCode)]`, unique `(ParentAccountId, NameAr)`; `Distributor_Merchant_Agent.AccountId`, `Supplier.AccountId`, `Representatives.CustodyAccountId` (filtered unique FKs) backfilled from `Accounts.UserId`; `CompanyProfile.VatRate` default 14; migration data: new `1.1.1` «النقدية والبنوك» (CashAndBanks) parent, account 7 → `1.1.1.1` «الخزنة الرئيسية» under it, id 8 renamed «العملاء», `CodeSortKey` via recursive CTE, `NameEn` for system accounts; `DbInitializer.SeedAccountsAsync` → upsert by `SystemCode`; rename `AccountName` in old code (only the field). Journal renames (`IsPosted`→`Status`) are M3-S3.
+- **Uncommitted changes:** none after the part-1 commit (Belal's own `Frontend/sadat-erp/angular.json` left untouched).
+- **Decisions taken in this step:** none.
+- **Gotcha:** an API on 5036 locks the Debug `bin`: build/test with `--artifacts-path <scratchpad>/artifacts`; `dotnet test` on the `.slnx` does not build `AlSadat-Seram.Api`, so run `dotnet build` too. Migrations with `--configuration Release`. `dotnet run` without a launch profile is Production → old DB; use `--launch-profile http`. Frontend: `npx ng serve --port 4400 --host 127.0.0.1` (plain `--port` binds IPv6 `[::1]` only). e2e: rate limit 100/min per signed-in user (per IP when anonymous), forgot-password 5 per 15 min per IP. No servers running (Claude stopped the M2-S4 ones at the start of M3-S2).
 - **Open questions:** Hosting: Huawei Cloud Egypt instead of Azure — not decided, revisit at the deploy session. `TaxCard` = "14" stays on purpose (D102). Draft vs confirm numbering for invoices — decide in M6/M7. The design writes account codes without dots (`1101`); we keep D9 (dotted).
 
 ## Overview
@@ -218,7 +218,7 @@ Order: F0 → F1 → F2+F3 → F4+F5+F6 → F7+F8 → (F9 in M1; F10–F15 wired
 - [x] **M2-S3 — frontend: regions, company profile, leave types + holidays** (2026-12-12)
 - [x] **M2-S4 — frontend: change log + departments** (2026-12-12) — M2 complete
 - [x] **M3-S1 — M3 spec + contract (`Docs/docs/contracts/M3.md`) + D10 (tax)** (2026-12-12)
-- [ ] **M3-S2 — backend: system accounts + chart of accounts** ← next
+- [ ] **M3-S2 — backend: system accounts + chart of accounts** ← in progress
 
 ## Modules / features status
 | Module | Backend | Frontend | Notes |

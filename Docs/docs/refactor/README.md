@@ -1484,3 +1484,14 @@ SELECT name FROM sys.tables WHERE name LIKE 'AspNet%Role%';   -- فاضي
 **الـ commits:** `d0c4f2c`، `ebe52bf`، `4b12b2b`، `d5b23af`، وcommit القفل.
 
 **إزاي تتأكد:** العقد في `Docs/docs/contracts/M3.md`. مفيش كود يتجرب.
+
+### M3-S2 — الحسابات النظامية والشجرة (باك) · جاري · 2026-12-12
+
+**الهدف:** العقد `Docs/docs/contracts/M3.md` §1.1–§1.3 و§1.7–§1.9 و§2.1 و§2.4–§2.7: الصلاحيات، والحسابات النظامية الجديدة بـ upsert، ونوع الحساب (خزنة/بنك/عادي)، وربط الأطراف بـ FK، والترتيب الرقمي، والأرصدة في query واحدة، وقواعد التعديل، و`api/accounts`، وقوايم الحسابات، ونسبة الضريبة. القيود وكشف الحساب في M3-S3.
+
+**الـ business:** المحاسب يفتح الشجرة يلاقي «النقدية والبنوك» وتحتها «الخزنة الرئيسية» و«عهد المناديب» والضرايب، كل حساب برصيده وبترتيب رقمي؛ يضيف «البنك الأهلي» نوعه بنك؛ يغيّر اسم حساب نظامي من غير ما يقدر يوقفه.
+
+**المخطط (الأجزاء):** 1) الصلاحيات · 2) الجداول والـ migration `M3Accounts` والـ seed · 3) `api/accounts` · 4) القوايم وحسابات الأطراف و`vatRate` وسجل التغييرات · 5) التسليم (Swagger).
+
+**اللي اتعمل لحد دلوقتي:**
+1. **الصلاحيات (D109، D111):** `Domain/Common/AccountingPermissions.cs` (موديول «الحسابات» `SortOrder` 50، شاشتين، 9 أكواد، «محاسب» بياخدهم ما عدا `Reverse`▲)، في `PermissionCatalog.Modules`. فعلين جداد في `PermissionAction`: `Post = 9` (ترحيل) و`Reverse = 10` (عكس) بترجمتهم في `LocalizationResources` وفي الفرونت (`core/permissions/permission-catalog.ts` + `locale/messages*.xlf`) عشان عمودين الجدول في شاشة الصلاحيات. tests في `PermissionCatalogTests.cs`. مفيش migration: الـ seed بيضيف الأكواد وقت التشغيل.

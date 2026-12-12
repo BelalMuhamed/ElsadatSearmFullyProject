@@ -69,6 +69,8 @@ namespace Infrastructure.Services.LocalizationServices
             ["PermissionAction.Approve"] = ("موافقة", "Approve"),
             ["PermissionAction.Export"] = ("تصدير", "Export"),
             ["PermissionAction.Print"] = ("طباعة", "Print"),
+            ["PermissionAction.Post"] = ("ترحيل", "Post"),
+            ["PermissionAction.Reverse"] = ("عكس", "Reverse"),
             ["User.NotFound"] = ("المستخدم ده مش موجود", "User not found"),
             ["User.CannotEditSelf"] = ("مينفعش تغيّر صلاحياتك أو فئتك أو كلمة مرورك المؤقتة بنفسك", "You can't change your own permissions, category or temporary password"),
             ["User.CategoryRequired"] = ("لازم تختار فئة", "Choose a category"),

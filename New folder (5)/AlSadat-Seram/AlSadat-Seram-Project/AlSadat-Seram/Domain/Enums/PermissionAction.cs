@@ -29,5 +29,11 @@ public enum PermissionAction : byte
     Export = 7,
 
     /// <summary>طباعة.</summary>
-    Print = 8
+    Print = 8,
+
+    /// <summary>ترحيل (a journal entry, contract M3 §1.8).</summary>
+    Post = 9,
+
+    /// <summary>عكس (a posted entry, contract M3 §1.8).</summary>
+    Reverse = 10
 }

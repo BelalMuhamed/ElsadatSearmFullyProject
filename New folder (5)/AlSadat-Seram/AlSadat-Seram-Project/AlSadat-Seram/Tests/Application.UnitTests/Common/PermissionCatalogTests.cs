@@ -55,6 +55,7 @@ public class PermissionCatalogTests
     [InlineData(typeof(EmployeePermissions))]
     [InlineData(typeof(DepartmentPermissions))]
     [InlineData(typeof(GeneralSettingsPermissions))]
+    [InlineData(typeof(AccountingPermissions))]
     public void Every_policy_constant_is_in_the_catalog(Type permissionsClass)
     {
         var codes = Catalog.AllPermissions.Select(p => p.Code).ToHashSet();
@@ -130,5 +131,35 @@ public class PermissionCatalogTests
                 AdminPermissions.LeaveTypesView, AdminPermissions.LeaveTypesCreate, AdminPermissions.LeaveTypesUpdate, AdminPermissions.LeaveTypesDelete,
             }.Order(),
             seeded);
+    }
+
+    [Fact]
+    public void Accounting_module_has_the_codes_of_the_contract() // contract M3 §1.8, D109, D111
+    {
+        var accounting = Catalog.AllPermissions.Where(p => p.Code.StartsWith(AccountingPermissions.ModuleCode + ".")).ToList();
+
+        Assert.Equal(
+            new[]
+            {
+                AccountingPermissions.AccountsView, AccountingPermissions.AccountsCreate,
+                AccountingPermissions.AccountsUpdate, AccountingPermissions.AccountsExport,
+                AccountingPermissions.JournalEntriesView, AccountingPermissions.JournalEntriesCreate,
+                AccountingPermissions.JournalEntriesPost, AccountingPermissions.JournalEntriesReverse,
+                AccountingPermissions.JournalEntriesExport,
+            }.Order(),
+            accounting.Select(p => p.Code).Order());
+        Assert.Equal([AccountingPermissions.JournalEntriesReverse], accounting.Where(p => p.Definition.IsSensitive).Select(p => p.Code));
+    }
+
+    [Fact]
+    public void Accountant_category_starts_with_every_accounting_code_but_reverse() // D111
+    {
+        var seeded = Catalog.AllPermissions
+            .Where(p => p.Definition.SeedCategories?.Contains(SeedPermissionCategory.Accountant) == true)
+            .Select(p => p.Code)
+            .ToList();
+
+        Assert.Equal(8, seeded.Count(code => code.StartsWith(AccountingPermissions.ModuleCode + ".")));
+        Assert.DoesNotContain(AccountingPermissions.JournalEntriesReverse, seeded);
     }
 }
