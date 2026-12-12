@@ -152,10 +152,10 @@ export const navGroups: readonly NavGroup[] = [
       { path: 'users', label: $localize`:@@nav.admin.users:المستخدمين`, permission: 'Admin.Users.View' },
       { path: 'permission-categories', label: $localize`:@@nav.admin.categories:فئات الصلاحيات`, permission: 'Admin.PermissionCategories.View' },
       { path: 'offers', label: $localize`:@@nav.admin.offers:العروض` },
-      { path: 'company', label: $localize`:@@nav.admin.company:بيانات الشركة` },
+      { path: 'company', label: $localize`:@@nav.admin.company:بيانات الشركة`, permission: 'Admin.CompanyProfile.View' },
       { path: 'regions', label: $localize`:@@nav.admin.regions:المناطق`, permission: 'Admin.Regions.View' },
-      { path: 'leave-types', label: $localize`:@@nav.admin.leaveTypes:الإجازات والعطلات` },
-      { path: 'change-log', label: $localize`:@@nav.admin.changeLog:سجل التغييرات` },
+      { path: 'leave-types', label: $localize`:@@nav.admin.leaveTypes:الإجازات والعطلات`, permission: 'Admin.LeaveTypes.View' },
+      { path: 'change-log', label: $localize`:@@nav.admin.changeLog:سجل التغييرات`, permission: 'Admin.ChangeLog.View' },
     ],
   },
 ];

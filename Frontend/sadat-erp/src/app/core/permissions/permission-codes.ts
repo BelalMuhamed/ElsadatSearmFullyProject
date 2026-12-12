@@ -18,4 +18,19 @@ export const AdminPermissions = {
   categoriesDelete: 'Admin.PermissionCategories.Delete',
   /** Temporary passwords. */
   passwordResetsApprove: 'Admin.PasswordResets.Approve',
+  // M2 — settings (contract M2 §1.8)
+  companyProfileView: 'Admin.CompanyProfile.View',
+  companyProfileUpdate: 'Admin.CompanyProfile.Update',
+  regionsView: 'Admin.Regions.View',
+  /** Adding governorates and cities, and the import. */
+  regionsCreate: 'Admin.Regions.Create',
+  /** Renaming, stopping and restarting. */
+  regionsUpdate: 'Admin.Regions.Update',
+  regionsDelete: 'Admin.Regions.Delete',
+  /** Leave types and public holidays: one screen (77). */
+  leaveTypesView: 'Admin.LeaveTypes.View',
+  leaveTypesCreate: 'Admin.LeaveTypes.Create',
+  leaveTypesUpdate: 'Admin.LeaveTypes.Update',
+  leaveTypesDelete: 'Admin.LeaveTypes.Delete',
+  changeLogView: 'Admin.ChangeLog.View',
 } as const;
