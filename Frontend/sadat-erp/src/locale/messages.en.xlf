@@ -6182,5 +6182,311 @@
         <target><ph id="0" equiv="count" disp="n"/> cities</target>
       </segment>
     </unit>
+    <unit id="company.sub">
+      <notes>
+        <note category="location">src/app/features/company/company-page.html:1,3</note>
+      </notes>
+      <segment>
+        <source>بتظهر في راس كل فاتورة وإيصال وإذن وشهادة ضمان</source>
+        <target>Shown at the top of every invoice, receipt, permit and warranty certificate</target>
+      </segment>
+    </unit>
+    <unit id="company.loadFailed">
+      <notes>
+        <note category="location">src/app/features/company/company-page.html:4</note>
+      </notes>
+      <segment>
+        <source>مقدرناش نجيب بيانات الشركة</source>
+        <target>We couldn't load the company details</target>
+      </segment>
+    </unit>
+    <unit id="company.viewOnly">
+      <notes>
+        <note category="location">src/app/features/company/company-page.html:13,16</note>
+      </notes>
+      <segment>
+        <source>معاك صلاحية العرض بس.</source>
+        <target>You can only view these.</target>
+      </segment>
+    </unit>
+    <unit id="company.logoAlt">
+      <notes>
+        <note category="location">src/app/features/company/company-page.html:20,22</note>
+      </notes>
+      <segment>
+        <source>لوجو الشركة</source>
+        <target>Company logo</target>
+      </segment>
+    </unit>
+    <unit id="company.changeLogo">
+      <notes>
+        <note category="location">src/app/features/company/company-page.html:26,27</note>
+      </notes>
+      <segment>
+        <source>غيّر اللوجو</source>
+        <target>Change logo</target>
+      </segment>
+    </unit>
+    <unit id="company.originalLogo">
+      <notes>
+        <note category="location">src/app/features/company/company-page.html:29,31</note>
+      </notes>
+      <segment>
+        <source>رجّع الأصلي</source>
+        <target>Restore original</target>
+      </segment>
+    </unit>
+    <unit id="company.logoHint">
+      <notes>
+        <note category="location">src/app/features/company/company-page.html:32,35</note>
+      </notes>
+      <segment>
+        <source>بيتطبع أبيض وأسود</source>
+        <target>Prints in black and white</target>
+      </segment>
+    </unit>
+    <unit id="company.nameAr">
+      <notes>
+        <note category="location">src/app/features/company/company-page.html:36</note>
+      </notes>
+      <segment>
+        <source>الاسم بالعربي</source>
+        <target>Arabic name</target>
+      </segment>
+    </unit>
+    <unit id="company.nameEn">
+      <notes>
+        <note category="location">src/app/features/company/company-page.html:39</note>
+      </notes>
+      <segment>
+        <source>الاسم بالإنجليزي</source>
+        <target>English name</target>
+      </segment>
+    </unit>
+    <unit id="company.register">
+      <notes>
+        <note category="location">src/app/features/company/company-page.html:42</note>
+      </notes>
+      <segment>
+        <source>السجل التجاري</source>
+        <target>Commercial register</target>
+      </segment>
+    </unit>
+    <unit id="company.taxCard">
+      <notes>
+        <note category="location">src/app/features/company/company-page.html:45</note>
+      </notes>
+      <segment>
+        <source>البطاقة الضريبية</source>
+        <target>Tax card</target>
+      </segment>
+    </unit>
+    <unit id="company.address">
+      <notes>
+        <note category="location">src/app/features/company/company-page.html:51</note>
+      </notes>
+      <segment>
+        <source>العنوان</source>
+        <target>Address</target>
+      </segment>
+    </unit>
+    <unit id="company.phone">
+      <notes>
+        <note category="location">src/app/features/company/company-page.html:55</note>
+      </notes>
+      <segment>
+        <source>تليفون</source>
+        <target>Phone</target>
+      </segment>
+    </unit>
+    <unit id="company.phone2">
+      <notes>
+        <note category="location">src/app/features/company/company-page.html:58</note>
+      </notes>
+      <segment>
+        <source>تليفون تاني</source>
+        <target>Second phone</target>
+      </segment>
+    </unit>
+    <unit id="company.footer">
+      <notes>
+        <note category="location">src/app/features/company/company-page.html:62</note>
+      </notes>
+      <segment>
+        <source>سطر في آخر الفاتورة</source>
+        <target>Line at the bottom of the invoice</target>
+      </segment>
+    </unit>
+    <unit id="company.save">
+      <notes>
+        <note category="location">src/app/features/company/company-page.html:68,70</note>
+      </notes>
+      <segment>
+        <source>احفظ البيانات</source>
+        <target>Save details</target>
+      </segment>
+    </unit>
+    <unit id="company.lastChange">
+      <notes>
+        <note category="location">src/app/features/company/company-page.html:71,72</note>
+      </notes>
+      <segment>
+        <source>آخر تعديل: <ph id="0" equiv="INTERPOLATION" disp="{{ saved.updatedByName }}"/> · <ph id="1" equiv="INTERPOLATION_1" disp="{{ saved.updatedAt | srWhen }}"/></source>
+        <target>Last change: <ph id="0" equiv="INTERPOLATION" disp="{{ saved.updatedByName }}"/> · <ph id="1" equiv="INTERPOLATION_1" disp="{{ saved.updatedAt | srWhen }}"/></target>
+      </segment>
+    </unit>
+    <unit id="company.previews">
+      <notes>
+        <note category="location">src/app/features/company/company-page.html:77,78</note>
+      </notes>
+      <segment>
+        <source>معاينة الراس</source>
+        <target>Header preview</target>
+      </segment>
+    </unit>
+    <unit id="company.previewA4">
+      <notes>
+        <note category="location">src/app/features/company/company-page.html:78,79</note>
+      </notes>
+      <segment>
+        <source>معاينة الراس · A4</source>
+        <target>Header preview · A4</target>
+      </segment>
+    </unit>
+    <unit id="company.previewA4Alt">
+      <notes>
+        <note category="location">src/app/features/company/company-page.html:80,82</note>
+      </notes>
+      <segment>
+        <source>راس فاتورة بيع على ورقة A4</source>
+        <target>Sales invoice header on A4 paper</target>
+      </segment>
+    </unit>
+    <unit id="company.previewA5">
+      <notes>
+        <note category="location">src/app/features/company/company-page.html:84,85</note>
+      </notes>
+      <segment>
+        <source>معاينة الراس · A5</source>
+        <target>Header preview · A5</target>
+      </segment>
+    </unit>
+    <unit id="company.previewA5Alt">
+      <notes>
+        <note category="location">src/app/features/company/company-page.html:86,88</note>
+      </notes>
+      <segment>
+        <source>راس إيصال على ورقة A5</source>
+        <target>Receipt header on A5 paper</target>
+      </segment>
+    </unit>
+    <unit id="company.previewNote">
+      <notes>
+        <note category="location">src/app/features/company/company-page.html:90,93</note>
+      </notes>
+      <segment>
+        <source>في A5 بيتشال العنوان والسجل عشان المساحة · مفيش خط أصغر من 9pt</source>
+        <target>A5 leaves out the address and the register for space · no font smaller than 9pt</target>
+      </segment>
+    </unit>
+    <unit id="company.title">
+      <notes>
+        <note category="location">src/app/features/company/company-page.ts:60</note>
+      </notes>
+      <segment>
+        <source>بيانات الشركة للطباعة</source>
+        <target>Company details for printing</target>
+      </segment>
+    </unit>
+    <unit id="company.nameArRequired">
+      <notes>
+        <note category="location">src/app/features/company/company-page.ts:86</note>
+      </notes>
+      <segment>
+        <source>اكتب اسم الشركة بالعربي.</source>
+        <target>Write the company's Arabic name.</target>
+      </segment>
+    </unit>
+    <unit id="company.nameEnRequired">
+      <notes>
+        <note category="location">src/app/features/company/company-page.ts:89</note>
+      </notes>
+      <segment>
+        <source>اكتب اسم الشركة بالإنجليزي.</source>
+        <target>Write the company's English name.</target>
+      </segment>
+    </unit>
+    <unit id="company.tooLong">
+      <notes>
+        <note category="location">src/app/features/company/company-page.ts:92</note>
+      </notes>
+      <segment>
+        <source>طويل أوي: <ph id="0" equiv="max" disp="max"/> حرف بالكتير.</source>
+        <target>Too long: <ph id="0" equiv="max" disp="max"/> characters at most.</target>
+      </segment>
+    </unit>
+    <unit id="company.phoneInvalid">
+      <notes>
+        <note category="location">src/app/features/company/company-page.ts:99</note>
+      </notes>
+      <segment>
+        <source>أرقام ومسافات و + و - بس، من ٥ لـ ٢٠.</source>
+        <target>Digits, spaces, + and - only, 5 to 20 of them.</target>
+      </segment>
+    </unit>
+    <unit id="company.saved">
+      <notes>
+        <note category="location">src/app/features/company/company-page.ts:172</note>
+      </notes>
+      <segment>
+        <source>بيانات الشركة اتحفظت، وأول طباعة جاية هتطلع بيها.</source>
+        <target>Company details saved; the next print uses them.</target>
+      </segment>
+    </unit>
+    <unit id="company.logoType">
+      <notes>
+        <note category="location">src/app/features/company/company-page.ts:198</note>
+      </notes>
+      <segment>
+        <source>اللوجو لازم صورة PNG أو JPEG أو WEBP.</source>
+        <target>The logo must be a PNG, JPEG or WEBP picture.</target>
+      </segment>
+    </unit>
+    <unit id="company.logoSize">
+      <notes>
+        <note category="location">src/app/features/company/company-page.ts:202</note>
+      </notes>
+      <segment>
+        <source>الصورة أكبر من ١٠ ميجا.</source>
+        <target>The picture is larger than 10 MB.</target>
+      </segment>
+    </unit>
+    <unit id="company.logoSaved">
+      <notes>
+        <note category="location">src/app/features/company/company-page.ts:205</note>
+      </notes>
+      <segment>
+        <source>اللوجو اتغيّر.</source>
+        <target>Logo changed.</target>
+      </segment>
+    </unit>
+    <unit id="company.logoRemoved">
+      <notes>
+        <note category="location">src/app/features/company/company-page.ts:209</note>
+      </notes>
+      <segment>
+        <source>اللوجو الأصلي رجع.</source>
+        <target>Original logo restored.</target>
+      </segment>
+    </unit>
+    <unit id="company.conflictTitle">
+      <notes>
+        <note category="location">src/app/features/company/company-page.ts:232</note>
+      </notes>
+      <segment>
+        <source>حد تاني عدّل بيانات الشركة</source>
+        <target>Someone else changed the company details</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

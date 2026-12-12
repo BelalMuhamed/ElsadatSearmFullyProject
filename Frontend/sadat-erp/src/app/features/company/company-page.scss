@@ -1,0 +1,139 @@
+// Screen 75 — CompanySettings.dc.html.
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 420px);
+  align-items: start;
+  gap: 24px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.top {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.top .grid {
+  flex: 1;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+  gap: 16px;
+}
+
+.logo {
+  display: flex;
+  flex: 0 0 112px;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-box {
+  display: grid;
+  place-items: center;
+  inline-size: 112px;
+  block-size: 112px;
+  padding: 12px;
+  border: 1px solid var(--sr-surface-border);
+  border-radius: 16px;
+  background: var(--sr-surface-hi);
+
+  img {
+    max-inline-size: 100%;
+    max-block-size: 100%;
+    object-fit: contain;
+  }
+
+  sr-skeleton {
+    inline-size: 100%;
+  }
+}
+
+.hint {
+  color: var(--sr-text-muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  font-size: 12.5px;
+}
+
+// The previews show the top of a white page whatever the theme, like the paper it prints on.
+.previews {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  .hint {
+    text-align: start;
+  }
+}
+
+.label {
+  margin: 8px 0 0;
+  color: var(--sr-text-soft);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.paper {
+  display: block;
+  inline-size: 100%;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: var(--sr-surface-shadow);
+  object-fit: cover;
+  object-position: top;
+}
+
+// The top 14% of the page: the header and its rule.
+.a4 {
+  aspect-ratio: 210 / 42;
+}
+
+// A5 is narrower on screen, as on paper next to A4.
+.a5 {
+  inline-size: 72%;
+  aspect-ratio: 148 / 28;
+}
+
+.waiting {
+  padding: 12px;
+}
+
+@media (max-width: 1000px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .top {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .logo {
+    flex-basis: auto;
+  }
+}

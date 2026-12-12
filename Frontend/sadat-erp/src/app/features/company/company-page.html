@@ -1,0 +1,95 @@
+<sr-page-header [crumbs]="crumbs" [heading]="title" i18n-sub="@@company.sub" sub="بتظهر في راس كل فاتورة وإيصال وإذن وشهادة ضمان" />
+
+@if (loadError(); as failure) {
+  <sr-state kind="error" i18n-heading="@@company.loadFailed" heading="مقدرناش نجيب بيانات الشركة" [error]="failure" (retry)="reload()" />
+} @else if (profile(); as saved) {
+  <div class="layout">
+    <sr-card class="details">
+      <form [formRoot]="form">
+        @if (error(); as failure) {
+          <sr-note tone="bad" role="alert">{{ failure.message }}</sr-note>
+        }
+        @if (!canUpdate()) {
+          <sr-note i18n="@@company.viewOnly">معاك صلاحية العرض بس.</sr-note>
+        }
+
+        <div class="top">
+          <div class="logo">
+            <div class="logo-box">
+              @if (logoUrl(); as url) {
+                <img [src]="url" i18n-alt="@@company.logoAlt" alt="لوجو الشركة" />
+              } @else {
+                <sr-skeleton [lines]="2" />
+              }
+            </div>
+            @if (canUpdate()) {
+              <button srButton size="sm" type="button" [loading]="logoBusy()" (click)="logoFile.click()" i18n="@@company.changeLogo">غيّر اللوجو</button>
+              <input #logoFile class="sr-only" type="file" accept="image/png,image/jpeg,image/webp" tabindex="-1" aria-hidden="true" (change)="pickLogo($event)" />
+              @if (saved.hasCustomLogo) {
+                <button srButton size="sm" variant="text" type="button" [disabled]="logoBusy()" (click)="removeLogo()" i18n="@@company.originalLogo">رجّع الأصلي</button>
+              }
+            }
+            <span class="hint" i18n="@@company.logoHint">بيتطبع أبيض وأسود</span>
+          </div>
+
+          <div class="grid">
+            <sr-field i18n-label="@@company.nameAr" label="الاسم بالعربي" required [error]="errorOf(form.nameAr)">
+              <input srInput type="text" autocomplete="organization" [formField]="form.nameAr" />
+            </sr-field>
+            <sr-field i18n-label="@@company.nameEn" label="الاسم بالإنجليزي" required [error]="errorOf(form.nameEn)">
+              <input srInput type="text" dir="ltr" autocomplete="off" [formField]="form.nameEn" />
+            </sr-field>
+            <sr-field i18n-label="@@company.register" label="السجل التجاري" [error]="errorOf(form.commercialRegister)">
+              <input srInput ltr type="text" autocomplete="off" [formField]="form.commercialRegister" />
+            </sr-field>
+            <sr-field i18n-label="@@company.taxCard" label="البطاقة الضريبية" [error]="errorOf(form.taxCard)">
+              <input srInput ltr type="text" autocomplete="off" [formField]="form.taxCard" />
+            </sr-field>
+          </div>
+        </div>
+
+        <sr-field i18n-label="@@company.address" label="العنوان" [error]="errorOf(form.address)">
+          <input srInput type="text" autocomplete="street-address" [formField]="form.address" />
+        </sr-field>
+        <div class="grid">
+          <sr-field i18n-label="@@company.phone" label="تليفون" [error]="errorOf(form.phone)">
+            <input srInput ltr type="tel" autocomplete="tel" [formField]="form.phone" />
+          </sr-field>
+          <sr-field i18n-label="@@company.phone2" label="تليفون تاني" [error]="errorOf(form.phone2)">
+            <input srInput ltr type="tel" autocomplete="off" [formField]="form.phone2" />
+          </sr-field>
+        </div>
+        <sr-field i18n-label="@@company.footer" label="سطر في آخر الفاتورة" [error]="errorOf(form.invoiceFooter)">
+          <input srInput type="text" autocomplete="off" [formField]="form.invoiceFooter" />
+        </sr-field>
+
+        <div class="actions">
+          @if (canUpdate()) {
+            <button srButton class="submit" type="submit" variant="primary" size="lg" [loading]="form().submitting()" i18n="@@company.save">احفظ البيانات</button>
+          }
+          @if (saved.updatedByName && saved.updatedAt) {
+            <span class="muted" i18n="@@company.lastChange">آخر تعديل: {{ saved.updatedByName }} · {{ saved.updatedAt | srWhen }}</span>
+          }
+        </div>
+      </form>
+    </sr-card>
+
+    <aside class="previews" i18n-aria-label="@@company.previews" aria-label="معاينة الراس">
+      <h2 class="label" i18n="@@company.previewA4">معاينة الراس · A4</h2>
+      @if (previews(); as drawn) {
+        <img class="paper a4" [src]="drawn.a4" i18n-alt="@@company.previewA4Alt" alt="راس فاتورة بيع على ورقة A4" />
+      } @else {
+        <div class="paper a4 waiting"><sr-skeleton [lines]="3" /></div>
+      }
+      <h2 class="label" i18n="@@company.previewA5">معاينة الراس · A5</h2>
+      @if (previews(); as drawn) {
+        <img class="paper a5" [src]="drawn.a5" i18n-alt="@@company.previewA5Alt" alt="راس إيصال على ورقة A5" />
+      } @else {
+        <div class="paper a5 waiting"><sr-skeleton [lines]="2" /></div>
+      }
+      <p class="hint" i18n="@@company.previewNote">في A5 بيتشال العنوان والسجل عشان المساحة · مفيش خط أصغر من 9pt</p>
+    </aside>
+  </div>
+} @else {
+  <sr-card><sr-skeleton [lines]="8" /></sr-card>
+}
