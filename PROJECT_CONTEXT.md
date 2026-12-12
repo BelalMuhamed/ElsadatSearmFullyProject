@@ -1,13 +1,13 @@
 # Sadat Searm ERP — Project Context
-_Last updated: 2026-12-12 (M2-S2 closed, M2-S3 plan sent) · Read this first in any new session · Update it with `/handoff` at the end of every session._
+_Last updated: 2026-12-12 (M2-S3 closed, next M2-S4) · Read this first in any new session · Update it with `/handoff` at the end of every session._
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
-- **Step:** M2-S3 (frontend: regions 76, company profile 75, leave types + holidays 77). M2-S2 closed by Belal 2026-12-12.
-- **Done in this step:** Belal approved the plan (2026-12-12). ✅ part 1 permissions (`8b69e58`). ✅ part 2 regions + import (`326fbd9`: `features/regions/*`, `shared/import/import-flow.ts`, `shared/forms/names.ts`, `ApiClient.downloadPost`, `sr-table` row `sel` fix). ✅ print fix (`ea1dba5`: `PrintContext.Ltr` adds a left-to-right mark, `+2010…` printed as `2010…+`). ✅ part 3 company (`features/company/*`). ✅ part 4a `sr-date` (`5083946`: `shared/ui/date/{days.ts,date-input.*,date.spec.ts}`, demo on `dev/components`, `companyTimeZone` exported from `format.pipes.ts`). ✅ part 4b leave types + holidays (`120c8cf`: `features/leave-types/*`, route `admin/leave-types`, `countDays`, `latinDigits`, `sr-date` `openAt`). Front 255/255, back 249/249, lint, build ar+en, Edge e2e (regions 23/24 — the miss was the test reading early, company 20/20).
-- **In progress / next part:** hand-over sent (test scenarios for screen 77 + `sr-date`); API (`dotnet run --launch-profile http`, 5036) and `ng serve --port 4400 --host 127.0.0.1` (plain `--port` binds IPv6 `[::1]` only, so `127.0.0.1:4400` failed) started by Claude this session and still running. Waiting for Belal's test result: fix what he finds, then close M2-S3 (tracker «خلص», README section status, `/handoff`). Next session after that: `M2-S4` (change log 78 + departments). Translations: `npx ng extract-i18n --output-path src/locale` then `<scratchpad>/xlf.py src/locale <targets.json>` (appends new units only; recreate the script if the scratchpad is gone).
+- **Step:** M2-S4 (frontend: change log screen 78 + departments page «الموارد البشرية ← الأقسام», D100). M2-S3 closed by Belal 2026-12-12.
+- **Done in this step:** nothing yet.
+- **In progress / next part:** start M2-S4 with `/start`: read `Docs/docs/contracts/M2.md` (change log + departments sections), screen 78 in `Docs/docs/ui`, the M2-S4 row in the tracker; write its README section as «مخطط» and send Belal the plan before coding. Reuse from M2-S3: `sr-date` (date range filter), `sr-table` + `ListQuery` (D58), inline row edit pattern of `features/leave-types` and `features/regions`. Translations: `npx ng extract-i18n --output-path src/locale`, then add en targets for the new units only (the scratchpad `xlf.py` may be gone — recreate: append new units, never rewrite the file).
 - **Uncommitted changes:** none (Belal's own `Frontend/sadat-erp/angular.json` left untouched).
-- **Decisions taken in this step:** D103 a (2026-12-12): the regions import ships in M2-S3. D104 b (2026-12-12): own date field `sr-date` in `shared/ui`, not the browser's `input type=date`.
-- **Gotcha:** an API on 5036 locks the Debug `bin`: build/test with `--artifacts-path <scratchpad>/artifacts`; `dotnet test` on the `.slnx` does not build `AlSadat-Seram.Api`, so run `dotnet build` too. Migrations with `--configuration Release`. `dotnet run` without a launch profile is Production → old DB; use `--launch-profile http`. e2e: rate limit 100/min per signed-in user (per IP when anonymous), forgot-password 5 per 15 min per IP. Nothing listens on 5036/4400 at the start of this session.
+- **Decisions taken in this step:** none yet.
+- **Gotcha:** an API on 5036 locks the Debug `bin`: build/test with `--artifacts-path <scratchpad>/artifacts`; `dotnet test` on the `.slnx` does not build `AlSadat-Seram.Api`, so run `dotnet build` too. Migrations with `--configuration Release`. `dotnet run` without a launch profile is Production → old DB; use `--launch-profile http`. Frontend: `npx ng serve --port 4400 --host 127.0.0.1` (plain `--port` binds IPv6 `[::1]` only). e2e: rate limit 100/min per signed-in user (per IP when anonymous), forgot-password 5 per 15 min per IP. At the end of M2-S3 the API (5036) and ng serve (4400) started by Claude were still running; a new session should check the ports before starting its own.
 - **Open questions:** Hosting: Huawei Cloud Egypt instead of Azure — not decided, revisit at the deploy session. `TaxCard` = "14" stays on purpose (D102) — Belal edits it on screen 75. Draft vs confirm numbering — decide in M6/M7.
 
 ## Overview
@@ -206,7 +206,8 @@ Order: F0 → F1 → F2+F3 → F4+F5+F6 → F7+F8 → (F9 in M1; F10–F15 wired
 - [x] **M1-S8 — frontend: approvals center** (2026-12-11) — M1 complete
 - [x] **M2-S1 — M2 spec + contract (`Docs/docs/contracts/M2.md`)** (2026-12-11)
 - [x] **M2-S2 — the whole M2 backend** (2026-12-12)
-- [ ] **M2-S3 — frontend: regions, company profile, leave types + holidays** ← current
+- [x] **M2-S3 — frontend: regions, company profile, leave types + holidays** (2026-12-12)
+- [ ] **M2-S4 — frontend: change log + departments** ← next
 
 ## Modules / features status
 | Module | Backend | Frontend | Notes |
@@ -288,3 +289,4 @@ Order: F0 → F1 → F2+F3 → F4+F5+F6 → F7+F8 → (F9 in M1; F10–F15 wired
 - 2026-12-11 — M1-S8 closed (Belal confirmed), so M1 is complete: approvals center (screen 9), answered requests, temporary password from the row, bulk approve; D94–D96; commits `c5a800f` → `c7907a3`. Backend 227/227, frontend 215/215. Next: M2-S1.
 - 2026-12-11 — M2-S1 closed (Belal approved the contract): `Docs/docs/contracts/M2.md`; D97–D102; commits `16a1f76` → `118d500`. Next: M2-S2.
 - 2026-12-12 — M2-S2 closed (Belal confirmed): regions, company profile (print header from the DB), leave types + holidays (from/to), departments + lookups, change log; C11/C12 closed for departments and holidays; commits `6f5b447` → `7519e55`. Backend 249/249. Next: M2-S3.
+- 2026-12-12 — M2-S3 closed (Belal tested and confirmed): frontend screens 76 regions (+ Excel import, D103), 75 company profile (A4/A5 preview), 77 leave types + holidays; own date field `sr-date` (D104); print fix for `+` phone numbers; commits `8b69e58` → `eb3b7e7`. Front 255/255, back 249/249. Next: M2-S4.
