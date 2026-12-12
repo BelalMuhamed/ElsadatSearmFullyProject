@@ -52,9 +52,9 @@ describe('Sidebar', () => {
     return fixture.nativeElement as HTMLElement;
   }
 
-  it('has 11 groups and an item per screen of the mockup', () => {
+  it('has 11 groups and an item per screen of the mockup, plus «الأقسام» (D100)', () => {
     expect(navGroups.length).toBe(11);
-    expect(navGroups.reduce((n, g) => n + g.items.length, 0)).toBe(53);
+    expect(navGroups.reduce((n, g) => n + g.items.length, 0)).toBe(54);
     expect(new Set(allPaths).size).toBe(allPaths.length);
   });
 

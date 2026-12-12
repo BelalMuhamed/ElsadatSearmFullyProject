@@ -1,0 +1,56 @@
+// «الموارد البشرية ← الأقسام» (D100): not in the design, styled like the leave types (screen 77).
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 20px;
+}
+
+.grow {
+  flex: 1;
+}
+
+.name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+// A stopped department stays in the table, faded.
+.off {
+  opacity: 0.6;
+}
+
+.en {
+  color: var(--sr-text-muted);
+  font-size: 12.5px;
+}
+
+.row-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  inline-size: 100%;
+}
+
+input {
+  min-inline-size: 130px;
+  block-size: 36px;
+}
+
+.cell-error {
+  display: block;
+  margin-block-start: 4px;
+  color: var(--sr-bad);
+  font-size: 12px;
+  line-height: 1.5;
+}

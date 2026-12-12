@@ -1,0 +1,104 @@
+<sr-page-header [crumbs]="crumbs" [heading]="title" i18n-sub="@@departments.sub" sub="الأقسام اللي بتختار منها لكل موظف" />
+
+@if (loadError(); as failure) {
+  <sr-state kind="error" i18n-heading="@@departments.loadFailed" heading="مقدرناش نجيب الأقسام" [error]="failure" (retry)="departments.reload()" />
+} @else {
+  <sr-table
+    [caption]="title"
+    [columns]="columns"
+    [rows]="rows()"
+    [rowKey]="rowKey"
+    [rowTone]="rowTone"
+    [loading]="departments.isLoading()"
+    i18n-emptyHeading="@@departments.none"
+    emptyHeading="مفيش أقسام لسه"
+    minWidth="560px"
+  >
+    <div srTableHead class="head">
+      <h2 class="h2" i18n="@@departments.heading">كل الأقسام</h2>
+      <span class="grow"></span>
+      @if (canCreate()) {
+        <button srButton size="sm" variant="primary" type="button" [disabledReason]="editing() !== null ? saveFirstText : ''" (click)="startEdit()" i18n="@@departments.add">+ قسم</button>
+      }
+    </div>
+
+    <ng-template srCell="nameAr" [srCellOf]="rows()" let-row>
+      @if (row.id === editing()) {
+        <input
+          srInput
+          type="text"
+          autocomplete="off"
+          i18n-aria-label="@@departments.nameAr"
+          aria-label="اسم القسم بالعربي"
+          [value]="typed('nameAr')"
+          [invalid]="!!errorOf(nameForm().nameAr)"
+          (input)="typeIn('nameAr', $event)"
+          (keydown)="keyInRow($event)"
+        />
+        @if (errorOf(nameForm().nameAr); as error) {
+          <span class="cell-error" role="alert">{{ error }}</span>
+        }
+        @if (rowError()) {
+          <span class="cell-error" role="alert">{{ rowError() }}</span>
+        }
+      } @else {
+        <span class="name" [class.off]="!row.isActive">
+          <b>{{ row.nameAr }}</b>
+          @if (!row.isActive) {
+            <sr-chip i18n="@@leaveTypes.stopped">موقوف</sr-chip>
+          }
+        </span>
+      }
+    </ng-template>
+
+    <ng-template srCell="nameEn" [srCellOf]="rows()" let-row>
+      @if (row.id === editing()) {
+        <input
+          srInput
+          type="text"
+          dir="ltr"
+          autocomplete="off"
+          i18n-aria-label="@@departments.nameEn"
+          aria-label="اسم القسم بالإنجليزي"
+          [value]="typed('nameEn')"
+          [invalid]="!!errorOf(nameForm().nameEn)"
+          (input)="typeIn('nameEn', $event)"
+          (keydown)="keyInRow($event)"
+        />
+        @if (errorOf(nameForm().nameEn); as error) {
+          <span class="cell-error" role="alert">{{ error }}</span>
+        }
+      } @else if (row.nameEn) {
+        <bdi class="en" dir="ltr" [class.off]="!row.isActive">{{ row.nameEn }}</bdi>
+      } @else {
+        <span class="faint">—</span>
+      }
+    </ng-template>
+
+    <ng-template srCell="employees" [srCellOf]="rows()" let-row>
+      @if (row.id !== editing()) {
+        <span [class.off]="!row.isActive">{{ row.employees | srNumber }}</span>
+      }
+    </ng-template>
+
+    <ng-template srCell="actions" [srCellOf]="rows()" let-row>
+      <span class="row-actions">
+        @if (row.id === editing()) {
+          <button srButton size="sm" variant="primary" type="button" [loading]="nameForm()().submitting()" (click)="save()" i18n="@@regions.saveRow">حفظ</button>
+          <button srButton size="sm" variant="ghost" type="button" (click)="cancel()" i18n="@@regions.cancelRow">إلغاء</button>
+        } @else if (editing() === null) {
+          @if (canUpdate()) {
+            <button srButton size="sm" variant="ghost" type="button" (click)="startEdit(row)" i18n="@@regions.edit">تعديل</button>
+          }
+          @if (actions(row); as items) {
+            @if (items.length) {
+              <sr-menu-button compact i18n-label="@@departments.more" label="إجراءات تانية على قسم {{ row.name }}" [items]="items" (picked)="run($event, row)" />
+            }
+          }
+        }
+      </span>
+    </ng-template>
+
+    <span srTableNote i18n="@@departments.note">القسم اللي عليه موظفين مينفعش يتمسح، ممكن يتوقف بس · الموقوف مبيظهرش في اختيار القسم للموظف الجديد</span>
+  </sr-table>
+}

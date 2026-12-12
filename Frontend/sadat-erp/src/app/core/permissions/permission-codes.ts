@@ -33,4 +33,14 @@ export const AdminPermissions = {
   leaveTypesUpdate: 'Admin.LeaveTypes.Update',
   leaveTypesDelete: 'Admin.LeaveTypes.Delete',
   changeLogView: 'Admin.ChangeLog.View',
+  changeLogExport: 'Admin.ChangeLog.Export',
+} as const;
+
+/** HR codes the screens built so far ask about (`Domain/Common/DepartmentPermissions.cs`, D100). */
+export const HrPermissions = {
+  departmentsView: 'HR.Departments.View',
+  departmentsCreate: 'HR.Departments.Create',
+  /** Renaming, stopping and restarting. */
+  departmentsUpdate: 'HR.Departments.Update',
+  departmentsDelete: 'HR.Departments.Delete',
 } as const;

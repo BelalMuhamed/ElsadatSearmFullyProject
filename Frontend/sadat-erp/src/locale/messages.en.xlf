@@ -7052,5 +7052,195 @@
         <target><ph id="0" equiv="count" disp="n"/> days</target>
       </segment>
     </unit>
+    <unit id="departments.sub">
+      <notes>
+        <note category="location">src/app/features/departments/departments-page.html:1,3</note>
+      </notes>
+      <segment>
+        <source>الأقسام اللي بتختار منها لكل موظف</source>
+        <target>The departments you pick from for each employee</target>
+      </segment>
+    </unit>
+    <unit id="departments.loadFailed">
+      <notes>
+        <note category="location">src/app/features/departments/departments-page.html:4</note>
+      </notes>
+      <segment>
+        <source>مقدرناش نجيب الأقسام</source>
+        <target>We couldn't load the departments</target>
+      </segment>
+    </unit>
+    <unit id="departments.none">
+      <notes>
+        <note category="location">src/app/features/departments/departments-page.html:14,17</note>
+      </notes>
+      <segment>
+        <source>مفيش أقسام لسه</source>
+        <target>No departments yet</target>
+      </segment>
+    </unit>
+    <unit id="departments.heading">
+      <notes>
+        <note category="location">src/app/features/departments/departments-page.html:18,19</note>
+      </notes>
+      <segment>
+        <source>كل الأقسام</source>
+        <target>All departments</target>
+      </segment>
+    </unit>
+    <unit id="departments.add">
+      <notes>
+        <note category="location">src/app/features/departments/departments-page.html:21,25</note>
+      </notes>
+      <segment>
+        <source>+ قسم</source>
+        <target>+ Department</target>
+      </segment>
+    </unit>
+    <unit id="departments.nameAr">
+      <notes>
+        <note category="location">src/app/features/departments/departments-page.html:32,33</note>
+      </notes>
+      <segment>
+        <source>اسم القسم بالعربي</source>
+        <target>Department name in Arabic</target>
+      </segment>
+    </unit>
+    <unit id="departments.nameEn">
+      <notes>
+        <note category="location">src/app/features/departments/departments-page.html:62,63</note>
+      </notes>
+      <segment>
+        <source>اسم القسم بالإنجليزي</source>
+        <target>Department name in English</target>
+      </segment>
+    </unit>
+    <unit id="departments.more">
+      <notes>
+        <note category="location">src/app/features/departments/departments-page.html:95</note>
+      </notes>
+      <segment>
+        <source>إجراءات تانية على قسم <ph id="0" equiv="INTERPOLATION" disp="{{ row.name }}"/></source>
+        <target>More actions on department <ph id="0" equiv="INTERPOLATION" disp="{{ row.name }}"/></target>
+      </segment>
+    </unit>
+    <unit id="departments.note">
+      <notes>
+        <note category="location">src/app/features/departments/departments-page.html:102,105</note>
+      </notes>
+      <segment>
+        <source>القسم اللي عليه موظفين مينفعش يتمسح، ممكن يتوقف بس · الموقوف مبيظهرش في اختيار القسم للموظف الجديد</source>
+        <target>A department with employees can't be deleted, only stopped · A stopped department isn't offered for new employees</target>
+      </segment>
+    </unit>
+    <unit id="nav.hr.departments">
+      <notes>
+        <note category="location">src/app/features/departments/departments-page.ts:59</note>
+        <note category="location">src/app/layout/nav/nav-items.ts:128</note>
+      </notes>
+      <segment>
+        <source>الأقسام</source>
+        <target>Departments</target>
+      </segment>
+    </unit>
+    <unit id="departments.saveFirst">
+      <notes>
+        <note category="location">src/app/features/departments/departments-page.ts:78</note>
+      </notes>
+      <segment>
+        <source>احفظ القسم اللي بتعدّله الأول</source>
+        <target>Save the department you're editing first</target>
+      </segment>
+    </unit>
+    <unit id="departments.employees">
+      <notes>
+        <note category="location">src/app/features/departments/departments-page.ts:90</note>
+      </notes>
+      <segment>
+        <source>الموظفين</source>
+        <target>Employees</target>
+      </segment>
+    </unit>
+    <unit id="departments.inUse">
+      <notes>
+        <note category="location">src/app/features/departments/departments-page.ts:109</note>
+      </notes>
+      <segment>
+        <source>عليه موظفين. وقّفه بدل ما تمسحه.</source>
+        <target>It has employees. Stop it instead of deleting it.</target>
+      </segment>
+    </unit>
+    <unit id="departments.saved">
+      <notes>
+        <note category="location">src/app/features/departments/departments-page.ts:171</note>
+      </notes>
+      <segment>
+        <source>القسم اتحفظ.</source>
+        <target>Department saved.</target>
+      </segment>
+    </unit>
+    <unit id="departments.deleteTitle">
+      <notes>
+        <note category="location">src/app/features/departments/departments-page.ts:191</note>
+      </notes>
+      <segment>
+        <source>تمسح قسم «<ph id="0" equiv="name" disp="name"/>»؟</source>
+        <target>Delete department “<ph id="0" equiv="name" disp="name"/>”?</target>
+      </segment>
+    </unit>
+    <unit id="departments.deleteText">
+      <notes>
+        <note category="location">src/app/features/departments/departments-page.ts:192</note>
+      </notes>
+      <segment>
+        <source>مش هينفع ترجّعه.</source>
+        <target>You can't undo this.</target>
+      </segment>
+    </unit>
+    <unit id="departments.deleted">
+      <notes>
+        <note category="location">src/app/features/departments/departments-page.ts:197</note>
+      </notes>
+      <segment>
+        <source>قسم «<ph id="0" equiv="name" disp="name"/>» اتمسح.</source>
+        <target>Department “<ph id="0" equiv="name" disp="name"/>” deleted.</target>
+      </segment>
+    </unit>
+    <unit id="departments.stopTitle">
+      <notes>
+        <note category="location">src/app/features/departments/departments-page.ts:205</note>
+      </notes>
+      <segment>
+        <source>توقف قسم «<ph id="0" equiv="name" disp="name"/>»؟</source>
+        <target>Stop department “<ph id="0" equiv="name" disp="name"/>”?</target>
+      </segment>
+    </unit>
+    <unit id="departments.stopText">
+      <notes>
+        <note category="location">src/app/features/departments/departments-page.ts:206</note>
+      </notes>
+      <segment>
+        <source>مش هيظهر لما تختار قسم لموظف جديد. الموظفين اللي عليه يفضلوا زي ما هم، وتقدر ترجّعه في أي وقت.</source>
+        <target>It won't be offered when you pick a department for a new employee. Its employees stay as they are, and you can bring it back any time.</target>
+      </segment>
+    </unit>
+    <unit id="departments.stopped">
+      <notes>
+        <note category="location">src/app/features/departments/departments-page.ts:213</note>
+      </notes>
+      <segment>
+        <source>قسم «<ph id="0" equiv="name" disp="name"/>» اتوقف.</source>
+        <target>Department “<ph id="0" equiv="name" disp="name"/>” stopped.</target>
+      </segment>
+    </unit>
+    <unit id="departments.restarted">
+      <notes>
+        <note category="location">src/app/features/departments/departments-page.ts:213</note>
+      </notes>
+      <segment>
+        <source>قسم «<ph id="0" equiv="name" disp="name"/>» رجع.</source>
+        <target>Department “<ph id="0" equiv="name" disp="name"/>” is back.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

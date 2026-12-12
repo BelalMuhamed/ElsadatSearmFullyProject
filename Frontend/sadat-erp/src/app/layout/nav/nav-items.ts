@@ -125,6 +125,7 @@ export const navGroups: readonly NavGroup[] = [
     icon: 'M9 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zM2.5 20c0-3.5 2.9-5.5 6.5-5.5s6.5 2 6.5 5.5M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.9.7 3 2.4 3 5.2',
     items: [
       { path: 'employees', label: $localize`:@@nav.hr.employees:الموظفين`, permission: 'HR.Employees.View' },
+      { path: 'departments', label: $localize`:@@nav.hr.departments:الأقسام`, permission: 'HR.Departments.View' },
       { path: 'attendance', label: $localize`:@@nav.hr.attendance:الحضور` },
       { path: 'leaves', label: $localize`:@@nav.hr.leaves:الإجازات` },
       { path: 'payroll', label: $localize`:@@nav.hr.payroll:المرتبات` },
