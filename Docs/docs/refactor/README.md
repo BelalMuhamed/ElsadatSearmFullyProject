@@ -1456,7 +1456,7 @@ SELECT name FROM sys.tables WHERE name LIKE 'AspNet%Role%';   -- فاضي
 
 **القرارات:** D105 ب: فلتر الفترة خانتين «من» و«لحد» بـ `sr-date` مش chip بقايمة جاهزة (2026-12-12) · D106 أ: سطر فيه أكتر من حقل بيوري أول اتنين + «و N كمان» (2026-12-12) · D107 أ: القسم بيتضاف ويتعدل في السطر نفسه (2026-12-12).
 
-### M3-S1 — تفصيص وعقد الحسابات + D10 · جاري · 2026-12-12
+### M3-S1 — تفصيص وعقد الحسابات + D10 · مستني مراجعة بلال للعقد · 2026-12-12
 
 **الهدف:** عقد `Docs/docs/contracts/M3.md` (ورق بس، مفيش كود): شجرة الحسابات (39)، والقيد اليدوي (38)، وقايمة القيود وكشف الحساب (مش في الديزاين، D108)، والحسابات النظامية اللي الموديولات الجاية هتقيد عليها، وقرار الضريبة D10.
 
@@ -1466,17 +1466,21 @@ SELECT name FROM sys.tables WHERE name LIKE 'AspNet%Role%';   -- فاضي
 - `SystemAccountCode` فيه 15 قيمة بس (مفيش ضريبة ولا خزنة وبنوك ولا عهد ولا قروض ولا رواتب مستحقة ولا مرتجعات ولا فروقات جرد)، و`DbInitializer.SeedAccountsAsync` بيشتغل «لو الجدول فاضي» بس.
 - القروض والرواتب بيدوّروا على `"1011"` و`"5011"` و`"1013"` اللي مش موجودين (C9): `EmployeeLoanService.cs:212`، `EmployeePayrollService.cs:165`؛ والعميل بيتعمل تحت `parentAccountId = 8` (`DistributorsAndMerchantsService.cs:130`).
 - القيد اليدوي بيتسجل بـ `DateTime.UtcNow` (`JournalEntryService.cs:123`)، وحالته `IsPosted` (bool)، و`ReferenceType` فيه 5 قيم.
-- كشف الحساب غلط (C14): `JournalEntryDetailsService.cs:59-79` بيحسب رصيد أول المدة على أقدم N حركة والصفحة جاية من الأحدث.
+- كشف الحساب غلط (C14): `JournalEntryDetailsService.cs:59-79`.
 - `JournalEntryController` و`TreeAccountsController` على `[Authorize(Roles=…)]`، وفيهم add/edit/delete للقيود و`by-user/{userId}` نصي.
-- مفيش كود صلاحية للحسابات، ومفيش حساب ضريبة؛ الفاتورة فيها `TaxPrecentage`/`TaxValue` اختياريين.
-- الكويس اللي بيفضل: `IJournalPostingService` (F6-S1)، `PostedJournalGuardInterceptor`، `SystemAccountGuard`، `AccountBalanceCalculator` و`JournalDraftRules` (عليهم tests)، وأعمدة `EntryNumber` و`SourceType`/`SourceId` و`IsSystemGenerated` و`ReversalOfEntryId`.
+- مفيش كود صلاحية للحسابات، ومفيش حساب ضريبة.
 
-**المخطط (الأجزاء):**
-1. القسم ده + الـ tracker + الـ checkpoint + القرارات.
-2. العقد §1: الجداول (`ChartOfAccounts` بـ `Kind` واسم إنجليزي، ربط العميل والمورد والمندوب بـ FK، `JournalEntries` بـ `Status` وتاريخ من المستخدم ونوع مرجع يدوي وسبب العكس، نسبة الضريبة في `CompanyProfile`)، والحسابات النظامية الجديدة بأكوادها (seed upsert بالـ `SystemCode` من غير ما الـ ids القديمة تتغير)، والصلاحيات (D109).
-3. العقد §2: الـ endpoints (الشجرة، الحساب، القيود، كشف الحساب، القوايم للموديولات التانية) واللي بيتمسح.
-4. العقد §3 الرسايل و§4 نقط المراجعة لبلال.
+**اللي اتعمل:** `Docs/docs/contracts/M3.md`، ورق بس:
+1. **§1 الجداول:** `ChartOfAccounts` (اسم إنجليزي، `CodeSortKey` للترتيب الرقمي، `Kind` خزنة/بنك/عادي، `IsLeaf` من السيرفر، الاسم بس بيتعدل في النظامي)، ربط العميل والمورد والمندوب بـ FK (و`UserId` بيفضل لحد M5/M6)، 13 حساب نظامي جديد (`SystemAccountCode` من 30 لـ 42) بـ seed upsert من غير ما الـ ids القديمة تتغير، القيد (`Status` مسودة/مرحّل، التاريخ من المستخدم، الرقم وقت الترحيل، `ManualType`، `RowVersion`)، `PostDraftAsync` في المحرك، `CompanyProfile.VatRate` (D10 ب)، 9 أكواد `Accounting.*` (D109)، والحقول اللي بيتغير اسمها بس في الكود القديم.
+2. **§2 الـ endpoints:** `api/accounts` (الشجرة flat بالأرصدة والبحث، التفاصيل بأسباب الزراير المقفولة، إضافة حساب فرعي، تعديل الاسم، إيقاف/تشغيل، تصدير)، كشف الحساب (paged بالرصيد المتراكم في SQL، تصدير، طباعة A4)، `api/journal-entries` (قايمة بفلاتر، تفاصيل، مسودة إضافة/تعديل/مسح، ترحيل، عكس D110، تصدير)، قوايم الحسابات للموديولات التانية، `IAccountService` لحسابات الأطراف، و`vatRate`. واللي بيتمسح.
+3. **§3 الرسايل** بالعربي والإنجليزي، و**§4 تسع نقط مراجعة** لبلال.
+
+**بيتمسح في M3-S2/M3-S3:** `JournalEntryController`، `TreeAccountsController`، `JournalEntryService`، `JournalEntryDetailsService`، وكل `ITreeAccounts` ما عدا `AddNewAccount`.
 
 **ملحوظة:** الديزاين بيكتب الأكواد من غير نقط (`1101`)، وبنكمّل على D9 (بالنقط، ترتيب رقمي).
 
 **القرارات (2026-12-12):** D10 ب: نسبة ضريبة واحدة في بيانات الشركة (تبدأ 14٪) والفاتورة بتاخدها كقيمة أولى وتتعدّل فيها، بحساب ضريبة مشتريات وحساب ضريبة مبيعات · D108 أ: قايمة القيود وكشف الحساب يتعملوا على شكل الجداول بتاعنا من غير ديزاين · D109 أ: أكواد `Accounting.Accounts` (View, Create, Update, Export) و`Accounting.JournalEntries` (View, Create, Post, Reverse▲, Export) · D110 أ: القيد اليدوي المرحّل بيتعكس على طول بصلاحية Reverse▲ وسبب، من غير مركز الموافقات.
+
+**الـ commits:** `d0c4f2c`، `ebe52bf`، `4b12b2b`، وcommit الجزء ده.
+
+**إزاي تتأكد:** العقد في `Docs/docs/contracts/M3.md`. مفيش كود يتجرب.
