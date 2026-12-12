@@ -1,14 +1,14 @@
 # Sadat Searm ERP — Project Context
-_Last updated: 2026-12-12 (M2-S4 closed, M2 complete, next M3-S1) · Read this first in any new session · Update it with `/handoff` at the end of every session._
+_Last updated: 2026-12-12 (M3-S1 in progress: decisions D10, D108–D110) · Read this first in any new session · Update it with `/handoff` at the end of every session._
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
-- **Step:** M3-S1 (accounting spec + contract `Docs/docs/contracts/M3.md` + tax decision D10). M2-S4 closed by Belal 2026-12-12, so M2 is complete.
-- **Done in this step:** nothing yet.
-- **In progress / next part:** start M3-S1 with `/start`: read the M3 part of `Docs/docs/refactor/PLAN.md` and the M3-S1 section of `Docs/docs/refactor/README.md`, the accounting screens in `Docs/docs/ui` (chart of accounts, journal entries, account statement), the current accounting code (`IJournalPostingService` F6-S1, old journal writers, `SystemAccountCode`), then write the contract like `contracts/M2.md` and bring D10 (tax) to Belal as options before coding anything.
-- **Uncommitted changes:** none (Belal's own `Frontend/sadat-erp/angular.json` left untouched).
-- **Decisions taken in this step:** none yet.
-- **Gotcha:** an API on 5036 locks the Debug `bin`: build/test with `--artifacts-path <scratchpad>/artifacts`; `dotnet test` on the `.slnx` does not build `AlSadat-Seram.Api`, so run `dotnet build` too. Migrations with `--configuration Release`. `dotnet run` without a launch profile is Production → old DB; use `--launch-profile http`. Frontend: `npx ng serve --port 4400 --host 127.0.0.1` (plain `--port` binds IPv6 `[::1]` only). e2e: rate limit 100/min per signed-in user (per IP when anonymous), forgot-password 5 per 15 min per IP. At the end of M2-S3 the API (5036) and ng serve (4400) started by Claude were still running; a new session should check the ports before starting its own.
-- **Open questions:** Hosting: Huawei Cloud Egypt instead of Azure — not decided, revisit at the deploy session. `TaxCard` = "14" stays on purpose (D102) — Belal edits it on screen 75. Draft vs confirm numbering — decide in M6/M7.
+- **Step:** M3-S1 (accounting spec + contract `Docs/docs/contracts/M3.md`, paper only). Part 1 done (README section «مخطط», tracker جاري, decisions).
+- **Done in this step:** [x] part 1: `Docs/docs/refactor/README.md` M3-S1 section, tracker M3-S1 جاري + D10/D108–D110, decisions here and in `CLAUDE.md`.
+- **In progress / next part:** part 2 = write `Docs/docs/contracts/M3.md` §1 (same layout as `contracts/M2.md`): tables (`ChartOfAccounts` + `Kind` cash/bank/normal + optional English name + `IAuditedEntity`; `Customer.AccountId`/`Supplier.AccountId`/`Representative.CustodyAccountId` replacing `ChartOfAccounts.UserId`; `JournalEntries.Status` draft/posted replacing `IsPosted`, user `EntryDate`, manual reference type operating expenses/adjustment/opening, reversal reason; `CompanyProfile.VatRate` default 14 (D10 b)), the new system accounts with dotted codes (D9) and seed upsert by `SystemCode` keeping old ids (`parentAccountId = 8` keeps working until M5), permissions (D109). Then part 3 §2 endpoints (+ what's deleted from `JournalEntryController`/`TreeAccountsController`), part 4 §3 messages + §4 review points for Belal.
+- **Uncommitted changes:** none after the part-1 commit (Belal's own `Frontend/sadat-erp/angular.json` left untouched).
+- **Decisions taken in this step:** D10 b, D108 a, D109 a, D110 a (2026-12-12).
+- **Gotcha:** an API on 5036 locks the Debug `bin`: build/test with `--artifacts-path <scratchpad>/artifacts`; `dotnet test` on the `.slnx` does not build `AlSadat-Seram.Api`, so run `dotnet build` too. Migrations with `--configuration Release`. `dotnet run` without a launch profile is Production → old DB; use `--launch-profile http`. Frontend: `npx ng serve --port 4400 --host 127.0.0.1` (plain `--port` binds IPv6 `[::1]` only). e2e: rate limit 100/min per signed-in user (per IP when anonymous), forgot-password 5 per 15 min per IP. The API (5036) and ng serve (4400) from M2-S4 are still running; M3-S1 is paper only so they were left alone.
+- **Open questions:** Hosting: Huawei Cloud Egypt instead of Azure — not decided, revisit at the deploy session. `TaxCard` = "14" stays on purpose (D102). Draft vs confirm numbering — decide in M6/M7. The design writes account codes without dots (`1101`); we keep D9 (dotted).
 
 ## Overview
 ERP for Sadat Searm (sanitary-ware / plumbing products manufacturer & distributor): sales/purchase invoices, stock & warehouses,
@@ -176,9 +176,13 @@ Plan: `Docs/docs/refactor/PLAN.md` (online original: https://claude.ai/artifact/
 | 2026-12-12 | **D105** A list's date filter = two `sr-date` fields «من»/«لحد» in the filter bar (`sr-filter-dates`), `from`/`to` in the URL | Belal's choice: simple and explicit | preset chip «آخر ٧ أيام ✕» with a menu |
 | 2026-12-12 | **D106** A change-log line with several fields shows the first two + «و N كمان» | table stays readable | all stacked; one + side drawer |
 | 2026-12-12 | **D107** Departments are added and edited inline in their row | same as leave types; only two names | small modal |
+| 2026-12-12 | **D10** Tax: one VAT rate in `CompanyProfile` (starts at 14%) is the invoice's starting value and can be changed on the invoice; separate purchase-tax and sales-tax system accounts | covers tax-exempt customers | rate fixed from the company; rate per product |
+| 2026-12-12 | **D108** Journal entries list and account statement are built on our list pattern (not in the design) | drafts need a place to be found and posted | statement only |
+| 2026-12-12 | **D109** Accounting permissions: `Accounting.Accounts` (View, Create, Update, Export), `Accounting.JournalEntries` (View, Create, Post, Reverse▲, Export) | separation between writing and posting | one `Accounting.Manage` |
+| 2026-12-12 | **D110** A posted manual entry is reversed directly by a `Reverse`▲ holder with a reason, no approval request; document entries are reversed from their document | rare action, permission already sensitive | approval request |
 
 ## Pending decisions (decide when their module comes)
-D6 BackgroundService jobs · D10 tax · D11 wallet+ledger · D12 HR questions · D13 loyalty cash expense account · D14 warranty duration · D15 purchases before sales.
+D6 BackgroundService jobs · D11 wallet+ledger · D12 HR questions · D13 loyalty cash expense account · D14 warranty duration · D15 purchases before sales.
 
 ## Refactor status
 Detailed per-session status: `Docs/docs/refactor/TRACKER.xlsx` (110 sessions). Change explanations: `Docs/docs/refactor/README.md`.
@@ -212,7 +216,7 @@ Order: F0 → F1 → F2+F3 → F4+F5+F6 → F7+F8 → (F9 in M1; F10–F15 wired
 - [x] **M2-S2 — the whole M2 backend** (2026-12-12)
 - [x] **M2-S3 — frontend: regions, company profile, leave types + holidays** (2026-12-12)
 - [x] **M2-S4 — frontend: change log + departments** (2026-12-12) — M2 complete
-- [ ] **M3-S1 — M3 spec + contract + D10 (tax)** ← next
+- [ ] **M3-S1 — M3 spec + contract + D10 (tax)** ← in progress
 
 ## Modules / features status
 | Module | Backend | Frontend | Notes |

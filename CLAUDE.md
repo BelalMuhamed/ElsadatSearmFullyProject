@@ -113,6 +113,7 @@ Secrets (JWT key, connection string `ConnectionStrings:con`, seed password) come
 - **D103 (M2-S3)** The regions Excel import ships with the regions screen in M2-S3, not in M2-S4.
 - **D104 (M2-S3)** Dates are picked with our own `sr-date` (`shared/ui/date`: CDK overlay calendar in the UI language, week from Saturday, value `yyyy-MM-dd`), never the browser's `input type=date`.
 - **D105–D107 (M2-S4)** A list's date filter is two `sr-date` fields «من»/«لحد» in the filter bar, `from`/`to` in the URL — no preset chip (D105 b). A change-log line with several fields shows the first two + «و N كمان» that expands the row (D106 a). Departments are added and edited inline in their row (D107 a).
+- **D10, D108–D110 (M3-S1)** One VAT rate in `CompanyProfile` (starts 14%), the invoice's starting value and editable on the invoice; purchase-tax and sales-tax system accounts (D10 b). Journal entries list and account statement are built on our list pattern though not in the design (D108 a). Accounting permissions: `Accounting.Accounts` (View, Create, Update, Export), `Accounting.JournalEntries` (View, Create, Post, Reverse▲, Export) (D109 a). A posted manual entry is reversed directly by a `Reverse`▲ holder with a reason, no approval; document entries are reversed from their document (D110 a).
 - **Hosting** Azure (Azure Managed Redis in prod). Dev: API + Redis on the same machine (Redis in Docker/WSL).
 
 ## Mandatory coding rules (every touched method complies — no grandfathering)
