@@ -1,12 +1,12 @@
 # Sadat Searm ERP — Project Context
-_Last updated: 2026-12-12 (M2-S3 closed, next M2-S4) · Read this first in any new session · Update it with `/handoff` at the end of every session._
+_Last updated: 2026-12-12 (M2-S4 closed, M2 complete, next M3-S1) · Read this first in any new session · Update it with `/handoff` at the end of every session._
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
-- **Step:** M2-S4 (frontend: change log screen 78 + departments page «الموارد البشرية ← الأقسام», D100). M2-S3 closed by Belal 2026-12-12.
-- **Done in this step:** all 4 parts. Plan + D105–D107 (`c0aa664`); part 1 departments (`867b35a`); part 2 `sr-filter-dates` + `sr-date compact` (`be46e94`); part 3 change log `features/change-log/*`, `defaultFiltersGuard` (`shared/list/list-query.ts`) + `startingFilters` in `app.routes.ts` (`2616ec0`); part 4 hand-over: front 272/272, lint clean, ar+en build OK, back 249/249 (unchanged). README «M2-S4» rewritten with what was built.
-- **In progress / next part:** waiting for Belal to test the scenarios (reply page). If OK → close M2-S4 (`tracker.py session M2-S4 --status خلص --end today`, README header «خلص», Session log line) → next is M3 per `tracker.py next`. Servers: API 5036 and ng serve 4400 are still running (started by an earlier session); ng serve picked up the new files.
+- **Step:** M3-S1 (accounting spec + contract `Docs/docs/contracts/M3.md` + tax decision D10). M2-S4 closed by Belal 2026-12-12, so M2 is complete.
+- **Done in this step:** nothing yet.
+- **In progress / next part:** start M3-S1 with `/start`: read the M3 part of `Docs/docs/refactor/PLAN.md` and the M3-S1 section of `Docs/docs/refactor/README.md`, the accounting screens in `Docs/docs/ui` (chart of accounts, journal entries, account statement), the current accounting code (`IJournalPostingService` F6-S1, old journal writers, `SystemAccountCode`), then write the contract like `contracts/M2.md` and bring D10 (tax) to Belal as options before coding anything.
 - **Uncommitted changes:** none (Belal's own `Frontend/sadat-erp/angular.json` left untouched).
-- **Decisions taken in this step:** D105 b date filter = two `sr-date` fields from/to (no preset chip); D106 a several changes → first two + «و N كمان»; D107 a departments inline edit (2026-12-12).
+- **Decisions taken in this step:** none yet.
 - **Gotcha:** an API on 5036 locks the Debug `bin`: build/test with `--artifacts-path <scratchpad>/artifacts`; `dotnet test` on the `.slnx` does not build `AlSadat-Seram.Api`, so run `dotnet build` too. Migrations with `--configuration Release`. `dotnet run` without a launch profile is Production → old DB; use `--launch-profile http`. Frontend: `npx ng serve --port 4400 --host 127.0.0.1` (plain `--port` binds IPv6 `[::1]` only). e2e: rate limit 100/min per signed-in user (per IP when anonymous), forgot-password 5 per 15 min per IP. At the end of M2-S3 the API (5036) and ng serve (4400) started by Claude were still running; a new session should check the ports before starting its own.
 - **Open questions:** Hosting: Huawei Cloud Egypt instead of Azure — not decided, revisit at the deploy session. `TaxCard` = "14" stays on purpose (D102) — Belal edits it on screen 75. Draft vs confirm numbering — decide in M6/M7.
 
@@ -172,6 +172,10 @@ Plan: `Docs/docs/refactor/PLAN.md` (online original: https://claude.ai/artifact/
 | 2026-12-11 | **D101** Seed the 27 governorates + main cities (with Sadat City) in both languages; the rest by import | usable from day one | translate the existing 22; every city in Egypt |
 | 2026-12-11 | **D102** M2 contract review: HR category gets Departments + leaves/holidays automatically; `TaxCard` stays `14`; 4 leave types seeded; past holidays editable until M9; regions import adds cities only | Belal's choices (1a 2b 3a 4a 5a) | — |
 | 2026-12-12 | **D103** The regions import ships with the regions screen (M2-S3) | the «استيراد ▾» button is on that screen; test it once | keep it for M2-S4 |
+| 2026-12-12 | **D104** Own `sr-date` day picker (CDK calendar, week from Saturday, `yyyy-MM-dd`) | dates look the same on any device language | the browser's `input type=date` |
+| 2026-12-12 | **D105** A list's date filter = two `sr-date` fields «من»/«لحد» in the filter bar (`sr-filter-dates`), `from`/`to` in the URL | Belal's choice: simple and explicit | preset chip «آخر ٧ أيام ✕» with a menu |
+| 2026-12-12 | **D106** A change-log line with several fields shows the first two + «و N كمان» | table stays readable | all stacked; one + side drawer |
+| 2026-12-12 | **D107** Departments are added and edited inline in their row | same as leave types; only two names | small modal |
 
 ## Pending decisions (decide when their module comes)
 D6 BackgroundService jobs · D10 tax · D11 wallet+ledger · D12 HR questions · D13 loyalty cash expense account · D14 warranty duration · D15 purchases before sales.
@@ -207,7 +211,8 @@ Order: F0 → F1 → F2+F3 → F4+F5+F6 → F7+F8 → (F9 in M1; F10–F15 wired
 - [x] **M2-S1 — M2 spec + contract (`Docs/docs/contracts/M2.md`)** (2026-12-11)
 - [x] **M2-S2 — the whole M2 backend** (2026-12-12)
 - [x] **M2-S3 — frontend: regions, company profile, leave types + holidays** (2026-12-12)
-- [ ] **M2-S4 — frontend: change log + departments** ← next
+- [x] **M2-S4 — frontend: change log + departments** (2026-12-12) — M2 complete
+- [ ] **M3-S1 — M3 spec + contract + D10 (tax)** ← next
 
 ## Modules / features status
 | Module | Backend | Frontend | Notes |
@@ -290,3 +295,4 @@ Order: F0 → F1 → F2+F3 → F4+F5+F6 → F7+F8 → (F9 in M1; F10–F15 wired
 - 2026-12-11 — M2-S1 closed (Belal approved the contract): `Docs/docs/contracts/M2.md`; D97–D102; commits `16a1f76` → `118d500`. Next: M2-S2.
 - 2026-12-12 — M2-S2 closed (Belal confirmed): regions, company profile (print header from the DB), leave types + holidays (from/to), departments + lookups, change log; C11/C12 closed for departments and holidays; commits `6f5b447` → `7519e55`. Backend 249/249. Next: M2-S3.
 - 2026-12-12 — M2-S3 closed (Belal tested and confirmed): frontend screens 76 regions (+ Excel import, D103), 75 company profile (A4/A5 preview), 77 leave types + holidays; own date field `sr-date` (D104); print fix for `+` phone numbers; commits `8b69e58` → `eb3b7e7`. Front 255/255, back 249/249. Next: M2-S4.
+- 2026-12-12 — M2-S4 closed (Belal tested and confirmed), so M2 is complete: departments page (D100, inline rows D107), shared `sr-filter-dates` (D105) + `sr-date compact`, change log screen 78 (last 7 days start via `defaultFiltersGuard`, D106, «افتح» by kind + permission, export); commits `c0aa664` → `2ec921b`. Frontend 272/272, backend 249/249. Next: M3-S1.
