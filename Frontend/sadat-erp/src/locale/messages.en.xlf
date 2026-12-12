@@ -6488,5 +6488,59 @@
         <target>Someone else changed the company details</target>
       </segment>
     </unit>
+    <unit id="date.today">
+      <notes>
+        <note category="location">src/app/shared/ui/date/date-input.html:88,90</note>
+      </notes>
+      <segment>
+        <source>النهارده</source>
+        <target>Today</target>
+      </segment>
+    </unit>
+    <unit id="date.placeholder">
+      <notes>
+        <note category="location">src/app/shared/ui/date/date-input.ts:70</note>
+      </notes>
+      <segment>
+        <source>اختار يوم</source>
+        <target>Pick a day</target>
+      </segment>
+    </unit>
+    <unit id="date.calendar">
+      <notes>
+        <note category="location">src/app/shared/ui/date/date-input.ts:112</note>
+      </notes>
+      <segment>
+        <source>اختار اليوم</source>
+        <target>Pick the day</target>
+      </segment>
+    </unit>
+    <unit id="date.previousMonth">
+      <notes>
+        <note category="location">src/app/shared/ui/date/date-input.ts:113</note>
+      </notes>
+      <segment>
+        <source>الشهر اللي فات</source>
+        <target>Previous month</target>
+      </segment>
+    </unit>
+    <unit id="date.nextMonth">
+      <notes>
+        <note category="location">src/app/shared/ui/date/date-input.ts:114</note>
+      </notes>
+      <segment>
+        <source>الشهر الجاي</source>
+        <target>Next month</target>
+      </segment>
+    </unit>
+    <unit id="date.clear">
+      <notes>
+        <note category="location">src/app/shared/ui/date/date-input.ts:115</note>
+      </notes>
+      <segment>
+        <source>امسح التاريخ</source>
+        <target>Clear the date</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

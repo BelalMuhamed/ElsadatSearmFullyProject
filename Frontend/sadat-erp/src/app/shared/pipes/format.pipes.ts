@@ -2,7 +2,7 @@ import { Pipe, PipeTransform, inject } from '@angular/core';
 import { LanguageService } from '../../core/i18n/language.service';
 
 /** The company's time zone: the API sends UTC, screens show Cairo time. */
-const companyTimeZone = 'Africa/Cairo';
+export const companyTimeZone = 'Africa/Cairo';
 
 /** Formatters are costly to build: one per (locale, options), reused by every pipe instance. */
 const cache = new Map<string, Intl.NumberFormat | Intl.DateTimeFormat>();

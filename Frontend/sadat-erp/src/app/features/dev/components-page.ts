@@ -8,6 +8,7 @@ import {
   Card,
   Chip,
   ConfirmService,
+  DateInput,
   DialogBody,
   DialogFooter,
   DialogHeader,
@@ -91,7 +92,7 @@ class DemoWarehouseModal {
  */
 @Component({
   selector: 'sr-components-page',
-  imports: [Button, Card, Chip, Kpi, Note, Field, InputControl, Seg, Tabs, Switch, Skeleton, State, Toasts],
+  imports: [Button, Card, Chip, DateInput, Kpi, Note, Field, InputControl, Seg, Tabs, Switch, Skeleton, State, Toasts],
   templateUrl: './components-page.html',
   styleUrl: './components-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -125,6 +126,9 @@ export class ComponentsPage {
   ];
   protected readonly invoiceAlerts = signal(true);
   protected readonly quantity = signal('٠');
+  /** `sr-date` (D104): a required day, and an optional one limited to this year. */
+  protected readonly invoiceDay = signal<string | null>('2026-03-20');
+  protected readonly dueDay = signal<string | null>(null);
 
   protected readonly offline = new ApiError(0, 'Client.Offline', '');
   protected readonly serverDown = new ApiError(503, 'Common.ServiceUnavailable', 'الخدمة مش متاحة دلوقتي، جرّب كمان شوية.', '00-4bf92f3577b34da6a3ce929d0e0e4736-00');

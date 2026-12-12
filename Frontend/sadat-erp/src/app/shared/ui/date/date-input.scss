@@ -1,0 +1,206 @@
+:host {
+  display: block;
+  min-inline-size: 0;
+}
+
+.box {
+  position: relative;
+}
+
+// The box is a button that looks like `srInput`, so it lines up with the other fields.
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: start;
+  cursor: pointer;
+
+  &.clearable {
+    padding-inline-end: 44px;
+  }
+
+  &.empty .text {
+    color: var(--sr-input-placeholder);
+  }
+
+  &[aria-expanded='true'] {
+    border-color: var(--sr-input-focus-border);
+  }
+}
+
+.text {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+svg {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon {
+  color: var(--sr-text-muted);
+}
+
+.clear {
+  position: absolute;
+  inset-block: 5px;
+  inset-inline-end: 36px;
+  display: grid;
+  place-items: center;
+  inline-size: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--sr-text-muted);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--sr-text);
+    background: var(--sr-control-bg);
+  }
+}
+
+// The calendar opens in the overlay at the end of <body>; these rules still reach it because they
+// belong to this component's template.
+.calendar {
+  inline-size: 296px;
+  padding: 12px;
+  border-radius: var(--sr-radius-control);
+  border: 1px solid var(--sr-pop-border);
+  background: var(--sr-pop);
+  box-shadow: var(--sr-pop-shadow);
+  color: var(--sr-text);
+  font-family: var(--sr-font);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-block-end: 8px;
+}
+
+.month {
+  flex: 1;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.nav {
+  display: grid;
+  place-items: center;
+  inline-size: 32px;
+  block-size: 32px;
+  padding: 0;
+  border: 1px solid var(--sr-control-border);
+  border-radius: 9px;
+  background: transparent;
+  color: var(--sr-text-soft);
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--sr-control-border-hover);
+    color: var(--sr-text);
+  }
+}
+
+// The chevrons are drawn left-to-right; in Arabic the previous month is on the right.
+:host-context([dir='rtl']) .nav svg {
+  transform: scaleX(-1);
+}
+
+table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+th {
+  padding-block: 4px 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--sr-text-muted);
+  text-align: center;
+
+  abbr {
+    text-decoration: none;
+  }
+}
+
+td {
+  padding: 1px;
+  text-align: center;
+}
+
+.day {
+  inline-size: 100%;
+  block-size: 34px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--sr-text-soft);
+  font: 500 13px var(--sr-font);
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background: var(--sr-control-bg);
+    color: var(--sr-text);
+  }
+
+  &.today {
+    border-color: var(--sr-gold-border);
+    color: var(--sr-gold);
+    font-weight: 700;
+  }
+
+  &.picked {
+    border-color: transparent;
+    background: var(--sr-gold-grad);
+    color: var(--sr-gold-ink);
+    font-weight: 700;
+  }
+
+  &:disabled {
+    color: var(--sr-text-faint);
+    text-decoration: line-through;
+    cursor: not-allowed;
+  }
+}
+
+.foot {
+  display: flex;
+  justify-content: center;
+  margin-block-start: 8px;
+  padding-block-start: 8px;
+  border-block-start: 1px solid var(--sr-pop-border);
+}
+
+.today-btn {
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--sr-gold);
+  font: 600 12.5px var(--sr-font);
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background: var(--sr-gold-bg);
+  }
+
+  &:disabled {
+    color: var(--sr-text-faint);
+    cursor: not-allowed;
+  }
+}

@@ -5561,6 +5561,54 @@
         <source>سبّاك</source>
       </segment>
     </unit>
+    <unit id="date.today">
+      <notes>
+        <note category="location">src/app/shared/ui/date/date-input.html:88,90</note>
+      </notes>
+      <segment>
+        <source>النهارده</source>
+      </segment>
+    </unit>
+    <unit id="date.placeholder">
+      <notes>
+        <note category="location">src/app/shared/ui/date/date-input.ts:70</note>
+      </notes>
+      <segment>
+        <source>اختار يوم</source>
+      </segment>
+    </unit>
+    <unit id="date.calendar">
+      <notes>
+        <note category="location">src/app/shared/ui/date/date-input.ts:112</note>
+      </notes>
+      <segment>
+        <source>اختار اليوم</source>
+      </segment>
+    </unit>
+    <unit id="date.previousMonth">
+      <notes>
+        <note category="location">src/app/shared/ui/date/date-input.ts:113</note>
+      </notes>
+      <segment>
+        <source>الشهر اللي فات</source>
+      </segment>
+    </unit>
+    <unit id="date.nextMonth">
+      <notes>
+        <note category="location">src/app/shared/ui/date/date-input.ts:114</note>
+      </notes>
+      <segment>
+        <source>الشهر الجاي</source>
+      </segment>
+    </unit>
+    <unit id="date.clear">
+      <notes>
+        <note category="location">src/app/shared/ui/date/date-input.ts:115</note>
+      </notes>
+      <segment>
+        <source>امسح التاريخ</source>
+      </segment>
+    </unit>
     <unit id="confirm.reason">
       <notes>
         <note category="location">src/app/shared/ui/dialog/confirm.ts:96</note>

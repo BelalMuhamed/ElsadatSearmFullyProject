@@ -1,0 +1,91 @@
+<div class="box">
+  <button
+    #trigger
+    type="button"
+    class="sr-inp trigger"
+    [class.err]="isInvalid()"
+    [class.empty]="!value()"
+    [class.clearable]="canClear()"
+    [attr.id]="controlId"
+    [disabled]="disabled()"
+    aria-haspopup="dialog"
+    [attr.aria-expanded]="open()"
+    [attr.aria-label]="field ? null : ariaLabel() || null"
+    [attr.aria-describedby]="field?.describedBy() ?? null"
+    [attr.aria-invalid]="isInvalid() ? 'true' : null"
+    [attr.aria-required]="required() ? 'true' : null"
+    (click)="toggle()"
+    (keydown)="keyOnTrigger($event)"
+    (blur)="left()"
+  >
+    <span class="text">{{ shown() || placeholder() }}</span>
+    <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
+      <path d="M3.5 10h17M8 3v4M16 3v4" />
+    </svg>
+  </button>
+  @if (canClear()) {
+    <button type="button" class="clear" [attr.aria-label]="clearLabel" [title]="clearLabel" (click)="clear()">
+      <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+    </button>
+  }
+</div>
+
+<ng-template
+  cdkConnectedOverlay
+  [cdkConnectedOverlayOrigin]="trigger"
+  [cdkConnectedOverlayOpen]="open()"
+  [cdkConnectedOverlayPositions]="positions"
+  (overlayOutsideClick)="clickedOutside($event)"
+  (detach)="closed()"
+>
+  <div #calendar class="calendar" role="dialog" [attr.aria-label]="calendarLabel" cdkTrapFocus>
+    <div class="head">
+      <button type="button" class="nav previous" [attr.aria-label]="previousLabel" [title]="previousLabel" (click)="moveMonth(-1)">
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg>
+      </button>
+      <span class="month" aria-live="polite">{{ monthTitle() }}</span>
+      <button type="button" class="nav next" [attr.aria-label]="nextLabel" [title]="nextLabel" (click)="moveMonth(1)">
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+      </button>
+    </div>
+    <table role="grid" tabindex="-1" [attr.aria-label]="monthTitle()" (keydown)="keyInGrid($event)">
+      <thead>
+        <tr>
+          @for (name of weekdays(); track $index) {
+            <th scope="col"><abbr [title]="name.long">{{ name.short }}</abbr></th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (week of weeks(); track $index) {
+          <tr>
+            @for (day of week; track $index) {
+              <td [attr.aria-selected]="day ? day === value() : null">
+                @if (day) {
+                  <button
+                    type="button"
+                    class="day"
+                    [attr.data-day]="day"
+                    [tabIndex]="day === cursor() ? 0 : -1"
+                    [class.picked]="day === value()"
+                    [class.today]="day === today"
+                    [attr.aria-current]="day === today ? 'date' : null"
+                    [attr.aria-label]="dayLabel(day)"
+                    [disabled]="outOfRange(day)"
+                    (click)="pick(day)"
+                  >
+                    {{ dayNumber(day) }}
+                  </button>
+                }
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+    <div class="foot">
+      <button type="button" class="today-btn" [disabled]="!todayAllowed()" (click)="pick(today)" i18n="@@date.today">النهارده</button>
+    </div>
+  </div>
+</ng-template>
