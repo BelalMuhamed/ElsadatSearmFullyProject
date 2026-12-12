@@ -3,10 +3,10 @@ _Last updated: 2026-12-12 (M2-S2 closed, M2-S3 plan sent) · Read this first in 
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
 - **Step:** M2-S3 (frontend: regions 76, company profile 75, leave types + holidays 77). M2-S2 closed by Belal 2026-12-12.
-- **Done in this step:** nothing yet; the plan is in README › M2-S3 and was sent to Belal (decision D103: regions import now or in M2-S4).
-- **In progress / next part:** waiting for Belal's OK on the plan + D103. Then 4 parts, a commit each: (1) M2 permission codes in `Frontend/sadat-erp/src/app/core/permissions/permission-codes.ts` + `permission` on the company / leave-types / change-log items in `layout/nav/nav-items.ts`; (2) `features/regions/` (+ import if D103 a); (3) `features/company/`; (4) `features/leave-types/`. Register each page in `app.routes.ts` `screens`. Endpoints: contract `Docs/docs/contracts/M2.md` §2.1–2.3.
+- **Done in this step:** Belal approved the plan (2026-12-12).
+- **In progress / next part:** 4 parts, a commit each: (1) M2 permission codes in `Frontend/sadat-erp/src/app/core/permissions/permission-codes.ts` + `permission` on the company / leave-types / change-log items in `layout/nav/nav-items.ts`; (2) `features/regions/` (+ import, D103); (3) `features/company/`; (4) `features/leave-types/`. Register each page in `app.routes.ts` `screens`. Endpoints: contract `Docs/docs/contracts/M2.md` §2.1–2.3.
 - **Uncommitted changes:** none (Belal's own `Frontend/sadat-erp/angular.json` left untouched).
-- **Decisions taken in this step:** none yet.
+- **Decisions taken in this step:** D103 a (2026-12-12): the regions import ships in M2-S3.
 - **Gotcha:** Belal's API on 5036 locks the Debug `bin`: build/test with `--artifacts-path <scratchpad>/artifacts`; `dotnet test` on the `.slnx` does not build `AlSadat-Seram.Api`, so run `dotnet build` too. Migrations with `--configuration Release`. `dotnet run` without a launch profile is Production → old DB; use `--launch-profile http`. e2e: rate limit 100/min per signed-in user (per IP when anonymous), forgot-password 5 per 15 min per IP. The API (5036) and `ng serve` (4400) from the M2-S2 hand-over are still running.
 - **Open questions:** Hosting: Huawei Cloud Egypt instead of Azure — not decided, revisit at the deploy session. `TaxCard` = "14" stays on purpose (D102) — Belal edits it on screen 75. Draft vs confirm numbering — decide in M6/M7.
 
@@ -171,6 +171,7 @@ Plan: `Docs/docs/refactor/PLAN.md` (online original: https://claude.ai/artifact/
 | 2026-12-11 | **D100** Departments get a small page under HR (not in the design) | ready before M9's employees | wait for M9 |
 | 2026-12-11 | **D101** Seed the 27 governorates + main cities (with Sadat City) in both languages; the rest by import | usable from day one | translate the existing 22; every city in Egypt |
 | 2026-12-11 | **D102** M2 contract review: HR category gets Departments + leaves/holidays automatically; `TaxCard` stays `14`; 4 leave types seeded; past holidays editable until M9; regions import adds cities only | Belal's choices (1a 2b 3a 4a 5a) | — |
+| 2026-12-12 | **D103** The regions import ships with the regions screen (M2-S3) | the «استيراد ▾» button is on that screen; test it once | keep it for M2-S4 |
 
 ## Pending decisions (decide when their module comes)
 D6 BackgroundService jobs · D10 tax · D11 wallet+ledger · D12 HR questions · D13 loyalty cash expense account · D14 warranty duration · D15 purchases before sales.
