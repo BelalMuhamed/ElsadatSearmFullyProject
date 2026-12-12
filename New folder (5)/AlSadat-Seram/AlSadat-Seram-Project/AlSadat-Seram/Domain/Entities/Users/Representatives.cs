@@ -25,6 +25,9 @@ namespace Domain.Entities.Users
         public RepresentiveType RepresentiveType { get; set; } = RepresentiveType.Mixed;
         public decimal OvertimeRatePerHour { get; set; }
 
+        /// <summary>The rep's custody account under «عهد المناديب» (contract M3 §1.2); created in M11.</summary>
+        public int? CustodyAccountId { get; set; }
+
         // Navigation property to Attendance
         public virtual ICollection<RepresentativeAttendance> RepresentativeAttendance { get; set; } = new List<RepresentativeAttendance>();
         //----------- ICollection From SpecialRepresentiveCity  ---------------------------------

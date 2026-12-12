@@ -28,5 +28,8 @@ namespace Domain.Entities.Users
         public string UserId { get; set; } = string.Empty;
         public virtual ApplicationUser? User { get; set; }
 
+        /// <summary>The customer's account under «العملاء» (contract M3 §1.2); null only for customers created before M3 without one.</summary>
+        public int? AccountId { get; set; }
+
     }
 }

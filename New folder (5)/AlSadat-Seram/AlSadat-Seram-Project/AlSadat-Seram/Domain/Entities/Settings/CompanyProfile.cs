@@ -22,6 +22,12 @@ public class CompanyProfile : IAuditedEntity
     /// <summary>Longest phone.</summary>
     public const int PhoneMaxLength = 20;
 
+    /// <summary>The VAT rate before anyone edits it (Egypt's standard rate).</summary>
+    public const decimal DefaultVatRate = 14m;
+
+    /// <summary>Highest VAT rate.</summary>
+    public const decimal MaxVatRate = 100m;
+
     public byte Id { get; set; } = SingleId;
 
     /// <summary>Arabic name. Both names are required, unlike other two-language records.</summary>
@@ -35,6 +41,9 @@ public class CompanyProfile : IAuditedEntity
 
     /// <summary>البطاقة الضريبية.</summary>
     public string? TaxCard { get; set; }
+
+    /// <summary>The VAT rate a new invoice starts with, 0–100 (D10 b, contract M3 §1.7).</summary>
+    public decimal VatRate { get; set; } = DefaultVatRate;
 
     /// <summary>Address line.</summary>
     public string? Address { get; set; }

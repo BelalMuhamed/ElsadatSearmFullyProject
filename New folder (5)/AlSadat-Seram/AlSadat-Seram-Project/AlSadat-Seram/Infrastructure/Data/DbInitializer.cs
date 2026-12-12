@@ -250,40 +250,72 @@ namespace Infrastructure.Data
             }
         }
 
+        /// <summary>
+        /// Upserts the system accounts by <c>SystemCode</c> (contract M3 §1.3). A new database gets all
+        /// of them with their fixed ids (old services still use ids 8 and 10); an existing one gets the
+        /// missing ones under their system parent, with the contract's code when it is free. An existing
+        /// system account is never changed here, so a name edited on screen 39 sticks.
+        /// </summary>
         private static async Task SeedAccountsAsync(AppDbContext context)
         {
-            if (context.Accounts.Any())
-                return;
-
-            // Note: AccountCode values match the existing seed (1, 1.1, 1.1.1, ...).
-            // Payroll service will be migrated to look up by SystemCode (no magic strings).
-            var accounts = new List<ChartOfAccounts>
+            if (!await context.Accounts.AnyAsync())
             {
-                new() { Id = 1,  AccountCode = "1",     AccountName = "الأصول",            Type = AccountTypes.Assets,      IsLeaf = false, IsActive = true, IsSystemAccount = true, SystemCode = SystemAccountCode.AssetsRoot },
-                new() { Id = 2,  AccountCode = "2",     AccountName = "الخصوم",            Type = AccountTypes.Liabilities, IsLeaf = false, IsActive = true, IsSystemAccount = true, SystemCode = SystemAccountCode.LiabilitiesRoot },
-                new() { Id = 3,  AccountCode = "3",     AccountName = "حقوق الملكية",      Type = AccountTypes.Equity,      IsLeaf = false, IsActive = true, IsSystemAccount = true, SystemCode = SystemAccountCode.EquityRoot },
-                new() { Id = 4,  AccountCode = "4",     AccountName = "الإيرادات",         Type = AccountTypes.Income,      IsLeaf = false, IsActive = true, IsSystemAccount = true, SystemCode = SystemAccountCode.IncomeRoot },
-                new() { Id = 5,  AccountCode = "5",     AccountName = "المصروفات",         Type = AccountTypes.Expenses,    IsLeaf = false, IsActive = true, IsSystemAccount = true, SystemCode = SystemAccountCode.ExpensesRoot },
+                await InsertWithFixedIdsAsync(context, SystemAccountSeeds.All.Select(seed => NewSystemAccount(seed, seed.Id, parentId: seed.Parent is { } parent
+                    ? SystemAccountSeeds.All.Single(p => p.SystemCode == parent).Id
+                    : null, seed.Code)).ToList());
+                return;
+            }
 
-                new() { Id = 6,  AccountCode = "1.1",   AccountName = "الأصول المتداولة",  ParentAccountId = 1, Type = AccountTypes.Assets,      IsLeaf = false, IsActive = true, IsSystemAccount = true, SystemCode = SystemAccountCode.CurrentAssets },
-                new() { Id = 7,  AccountCode = "1.1.1", AccountName = "النقدية",           ParentAccountId = 6, Type = AccountTypes.Assets,      IsLeaf = true,  IsActive = true, IsSystemAccount = true, SystemCode = SystemAccountCode.Cash },
-                new() { Id = 8,  AccountCode = "1.1.2", AccountName = "المدينون",          ParentAccountId = 6, Type = AccountTypes.Assets,      IsLeaf = false, IsActive = true, IsSystemAccount = true, SystemCode = SystemAccountCode.ReceivablesParent },
-                new() { Id = 9,  AccountCode = "1.1.3", AccountName = "المخزون",           ParentAccountId = 6, Type = AccountTypes.Assets,      IsLeaf = true,  IsActive = true, IsSystemAccount = true, SystemCode = SystemAccountCode.Inventory },
+            var existing = await context.Accounts
+                .Where(a => a.SystemCode != null)
+                .Select(a => new { a.Id, SystemCode = a.SystemCode!.Value, a.AccountCode })
+                .ToDictionaryAsync(a => a.SystemCode);
 
-                new() { Id = 10, AccountCode = "2.1",   AccountName = "الموردين",          ParentAccountId = 2, Type = AccountTypes.Liabilities, IsLeaf = false, IsActive = true, IsSystemAccount = true, SystemCode = SystemAccountCode.SuppliersParent },
-                new() { Id = 11, AccountCode = "3.1",   AccountName = "رأس المال",         ParentAccountId = 3, Type = AccountTypes.Equity,      IsLeaf = true,  IsActive = true, IsSystemAccount = true, SystemCode = SystemAccountCode.Capital },
-                new() { Id = 12, AccountCode = "4.1",   AccountName = "مبيعات المنتجات",   ParentAccountId = 4, Type = AccountTypes.Income,      IsLeaf = true,  IsActive = true, IsSystemAccount = true, SystemCode = SystemAccountCode.SalesRevenue },
-                new() { Id = 13, AccountCode = "5.1",   AccountName = "رواتب الموظفين",    ParentAccountId = 5, Type = AccountTypes.Expenses,    IsLeaf = true,  IsActive = true, IsSystemAccount = true, SystemCode = SystemAccountCode.SalariesExpense },
-                new() { Id = 14, AccountCode = "5.2",   AccountName = "تكلفة البضاعة المباعة", ParentAccountId = 5, Type = AccountTypes.Expenses, IsLeaf = true, IsActive = true, IsSystemAccount = true, SystemCode = SystemAccountCode.CostOfGoodsSold },
-            };
+            foreach (var seed in SystemAccountSeeds.All.Where(seed => !existing.ContainsKey(seed.SystemCode)))
+            {
+                var parent = existing[seed.Parent!.Value];
+                var code = seed.Code;
+                if (await context.Accounts.AnyAsync(a => a.AccountCode == code))
+                {
+                    var siblings = await context.Accounts.Where(a => a.ParentAccountId == parent.Id).Select(a => a.AccountCode).ToListAsync();
+                    code = Application.Common.AccountCodes.NextChildCode(parent.AccountCode, siblings);
+                }
 
+                var account = NewSystemAccount(seed, id: 0, parent.Id, code);
+                context.Accounts.Add(account);
+                await context.SaveChangesAsync();
+                existing[seed.SystemCode] = new { account.Id, SystemCode = seed.SystemCode, account.AccountCode };
+                Console.WriteLine($"[Seed] system account {code} {seed.NameAr} added.");
+            }
+        }
+
+        private static ChartOfAccounts NewSystemAccount(SystemAccountSeed seed, int id, int? parentId, string code) => new()
+        {
+            Id = id,
+            AccountCode = code,
+            CodeSortKey = Application.Common.AccountCodes.SortKey(code),
+            NameAr = seed.NameAr,
+            NameEn = seed.NameEn,
+            Type = seed.Type,
+            Kind = seed.Kind,
+            ParentAccountId = parentId,
+            IsLeaf = !seed.IsParent,
+            IsActive = true,
+            IsSystemAccount = true,
+            SystemCode = seed.SystemCode
+        };
+
+        private static async Task InsertWithFixedIdsAsync(AppDbContext context, IReadOnlyList<ChartOfAccounts> accounts)
+        {
             await context.Database.OpenConnectionAsync();
             try
             {
+                await using var transaction = await context.Database.BeginTransactionAsync();
                 await context.Database.ExecuteSqlRawAsync("SET IDENTITY_INSERT Accounts ON");
                 context.Accounts.AddRange(accounts);
                 await context.SaveChangesAsync();
                 await context.Database.ExecuteSqlRawAsync("SET IDENTITY_INSERT Accounts OFF");
+                await transaction.CommitAsync();
             }
             finally
             {

@@ -107,7 +107,7 @@ namespace Infrastructure.Services.FinanceService
                     query = query.Where(x => x.AccountCode.Contains(req.accountCode));
 
                 if (!string.IsNullOrWhiteSpace(req.accountName))
-                    query = query.Where(x => x.AccountName.Contains(req.accountName));
+                    query = query.Where(x => x.NameAr.Contains(req.accountName));
 
                 if (req.type.HasValue)
                     query = query.Where(x => (int)x.Type == req.type.Value);
@@ -134,7 +134,7 @@ namespace Infrastructure.Services.FinanceService
                         id = x.Id,
                         accountCode = x.AccountCode,
                         userId = x.UserId,
-                        accountName = x.AccountName,
+                        accountName = x.NameAr,
                         type = (int)x.Type,
                         parentAccountId = x.ParentAccountId,
                         isLeaf = x.IsLeaf,
@@ -190,7 +190,7 @@ namespace Infrastructure.Services.FinanceService
                 {
                     accountCode = account.AccountCode,
                     userId = account.UserId,
-                    accountName = account.AccountName,
+                    accountName = account.NameAr,
                     type = (int)account.Type,
                     parentAccountId = account.ParentAccountId,
                     isLeaf = account.IsLeaf,
@@ -334,7 +334,8 @@ namespace Infrastructure.Services.FinanceService
                 var entity = new ChartOfAccounts
                 {
                     AccountCode = newCode,
-                    AccountName = accountDto.accountName.Trim(),
+                    CodeSortKey = Application.Common.AccountCodes.SortKey(newCode),
+                    NameAr = accountDto.accountName.Trim(),
                     UserId = accountDto.userId,
                     Type = parent.Type,
                     ParentAccountId = parent.Id,
@@ -425,7 +426,7 @@ namespace Infrastructure.Services.FinanceService
                          id = x.Id,
                          accountCode = x.AccountCode,
                          userId = x.UserId,
-                         accountName = x.AccountName,
+                         accountName = x.NameAr,
                          type = (int)x.Type,
                          parentAccountId = x.ParentAccountId,
                          isLeaf = x.IsLeaf,
@@ -497,7 +498,7 @@ namespace Infrastructure.Services.FinanceService
                 if (!string.IsNullOrWhiteSpace(accountDto.accountCode))
                     account.AccountCode = accountDto.accountCode.Trim();
 
-                account.AccountName = accountDto.accountName.Trim();
+                account.NameAr = accountDto.accountName.Trim();
                 account.UserId = accountDto.userId;
                 account.ParentAccountId = parent.Id;
                 account.IsLeaf = accountDto.isLeaf;
@@ -576,7 +577,7 @@ namespace Infrastructure.Services.FinanceService
                 tree.Add(new TreeAccountDto
                 {
                     id = account.Id,
-                    accountName = account.AccountName,
+                    accountName = account.NameAr,
                     parentId = account.ParentAccountId,
                     accountCode = account.AccountCode,
                     debit = debit,

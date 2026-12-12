@@ -24,7 +24,22 @@ namespace Domain.Enums
         Capital = 22,              // رأس المال
         SalesRevenue = 23,         // مبيعات المنتجات
         SalariesExpense = 24,      // رواتب الموظفين
-        CostOfGoodsSold = 25       // تكلفة البضاعة المباعة
+        CostOfGoodsSold = 25,      // تكلفة البضاعة المباعة
+
+        // Added in M3 (contract M3 §1.3). Never renumber a member, only add.
+        CashAndBanks = 30,          // النقدية والبنوك (parent of treasuries and banks)
+        RepCustody = 31,            // عهد المناديب (parent: one sub-account per rep)
+        EmployeeLoans = 32,         // قروض الموظفين
+        PurchaseVat = 33,           // ضريبة المشتريات
+        SalesVatPayable = 34,       // ضريبة المبيعات المستحقة
+        SalariesPayable = 35,       // رواتب مستحقة
+        OpeningBalances = 36,       // أرصدة افتتاحية
+        SalesReturns = 37,          // مرتجعات المبيعات (contra-income, debit nature)
+        OperatingExpenses = 38,     // مصروفات تشغيل (parent)
+        SellingExpenses = 39,       // مصروفات بيع وتوزيع (parent)
+        LoyaltyCouponsExpense = 40, // مصروف كوبونات الولاء
+        GiftsExpense = 41,          // هدايا
+        StockCountDifferences = 42  // فروقات الجرد
     }
 }
 

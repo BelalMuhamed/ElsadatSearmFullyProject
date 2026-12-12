@@ -105,7 +105,7 @@ namespace Infrastructure.Services.FinanceService
                 var response = new AccountDetailsDto
                 {
                     accountId = account.Id,
-                    accountName = account.AccountName,
+                    accountName = account.NameAr,
                     accountCode = account.AccountCode,
                     type = (int)account.Type,
                     isActive = account.IsActive,

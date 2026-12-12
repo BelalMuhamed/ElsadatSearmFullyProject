@@ -197,7 +197,7 @@ namespace Infrastructure.Services.FinanceService
                     {
                         accountId = a.Id,
                         accountCode = a.AccountCode,
-                        accountName = a.AccountName,
+                        accountName = a.NameAr,
                         userId = a.UserId,
                         totalDebit = cumulativeDebit,
                         totalCredit = cumulativeCredit,
@@ -276,7 +276,7 @@ namespace Infrastructure.Services.FinanceService
                 var rows = partyAccounts.Select(a =>
                 {
                     var lines = details.Where(d => d.AccountId == a.Id).ToList();
-                    var row = new AgingRowDto { accountId = a.Id, accountName = a.AccountName };
+                    var row = new AgingRowDto { accountId = a.Id, accountName = a.NameAr };
                     foreach (var l in lines)
                     {
                         var ageDays = (asOf - l.EntryDate.Date).Days;
@@ -413,7 +413,7 @@ namespace Infrastructure.Services.FinanceService
                         return new TrialBalanceRowDto
                         {
                             accountCode = a.AccountCode,
-                            accountName = a.AccountName,
+                            accountName = a.NameAr,
                             type = (int)a.Type,
                             debit = t?.debit ?? 0m,
                             credit = t?.credit ?? 0m

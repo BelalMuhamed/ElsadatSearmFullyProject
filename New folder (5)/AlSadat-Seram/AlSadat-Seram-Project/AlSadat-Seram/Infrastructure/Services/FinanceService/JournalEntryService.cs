@@ -359,7 +359,7 @@ namespace Infrastructure.Services.FinanceService
                         id = d.Id,
                         accountId = d.AccountId,
                         accountCode = d.Account.AccountCode,
-                        accountName = d.Account.AccountName,
+                        accountName = d.Account.NameAr,
                         accountType = (int)d.Account.Type,
                         isLeaf = d.Account.IsLeaf,
                         debit = d.Debit,

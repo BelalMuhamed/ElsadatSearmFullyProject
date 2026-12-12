@@ -570,11 +570,21 @@ namespace Infrastructure.Migrations
 
                     b.Property<string>("AccountCode")
                         .IsRequired()
-                        .HasColumnType("nvarchar(450)");
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
-                    b.Property<string>("AccountName")
+                    b.Property<string>("CodeSortKey")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(100)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
@@ -583,7 +593,23 @@ namespace Infrastructure.Migrations
                         .HasColumnType("bit");
 
                     b.Property<bool>("IsSystemAccount")
-                        .HasColumnType("bit");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(false);
+
+                    b.Property<byte>("Kind")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("tinyint")
+                        .HasDefaultValue((byte)0);
+
+                    b.Property<string>("NameAr")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("NameEn")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
 
                     b.Property<int?>("ParentAccountId")
                         .HasColumnType("int");
@@ -594,18 +620,35 @@ namespace Infrastructure.Migrations
                     b.Property<int>("Type")
                         .HasColumnType("int");
 
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
                     b.Property<string>("UserId")
                         .HasColumnType("nvarchar(450)");
 
                     b.HasKey("Id");
 
                     b.HasIndex("AccountCode")
+                        .IsUnique()
                         .HasDatabaseName("IX_ChartOfAccounts_AccountCode");
+
+                    b.HasIndex("CodeSortKey")
+                        .IsUnique();
+
+                    b.HasIndex("ParentAccountId");
+
+                    b.HasIndex("SystemCode")
+                        .IsUnique()
+                        .HasFilter("[SystemCode] IS NOT NULL");
 
                     b.HasIndex("UserId")
                         .HasDatabaseName("IX_ChartOfAccounts_UserId");
 
-                    b.ToTable("Accounts");
+                    b.ToTable("Accounts", (string)null);
                 });
 
             modelBuilder.Entity("Domain.Entities.Finance.JournalEntries", b =>
@@ -2435,6 +2478,12 @@ namespace Infrastructure.Migrations
                         .HasMaxLength(450)
                         .HasColumnType("nvarchar(450)");
 
+                    b.Property<decimal>("VatRate")
+                        .ValueGeneratedOnAdd()
+                        .HasPrecision(5, 2)
+                        .HasColumnType("decimal(5,2)")
+                        .HasDefaultValue(14m);
+
                     b.HasKey("Id");
 
                     b.HasIndex("LogoAttachmentId");
@@ -2442,6 +2491,8 @@ namespace Infrastructure.Migrations
                     b.ToTable("CompanyProfile", null, t =>
                         {
                             t.HasCheckConstraint("CK_CompanyProfile_SingleRow", "[Id] = 1");
+
+                            t.HasCheckConstraint("CK_CompanyProfile_VatRate", "[VatRate] >= 0 AND [VatRate] <= 100");
                         });
                 });
 
@@ -2530,6 +2581,9 @@ namespace Infrastructure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<int?>("AccountId")
+                        .HasColumnType("int");
+
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
@@ -2551,6 +2605,10 @@ namespace Infrastructure.Migrations
                         .HasColumnType("nvarchar(50)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("AccountId")
+                        .IsUnique()
+                        .HasFilter("[AccountId] IS NOT NULL");
 
                     b.HasIndex("IsDeleted");
 
@@ -2839,6 +2897,9 @@ namespace Infrastructure.Migrations
                     b.Property<string>("UserId")
                         .HasColumnType("nvarchar(450)");
 
+                    b.Property<int?>("AccountId")
+                        .HasColumnType("int");
+
                     b.Property<int>("Balance")
                         .HasColumnType("int");
 
@@ -2861,6 +2922,10 @@ namespace Infrastructure.Migrations
                         .HasColumnType("int");
 
                     b.HasKey("UserId");
+
+                    b.HasIndex("AccountId")
+                        .IsUnique()
+                        .HasFilter("[AccountId] IS NOT NULL");
 
                     b.ToTable("Distributors_MerchantsAndAgents");
                 });
@@ -3035,6 +3100,9 @@ namespace Infrastructure.Migrations
                     b.Property<string>("CreateBy")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int?>("CustodyAccountId")
+                        .HasColumnType("int");
+
                     b.Property<DateTime?>("DeleteAt")
                         .HasColumnType("datetime2");
 
@@ -3089,6 +3157,10 @@ namespace Infrastructure.Migrations
                         .HasColumnType("int");
 
                     b.HasKey("RepresentativesCode");
+
+                    b.HasIndex("CustodyAccountId")
+                        .IsUnique()
+                        .HasFilter("[CustodyAccountId] IS NOT NULL");
 
                     b.HasIndex("UserId")
                         .IsUnique();
@@ -3375,6 +3447,14 @@ namespace Infrastructure.Migrations
                         .IsRequired();
 
                     b.Navigation("Governrate");
+                });
+
+            modelBuilder.Entity("Domain.Entities.Finance.ChartOfAccounts", b =>
+                {
+                    b.HasOne("Domain.Entities.Finance.ChartOfAccounts", null)
+                        .WithMany()
+                        .HasForeignKey("ParentAccountId")
+                        .OnDelete(DeleteBehavior.NoAction);
                 });
 
             modelBuilder.Entity("Domain.Entities.Finance.JournalEntries", b =>
@@ -3784,6 +3864,11 @@ namespace Infrastructure.Migrations
 
             modelBuilder.Entity("Domain.Entities.Supplier", b =>
                 {
+                    b.HasOne("Domain.Entities.Finance.ChartOfAccounts", null)
+                        .WithMany()
+                        .HasForeignKey("AccountId")
+                        .OnDelete(DeleteBehavior.NoAction);
+
                     b.HasOne("Domain.Entities.City", "city")
                         .WithMany()
                         .HasForeignKey("cityId")
@@ -3888,6 +3973,11 @@ namespace Infrastructure.Migrations
 
             modelBuilder.Entity("Domain.Entities.Users.Distributor_Merchant_Agent", b =>
                 {
+                    b.HasOne("Domain.Entities.Finance.ChartOfAccounts", null)
+                        .WithMany()
+                        .HasForeignKey("AccountId")
+                        .OnDelete(DeleteBehavior.NoAction);
+
                     b.HasOne("Domain.Entities.Users.ApplicationUser", "User")
                         .WithMany()
                         .HasForeignKey("UserId")
@@ -3942,6 +4032,11 @@ namespace Infrastructure.Migrations
 
             modelBuilder.Entity("Domain.Entities.Users.Representatives", b =>
                 {
+                    b.HasOne("Domain.Entities.Finance.ChartOfAccounts", null)
+                        .WithMany()
+                        .HasForeignKey("CustodyAccountId")
+                        .OnDelete(DeleteBehavior.NoAction);
+
                     b.HasOne("Domain.Entities.Users.ApplicationUser", "User")
                         .WithMany()
                         .HasForeignKey("UserId")

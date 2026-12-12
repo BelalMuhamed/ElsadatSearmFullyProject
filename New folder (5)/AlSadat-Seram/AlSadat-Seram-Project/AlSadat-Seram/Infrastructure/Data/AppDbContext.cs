@@ -19,6 +19,7 @@ using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Domain.Entities.Commonitems;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Domain.Entities.Settings;
+using Infrastructure.Data.Configurations;
 using Microsoft.EntityFrameworkCore;
 using System.Reflection.Emit;
 
@@ -430,6 +431,8 @@ namespace Infrastructure.Data
             ConfigurePrintLogs(builder);
             ConfigureAttachments(builder);
             ConfigurePermissionCatalog(builder);
+            builder.ApplyConfiguration(new ChartOfAccountsConfiguration());
+            PartyAccountLinks.Configure(builder);
 
             // Keep last: it must see every relationship configured above.
             DisableDatabaseCascades(builder);
@@ -718,7 +721,11 @@ namespace Infrastructure.Data
         {
             builder.Entity<CompanyProfile>(profile =>
             {
-                profile.ToTable(nameof(CompanyProfile), table => table.HasCheckConstraint("CK_CompanyProfile_SingleRow", $"[Id] = {CompanyProfile.SingleId}"));
+                profile.ToTable(nameof(CompanyProfile), table =>
+                {
+                    table.HasCheckConstraint("CK_CompanyProfile_SingleRow", $"[Id] = {CompanyProfile.SingleId}");
+                    table.HasCheckConstraint("CK_CompanyProfile_VatRate", "[VatRate] >= 0 AND [VatRate] <= 100");
+                });
                 profile.Property(p => p.Id).ValueGeneratedNever();
                 profile.Property(p => p.NameAr).HasMaxLength(CompanyProfile.NameMaxLength).IsRequired();
                 profile.Property(p => p.NameEn).HasMaxLength(CompanyProfile.NameMaxLength).IsRequired();
@@ -728,6 +735,7 @@ namespace Infrastructure.Data
                 profile.Property(p => p.Phone).HasMaxLength(CompanyProfile.PhoneMaxLength);
                 profile.Property(p => p.Phone2).HasMaxLength(CompanyProfile.PhoneMaxLength);
                 profile.Property(p => p.InvoiceFooter).HasMaxLength(CompanyProfile.LineMaxLength);
+                profile.Property(p => p.VatRate).HasPrecision(5, 2).HasDefaultValue(CompanyProfile.DefaultVatRate);
                 profile.Property(p => p.CreatedBy).HasMaxLength(450);
                 profile.Property(p => p.UpdatedBy).HasMaxLength(450);
                 profile.HasOne<Attachment>().WithMany().HasForeignKey(p => p.LogoAttachmentId).OnDelete(DeleteBehavior.NoAction);

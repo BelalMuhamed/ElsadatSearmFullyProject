@@ -19,5 +19,8 @@ namespace Domain.Entities
         [ForeignKey(nameof(city))]
         public int? cityId { get; set; }
         public City? city { get; set; }
+
+        /// <summary>The supplier's account under «الموردين» (contract M3 §1.2); null only for suppliers created before M3 without one.</summary>
+        public int? AccountId { get; set; }
     }
 }
