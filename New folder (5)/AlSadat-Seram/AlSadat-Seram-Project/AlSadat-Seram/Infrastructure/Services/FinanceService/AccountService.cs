@@ -1,0 +1,474 @@
+using Application.Common;
+using Application.DTOs.Export;
+using Application.DTOs.Files;
+using Application.DTOs.FinanceDtos;
+using Application.DTOs.Settings;
+using Application.Services.contract.Export;
+using Application.Services.contract.Finance;
+using Application.Services.contract.LocalizationService;
+using Domain.Common;
+using Domain.Entities.Finance;
+using Domain.Enums;
+using Infrastructure.Data;
+using Microsoft.Data.SqlClient;
+using Microsoft.EntityFrameworkCore;
+using System.Globalization;
+using System.Net;
+
+namespace Infrastructure.Services.FinanceService;
+
+/// <summary>The chart of accounts (contract M3 §1.2, §2.1). The rules themselves are in <see cref="AccountRules"/>.</summary>
+public sealed class AccountService(
+    AppDbContext context,
+    ILocalizationService localization,
+    IExportService export) : IAccountService
+{
+    private const string NotFound = "Account.NotFound";
+    private const string Saved = "Account.Saved";
+    private const string FileNamePrefix = "accounts";
+
+    /// <summary>Two users adding under the same parent at once: the unique code index keeps one, the other takes the next code.</summary>
+    private const int CodeAttempts = 3;
+
+    private const int UniqueIndexViolation = 2601;
+    private const int UniqueConstraintViolation = 2627;
+
+    /// <summary>The export writes this many spaces before a name for each level of depth.</summary>
+    private const int IndentPerLevel = 4;
+
+    /// <inheritdoc />
+    public async Task<Result<IReadOnlyList<AccountTreeItemDto>>> TreeAsync(string? search, CancellationToken cancellationToken = default)
+    {
+        var rows = await TreeRowsAsync(cancellationToken);
+        var language = localization.CurrentLanguage;
+        var term = search?.Trim();
+
+        HashSet<int>? matches = null;
+        HashSet<int>? shown = null;
+        if (!string.IsNullOrEmpty(term))
+        {
+            matches = rows.Where(r => Matches(r, term)).Select(r => r.Id).ToHashSet();
+            shown = WithAncestors(matches, rows);
+        }
+
+        IReadOnlyList<AccountTreeItemDto> items = rows
+            .Where(r => shown is null || shown.Contains(r.Id))
+            .Select(r => new AccountTreeItemDto(
+                r.Id, r.ParentId, r.Code, LocalizedNames.Pick(r.NameAr, r.NameEn, language), r.Type.ToString(),
+                Depth(r.Code), r.IsLeaf, r.IsActive, r.SystemCode is not null, r.Kind.ToString(), r.Balance,
+                matches is null || matches.Contains(r.Id)))
+            .ToList();
+        return Result<IReadOnlyList<AccountTreeItemDto>>.Success(items);
+    }
+
+    /// <inheritdoc />
+    public async Task<Result<AccountDetailDto>> GetAsync(int id, CancellationToken cancellationToken = default)
+    {
+        var account = await context.Accounts.AsNoTracking().FirstOrDefaultAsync(a => a.Id == id, cancellationToken);
+        if (account is null)
+            return Result<AccountDetailDto>.FailureKey(NotFound, HttpStatusCode.NotFound);
+
+        var language = localization.CurrentLanguage;
+        var parent = account.ParentAccountId is { } parentId
+            ? await context.Accounts.AsNoTracking()
+                .Where(a => a.Id == parentId)
+                .Select(a => new { a.NameAr, a.NameEn, a.IsActive })
+                .FirstOrDefaultAsync(cancellationToken)
+            : null;
+        var childCount = await context.Accounts.CountAsync(a => a.ParentAccountId == id, cancellationToken);
+        var party = await LinkedPartyAsync(id, cancellationToken);
+        var state = await StateAsync(account, party, parent?.IsActive ?? true, cancellationToken);
+
+        var addChild = AccountRules.AddChildBlocker(state);
+        var deactivate = account.IsActive ? AccountRules.DeactivateBlocker(state) : DeactivateBlock.None;
+        var canActivate = !account.IsActive && state.ParentIsActive;
+
+        return Result<AccountDetailDto>.Success(new AccountDetailDto(
+            account.Id,
+            account.AccountCode,
+            LocalizedNames.Pick(account.NameAr, account.NameEn, language),
+            account.NameAr,
+            account.NameEn,
+            account.Type.ToString(),
+            account.Type.Nature(account.SystemCode).ToString(),
+            parent is null ? null : LocalizedNames.Pick(parent.NameAr, parent.NameEn, language),
+            account.Kind.ToString(),
+            account.IsLeaf,
+            account.IsActive,
+            account.SystemCode is not null,
+            state.Balance,
+            childCount,
+            AccountRules.ChildrenAreAutomatic(account.SystemCode),
+            SystemNote(account.SystemCode),
+            addChild == AddChildBlock.None,
+            AddChildReason(addChild, account, party),
+            account.IsActive && deactivate == DeactivateBlock.None,
+            DeactivateReason(deactivate, state, party),
+            canActivate,
+            !account.IsActive && !state.ParentIsActive ? localization.Resolve("Account.ParentInactive") : null,
+            party));
+    }
+
+    /// <inheritdoc />
+    public async Task<Result<CreatedAccountDto>> CreateAsync(CreateAccountRequest request, CancellationToken cancellationToken = default)
+    {
+        var parent = await context.Accounts.FirstOrDefaultAsync(a => a.Id == request.ParentId, cancellationToken);
+        if (parent is null)
+            return Result<CreatedAccountDto>.FailureKey(NotFound, HttpStatusCode.NotFound);
+
+        var party = await LinkedPartyAsync(parent.Id, cancellationToken);
+        var state = await StateAsync(parent, party, parentIsActive: true, cancellationToken);
+        switch (AccountRules.AddChildBlocker(state))
+        {
+            case AddChildBlock.Inactive:
+                return Result<CreatedAccountDto>.FailureKey("Account.ParentInactive", HttpStatusCode.Conflict);
+            case AddChildBlock.ChildrenAreAutomatic:
+                return Result<CreatedAccountDto>.FailureKey("Account.ChildrenAreAutomatic", HttpStatusCode.Conflict,
+                    LocalizedNames.Pick(parent.NameAr, parent.NameEn, localization.CurrentLanguage), PartyWord(parent.SystemCode));
+            case AddChildBlock.LinkedToParty:
+                return Result<CreatedAccountDto>.FailureKey("Account.LinkedToParty", HttpStatusCode.Conflict, party!.Name);
+            case AddChildBlock.HasEntries:
+                return Result<CreatedAccountDto>.FailureKey("Account.ParentHasEntries", HttpStatusCode.Conflict);
+        }
+
+        var kind = request.Kind ?? AccountKind.Normal;
+        if (!Enum.IsDefined(kind))
+            return Result<CreatedAccountDto>.FailureKey("Common.InvalidValue", HttpStatusCode.BadRequest);
+        if (kind != AccountKind.Normal)
+        {
+            var cashAndBanks = await SortKeyOfAsync(SystemAccountCode.CashAndBanks, cancellationToken);
+            if (cashAndBanks is null || !AccountRules.KindAllowed(kind, parent.CodeSortKey, cashAndBanks))
+                return Result<CreatedAccountDto>.FailureKey("Account.KindNotAllowed", HttpStatusCode.BadRequest);
+        }
+
+        var nameAr = request.NameAr.Trim();
+        if (await NameTakenAsync(parent.Id, nameAr, exceptId: null, cancellationToken))
+            return Result<CreatedAccountDto>.FailureKey("Account.NameTaken", HttpStatusCode.Conflict);
+
+        for (var attempt = 1; ; attempt++)
+        {
+            var siblingCodes = await context.Accounts
+                .Where(a => a.ParentAccountId == parent.Id)
+                .Select(a => a.AccountCode)
+                .ToListAsync(cancellationToken);
+            var code = AccountCodes.NextChildCode(parent.AccountCode, siblingCodes);
+            var account = new ChartOfAccounts
+            {
+                AccountCode = code,
+                CodeSortKey = AccountCodes.SortKey(code),
+                Type = parent.Type,
+                Kind = kind,
+                ParentAccountId = parent.Id,
+                IsLeaf = true,
+                IsActive = true,
+                IsSystemAccount = false
+            };
+            LocalizedNames.Apply(account, nameAr, request.NameEn);
+            context.Accounts.Add(account);
+            parent.IsLeaf = false;
+
+            try
+            {
+                await context.SaveChangesAsync(cancellationToken);
+                return Result<CreatedAccountDto>.SuccessKey(Saved, new CreatedAccountDto(account.Id, account.AccountCode), HttpStatusCode.Created);
+            }
+            catch (DbUpdateException ex) when (IsUniqueViolation(ex) && attempt < CodeAttempts)
+            {
+                context.Entry(account).State = EntityState.Detached;
+            }
+        }
+    }
+
+    /// <inheritdoc />
+    public async Task<Result<bool>> RenameAsync(int id, ReferenceNameRequest request, CancellationToken cancellationToken = default)
+    {
+        var account = await context.Accounts.FirstOrDefaultAsync(a => a.Id == id, cancellationToken);
+        if (account is null)
+            return Result<bool>.FailureKey(NotFound, HttpStatusCode.NotFound);
+
+        if (await LinkedPartyAsync(id, cancellationToken) is { } party)
+            return Result<bool>.FailureKey("Account.LinkedToParty", HttpStatusCode.Conflict, party.Name);
+
+        var nameAr = request.NameAr.Trim();
+        if (account.ParentAccountId is { } parentId && await NameTakenAsync(parentId, nameAr, id, cancellationToken))
+            return Result<bool>.FailureKey("Account.NameTaken", HttpStatusCode.Conflict);
+
+        LocalizedNames.Apply(account, nameAr, request.NameEn);
+        await context.SaveChangesAsync(cancellationToken);
+        return Result<bool>.SuccessKey(Saved, true);
+    }
+
+    /// <inheritdoc />
+    public async Task<Result<bool>> DeactivateAsync(int id, CancellationToken cancellationToken = default)
+    {
+        var account = await context.Accounts.FirstOrDefaultAsync(a => a.Id == id, cancellationToken);
+        if (account is null)
+            return Result<bool>.FailureKey(NotFound, HttpStatusCode.NotFound);
+        if (!account.IsActive)
+            return Result<bool>.SuccessKey("Account.Deactivated", true);
+
+        var party = await LinkedPartyAsync(id, cancellationToken);
+        var state = await StateAsync(account, party, parentIsActive: true, cancellationToken);
+        switch (AccountRules.DeactivateBlocker(state))
+        {
+            case DeactivateBlock.SystemAccount:
+                return Result<bool>.FailureKey("Account.SystemLocked", HttpStatusCode.Conflict);
+            case DeactivateBlock.LinkedToParty:
+                return Result<bool>.FailureKey("Account.LinkedToParty", HttpStatusCode.Conflict, party!.Name);
+            case DeactivateBlock.HasBalance:
+                return Result<bool>.FailureKey("Account.HasBalance", HttpStatusCode.Conflict, Money(state.Balance));
+            case DeactivateBlock.HasActiveChildren:
+                return Result<bool>.FailureKey("Account.HasActiveChildren", HttpStatusCode.Conflict);
+        }
+
+        account.IsActive = false;
+        await context.SaveChangesAsync(cancellationToken);
+        return Result<bool>.SuccessKey("Account.Deactivated", true);
+    }
+
+    /// <inheritdoc />
+    public async Task<Result<bool>> ActivateAsync(int id, CancellationToken cancellationToken = default)
+    {
+        var account = await context.Accounts.FirstOrDefaultAsync(a => a.Id == id, cancellationToken);
+        if (account is null)
+            return Result<bool>.FailureKey(NotFound, HttpStatusCode.NotFound);
+        if (account.IsActive)
+            return Result<bool>.SuccessKey("Account.Activated", true);
+
+        var parentIsActive = account.ParentAccountId is not { } parentId
+            || await context.Accounts.AnyAsync(a => a.Id == parentId && a.IsActive, cancellationToken);
+        if (!parentIsActive)
+            return Result<bool>.FailureKey("Account.ParentInactive", HttpStatusCode.Conflict);
+
+        account.IsActive = true;
+        await context.SaveChangesAsync(cancellationToken);
+        return Result<bool>.SuccessKey("Account.Activated", true);
+    }
+
+    /// <inheritdoc />
+    public async Task<Result<FileDownload>> ExportTreeAsync(AccountTreeExportQuery query, CancellationToken cancellationToken = default)
+    {
+        var keys = (query.Columns ?? string.Empty)
+            .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            .Distinct(StringComparer.Ordinal)
+            .ToList();
+        if (keys.Count == 0)
+            keys = [.. AccountTreeColumns.All];
+        if (keys.FirstOrDefault(k => !AccountTreeColumns.All.Contains(k)) is { } unknown)
+            return Result<FileDownload>.FailureKey("Export.UnknownColumn", HttpStatusCode.BadRequest, unknown);
+
+        var rows = await TreeRowsAsync(cancellationToken);
+        var language = localization.CurrentLanguage;
+        var table = new ExportTable(
+            localization.Resolve("Account.TreeTitle"),
+            FileNamePrefix,
+            keys.Select(Column).ToList(),
+            rows.Take(ExportLimits.MaxRows + 1)
+                .Select(row => (IReadOnlyList<object?>)keys.Select(key => Cell(row, key, language)).ToList())
+                .ToList(),
+            []);
+        return await export.ExportAsync(table, query.Format, cancellationToken);
+    }
+
+    /// <summary>All accounts in code order, each with its balance and its sub-accounts' (posted lines only, §1.5).</summary>
+    private async Task<List<TreeRow>> TreeRowsAsync(CancellationToken cancellationToken)
+    {
+        var accounts = await context.Accounts.AsNoTracking()
+            .OrderBy(a => a.CodeSortKey)
+            .Select(a => new TreeRow
+            {
+                Id = a.Id,
+                ParentId = a.ParentAccountId,
+                Code = a.AccountCode,
+                NameAr = a.NameAr,
+                NameEn = a.NameEn,
+                Type = a.Type,
+                Kind = a.Kind,
+                IsLeaf = a.IsLeaf,
+                IsActive = a.IsActive,
+                SystemCode = a.SystemCode
+            })
+            .ToListAsync(cancellationToken);
+
+        var totals = await context.journalEntriesDetails.AsNoTracking()
+            .Where(d => d.JournalEntry.IsPosted == true)
+            .GroupBy(d => d.AccountId)
+            .Select(g => new { AccountId = g.Key, Debit = g.Sum(d => d.Debit), Credit = g.Sum(d => d.Credit) })
+            .ToDictionaryAsync(t => t.AccountId, cancellationToken);
+
+        var byId = accounts.ToDictionary(a => a.Id);
+        foreach (var account in accounts)
+        {
+            if (totals.TryGetValue(account.Id, out var own))
+            {
+                account.Debit = own.Debit;
+                account.Credit = own.Credit;
+            }
+        }
+        // A child's sort key is longer than its parent's, so walking backwards rolls every level up once.
+        for (var i = accounts.Count - 1; i >= 0; i--)
+        {
+            var account = accounts[i];
+            if (account.ParentId is { } parentId && byId.TryGetValue(parentId, out var parent))
+            {
+                parent.Debit += account.Debit;
+                parent.Credit += account.Credit;
+            }
+        }
+        foreach (var account in accounts)
+            account.Balance = AccountBalanceCalculator.NormalBalance(account.Type.Nature(account.SystemCode), account.Debit, account.Credit);
+
+        return accounts;
+    }
+
+    /// <summary>What the rules need about <paramref name="account"/>, read in a few small queries.</summary>
+    private async Task<AccountState> StateAsync(
+        ChartOfAccounts account, LinkedPartyDto? party, bool parentIsActive, CancellationToken cancellationToken)
+    {
+        var prefix = account.CodeSortKey + ".";
+        var totals = await context.journalEntriesDetails.AsNoTracking()
+            .Where(d => d.JournalEntry.IsPosted == true
+                && (d.AccountId == account.Id || d.Account.CodeSortKey.StartsWith(prefix)))
+            .GroupBy(_ => 1)
+            .Select(g => new { Debit = g.Sum(d => d.Debit), Credit = g.Sum(d => d.Credit) })
+            .FirstOrDefaultAsync(cancellationToken);
+        var balance = totals is null
+            ? 0m
+            : AccountBalanceCalculator.NormalBalance(account.Type.Nature(account.SystemCode), totals.Debit, totals.Credit);
+
+        var hasLines = await context.journalEntriesDetails.AnyAsync(d => d.AccountId == account.Id, cancellationToken);
+        var hasActiveChildren = await context.Accounts.AnyAsync(a => a.ParentAccountId == account.Id && a.IsActive, cancellationToken);
+
+        return new AccountState(
+            account.SystemCode, account.IsActive, account.IsLeaf, hasLines, party is not null,
+            balance, hasActiveChildren, parentIsActive);
+    }
+
+    /// <summary>The customer, supplier or rep that owns the account, if any.</summary>
+    private async Task<LinkedPartyDto?> LinkedPartyAsync(int accountId, CancellationToken cancellationToken)
+    {
+        var customer = await context.Distributors_MerchantsAndAgents.AsNoTracking()
+            .Where(c => c.AccountId == accountId)
+            .Select(c => new LinkedPartyDto("Customer", c.UserId, c.User != null ? c.User.FullName : string.Empty))
+            .FirstOrDefaultAsync(cancellationToken);
+        if (customer is not null)
+            return customer;
+
+        var supplier = await context.Suppliers.AsNoTracking()
+            .Where(s => s.AccountId == accountId)
+            .Select(s => new { s.Id, s.Name })
+            .FirstOrDefaultAsync(cancellationToken);
+        if (supplier is not null)
+            return new LinkedPartyDto("Supplier", supplier.Id.ToString(CultureInfo.InvariantCulture), supplier.Name);
+
+        var rep = await context.Representatives.AsNoTracking()
+            .Where(r => r.CustodyAccountId == accountId)
+            .Select(r => new { Code = r.RepresentativesCode ?? string.Empty, Name = r.User != null ? r.User.FullName : string.Empty })
+            .FirstOrDefaultAsync(cancellationToken);
+        return rep is null ? null : new LinkedPartyDto("Representative", rep.Code, rep.Name);
+    }
+
+    private Task<bool> NameTakenAsync(int parentId, string nameAr, int? exceptId, CancellationToken cancellationToken)
+        => context.Accounts.AnyAsync(
+            a => a.ParentAccountId == parentId && a.NameAr == nameAr && (exceptId == null || a.Id != exceptId),
+            cancellationToken);
+
+    private Task<string?> SortKeyOfAsync(SystemAccountCode code, CancellationToken cancellationToken)
+        => context.Accounts.Where(a => a.SystemCode == code).Select(a => a.CodeSortKey).FirstOrDefaultAsync(cancellationToken);
+
+    private string? SystemNote(SystemAccountCode? code)
+    {
+        if (code is not { } systemCode)
+            return null;
+        var key = $"Account.SystemNote.{systemCode}";
+        var text = localization.Resolve(key);
+        return text == key ? localization.Resolve("Account.SystemNote.Default") : text;
+    }
+
+    private string? AddChildReason(AddChildBlock block, ChartOfAccounts account, LinkedPartyDto? party) => block switch
+    {
+        AddChildBlock.None => null,
+        AddChildBlock.Inactive => localization.Resolve("Account.ParentInactive"),
+        AddChildBlock.ChildrenAreAutomatic => localization.Resolve("Account.ChildrenAreAutomatic",
+            LocalizedNames.Pick(account.NameAr, account.NameEn, localization.CurrentLanguage), PartyWord(account.SystemCode)),
+        AddChildBlock.LinkedToParty => localization.Resolve("Account.LinkedToParty", party!.Name),
+        AddChildBlock.HasEntries => localization.Resolve("Account.AddChildBlocked.HasEntries"),
+        _ => throw new ArgumentOutOfRangeException(nameof(block), block, null)
+    };
+
+    private string? DeactivateReason(DeactivateBlock block, AccountState state, LinkedPartyDto? party) => block switch
+    {
+        DeactivateBlock.None => null,
+        DeactivateBlock.SystemAccount => localization.Resolve("Account.SystemLocked"),
+        DeactivateBlock.LinkedToParty => localization.Resolve("Account.LinkedToParty", party!.Name),
+        DeactivateBlock.HasBalance => localization.Resolve("Account.HasBalance", Money(state.Balance)),
+        DeactivateBlock.HasActiveChildren => localization.Resolve("Account.HasActiveChildren"),
+        _ => throw new ArgumentOutOfRangeException(nameof(block), block, null)
+    };
+
+    /// <summary>«عميل» / «مورد» / «مندوب» for the parent whose children come with that party.</summary>
+    private string PartyWord(SystemAccountCode? parent) => localization.Resolve(parent switch
+    {
+        SystemAccountCode.SuppliersParent => "Account.PartyKind.Supplier",
+        SystemAccountCode.RepCustody => "Account.PartyKind.Representative",
+        _ => "Account.PartyKind.Customer"
+    });
+
+    private ExportColumn Column(string key) => new(
+        localization.Resolve($"Account.Column.{key}"),
+        key == AccountTreeColumns.Balance ? ExportColumnKind.Money : ExportColumnKind.Text);
+
+    private object? Cell(TreeRow row, string key, string language) => key switch
+    {
+        AccountTreeColumns.Code => row.Code,
+        AccountTreeColumns.Name => new string(' ', Depth(row.Code) * IndentPerLevel) + LocalizedNames.Pick(row.NameAr, row.NameEn, language),
+        AccountTreeColumns.Type => localization.Resolve($"Account.Type.{row.Type}"),
+        AccountTreeColumns.Balance => row.Balance,
+        AccountTreeColumns.IsActive => localization.Resolve(row.IsActive ? "Account.Status.Active" : "Account.Status.Inactive"),
+        _ => null
+    };
+
+    private static bool Matches(TreeRow row, string term)
+        => row.Code.StartsWith(term, StringComparison.Ordinal)
+           || row.NameAr.Contains(term, StringComparison.OrdinalIgnoreCase)
+           || (row.NameEn?.Contains(term, StringComparison.OrdinalIgnoreCase) ?? false);
+
+    /// <summary>The matches and every parent above them, so the way to each match shows.</summary>
+    private static HashSet<int> WithAncestors(HashSet<int> matches, List<TreeRow> rows)
+    {
+        var parentOf = rows.ToDictionary(r => r.Id, r => r.ParentId);
+        var shown = new HashSet<int>(matches);
+        foreach (var id in matches)
+        {
+            var current = parentOf[id];
+            while (current is { } parentId && shown.Add(parentId))
+                current = parentOf.GetValueOrDefault(parentId);
+        }
+        return shown;
+    }
+
+    private static int Depth(string code) => code.Count(c => c == '.');
+
+    private static string Money(decimal amount) => amount.ToString("N2", CultureInfo.InvariantCulture);
+
+    private static bool IsUniqueViolation(DbUpdateException exception)
+        => exception.InnerException is SqlException { Number: UniqueIndexViolation or UniqueConstraintViolation };
+
+    /// <summary>One account in the tree, with its balance rolled up from its sub-accounts.</summary>
+    private sealed class TreeRow
+    {
+        public int Id { get; init; }
+        public int? ParentId { get; init; }
+        public string Code { get; init; } = string.Empty;
+        public string NameAr { get; init; } = string.Empty;
+        public string? NameEn { get; init; }
+        public AccountTypes Type { get; init; }
+        public AccountKind Kind { get; init; }
+        public bool IsLeaf { get; init; }
+        public bool IsActive { get; init; }
+        public SystemAccountCode? SystemCode { get; init; }
+        public decimal Debit { get; set; }
+        public decimal Credit { get; set; }
+        public decimal Balance { get; set; }
+    }
+}

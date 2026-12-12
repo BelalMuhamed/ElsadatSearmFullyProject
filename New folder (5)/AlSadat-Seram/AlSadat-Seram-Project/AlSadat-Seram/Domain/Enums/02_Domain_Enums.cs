@@ -67,5 +67,12 @@ namespace Domain.Enums
             AccountTypes.Income => AccountNature.Credit,
             _ => AccountNature.Debit
         };
+
+        /// <summary>
+        /// Normal balance side of an account: its type's, except the contra accounts (contract M3 §1.5):
+        /// «مرتجعات المبيعات» is income with a debit nature.
+        /// </summary>
+        public static AccountNature Nature(this AccountTypes type, SystemAccountCode? systemCode)
+            => systemCode == SystemAccountCode.SalesReturns ? AccountNature.Debit : type.Nature();
     }
 }

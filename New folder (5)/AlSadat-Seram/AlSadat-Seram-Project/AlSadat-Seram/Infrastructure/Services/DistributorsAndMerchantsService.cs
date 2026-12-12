@@ -127,9 +127,7 @@ namespace Infrastructure.Services
                 {
                     userId = user.Id.ToString(),
                     accountName = user.FullName,
-                    parentAccountId = 8,
-                    isLeaf = true,
-                    isActive = true
+                    parentAccountId = 8
                 };
                 var IsAccountAdded = await _serviceManager.treeService.AddNewAccount(CustomerAccountToAddInTreeAccountant);
                 if (!IsAccountAdded.IsSuccess)

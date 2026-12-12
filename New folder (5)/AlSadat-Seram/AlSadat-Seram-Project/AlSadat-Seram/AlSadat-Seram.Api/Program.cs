@@ -91,6 +91,7 @@ internal class Program
         builder.Services.AddScoped<IAuditTrail, AuditTrail>();
         builder.Services.AddScoped<IDocumentNumberService, DocumentNumberService>();
         builder.Services.AddScoped<IJournalPostingService, JournalPostingService>();
+        builder.Services.AddScoped<IAccountService, AccountService>();
         builder.Services.AddScoped<IApprovalService, ApprovalService>();
         builder.Services.AddScoped<INotificationPublisher, NotificationPublisher>();
         builder.Services.AddScoped<INotificationService, NotificationService>();

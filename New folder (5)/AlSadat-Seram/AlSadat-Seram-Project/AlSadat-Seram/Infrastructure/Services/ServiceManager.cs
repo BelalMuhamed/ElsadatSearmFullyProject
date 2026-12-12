@@ -127,7 +127,7 @@ public class ServiceManager : IServiceManager
             _systemGuard = new Lazy<ISystemAccountGuard>(() => new SystemAccountGuard(UnitOfWork));
             _financialReports = new Lazy<IFinancialReportsService>(
                 () => new FinancialReportsService(UnitOfWork, _systemGuard.Value));
-            _treeService = new Lazy<ITreeAccounts>(() => new TreeAccountsService(UnitOfWork, _systemGuard.Value));
+            _treeService = new Lazy<ITreeAccounts>(() => new TreeAccountsService(UnitOfWork));
             _supplierService = new Lazy<ISupplierContract>(
         () => new SupplierService(UnitOfWork, ExcelReader, this));
             _PlumberService = new Lazy<IPlumberContract>(() => new PlumberService(UnitOfWork));

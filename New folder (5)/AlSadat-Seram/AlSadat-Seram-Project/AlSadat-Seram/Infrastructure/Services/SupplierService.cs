@@ -268,9 +268,7 @@ namespace Infrastructure.Services
                 {
                     userId = supplier.Id.ToString(),
                     accountName = supplier.Name,
-                    parentAccountId = SuppliersParentAccountId,
-                    isLeaf = true,
-                    isActive = true
+                    parentAccountId = SuppliersParentAccountId
                 };
 
                 var accountResult = await serviceManager.treeService.AddNewAccount(supplierAccountDto);
@@ -631,9 +629,7 @@ namespace Infrastructure.Services
                 {
                     userId = supplier.Id.ToString(),
                     accountName = supplier.Name,
-                    parentAccountId = SuppliersParentAccountId,
-                    isLeaf = true,
-                    isActive = true
+                    parentAccountId = SuppliersParentAccountId
                 };
 
                 var accountResult = await serviceManager.treeService.AddNewAccount(accountDto);
