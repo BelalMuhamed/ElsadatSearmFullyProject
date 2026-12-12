@@ -1,13 +1,13 @@
 # Sadat Searm ERP — Project Context
-_Last updated: 2026-12-12 (M3-S1 closed, next M3-S2) · Read this first in any new session · Update it with `/handoff` at the end of every session._
+_Last updated: 2026-12-12 (M3-S2 closed, next M3-S3) · Read this first in any new session · Update it with `/handoff` at the end of every session._
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
-- **Step:** M3-S2 (backend: system accounts + chart of accounts). Parts 1–4 done; part 5 (hand-over running) in progress.
-- **Done in this step:** [x] part 1 permissions (`4d8cad6`). [x] part 2 migration `M3Accounts` + system-accounts upsert (`2714a84`). [x] part 3 `api/accounts` (`26eba12`). [x] part 4 `api/lookups/accounts`, party-account methods on `IAccountService`, `vatRate` on company profile (optional in PUT until screen 75 gets the field — flip to `[Required]` in M3's frontend session), change-log keys. 287/287.
-- **In progress / next part:** part 5: API on 5036 + frontend on 4400, test scenarios in `claude-reply/index.html`; after Belal's OK → `/handoff` closes M3-S2. Next session M3-S3 (journal entries: `IsPosted`→`Status`, `api/journal-entries`, statement; delete `JournalEntryController`/`JournalEntryService`/`JournalEntryDetailsService` + `AccountDetailsDto*`).
-- **Uncommitted changes:** none after the part-4 commit (Belal's own `Frontend/sadat-erp/angular.json` left untouched).
-- **Decisions taken in this step:** none. Contract §1.2 corrected (name uniqueness = service check). Temporary: `vatRate` optional in PUT (see README M3-S2 part 4).
-- **Gotcha:** an API on 5036 locks the Debug `bin`: build/test with `--artifacts-path <scratchpad>/artifacts`; `dotnet test` on the `.slnx` does not build `AlSadat-Seram.Api`, so run `dotnet build` too. Migrations with `--configuration Release`. `dotnet run` without a launch profile is Production → old DB; use `--launch-profile http`. Frontend: `npx ng serve --port 4400 --host 127.0.0.1` (plain `--port` binds IPv6 `[::1]` only). e2e: rate limit 100/min per signed-in user (per IP when anonymous), forgot-password 5 per 15 min per IP. No servers running (Claude stopped the M2-S4 ones at the start of M3-S2).
+- **Step:** M3-S3 (backend: journal entries + account statement) — not started.
+- **Done in this step:** nothing yet. M3-S2 closed: commits `4d8cad6`, `2714a84`, `26eba12`, `8a3768d` + docs close.
+- **In progress / next part:** start M3-S3 with `/start`: contract M3 §1.4–§1.6, §2.2, §2.3, §2.6–§2.7. `JournalEntries.IsPosted` → `Status` (Draft/Posted) + `JE-` number at posting only (D111), `api/journal-entries` (list/detail/create draft/update draft/delete draft/post/reverse/export), statement `GET /api/accounts/{id}/statement` (+ export/print) with opening balance in SQL (C14), `Audit.JournalPosted`/`JournalReversed`; delete `JournalEntryController`, `JournalEntryService` (`IJounalEntryContract`), `JournalEntryDetailsService` (`IjournalEntryDetails`), `AccountDetailsDto*`/`AccountMovementDto`, `JournalEntriesDto`, `JournalEntryFilterationReq`. `AccountService.TreeRowsAsync`/`StateAsync` use `IsPosted == true` → switch to `Status == Posted`.
+- **Uncommitted changes:** none (Belal's own `Frontend/sadat-erp/angular.json` left untouched).
+- **Decisions taken in this step:** none. Working rule (Belal, 2026-12-12): backend-only sessions are not tested in Swagger; Belal tests them through the UI when its frontend session is done. Temporary: `vatRate` optional in the company-profile PUT until screen 75 gets the field (make it `[Required]` then).
+- **Gotcha:** an API on 5036 locks the Debug `bin`: build/test with `--artifacts-path <scratchpad>/artifacts`; `dotnet test` on the `.slnx` does not build `AlSadat-Seram.Api`, so run `dotnet build` too. Migrations with `--configuration Release`. `dotnet run` without a launch profile is Production → old DB; use `--launch-profile http`. Frontend: `npx ng serve --port 4400 --host 127.0.0.1` (plain `--port` binds IPv6 `[::1]` only). e2e: rate limit 100/min per signed-in user (per IP when anonymous), forgot-password 5 per 15 min per IP. No servers running (Claude stopped the M3-S2 ones at the close).
 - **Open questions:** Hosting: Huawei Cloud Egypt instead of Azure — not decided, revisit at the deploy session. `TaxCard` = "14" stays on purpose (D102). Draft vs confirm numbering for invoices — decide in M6/M7. The design writes account codes without dots (`1101`); we keep D9 (dotted).
 
 ## Overview
@@ -218,7 +218,8 @@ Order: F0 → F1 → F2+F3 → F4+F5+F6 → F7+F8 → (F9 in M1; F10–F15 wired
 - [x] **M2-S3 — frontend: regions, company profile, leave types + holidays** (2026-12-12)
 - [x] **M2-S4 — frontend: change log + departments** (2026-12-12) — M2 complete
 - [x] **M3-S1 — M3 spec + contract (`Docs/docs/contracts/M3.md`) + D10 (tax)** (2026-12-12)
-- [ ] **M3-S2 — backend: system accounts + chart of accounts** ← in progress
+- [x] **M3-S2 — backend: system accounts + chart of accounts** (2026-12-12) — Swagger test deferred: Belal tests through the M3 screens
+- [ ] **M3-S3 — backend: journal entries + account statement** ← next
 
 ## Modules / features status
 | Module | Backend | Frontend | Notes |
@@ -303,3 +304,4 @@ Order: F0 → F1 → F2+F3 → F4+F5+F6 → F7+F8 → (F9 in M1; F10–F15 wired
 - 2026-12-12 — M2-S3 closed (Belal tested and confirmed): frontend screens 76 regions (+ Excel import, D103), 75 company profile (A4/A5 preview), 77 leave types + holidays; own date field `sr-date` (D104); print fix for `+` phone numbers; commits `8b69e58` → `eb3b7e7`. Front 255/255, back 249/249. Next: M2-S4.
 - 2026-12-12 — M2-S4 closed (Belal tested and confirmed), so M2 is complete: departments page (D100, inline rows D107), shared `sr-filter-dates` (D105) + `sr-date compact`, change log screen 78 (last 7 days start via `defaultFiltersGuard`, D106, «افتح» by kind + permission, export); commits `c0aa664` → `2ec921b`. Frontend 272/272, backend 249/249. Next: M3-S1.
 - 2026-12-12 — M3-S1 closed (Belal approved the contract): `Docs/docs/contracts/M3.md` (tables + 13 new system accounts, journal status/number at posting, VAT `CompanyProfile.VatRate`, `Accounting.*` permissions, endpoints, messages); decisions D10 b, D108–D111; paper only, backend build 0 errors and 249/249 tests unchanged; commits `d0c4f2c` → `d5b23af` + close. Next: M3-S2.
+- 2026-12-12 — M3-S2 closed: accounting permissions (`Accounting.*`, Post/Reverse actions); migration `M3Accounts` (rename `AccountName`→`NameAr`, `NameEn`, `CodeSortKey`, `Kind`, party FKs, `CompanyProfile.VatRate`, cash restructure, sort keys, party links backfilled) + system-accounts upsert by `SystemCode` (27); `api/accounts` (tree, detail, create, rename, activate/deactivate, export), `api/lookups/accounts`, party-account methods, `vatRate` on company profile; old `TreeAccountsController` + most of `ITreeAccounts` removed. Build 0 errors, 287/287 tests. Not tested in Swagger: Belal tests through the M3 screens. Next: M3-S3.
