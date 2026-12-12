@@ -1,14 +1,14 @@
 # Sadat Searm ERP — Project Context
-_Last updated: 2026-12-12 (M3-S1 in progress: decisions D10, D108–D110) · Read this first in any new session · Update it with `/handoff` at the end of every session._
+_Last updated: 2026-12-12 (M3-S1 closed, next M3-S2) · Read this first in any new session · Update it with `/handoff` at the end of every session._
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
-- **Step:** M3-S1 (accounting spec + contract `Docs/docs/contracts/M3.md`, paper only). All 4 parts written; waiting for Belal to review the contract (§4 has 9 review points).
-- **Done in this step:** [x] part 1: README M3-S1 section, tracker جاري, D10 b/D108–D110 a (`d0c4f2c`). [x] part 2: `Docs/docs/contracts/M3.md` §1 (tables, system accounts with dotted codes and `SystemAccountCode` numbers 30–42, journal `Status`/`ManualType`/number at posting, `PostDraftAsync`, VAT `CompanyProfile.VatRate`, 9 `Accounting.*` permission codes, field renames in old code). [x] part 3: §2 endpoints (`api/accounts` tree/detail/create/rename/activate/export, statement + export + A4 print, `api/journal-entries` list/detail/draft CRUD/post/reverse/export, lookups `purpose=posting|payment|expense`, `IAccountService` party accounts, `vatRate`, change-log keys, what is deleted; no account delete endpoint), + journal `RowVersion`. [x] part 4: §3 messages (ar/en, blocked reasons, system notes, source/type names, change-log texts) + §4 nine review points.
-- **In progress / next part:** Belal reviews `Docs/docs/contracts/M3.md` §4 (answers per point). Apply his changes to the contract, record a decision D111 for the review answers (tracker + Decisions table + `CLAUDE.md`), set the contract status line to «اتوافق عليه», close M3-S1 (README status خلص, tracker خلص with commits), then `/handoff`. Next session M3-S2 (system accounts + tree backend).
-- **Uncommitted changes:** none after the part-1 commit (Belal's own `Frontend/sadat-erp/angular.json` left untouched).
-- **Decisions taken in this step:** D10 b, D108 a, D109 a, D110 a (2026-12-12).
-- **Gotcha:** an API on 5036 locks the Debug `bin`: build/test with `--artifacts-path <scratchpad>/artifacts`; `dotnet test` on the `.slnx` does not build `AlSadat-Seram.Api`, so run `dotnet build` too. Migrations with `--configuration Release`. `dotnet run` without a launch profile is Production → old DB; use `--launch-profile http`. Frontend: `npx ng serve --port 4400 --host 127.0.0.1` (plain `--port` binds IPv6 `[::1]` only). e2e: rate limit 100/min per signed-in user (per IP when anonymous), forgot-password 5 per 15 min per IP. The API (5036) and ng serve (4400) from M2-S4 are still running; M3-S1 is paper only so they were left alone.
-- **Open questions:** Hosting: Huawei Cloud Egypt instead of Azure — not decided, revisit at the deploy session. `TaxCard` = "14" stays on purpose (D102). Draft vs confirm numbering — decide in M6/M7. The design writes account codes without dots (`1101`); we keep D9 (dotted).
+- **Step:** M3-S2 (backend: system accounts + chart of accounts). M3-S1 closed 2026-12-12 (contract `Docs/docs/contracts/M3.md` approved, D111).
+- **Done in this step:** nothing yet.
+- **In progress / next part:** start M3-S2 with `/start`: read `Docs/docs/contracts/M3.md` §1.1–§1.3, §1.7–§1.9, §2.1, §2.4–§2.7 and the M3-S2 row in the tracker; then explain the parts to Belal before coding: `SystemAccountCode` 30–42 + seed upsert by `SystemCode` (keep old ids; account 7 → `1.1.1.1` under new `1.1.1`), `ChartOfAccounts` (`NameAr`/`NameEn`, `CodeSortKey`, `Kind`, `IAuditedEntity`, `[Audited]`), party FKs (`AccountId`, `CustodyAccountId`) + backfill, `CompanyProfile.VatRate`, `Accounting.*` permissions (D109, accountant seed without Reverse), `api/accounts` tree/detail/create/rename/activate/export, lookups, `IAccountService`, old field renames (§1.9), deleting `TreeAccountsController` and most of `ITreeAccounts`. Journal entries/statement are M3-S3.
+- **Uncommitted changes:** none (Belal's own `Frontend/sadat-erp/angular.json` left untouched).
+- **Decisions taken in this step:** none yet.
+- **Gotcha:** an API on 5036 locks the Debug `bin`: build/test with `--artifacts-path <scratchpad>/artifacts`; `dotnet test` on the `.slnx` does not build `AlSadat-Seram.Api`, so run `dotnet build` too. Migrations with `--configuration Release`. `dotnet run` without a launch profile is Production → old DB; use `--launch-profile http`. Frontend: `npx ng serve --port 4400 --host 127.0.0.1` (plain `--port` binds IPv6 `[::1]` only). e2e: rate limit 100/min per signed-in user (per IP when anonymous), forgot-password 5 per 15 min per IP. The API (5036) and ng serve (4400) from M2-S4 are still running; stop them (by their PIDs) before M3-S2 changes files they use.
+- **Open questions:** Hosting: Huawei Cloud Egypt instead of Azure — not decided, revisit at the deploy session. `TaxCard` = "14" stays on purpose (D102). Draft vs confirm numbering for invoices — decide in M6/M7. The design writes account codes without dots (`1101`); we keep D9 (dotted).
 
 ## Overview
 ERP for Sadat Searm (sanitary-ware / plumbing products manufacturer & distributor): sales/purchase invoices, stock & warehouses,
@@ -180,6 +180,7 @@ Plan: `Docs/docs/refactor/PLAN.md` (online original: https://claude.ai/artifact/
 | 2026-12-12 | **D108** Journal entries list and account statement are built on our list pattern (not in the design) | drafts need a place to be found and posted | statement only |
 | 2026-12-12 | **D109** Accounting permissions: `Accounting.Accounts` (View, Create, Update, Export), `Accounting.JournalEntries` (View, Create, Post, Reverse▲, Export) | separation between writing and posting | one `Accounting.Manage` |
 | 2026-12-12 | **D110** A posted manual entry is reversed directly by a `Reverse`▲ holder with a reason, no approval request; document entries are reversed from their document | rare action, permission already sensitive | approval request |
+| 2026-12-12 | **D111** M3 contract review: no account delete (rename/deactivate only); «محاسب» gets every accounting code except Reverse▲; `JE-` number at posting only; no manual sub-accounts under customers/suppliers/rep custody; deactivate needs zero balance and no active children; statement and journal list open on the current month; VAT rate field on screen 75; expenses parents `5.3`/`5.4`; payroll/loan codes stay until M9 (C9) | Belal approved all 9 points (a) | delete unused accounts; number drafts on save |
 
 ## Pending decisions (decide when their module comes)
 D6 BackgroundService jobs · D11 wallet+ledger · D12 HR questions · D13 loyalty cash expense account · D14 warranty duration · D15 purchases before sales.
@@ -216,7 +217,8 @@ Order: F0 → F1 → F2+F3 → F4+F5+F6 → F7+F8 → (F9 in M1; F10–F15 wired
 - [x] **M2-S2 — the whole M2 backend** (2026-12-12)
 - [x] **M2-S3 — frontend: regions, company profile, leave types + holidays** (2026-12-12)
 - [x] **M2-S4 — frontend: change log + departments** (2026-12-12) — M2 complete
-- [ ] **M3-S1 — M3 spec + contract + D10 (tax)** ← in progress
+- [x] **M3-S1 — M3 spec + contract (`Docs/docs/contracts/M3.md`) + D10 (tax)** (2026-12-12)
+- [ ] **M3-S2 — backend: system accounts + chart of accounts** ← next
 
 ## Modules / features status
 | Module | Backend | Frontend | Notes |
@@ -300,3 +302,4 @@ Order: F0 → F1 → F2+F3 → F4+F5+F6 → F7+F8 → (F9 in M1; F10–F15 wired
 - 2026-12-12 — M2-S2 closed (Belal confirmed): regions, company profile (print header from the DB), leave types + holidays (from/to), departments + lookups, change log; C11/C12 closed for departments and holidays; commits `6f5b447` → `7519e55`. Backend 249/249. Next: M2-S3.
 - 2026-12-12 — M2-S3 closed (Belal tested and confirmed): frontend screens 76 regions (+ Excel import, D103), 75 company profile (A4/A5 preview), 77 leave types + holidays; own date field `sr-date` (D104); print fix for `+` phone numbers; commits `8b69e58` → `eb3b7e7`. Front 255/255, back 249/249. Next: M2-S4.
 - 2026-12-12 — M2-S4 closed (Belal tested and confirmed), so M2 is complete: departments page (D100, inline rows D107), shared `sr-filter-dates` (D105) + `sr-date compact`, change log screen 78 (last 7 days start via `defaultFiltersGuard`, D106, «افتح» by kind + permission, export); commits `c0aa664` → `2ec921b`. Frontend 272/272, backend 249/249. Next: M3-S1.
+- 2026-12-12 — M3-S1 closed (Belal approved the contract): `Docs/docs/contracts/M3.md` (tables + 13 new system accounts, journal status/number at posting, VAT `CompanyProfile.VatRate`, `Accounting.*` permissions, endpoints, messages); decisions D10 b, D108–D111; paper only, backend build 0 errors and 249/249 tests unchanged; commits `d0c4f2c` → `d5b23af` + close. Next: M3-S2.
