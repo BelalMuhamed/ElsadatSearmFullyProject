@@ -28,6 +28,9 @@ public class CompanyProfile : IAuditedEntity
     /// <summary>Highest VAT rate.</summary>
     public const decimal MaxVatRate = 100m;
 
+    /// <summary>Decimals the rate keeps.</summary>
+    public const int VatRateDecimals = 2;
+
     public byte Id { get; set; } = SingleId;
 
     /// <summary>Arabic name. Both names are required, unlike other two-language records.</summary>
@@ -44,6 +47,10 @@ public class CompanyProfile : IAuditedEntity
 
     /// <summary>The VAT rate a new invoice starts with, 0–100 (D10 b, contract M3 §1.7).</summary>
     public decimal VatRate { get; set; } = DefaultVatRate;
+
+    /// <summary>True for 0–100 with at most two decimals (the column is <c>decimal(5,2)</c>).</summary>
+    public static bool IsValidVatRate(decimal rate)
+        => rate >= 0m && rate <= MaxVatRate && decimal.Round(rate, VatRateDecimals) == rate;
 
     /// <summary>Address line.</summary>
     public string? Address { get; set; }

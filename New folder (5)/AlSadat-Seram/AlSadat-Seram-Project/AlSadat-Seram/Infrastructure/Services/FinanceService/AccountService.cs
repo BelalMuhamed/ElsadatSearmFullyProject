@@ -145,38 +145,8 @@ public sealed class AccountService(
         if (await NameTakenAsync(parent.Id, nameAr, exceptId: null, cancellationToken))
             return Result<CreatedAccountDto>.FailureKey("Account.NameTaken", HttpStatusCode.Conflict);
 
-        for (var attempt = 1; ; attempt++)
-        {
-            var siblingCodes = await context.Accounts
-                .Where(a => a.ParentAccountId == parent.Id)
-                .Select(a => a.AccountCode)
-                .ToListAsync(cancellationToken);
-            var code = AccountCodes.NextChildCode(parent.AccountCode, siblingCodes);
-            var account = new ChartOfAccounts
-            {
-                AccountCode = code,
-                CodeSortKey = AccountCodes.SortKey(code),
-                Type = parent.Type,
-                Kind = kind,
-                ParentAccountId = parent.Id,
-                IsLeaf = true,
-                IsActive = true,
-                IsSystemAccount = false
-            };
-            LocalizedNames.Apply(account, nameAr, request.NameEn);
-            context.Accounts.Add(account);
-            parent.IsLeaf = false;
-
-            try
-            {
-                await context.SaveChangesAsync(cancellationToken);
-                return Result<CreatedAccountDto>.SuccessKey(Saved, new CreatedAccountDto(account.Id, account.AccountCode), HttpStatusCode.Created);
-            }
-            catch (DbUpdateException ex) when (IsUniqueViolation(ex) && attempt < CodeAttempts)
-            {
-                context.Entry(account).State = EntityState.Detached;
-            }
-        }
+        var account = await InsertChildAsync(parent, nameAr, request.NameEn, kind, cancellationToken);
+        return Result<CreatedAccountDto>.SuccessKey(Saved, new CreatedAccountDto(account.Id, account.AccountCode), HttpStatusCode.Created);
     }
 
     /// <inheritdoc />
@@ -268,6 +238,123 @@ public sealed class AccountService(
                 .ToList(),
             []);
         return await export.ExportAsync(table, query.Format, cancellationToken);
+    }
+
+    /// <inheritdoc />
+    public async Task<Result<IReadOnlyList<AccountLookupDto>>> LookupAsync(AccountLookupQuery query, CancellationToken cancellationToken = default)
+    {
+        if (!Enum.IsDefined(query.Purpose))
+            return Result<IReadOnlyList<AccountLookupDto>>.FailureKey("Common.InvalidValue", HttpStatusCode.BadRequest);
+
+        var accounts = context.Accounts.AsNoTracking().Where(a => a.IsLeaf && a.IsActive);
+        switch (query.Purpose)
+        {
+            case AccountLookupPurpose.Payment:
+                accounts = accounts.Where(a => a.Kind != AccountKind.Normal);
+                break;
+            case AccountLookupPurpose.Expense:
+                var operating = await SortKeyOfAsync(SystemAccountCode.OperatingExpenses, cancellationToken) + ".";
+                var selling = await SortKeyOfAsync(SystemAccountCode.SellingExpenses, cancellationToken) + ".";
+                accounts = accounts.Where(a => a.CodeSortKey.StartsWith(operating) || a.CodeSortKey.StartsWith(selling));
+                break;
+        }
+        if (query.Search?.Trim() is { Length: > 0 } term)
+            accounts = accounts.Where(a => a.AccountCode.StartsWith(term) || a.NameAr.Contains(term) || (a.NameEn != null && a.NameEn.Contains(term)));
+
+        var rows = await accounts
+            .OrderBy(a => a.CodeSortKey)
+            .Take(AccountLookupQuery.MaxItems)
+            .Select(a => new LookupRow(a.Id, a.AccountCode, a.CodeSortKey, a.NameAr, a.NameEn, a.Kind))
+            .ToListAsync(cancellationToken);
+        if (query.IncludeId is { } includeId && rows.All(r => r.Id != includeId))
+        {
+            var held = await context.Accounts.AsNoTracking()
+                .Where(a => a.Id == includeId)
+                .Select(a => new LookupRow(a.Id, a.AccountCode, a.CodeSortKey, a.NameAr, a.NameEn, a.Kind))
+                .FirstOrDefaultAsync(cancellationToken);
+            if (held is not null)
+                rows = [.. rows.Append(held).OrderBy(r => r.SortKey, StringComparer.Ordinal)];
+        }
+
+        var language = localization.CurrentLanguage;
+        IReadOnlyList<AccountLookupDto> items = rows
+            .Select(r => new AccountLookupDto(r.Id, r.Code, LocalizedNames.Pick(r.NameAr, r.NameEn, language), r.Kind.ToString()))
+            .ToList();
+        return Result<IReadOnlyList<AccountLookupDto>>.Success(items);
+    }
+
+    /// <inheritdoc />
+    public async Task<int> CreatePartyAccountAsync(PartyAccountParent parent, string nameAr, string? nameEn, CancellationToken cancellationToken = default)
+    {
+        var systemCode = parent switch
+        {
+            PartyAccountParent.Customers => SystemAccountCode.ReceivablesParent,
+            PartyAccountParent.Suppliers => SystemAccountCode.SuppliersParent,
+            PartyAccountParent.RepCustody => SystemAccountCode.RepCustody,
+            _ => throw new ArgumentOutOfRangeException(nameof(parent), parent, null)
+        };
+        var parentAccount = await context.Accounts.FirstOrDefaultAsync(a => a.SystemCode == systemCode, cancellationToken)
+            ?? throw new InvalidOperationException($"System account '{systemCode}' is missing; the startup seed adds it.");
+
+        var account = await InsertChildAsync(parentAccount, nameAr.Trim(), nameEn, AccountKind.Normal, cancellationToken);
+        return account.Id;
+    }
+
+    /// <inheritdoc />
+    public async Task RenamePartyAccountAsync(int accountId, string nameAr, string? nameEn, CancellationToken cancellationToken = default)
+    {
+        var account = await context.Accounts.SingleAsync(a => a.Id == accountId, cancellationToken);
+        LocalizedNames.Apply(account, nameAr, nameEn);
+        await context.SaveChangesAsync(cancellationToken);
+    }
+
+    /// <inheritdoc />
+    public async Task SetPartyAccountActiveAsync(int accountId, bool isActive, CancellationToken cancellationToken = default)
+    {
+        var account = await context.Accounts.SingleAsync(a => a.Id == accountId, cancellationToken);
+        account.IsActive = isActive;
+        await context.SaveChangesAsync(cancellationToken);
+    }
+
+    /// <summary>
+    /// Saves a leaf under <paramref name="parent"/> with the next free code; the parent stops being a leaf.
+    /// Inside a caller's transaction EF rolls back to its savepoint on a clash, so retrying is safe there too.
+    /// </summary>
+    private async Task<ChartOfAccounts> InsertChildAsync(
+        ChartOfAccounts parent, string nameAr, string? nameEn, AccountKind kind, CancellationToken cancellationToken)
+    {
+        for (var attempt = 1; ; attempt++)
+        {
+            var siblingCodes = await context.Accounts
+                .Where(a => a.ParentAccountId == parent.Id)
+                .Select(a => a.AccountCode)
+                .ToListAsync(cancellationToken);
+            var code = AccountCodes.NextChildCode(parent.AccountCode, siblingCodes);
+            var account = new ChartOfAccounts
+            {
+                AccountCode = code,
+                CodeSortKey = AccountCodes.SortKey(code),
+                Type = parent.Type,
+                Kind = kind,
+                ParentAccountId = parent.Id,
+                IsLeaf = true,
+                IsActive = true,
+                IsSystemAccount = false
+            };
+            LocalizedNames.Apply(account, nameAr, nameEn);
+            context.Accounts.Add(account);
+            parent.IsLeaf = false;
+
+            try
+            {
+                await context.SaveChangesAsync(cancellationToken);
+                return account;
+            }
+            catch (DbUpdateException ex) when (IsUniqueViolation(ex) && attempt < CodeAttempts)
+            {
+                context.Entry(account).State = EntityState.Detached;
+            }
+        }
     }
 
     /// <summary>All accounts in code order, each with its balance and its sub-accounts' (posted lines only, §1.5).</summary>
@@ -453,6 +540,9 @@ public sealed class AccountService(
 
     private static bool IsUniqueViolation(DbUpdateException exception)
         => exception.InnerException is SqlException { Number: UniqueIndexViolation or UniqueConstraintViolation };
+
+    /// <summary>One account of a form's list.</summary>
+    private sealed record LookupRow(int Id, string Code, string SortKey, string NameAr, string? NameEn, AccountKind Kind);
 
     /// <summary>One account in the tree, with its balance rolled up from its sub-accounts.</summary>
     private sealed class TreeRow

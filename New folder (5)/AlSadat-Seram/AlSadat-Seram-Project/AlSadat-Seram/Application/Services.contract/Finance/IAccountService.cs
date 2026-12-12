@@ -31,4 +31,20 @@ public interface IAccountService
 
     /// <summary>The whole tree as Excel or PDF, names indented by depth.</summary>
     Task<Result<FileDownload>> ExportTreeAsync(AccountTreeExportQuery query, CancellationToken cancellationToken = default);
+
+    /// <summary>A form's account list (<c>GET /api/lookups/accounts</c>): active leaves in code order, at most 50.</summary>
+    Task<Result<IReadOnlyList<AccountLookupDto>>> LookupAsync(AccountLookupQuery query, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// A new customer's, supplier's or rep's own account, saved inside the caller's transaction (M5, M6, M11).
+    /// The caller stores the id in the party's <c>AccountId</c> / <c>CustodyAccountId</c>.
+    /// </summary>
+    /// <returns>The new account's id.</returns>
+    Task<int> CreatePartyAccountAsync(PartyAccountParent parent, string nameAr, string? nameEn, CancellationToken cancellationToken = default);
+
+    /// <summary>The party was renamed: its account follows.</summary>
+    Task RenamePartyAccountAsync(int accountId, string nameAr, string? nameEn, CancellationToken cancellationToken = default);
+
+    /// <summary>The party was suspended or reactivated: its account follows, whatever its balance (it may still owe).</summary>
+    Task SetPartyAccountActiveAsync(int accountId, bool isActive, CancellationToken cancellationToken = default);
 }

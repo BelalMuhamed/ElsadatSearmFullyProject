@@ -275,6 +275,7 @@ namespace Infrastructure.Services.LocalizationServices
             ["Region.ImportCityExists"] = ("المدينة دي موجودة أصلًا في {0}", "This city already exists in {0}"),
             // Company details (M2 §3)
             ["Company.InvalidPhone"] = ("رقم التليفون مش مظبوط", "The phone number isn't valid"),
+            ["Company.InvalidVatRate"] = ("نسبة الضريبة لازم من 0 لـ 100", "The VAT rate must be between 0 and 100"),
             ["Company.LogoUnreadable"] = ("الصورة دي مش بتفتح. جرّب صورة تانية", "This image can't be read. Try another one"),
             ["Company.Saved"] = ("بيانات الشركة اتحفظت", "Company details saved"),
             ["Company.LogoSaved"] = ("اللوجو اتغيّر", "Logo changed"),
@@ -367,6 +368,10 @@ namespace Infrastructure.Services.LocalizationServices
             ["Audit.Field.Added"] = ("اتضاف", "Added"),
             ["Audit.Field.Removed"] = ("اتشال", "Removed"),
             ["Audit.Field.Category"] = ("الفئة", "Category"),
+            ["Audit.Field.VatRate"] = ("نسبة الضريبة", "VAT rate"),
+            ["Audit.Field.ChartOfAccounts.NameAr"] = ("اسم الحساب", "Account name"),
+            ["Audit.Field.ChartOfAccounts.NameEn"] = ("الاسم بالإنجليزي", "English name"),
+            ["Audit.Field.ChartOfAccounts.IsActive"] = ("شغال", "Active"),
             ["Audit.Value.UserStatus.Active"] = ("نشط", "Active"),
             ["Audit.Value.UserStatus.Suspended"] = ("موقوف", "Suspended"),
             ["Audit.Value.ApprovalStatus.Pending"] = ("مستني", "Pending"),

@@ -49,6 +49,9 @@ public sealed class CompanyProfileService(
         if (!RowVersions.TryRead(request.RowVersion, out var rowVersion))
             return Result<CompanyProfileDto>.ValidationFailure(new Dictionary<string, string[]> { ["rowVersion"] = ["Common.InvalidBody"] });
 
+        if (request.VatRate is { } rate && !CompanyProfile.IsValidVatRate(rate))
+            return Result<CompanyProfileDto>.ValidationFailure(new Dictionary<string, string[]> { ["vatRate"] = ["Company.InvalidVatRate"] });
+
         var profile = await context.CompanyProfiles.SingleAsync(cancellationToken);
         context.Entry(profile).Property(p => p.RowVersion).OriginalValue = rowVersion;
         profile.NameAr = request.NameAr.Trim();
@@ -59,6 +62,8 @@ public sealed class CompanyProfileService(
         profile.Phone = Blank(request.Phone);
         profile.Phone2 = Blank(request.Phone2);
         profile.InvoiceFooter = Blank(request.InvoiceFooter);
+        if (request.VatRate is { } vatRate)
+            profile.VatRate = vatRate;
         await context.SaveChangesAsync(cancellationToken);
         await printProfile.InvalidateAsync(CancellationToken.None);
 
@@ -183,7 +188,7 @@ public sealed class CompanyProfileService(
             .SingleAsync(cancellationToken);
         var profile = row.Profile;
         return new CompanyProfileDto(profile.NameAr, profile.NameEn, profile.CommercialRegister, profile.TaxCard, profile.Address,
-            profile.Phone, profile.Phone2, profile.InvoiceFooter, profile.LogoAttachmentId is not null,
+            profile.Phone, profile.Phone2, profile.InvoiceFooter, profile.LogoAttachmentId is not null, profile.VatRate,
             RowVersions.ToText(profile.RowVersion), row.UpdatedByName,
             profile.UpdatedAt is { } at ? DateTime.SpecifyKind(at, DateTimeKind.Utc) : null);
     }

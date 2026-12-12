@@ -13,13 +13,14 @@ namespace Application.DTOs.Settings;
 /// <param name="Phone2">Second phone.</param>
 /// <param name="InvoiceFooter">The line at the bottom of an invoice.</param>
 /// <param name="HasCustomLogo">False = the logo that ships with the program.</param>
+/// <param name="VatRate">The VAT rate every new invoice starts with, 0–100 (D10).</param>
 /// <param name="RowVersion">Send it back on save; someone else's save in between → 409.</param>
 /// <param name="UpdatedByName">Who saved it last.</param>
 /// <param name="UpdatedAt">When (UTC).</param>
 public sealed record CompanyProfileDto(
     string NameAr, string NameEn, string? CommercialRegister, string? TaxCard, string? Address,
     string? Phone, string? Phone2, string? InvoiceFooter,
-    bool HasCustomLogo, string RowVersion, string? UpdatedByName, DateTime? UpdatedAt);
+    bool HasCustomLogo, decimal VatRate, string RowVersion, string? UpdatedByName, DateTime? UpdatedAt);
 
 /// <summary>The form's fields, as the preview sends them before saving.</summary>
 public class CompanyProfileRequest
@@ -67,4 +68,10 @@ public sealed class UpdateCompanyProfileRequest : CompanyProfileRequest
     /// <summary>The version the form was read at.</summary>
     [Required(ErrorMessage = "Common.Required")]
     public string RowVersion { get; set; } = string.Empty;
+
+    /// <summary>
+    /// The VAT rate (D10), 0–100 with at most two decimals. Empty keeps the saved rate until screen 75
+    /// gets its field in M3's frontend, which then makes it required (contract M3 §2.5).
+    /// </summary>
+    public decimal? VatRate { get; set; }
 }

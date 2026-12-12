@@ -90,3 +90,46 @@ public static class AccountTreeColumns
     /// <summary>Every column, in the table's order.</summary>
     public static readonly IReadOnlyList<string> All = [Code, Name, Type, Balance, IsActive];
 }
+
+/// <summary>Which accounts a form offers (contract M3 §2.4).</summary>
+public enum AccountLookupPurpose
+{
+    /// <summary>Every active leaf: lines of a manual entry (screen 38).</summary>
+    Posting = 1,
+
+    /// <summary>Treasuries and banks: «الخزنة» / «دفعته منين» (M8).</summary>
+    Payment = 2,
+
+    /// <summary>Leaves under «مصروفات تشغيل» and «مصروفات بيع وتوزيع»: an expense's item (M8).</summary>
+    Expense = 3
+}
+
+/// <summary>An account in a form's list: code and name, no balance.</summary>
+public sealed record AccountLookupDto(int Id, string Code, string Name, string Kind);
+
+/// <summary>The search of a form's account list.</summary>
+public sealed class AccountLookupQuery
+{
+    /// <summary>The most accounts one answer holds.</summary>
+    public const int MaxItems = 50;
+
+    /// <summary>The longest search text.</summary>
+    public const int SearchMaxLength = 100;
+
+    public AccountLookupPurpose Purpose { get; set; } = AccountLookupPurpose.Posting;
+
+    /// <summary>Part of the name or the start of the code.</summary>
+    [MaxLength(SearchMaxLength, ErrorMessage = "Common.TooLong")]
+    public string? Search { get; set; }
+
+    /// <summary>The account the form already holds, listed even if it no longer fits.</summary>
+    public int? IncludeId { get; set; }
+}
+
+/// <summary>The system parent a party's own account goes under (contract M3 §2.4).</summary>
+public enum PartyAccountParent
+{
+    Customers = 1,
+    Suppliers = 2,
+    RepCustody = 3
+}

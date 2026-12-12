@@ -8,7 +8,7 @@ namespace Domain.Entities.Finance
     /// An account of the chart of accounts (contract M3 §1.2). Its code, parent, type and kind never
     /// change after it is created; only the names and <see cref="IsActive"/> do.
     /// </summary>
-    [Audited(AuditAreas.Accounting, ReferenceProperty = nameof(AccountCode))]
+    [Audited(AuditAreas.Accounting, ReferenceProperty = nameof(AccountCode), Only = [nameof(NameAr), nameof(NameEn), nameof(IsActive)])]
     public class ChartOfAccounts : BaseEntity, ILocalizedName, IAuditedEntity
     {
         /// <summary>Longest dotted code.</summary>

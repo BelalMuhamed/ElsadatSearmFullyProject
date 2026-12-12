@@ -1,4 +1,6 @@
+using Application.DTOs.FinanceDtos;
 using Application.Services.contract.CurrentUserService;
+using Application.Services.contract.Finance;
 using Application.Services.contract.LocalizationService;
 using Application.Services.contract.Settings;
 using Microsoft.AspNetCore.Authorization;
@@ -13,6 +15,7 @@ namespace AlSadat_Seram.Api.Controllers;
 [Authorize]
 public sealed class LookupsController(
     ILookupService lookups,
+    IAccountService accounts,
     ILocalizationService localization,
     ICurrentUserService currentUser) : BaseApiController(localization, currentUser)
 {
@@ -30,4 +33,9 @@ public sealed class LookupsController(
     [HttpGet("departments")]
     public async Task<IActionResult> Departments([FromQuery] int? includeId, CancellationToken cancellationToken)
         => HandleResult(await lookups.DepartmentsAsync(includeId, cancellationToken));
+
+    /// <summary>Accounts for a form (contract M3 §2.4): <c>purpose</c> = Posting, Payment or Expense.</summary>
+    [HttpGet("accounts")]
+    public async Task<IActionResult> Accounts([FromQuery] AccountLookupQuery query, CancellationToken cancellationToken)
+        => HandleResult(await accounts.LookupAsync(query, cancellationToken));
 }
