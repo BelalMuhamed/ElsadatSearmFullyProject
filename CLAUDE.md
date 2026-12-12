@@ -111,6 +111,7 @@ Secrets (JWT key, connection string `ConnectionStrings:con`, seed password) come
 - **D97–D101 (M2-S1)** M2 permissions are one screen each: under «الإدارة» `Regions`, `CompanyProfile`▲, leave types and holidays, `ChangeLog`▲; under HR `Departments`. The 6 old Governorates/Cities codes go and their holders get Regions by migration (D97 a). A public holiday is one row with from/to dates (D98 a). Whoever has the change-log permission sees all of it (D99 a). Departments get a small page «الموارد البشرية ← الأقسام», not in the design (D100 a). Seed: the 27 governorates and the main cities in Arabic and English, including Sadat City; the rest by import (D101 a).
 - **D102 (M2-S1)** M2 contract review: the «موظف HR» category gets Departments and leave types/holidays automatically; `TaxCard` stays `14` until edited on the screen; 4 leave types are seeded into an empty table; a past holiday stays editable until M9; the regions import adds cities only (an unknown governorate is a row error).
 - **D103 (M2-S3)** The regions Excel import ships with the regions screen in M2-S3, not in M2-S4.
+- **D104 (M2-S3)** Dates are picked with our own `sr-date` (`shared/ui/date`: CDK overlay calendar in the UI language, week from Saturday, value `yyyy-MM-dd`), never the browser's `input type=date`.
 - **Hosting** Azure (Azure Managed Redis in prod). Dev: API + Redis on the same machine (Redis in Docker/WSL).
 
 ## Mandatory coding rules (every touched method complies — no grandfathering)
