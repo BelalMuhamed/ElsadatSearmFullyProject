@@ -32,6 +32,7 @@ public sealed record PrintContext(
 {
     private const char LeftToRightIsolate = '\u2066';
     private const char PopDirectionalIsolate = '\u2069';
+    private const char LeftToRightMark = '\u200E';
 
     /// <summary>True for Arabic: the page flows right to left and digits are Arabic-Indic.</summary>
     public bool IsArabic => Language != "en";
@@ -45,11 +46,13 @@ public sealed record PrintContext(
 
     /// <summary>
     /// Keeps a left-to-right value (phone, tax id, product code) in its own order inside an Arabic
-    /// line: «048 260 1122» would otherwise show as «1122 260 048». Wraps it in Unicode isolates.
+    /// line: «048 260 1122» would otherwise show as «1122 260 048». Wraps it in Unicode isolates, with
+    /// a left-to-right mark first: the PDF engine ignores the isolates inside a longer Arabic line, and
+    /// without the mark a leading «+» jumps to the far end («201008319684+»).
     /// </summary>
     /// <param name="text">A Latin-script value.</param>
     public string Ltr(string? text)
-        => string.IsNullOrEmpty(text) ? string.Empty : IsArabic ? $"{LeftToRightIsolate}{text}{PopDirectionalIsolate}" : text;
+        => string.IsNullOrEmpty(text) ? string.Empty : IsArabic ? $"{LeftToRightIsolate}{LeftToRightMark}{text}{LeftToRightMark}{PopDirectionalIsolate}" : text;
 
     /// <summary>A grouped number in the print language's digits (١٢١٬٨٥٩ / 121,859).</summary>
     /// <param name="value">The number.</param>
