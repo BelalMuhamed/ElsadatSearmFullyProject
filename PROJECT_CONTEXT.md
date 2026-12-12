@@ -1,13 +1,13 @@
 # Sadat Searm ERP — Project Context
-_Last updated: 2026-12-11 (M2-S2 coded, waiting for Belal's test) · Read this first in any new session · Update it with `/handoff` at the end of every session._
+_Last updated: 2026-12-12 (M2-S2 closed, M2-S3 plan sent) · Read this first in any new session · Update it with `/handoff` at the end of every session._
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
-- **Step:** M2-S2 (the whole M2 backend). M2-S1 closed by Belal 2026-12-11; the contract `Docs/docs/contracts/M2.md` is approved.
-- **Done in this step:** ✅ all 6 parts: 1 permissions · 2 regions · 3 company profile · 4 leave types + holidays · 5 departments + lookups · 6 change log (`ChangeLogController`, `ChangeLogService`, `AuditChangeReader`). Build 0 errors, 249/249, tested on LocalDB.
-- **In progress / next part:** Belal's test of M2-S2 (the new API must be restarted on 5036; it applies 5 migrations to the dev DB). After Belal confirms: close M2-S2 in the tracker, then M2-S3 (M2 screens) — explain first.
+- **Step:** M2-S3 (frontend: regions 76, company profile 75, leave types + holidays 77). M2-S2 closed by Belal 2026-12-12.
+- **Done in this step:** nothing yet; the plan is in README › M2-S3 and was sent to Belal (decision D103: regions import now or in M2-S4).
+- **In progress / next part:** waiting for Belal's OK on the plan + D103. Then 4 parts, a commit each: (1) M2 permission codes in `Frontend/sadat-erp/src/app/core/permissions/permission-codes.ts` + `permission` on the company / leave-types / change-log items in `layout/nav/nav-items.ts`; (2) `features/regions/` (+ import if D103 a); (3) `features/company/`; (4) `features/leave-types/`. Register each page in `app.routes.ts` `screens`. Endpoints: contract `Docs/docs/contracts/M2.md` §2.1–2.3.
 - **Uncommitted changes:** none (Belal's own `Frontend/sadat-erp/angular.json` left untouched).
 - **Decisions taken in this step:** none yet.
-- **Gotcha:** Belal's API on 5036 locks the Debug `bin`: build/test with `--artifacts-path <scratchpad>/artifacts`; `dotnet test` on the `.slnx` does not build `AlSadat-Seram.Api`, so run `dotnet build` too. Migrations with `--configuration Release`. `dotnet run` without a launch profile is Production → old DB; use `--launch-profile http`. e2e: rate limit 100/min per signed-in user (per IP when anonymous), forgot-password 5 per 15 min per IP.
+- **Gotcha:** Belal's API on 5036 locks the Debug `bin`: build/test with `--artifacts-path <scratchpad>/artifacts`; `dotnet test` on the `.slnx` does not build `AlSadat-Seram.Api`, so run `dotnet build` too. Migrations with `--configuration Release`. `dotnet run` without a launch profile is Production → old DB; use `--launch-profile http`. e2e: rate limit 100/min per signed-in user (per IP when anonymous), forgot-password 5 per 15 min per IP. The API (5036) and `ng serve` (4400) from the M2-S2 hand-over are still running.
 - **Open questions:** Hosting: Huawei Cloud Egypt instead of Azure — not decided, revisit at the deploy session. `TaxCard` = "14" stays on purpose (D102) — Belal edits it on screen 75. Draft vs confirm numbering — decide in M6/M7.
 
 ## Overview
@@ -204,7 +204,8 @@ Order: F0 → F1 → F2+F3 → F4+F5+F6 → F7+F8 → (F9 in M1; F10–F15 wired
 - [x] **M1-S7 — frontend: permission categories** (2026-12-11)
 - [x] **M1-S8 — frontend: approvals center** (2026-12-11) — M1 complete
 - [x] **M2-S1 — M2 spec + contract (`Docs/docs/contracts/M2.md`)** (2026-12-11)
-- [ ] **M2-S2 — the whole M2 backend** ← coded and pushed, waiting for Belal's test; next M2-S3
+- [x] **M2-S2 — the whole M2 backend** (2026-12-12)
+- [ ] **M2-S3 — frontend: regions, company profile, leave types + holidays** ← current
 
 ## Modules / features status
 | Module | Backend | Frontend | Notes |
@@ -285,3 +286,4 @@ Order: F0 → F1 → F2+F3 → F4+F5+F6 → F7+F8 → (F9 in M1; F10–F15 wired
 - 2026-12-11 — M1-S7 closed (Belal confirmed): permission categories (screens 12, 13), saving a category drops its users' pointless exceptions, the 4 categories new accounts start in cannot be deleted; D91–D93; commits `6600ec3` → `ed028a3`. Backend 227/227, frontend 203/203. Next: M1-S8.
 - 2026-12-11 — M1-S8 closed (Belal confirmed), so M1 is complete: approvals center (screen 9), answered requests, temporary password from the row, bulk approve; D94–D96; commits `c5a800f` → `c7907a3`. Backend 227/227, frontend 215/215. Next: M2-S1.
 - 2026-12-11 — M2-S1 closed (Belal approved the contract): `Docs/docs/contracts/M2.md`; D97–D102; commits `16a1f76` → `118d500`. Next: M2-S2.
+- 2026-12-12 — M2-S2 closed (Belal confirmed): regions, company profile (print header from the DB), leave types + holidays (from/to), departments + lookups, change log; C11/C12 closed for departments and holidays; commits `6f5b447` → `7519e55`. Backend 249/249. Next: M2-S3.
