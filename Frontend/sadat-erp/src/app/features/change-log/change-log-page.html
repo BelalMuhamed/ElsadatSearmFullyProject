@@ -1,0 +1,122 @@
+<sr-page-header [crumbs]="crumbs" [heading]="title" i18n-sub="@@changeLog.sub" sub="مين غيّر إيه وإمتى — للمراجعة والمحاسبة">
+  @if (canExport()) {
+    <sr-export-button [title]="title" path="change-log/export" fileNamePrefix="change-log" [columns]="exportColumns" [list]="list" />
+  }
+</sr-page-header>
+
+<sr-filter-bar i18n-label="@@changeLog.filters" label="فلاتر سجل التغييرات">
+  @if (userOptions().length) {
+    <sr-filter-select
+      i18n-label="@@changeLog.user"
+      label="المستخدم"
+      [options]="userOptions()"
+      [value]="list.filter('userId') || null"
+      (valueChange)="list.setFilter('userId', $event)"
+    />
+  }
+  @if (areaOptions().length) {
+    <sr-filter-select
+      i18n-label="@@changeLog.area"
+      label="الشاشة"
+      [options]="areaOptions()"
+      [value]="list.filter('area') || null"
+      (valueChange)="list.setFilter('area', $event)"
+    />
+  }
+  <sr-filter-dates
+    i18n-label="@@changeLog.when"
+    label="إمتى"
+    [maxDate]="today"
+    [from]="list.filter('from') || null"
+    [to]="list.filter('to') || null"
+    (fromChange)="setDates('from', $event)"
+    (toChange)="setDates('to', $event)"
+  />
+  <sr-search
+    i18n-label="@@changeLog.search"
+    label="رقم مستند أو اسم"
+    [value]="list.filter('search')"
+    (searched)="list.setFilter('search', $event)"
+  />
+</sr-filter-bar>
+
+<sr-table
+  [caption]="title"
+  [columns]="columns"
+  [rows]="rows()"
+  [rowKey]="rowKey"
+  [loading]="list.loading()"
+  [error]="list.error()"
+  (retry)="list.reload()"
+  i18n-errorHeading="@@changeLog.loadFailed"
+  errorHeading="مقدرناش نجيب سجل التغييرات"
+  i18n-emptyHeading="@@changeLog.empty"
+  emptyHeading="مفيش تغييرات بالفلاتر دي"
+  i18n-emptyMessage="@@changeLog.emptyHint"
+  emptyMessage="وسّع الفترة أو غيّر الفلاتر."
+  [page]="list.page()"
+  [pageSize]="list.pageSize()"
+  [total]="list.total()"
+  (pageChange)="list.setPage($event)"
+  (pageSizeChange)="list.setPageSize($event)"
+  minWidth="960px"
+>
+  <ng-template srCell="occurredAt" [srCellOf]="rows()" let-row>
+    <span class="when" [title]="row.moment">{{ row.when }}</span>
+  </ng-template>
+
+  <ng-template srCell="user" [srCellOf]="rows()" let-row>
+    <b class="who" [class.system]="row.isSystem">{{ row.userName }}</b>
+  </ng-template>
+
+  <ng-template srCell="area" [srCellOf]="rows()" let-row>
+    <span class="area">{{ row.areaName }}</span>
+  </ng-template>
+
+  <ng-template srCell="title" [srCellOf]="rows()" let-row>
+    <span class="title">{{ row.title }}</span>
+  </ng-template>
+
+  <ng-template srCell="changes" [srCellOf]="rows()" let-row>
+    @if (row.changes.length === 0 && !row.note) {
+      <span class="faint">—</span>
+    }
+    @if (row.changes.length) {
+      <ul class="changes">
+        @for (change of shownChanges(row); track change.field) {
+          <li>
+            @if (row.changes.length > 1) {
+              <span class="label">{{ change.label }}:</span>
+            }
+            @if (change.old !== null) {
+              <del class="old"><bdi>{{ change.old }}</bdi></del>
+            }
+            @if (change.old !== null && change.new !== null) {
+              <span class="arrow" aria-hidden="true">{{ arrow }}</span>
+            }
+            @if (change.new !== null) {
+              <ins class="new"><bdi>{{ change.new }}</bdi></ins>
+            }
+            @if (change.old === null && change.new === null) {
+              <span class="faint">—</span>
+            }
+          </li>
+        }
+      </ul>
+      @if (hiddenCount(row); as hidden) {
+        <button type="button" class="more" (click)="expand(row)">{{ moreText(hidden) }}</button>
+      }
+    }
+    @if (row.note) {
+      <span class="note">«{{ row.note }}»</span>
+    }
+  </ng-template>
+
+  <ng-template srCell="open" [srCellOf]="rows()" let-row>
+    @if (row.target; as target) {
+      <a srButton size="sm" [routerLink]="target.commands" [queryParams]="target.queryParams" i18n="@@changeLog.open">افتح</a>
+    }
+  </ng-template>
+
+  <span srTableNote i18n="@@changeLog.readOnly">السجل مبيتمسحش ولا يتعدل</span>
+</sr-table>

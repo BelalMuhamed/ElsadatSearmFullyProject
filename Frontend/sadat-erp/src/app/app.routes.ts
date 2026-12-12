@@ -1,9 +1,11 @@
 import { isDevMode } from '@angular/core';
-import { Route, Routes } from '@angular/router';
+import { Params, Route, Routes } from '@angular/router';
 import { authGuard, guestGuard, permissionGuard } from './core/auth/auth.guards';
 import { AdminPermissions } from './core/permissions/permission-codes';
 import { navGroups } from './layout/nav/nav-items';
 import { unsavedChangesGuard } from './shared/forms/unsaved-changes';
+import { defaultFiltersGuard } from './shared/list/list-query';
+import { WEEK_DAYS, addDays, today } from './shared/ui/date/days';
 
 /** Development-only pages (FE-S1 tokens, FE-S3 components, FE-S4 lists): not present in production builds. */
 const devRoutes: Routes = [
@@ -23,6 +25,7 @@ const screens: Readonly<Record<string, Route['loadComponent']>> = {
   'admin/regions/import': () => import('./features/regions/regions-import-page').then((m) => m.RegionsImportPage),
   'admin/leave-types': () => import('./features/leave-types/leave-types-page').then((m) => m.LeaveTypesPage),
   'hr/departments': () => import('./features/departments/departments-page').then((m) => m.DepartmentsPage),
+  'admin/change-log': () => import('./features/change-log/change-log-page').then((m) => m.ChangeLogPage),
   approvals: () => import('./features/approvals/approvals-page').then((m) => m.ApprovalsPage),
   'me/profile': () => import('./features/me/profile-page').then((m) => m.ProfilePage),
 };
@@ -38,6 +41,11 @@ const guarded: Readonly<Record<string, Partial<Route>>> = {
   'hr/departments': { canDeactivate: [unsavedChangesGuard] },
 };
 
+/** Lists that open on starting filters when the URL has none (screen 78: the last 7 days). */
+const startingFilters: Readonly<Record<string, () => Params>> = {
+  'admin/change-log': () => ({ from: addDays(today(), -(WEEK_DAYS - 1)) }),
+};
+
 const comingSoon = () => import('./features/placeholder/coming-soon-page').then((m) => m.ComingSoonPage);
 
 /** A page under its own name and permission: its screen, or «لسه بتتبني» until its module builds it. */
@@ -45,7 +53,7 @@ function page(path: string, label: string, permission?: string): Route {
   return {
     path,
     title: label,
-    canActivate: [permissionGuard(permission)],
+    canActivate: [permissionGuard(permission), ...(startingFilters[path] ? [defaultFiltersGuard(startingFilters[path])] : [])],
     loadComponent: screens[path] ?? comingSoon,
     data: { label },
     ...guarded[path],

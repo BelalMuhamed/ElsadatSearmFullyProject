@@ -1,0 +1,75 @@
+// Screen 78 — ChangeLog.dc.html.
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.when {
+  color: var(--sr-text-soft);
+  white-space: nowrap;
+}
+
+.who {
+  font-weight: 700;
+
+  &.system {
+    color: var(--sr-text-muted);
+    font-weight: 600;
+  }
+}
+
+.area {
+  color: var(--sr-text-soft);
+}
+
+// Before ← after: the old value red and struck, the new one green (the design's colours).
+.changes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.label {
+  color: var(--sr-text-muted);
+  margin-inline-end: 4px;
+}
+
+.old {
+  color: var(--sr-bad);
+  text-decoration: line-through;
+}
+
+.new {
+  color: var(--sr-ok);
+  text-decoration: none;
+}
+
+.arrow {
+  margin-inline: 6px;
+  color: var(--sr-text-faint);
+}
+
+.more {
+  margin-block-start: 2px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--sr-gold);
+  font: 600 12px var(--sr-font);
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.note {
+  display: block;
+  color: var(--sr-text-soft);
+  font-size: 12.5px;
+}

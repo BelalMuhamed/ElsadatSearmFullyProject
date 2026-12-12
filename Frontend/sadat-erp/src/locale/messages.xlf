@@ -3,7 +3,7 @@
   <file id="ngi18n" original="ng.template">
     <unit id="route.login">
       <notes>
-        <note category="location">src/app/app.routes.ts:65</note>
+        <note category="location">src/app/app.routes.ts:73</note>
       </notes>
       <segment>
         <source>تسجيل الدخول</source>
@@ -11,7 +11,7 @@
     </unit>
     <unit id="route.forgotPassword">
       <notes>
-        <note category="location">src/app/app.routes.ts:71</note>
+        <note category="location">src/app/app.routes.ts:79</note>
       </notes>
       <segment>
         <source>نسيت كلمة المرور</source>
@@ -19,7 +19,7 @@
     </unit>
     <unit id="route.changePassword">
       <notes>
-        <note category="location">src/app/app.routes.ts:77</note>
+        <note category="location">src/app/app.routes.ts:85</note>
       </notes>
       <segment>
         <source>تغيير كلمة المرور</source>
@@ -27,7 +27,7 @@
     </unit>
     <unit id="route.userPermissions">
       <notes>
-        <note category="location">src/app/app.routes.ts:89</note>
+        <note category="location">src/app/app.routes.ts:97</note>
       </notes>
       <segment>
         <source>صلاحيات مستخدم</source>
@@ -35,7 +35,7 @@
     </unit>
     <unit id="route.newCategory">
       <notes>
-        <note category="location">src/app/app.routes.ts:90</note>
+        <note category="location">src/app/app.routes.ts:98</note>
         <note category="location">src/app/features/categories/new-category-page.ts:68</note>
       </notes>
       <segment>
@@ -44,7 +44,7 @@
     </unit>
     <unit id="route.regionsImport">
       <notes>
-        <note category="location">src/app/app.routes.ts:91</note>
+        <note category="location">src/app/app.routes.ts:99</note>
       </notes>
       <segment>
         <source>استيراد مدن</source>
@@ -52,7 +52,7 @@
     </unit>
     <unit id="route.approvals">
       <notes>
-        <note category="location">src/app/app.routes.ts:92</note>
+        <note category="location">src/app/app.routes.ts:100</note>
         <note category="location">src/app/features/approvals/approvals-page.ts:116</note>
       </notes>
       <segment>
@@ -61,7 +61,7 @@
     </unit>
     <unit id="route.notifications">
       <notes>
-        <note category="location">src/app/app.routes.ts:93</note>
+        <note category="location">src/app/app.routes.ts:101</note>
       </notes>
       <segment>
         <source>الإشعارات</source>
@@ -69,7 +69,7 @@
     </unit>
     <unit id="route.forbidden">
       <notes>
-        <note category="location">src/app/app.routes.ts:96</note>
+        <note category="location">src/app/app.routes.ts:104</note>
       </notes>
       <segment>
         <source>مش معاك صلاحية</source>
@@ -77,7 +77,7 @@
     </unit>
     <unit id="route.notFound">
       <notes>
-        <note category="location">src/app/app.routes.ts:101</note>
+        <note category="location">src/app/app.routes.ts:109</note>
       </notes>
       <segment>
         <source>الصفحة مش موجودة</source>
@@ -1132,6 +1132,7 @@
       <notes>
         <note category="location">src/app/features/categories/categories-page.ts:67</note>
         <note category="location">src/app/features/categories/new-category-page.ts:70</note>
+        <note category="location">src/app/features/change-log/change-log-page.ts:58</note>
         <note category="location">src/app/features/company/company-page.ts:61</note>
         <note category="location">src/app/features/leave-types/leave-types-page.ts:128</note>
         <note category="location">src/app/features/regions/regions-import-page.ts:35</note>
@@ -1664,6 +1665,154 @@
       </notes>
       <segment>
         <source>فئة «<ph id="0" equiv="name" disp="names.nameAr"/>» اتعملت.</source>
+      </segment>
+    </unit>
+    <unit id="changeLog.sub">
+      <notes>
+        <note category="location">src/app/features/change-log/change-log-page.html:1,3</note>
+      </notes>
+      <segment>
+        <source>مين غيّر إيه وإمتى — للمراجعة والمحاسبة</source>
+      </segment>
+    </unit>
+    <unit id="changeLog.filters">
+      <notes>
+        <note category="location">src/app/features/change-log/change-log-page.html:7,8</note>
+      </notes>
+      <segment>
+        <source>فلاتر سجل التغييرات</source>
+      </segment>
+    </unit>
+    <unit id="changeLog.user">
+      <notes>
+        <note category="location">src/app/features/change-log/change-log-page.html:11,12</note>
+      </notes>
+      <segment>
+        <source>المستخدم</source>
+      </segment>
+    </unit>
+    <unit id="changeLog.area">
+      <notes>
+        <note category="location">src/app/features/change-log/change-log-page.html:21</note>
+        <note category="location">src/app/features/change-log/change-log-page.ts:72</note>
+      </notes>
+      <segment>
+        <source>الشاشة</source>
+      </segment>
+    </unit>
+    <unit id="changeLog.when">
+      <notes>
+        <note category="location">src/app/features/change-log/change-log-page.html:29,30</note>
+        <note category="location">src/app/features/change-log/change-log-page.ts:70</note>
+      </notes>
+      <segment>
+        <source>إمتى</source>
+      </segment>
+    </unit>
+    <unit id="changeLog.search">
+      <notes>
+        <note category="location">src/app/features/change-log/change-log-page.html:37,38</note>
+      </notes>
+      <segment>
+        <source>رقم مستند أو اسم</source>
+      </segment>
+    </unit>
+    <unit id="changeLog.loadFailed">
+      <notes>
+        <note category="location">src/app/features/change-log/change-log-page.html:52,53</note>
+      </notes>
+      <segment>
+        <source>مقدرناش نجيب سجل التغييرات</source>
+      </segment>
+    </unit>
+    <unit id="changeLog.empty">
+      <notes>
+        <note category="location">src/app/features/change-log/change-log-page.html:54,55</note>
+      </notes>
+      <segment>
+        <source>مفيش تغييرات بالفلاتر دي</source>
+      </segment>
+    </unit>
+    <unit id="changeLog.emptyHint">
+      <notes>
+        <note category="location">src/app/features/change-log/change-log-page.html:56,58</note>
+      </notes>
+      <segment>
+        <source>وسّع الفترة أو غيّر الفلاتر.</source>
+      </segment>
+    </unit>
+    <unit id="changeLog.open">
+      <notes>
+        <note category="location">src/app/features/change-log/change-log-page.html:117,119</note>
+        <note category="location">src/app/features/change-log/change-log-page.ts:75</note>
+      </notes>
+      <segment>
+        <source>افتح</source>
+      </segment>
+    </unit>
+    <unit id="changeLog.readOnly">
+      <notes>
+        <note category="location">src/app/features/change-log/change-log-page.html:121,123</note>
+      </notes>
+      <segment>
+        <source>السجل مبيتمسحش ولا يتعدل</source>
+      </segment>
+    </unit>
+    <unit id="nav.admin.changeLog">
+      <notes>
+        <note category="location">src/app/features/change-log/change-log-page.ts:57</note>
+        <note category="location">src/app/layout/nav/nav-items.ts:159</note>
+      </notes>
+      <segment>
+        <source>سجل التغييرات</source>
+      </segment>
+    </unit>
+    <unit id="changeLog.arrow">
+      <notes>
+        <note category="location">src/app/features/change-log/change-log-page.ts:62</note>
+      </notes>
+      <segment>
+        <source>←</source>
+      </segment>
+    </unit>
+    <unit id="changeLog.who">
+      <notes>
+        <note category="location">src/app/features/change-log/change-log-page.ts:71</note>
+      </notes>
+      <segment>
+        <source>مين</source>
+      </segment>
+    </unit>
+    <unit id="changeLog.what">
+      <notes>
+        <note category="location">src/app/features/change-log/change-log-page.ts:73</note>
+      </notes>
+      <segment>
+        <source>إيه اللي اتغير</source>
+      </segment>
+    </unit>
+    <unit id="changeLog.beforeAfter">
+      <notes>
+        <note category="location">src/app/features/change-log/change-log-page.ts:74</note>
+      </notes>
+      <segment>
+        <source>قبل ← بعد</source>
+      </segment>
+    </unit>
+    <unit id="changeLog.note">
+      <notes>
+        <note category="location">src/app/features/change-log/change-log-page.ts:80</note>
+      </notes>
+      <segment>
+        <source>ملاحظة</source>
+      </segment>
+    </unit>
+    <unit id="changeLog.more">
+      <notes>
+        <note category="location">src/app/features/change-log/change-log-page.ts:114</note>
+      </notes>
+      <segment>
+        <source>و<ph id="0" equiv="count" disp="shown"/> كمان</source>
       </segment>
     </unit>
     <unit id="company.sub">
@@ -5154,14 +5303,6 @@
       </notes>
       <segment>
         <source>العروض</source>
-      </segment>
-    </unit>
-    <unit id="nav.admin.changeLog">
-      <notes>
-        <note category="location">src/app/layout/nav/nav-items.ts:159</note>
-      </notes>
-      <segment>
-        <source>سجل التغييرات</source>
       </segment>
     </unit>
     <unit id="sidebar.label">

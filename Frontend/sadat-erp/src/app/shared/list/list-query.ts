@@ -1,6 +1,6 @@
 import { Signal, computed, inject, linkedSignal } from '@angular/core';
 import { rxResource, toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, Params, Router } from '@angular/router';
+import { ActivatedRoute, CanActivateFn, Params, Router } from '@angular/router';
 import { ApiClient } from '../../core/api/api-client';
 import { ApiError, PagedResult } from '../../core/api/api.models';
 import { resourceError } from '../../core/api/resource-error';
@@ -125,4 +125,20 @@ function positive(value: string | null): number | null {
 function sameValues(a: Readonly<Record<string, string>>, b: Readonly<Record<string, string>>): boolean {
   const keys = Object.keys(a);
   return keys.length === Object.keys(b).length && keys.every((key) => a[key] === b[key]);
+}
+
+/**
+ * A list's starting filters (screen 78 starts on the last 7 days): opening the page with no query
+ * at all redirects to the same page with `defaults()`. Once there, clearing a filter keeps it
+ * cleared (a query change doesn't run the guard again); the Sidebar link starts over.
+ */
+export function defaultFiltersGuard(defaults: () => Params): CanActivateFn {
+  return (route, state) => {
+    if (Object.keys(route.queryParams).length > 0) {
+      return true;
+    }
+    const tree = inject(Router).parseUrl(state.url);
+    tree.queryParams = defaults();
+    return tree;
+  };
 }

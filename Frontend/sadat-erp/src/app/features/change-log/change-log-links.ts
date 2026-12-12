@@ -1,0 +1,38 @@
+import { Params } from '@angular/router';
+import { AdminPermissions, HrPermissions } from '../../core/permissions/permission-codes';
+import { ChangeLogLink } from './change-log.models';
+
+/** Where «افتح» goes: the route and its query. */
+export interface ChangeLogTarget {
+  readonly commands: readonly string[];
+  readonly queryParams?: Params;
+}
+
+interface Opener {
+  /** The page's View permission; without it there is no «افتح». */
+  readonly permission: string | null;
+  readonly target: (id: string) => ChangeLogTarget;
+}
+
+/**
+ * The page of each audited entity (D78: the server sends `{ kind, id }`). A module adds its own
+ * entities here when it builds their screens (products in M4, suppliers in M5, entries in M3);
+ * until then their lines have no «افتح».
+ */
+const openers: Readonly<Record<string, Opener>> = {
+  ApplicationUser: { permission: AdminPermissions.userPermissionsView, target: (id) => ({ commands: ['/admin/users', id] }) },
+  PermissionCategory: { permission: AdminPermissions.categoriesView, target: (id) => ({ commands: ['/admin/permission-categories'], queryParams: { id } }) },
+  Governrate: { permission: AdminPermissions.regionsView, target: (id) => ({ commands: ['/admin/regions'], queryParams: { id } }) },
+  City: { permission: AdminPermissions.regionsView, target: () => ({ commands: ['/admin/regions'] }) },
+  CompanyProfile: { permission: AdminPermissions.companyProfileView, target: () => ({ commands: ['/admin/company'] }) },
+  LeaveType: { permission: AdminPermissions.leaveTypesView, target: () => ({ commands: ['/admin/leave-types'] }) },
+  PublicHoliday: { permission: AdminPermissions.leaveTypesView, target: () => ({ commands: ['/admin/leave-types'] }) },
+  Department: { permission: HrPermissions.departmentsView, target: () => ({ commands: ['/hr/departments'] }) },
+  ApprovalRequest: { permission: null, target: () => ({ commands: ['/approvals'] }) },
+};
+
+/** The page a line opens, or null: deleted, a screen not built yet, or one the user can't see. */
+export function changeLogTarget(link: ChangeLogLink | null, can: (permission: string) => boolean): ChangeLogTarget | null {
+  const opener = link ? openers[link.kind] : undefined;
+  return link && opener && (opener.permission === null || can(opener.permission)) ? opener.target(link.id) : null;
+}

@@ -7269,5 +7269,161 @@
         <target>Any day</target>
       </segment>
     </unit>
+    <unit id="changeLog.sub">
+      <notes>
+        <note category="location">src/app/features/change-log/change-log-page.html:1,3</note>
+      </notes>
+      <segment>
+        <source>مين غيّر إيه وإمتى — للمراجعة والمحاسبة</source>
+        <target>Who changed what and when — for review and accountability</target>
+      </segment>
+    </unit>
+    <unit id="changeLog.filters">
+      <notes>
+        <note category="location">src/app/features/change-log/change-log-page.html:7,8</note>
+      </notes>
+      <segment>
+        <source>فلاتر سجل التغييرات</source>
+        <target>Change log filters</target>
+      </segment>
+    </unit>
+    <unit id="changeLog.user">
+      <notes>
+        <note category="location">src/app/features/change-log/change-log-page.html:11,12</note>
+      </notes>
+      <segment>
+        <source>المستخدم</source>
+        <target>User</target>
+      </segment>
+    </unit>
+    <unit id="changeLog.area">
+      <notes>
+        <note category="location">src/app/features/change-log/change-log-page.html:21</note>
+        <note category="location">src/app/features/change-log/change-log-page.ts:70</note>
+      </notes>
+      <segment>
+        <source>الشاشة</source>
+        <target>Screen</target>
+      </segment>
+    </unit>
+    <unit id="changeLog.when">
+      <notes>
+        <note category="location">src/app/features/change-log/change-log-page.html:29,30</note>
+        <note category="location">src/app/features/change-log/change-log-page.ts:68</note>
+      </notes>
+      <segment>
+        <source>إمتى</source>
+        <target>When</target>
+      </segment>
+    </unit>
+    <unit id="changeLog.search">
+      <notes>
+        <note category="location">src/app/features/change-log/change-log-page.html:37,38</note>
+      </notes>
+      <segment>
+        <source>رقم مستند أو اسم</source>
+        <target>Document number or name</target>
+      </segment>
+    </unit>
+    <unit id="changeLog.loadFailed">
+      <notes>
+        <note category="location">src/app/features/change-log/change-log-page.html:52,53</note>
+      </notes>
+      <segment>
+        <source>مقدرناش نجيب سجل التغييرات</source>
+        <target>We couldn't load the change log</target>
+      </segment>
+    </unit>
+    <unit id="changeLog.empty">
+      <notes>
+        <note category="location">src/app/features/change-log/change-log-page.html:54,55</note>
+      </notes>
+      <segment>
+        <source>مفيش تغييرات بالفلاتر دي</source>
+        <target>No changes match these filters</target>
+      </segment>
+    </unit>
+    <unit id="changeLog.emptyHint">
+      <notes>
+        <note category="location">src/app/features/change-log/change-log-page.html:56,58</note>
+      </notes>
+      <segment>
+        <source>وسّع الفترة أو غيّر الفلاتر.</source>
+        <target>Widen the dates or change the filters.</target>
+      </segment>
+    </unit>
+    <unit id="changeLog.open">
+      <notes>
+        <note category="location">src/app/features/change-log/change-log-page.html:117,119</note>
+        <note category="location">src/app/features/change-log/change-log-page.ts:73</note>
+      </notes>
+      <segment>
+        <source>افتح</source>
+        <target>Open</target>
+      </segment>
+    </unit>
+    <unit id="changeLog.readOnly">
+      <notes>
+        <note category="location">src/app/features/change-log/change-log-page.html:121,123</note>
+      </notes>
+      <segment>
+        <source>السجل مبيتمسحش ولا يتعدل</source>
+        <target>The log can't be deleted or edited</target>
+      </segment>
+    </unit>
+    <unit id="changeLog.who">
+      <notes>
+        <note category="location">src/app/features/change-log/change-log-page.ts:69</note>
+      </notes>
+      <segment>
+        <source>مين</source>
+        <target>Who</target>
+      </segment>
+    </unit>
+    <unit id="changeLog.what">
+      <notes>
+        <note category="location">src/app/features/change-log/change-log-page.ts:71</note>
+      </notes>
+      <segment>
+        <source>إيه اللي اتغير</source>
+        <target>What changed</target>
+      </segment>
+    </unit>
+    <unit id="changeLog.beforeAfter">
+      <notes>
+        <note category="location">src/app/features/change-log/change-log-page.ts:72</note>
+      </notes>
+      <segment>
+        <source>قبل ← بعد</source>
+        <target>Before → after</target>
+      </segment>
+    </unit>
+    <unit id="changeLog.note">
+      <notes>
+        <note category="location">src/app/features/change-log/change-log-page.ts:78</note>
+      </notes>
+      <segment>
+        <source>ملاحظة</source>
+        <target>Note</target>
+      </segment>
+    </unit>
+    <unit id="changeLog.more">
+      <notes>
+        <note category="location">src/app/features/change-log/change-log-page.ts:112</note>
+      </notes>
+      <segment>
+        <source>و<ph id="0" equiv="count" disp="shown"/> كمان</source>
+        <target>and <ph id="0" equiv="count" disp="shown"/> more</target>
+      </segment>
+    </unit>
+    <unit id="changeLog.arrow">
+      <notes>
+        <note category="location">src/app/features/change-log/change-log-page.ts:62</note>
+      </notes>
+      <segment>
+        <source>←</source>
+        <target>→</target>
+      </segment>
+    </unit>
   </file>
 </xliff>
