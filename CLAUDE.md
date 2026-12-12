@@ -112,6 +112,7 @@ Secrets (JWT key, connection string `ConnectionStrings:con`, seed password) come
 - **D102 (M2-S1)** M2 contract review: the «موظف HR» category gets Departments and leave types/holidays automatically; `TaxCard` stays `14` until edited on the screen; 4 leave types are seeded into an empty table; a past holiday stays editable until M9; the regions import adds cities only (an unknown governorate is a row error).
 - **D103 (M2-S3)** The regions Excel import ships with the regions screen in M2-S3, not in M2-S4.
 - **D104 (M2-S3)** Dates are picked with our own `sr-date` (`shared/ui/date`: CDK overlay calendar in the UI language, week from Saturday, value `yyyy-MM-dd`), never the browser's `input type=date`.
+- **D105–D107 (M2-S4)** A list's date filter is two `sr-date` fields «من»/«لحد» in the filter bar, `from`/`to` in the URL — no preset chip (D105 b). A change-log line with several fields shows the first two + «و N كمان» that expands the row (D106 a). Departments are added and edited inline in their row (D107 a).
 - **Hosting** Azure (Azure Managed Redis in prod). Dev: API + Redis on the same machine (Redis in Docker/WSL).
 
 ## Mandatory coding rules (every touched method complies — no grandfathering)

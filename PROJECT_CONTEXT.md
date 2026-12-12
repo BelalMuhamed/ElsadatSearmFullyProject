@@ -3,10 +3,10 @@ _Last updated: 2026-12-12 (M2-S3 closed, next M2-S4) · Read this first in any n
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
 - **Step:** M2-S4 (frontend: change log screen 78 + departments page «الموارد البشرية ← الأقسام», D100). M2-S3 closed by Belal 2026-12-12.
-- **Done in this step:** nothing yet.
-- **In progress / next part:** start M2-S4 with `/start`: read `Docs/docs/contracts/M2.md` (change log + departments sections), screen 78 in `Docs/docs/ui`, the M2-S4 row in the tracker; write its README section as «مخطط» and send Belal the plan before coding. Reuse from M2-S3: `sr-date` (date range filter), `sr-table` + `ListQuery` (D58), inline row edit pattern of `features/leave-types` and `features/regions`. Translations: `npx ng extract-i18n --output-path src/locale`, then add en targets for the new units only (the scratchpad `xlf.py` may be gone — recreate: append new units, never rewrite the file).
-- **Uncommitted changes:** none (Belal's own `Frontend/sadat-erp/angular.json` left untouched).
-- **Decisions taken in this step:** none yet.
+- **Done in this step:** plan written (README «M2-S4» section, «مخطط»), decisions D105–D107 recorded (tracker, CLAUDE.md).
+- **In progress / next part:** part 1, departments page: `core/permissions/permission-codes.ts` (+ `HR.Departments.*`, `Admin.ChangeLog.Export`), `layout/nav/nav-items.ts` (row after employees), `app.routes.ts` (`hr/departments` + unsaved guard), new `features/departments/*` copied from the `features/leave-types` inline-row pattern. Then part 2 (`shared/ui/filters` from/to on `sr-date`), part 3 (`features/change-log/*`), part 4 (xlf, tests, hand-over).
+- **Uncommitted changes:** docs only (README, CLAUDE.md, PROJECT_CONTEXT.md, TRACKER.xlsx). Belal's own `Frontend/sadat-erp/angular.json` left untouched.
+- **Decisions taken in this step:** D105 b date filter = two `sr-date` fields from/to (no preset chip); D106 a several changes → first two + «و N كمان»; D107 a departments inline edit (2026-12-12).
 - **Gotcha:** an API on 5036 locks the Debug `bin`: build/test with `--artifacts-path <scratchpad>/artifacts`; `dotnet test` on the `.slnx` does not build `AlSadat-Seram.Api`, so run `dotnet build` too. Migrations with `--configuration Release`. `dotnet run` without a launch profile is Production → old DB; use `--launch-profile http`. Frontend: `npx ng serve --port 4400 --host 127.0.0.1` (plain `--port` binds IPv6 `[::1]` only). e2e: rate limit 100/min per signed-in user (per IP when anonymous), forgot-password 5 per 15 min per IP. At the end of M2-S3 the API (5036) and ng serve (4400) started by Claude were still running; a new session should check the ports before starting its own.
 - **Open questions:** Hosting: Huawei Cloud Egypt instead of Azure — not decided, revisit at the deploy session. `TaxCard` = "14" stays on purpose (D102) — Belal edits it on screen 75. Draft vs confirm numbering — decide in M6/M7.
 
