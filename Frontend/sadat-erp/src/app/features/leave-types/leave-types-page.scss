@@ -1,0 +1,225 @@
+// Screen 77 — LeaveTypes.dc.html.
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.split {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.types {
+  flex: 1 1 0;
+  min-inline-size: 0;
+}
+
+.head,
+.holidays-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.head {
+  padding: 16px 20px;
+}
+
+.grow {
+  flex: 1;
+}
+
+.name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+// A stopped type stays in the table, faded.
+.off {
+  opacity: 0.6;
+}
+
+.en {
+  color: var(--sr-text-muted);
+  font-size: 12.5px;
+}
+
+.row-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  inline-size: 100%;
+}
+
+input {
+  min-inline-size: 130px;
+  block-size: 36px;
+}
+
+input.days {
+  min-inline-size: 0;
+  inline-size: 90px;
+}
+
+.cell-error {
+  display: block;
+  margin-block-start: 4px;
+  color: var(--sr-bad);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+// ---- Holidays ------------------------------------------------------------------------------
+
+.holidays {
+  display: flex;
+  flex: 0 1 460px;
+  flex-direction: column;
+  gap: 12px;
+  min-inline-size: 320px;
+  padding: 18px 20px;
+  border: 1px solid var(--sr-surface-border);
+  border-radius: var(--sr-radius-card);
+  background: var(--sr-surface);
+  box-shadow: var(--sr-surface-shadow);
+}
+
+.years {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.arrow svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+// The chevrons are drawn left-to-right; in Arabic the previous year is on the right.
+:host-context([dir='rtl']) .arrow svg {
+  transform: scaleX(-1);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li + li {
+    border-block-start: 1px solid var(--sr-line);
+  }
+}
+
+.holiday {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  inline-size: 100%;
+  padding: 14px 4px;
+  border: 0;
+  background: transparent;
+  color: var(--sr-text);
+  font: inherit;
+  text-align: start;
+
+  b {
+    font-size: 13.5px;
+  }
+}
+
+button.holiday {
+  border-radius: 10px;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--sr-tbl-row-hover);
+  }
+}
+
+.when {
+  color: var(--sr-text-muted);
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+.year-title {
+  margin: 8px 0 0;
+  color: var(--sr-text-soft);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.months {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.month {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid var(--sr-surface-border);
+  border-radius: 12px;
+  background: var(--sr-control-bg);
+}
+
+.month-name {
+  color: var(--sr-text-soft);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 9px);
+  gap: 3px;
+
+  i {
+    inline-size: 9px;
+    block-size: 9px;
+    border-radius: 2px;
+    background: var(--sr-control-border);
+
+    &.on {
+      background: var(--sr-gold);
+    }
+
+    &.blank {
+      background: transparent;
+    }
+  }
+}
+
+.hint {
+  color: var(--sr-text-muted);
+  font-size: 11.5px;
+}
+
+// The holidays go under the types.
+@media (max-width: 1100px) {
+  .split {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .holidays {
+    flex: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .months {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

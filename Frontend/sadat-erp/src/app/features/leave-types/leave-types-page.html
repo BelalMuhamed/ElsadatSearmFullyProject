@@ -1,0 +1,224 @@
+<sr-page-header [crumbs]="crumbs" [heading]="title" i18n-sub="@@leaveTypes.sub" sub="«الإجازات الثانوية» اسم كان ملخبط — بقى «العطلات الرسمية»" />
+
+<div class="split">
+  <!-- Leave types -->
+  @if (typesError(); as failure) {
+    <sr-state class="types" kind="error" i18n-heading="@@leaveTypes.loadFailed" heading="مقدرناش نجيب أنواع الإجازات" [error]="failure" (retry)="types.reload()" />
+  } @else {
+    <sr-table
+      class="types"
+      i18n-caption="@@leaveTypes.heading"
+      caption="أنواع الإجازات"
+      [columns]="columns"
+      [rows]="rows()"
+      [rowKey]="rowKey"
+      [rowTone]="rowTone"
+      [loading]="types.isLoading()"
+      i18n-emptyHeading="@@leaveTypes.none"
+      emptyHeading="مفيش أنواع إجازات لسه"
+      minWidth="600px"
+    >
+      <div srTableHead class="head">
+        <h2 class="h2" i18n="@@leaveTypes.heading">أنواع الإجازات</h2>
+        <span class="grow"></span>
+        @if (canCreate()) {
+          <button srButton size="sm" variant="primary" type="button" [disabledReason]="editing() !== null ? saveFirstText : ''" (click)="startType()" i18n="@@leaveTypes.add">+ نوع</button>
+        }
+      </div>
+
+      <ng-template srCell="nameAr" [srCellOf]="rows()" let-row>
+        @if (row.id === editing()) {
+          <input
+            srInput
+            type="text"
+            autocomplete="off"
+            i18n-aria-label="@@leaveTypes.nameAr"
+            aria-label="اسم النوع بالعربي"
+            [value]="typed('nameAr')"
+            [invalid]="!!errorOf(typeForm().nameAr)"
+            (input)="typeIn('nameAr', $event)"
+            (keydown)="keyInRow($event)"
+          />
+          @if (errorOf(typeForm().nameAr); as error) {
+            <span class="cell-error" role="alert">{{ error }}</span>
+          }
+          @if (typeError()) {
+            <span class="cell-error" role="alert">{{ typeError() }}</span>
+          }
+        } @else {
+          <span class="name" [class.off]="!row.isActive">
+            <b>{{ row.nameAr }}</b>
+            @if (!row.isActive) {
+              <sr-chip i18n="@@leaveTypes.stopped">موقوف</sr-chip>
+            }
+          </span>
+        }
+      </ng-template>
+
+      <ng-template srCell="nameEn" [srCellOf]="rows()" let-row>
+        @if (row.id === editing()) {
+          <input
+            srInput
+            type="text"
+            dir="ltr"
+            autocomplete="off"
+            i18n-aria-label="@@leaveTypes.nameEn"
+            aria-label="اسم النوع بالإنجليزي"
+            [value]="typed('nameEn')"
+            [invalid]="!!errorOf(typeForm().nameEn)"
+            (input)="typeIn('nameEn', $event)"
+            (keydown)="keyInRow($event)"
+          />
+          @if (errorOf(typeForm().nameEn); as error) {
+            <span class="cell-error" role="alert">{{ error }}</span>
+          }
+        } @else if (row.nameEn) {
+          <bdi class="en" dir="ltr" [class.off]="!row.isActive">{{ row.nameEn }}</bdi>
+        } @else {
+          <span class="faint">—</span>
+        }
+      </ng-template>
+
+      <ng-template srCell="annualDays" [srCellOf]="rows()" let-row>
+        @if (row.id === editing()) {
+          <input
+            srInput
+            class="days"
+            type="text"
+            inputmode="numeric"
+            autocomplete="off"
+            i18n-aria-label="@@leaveTypes.annualDaysField"
+            aria-label="أيام في السنة، فاضي يعني مفتوح"
+            i18n-placeholder="@@leaveTypes.open"
+            placeholder="مفتوح"
+            [value]="typed('annualDays')"
+            [invalid]="!!errorOf(typeForm().annualDays)"
+            (input)="typeIn('annualDays', $event)"
+            (keydown)="keyInRow($event)"
+          />
+          @if (errorOf(typeForm().annualDays); as error) {
+            <span class="cell-error" role="alert">{{ error }}</span>
+          }
+        } @else if (row.annualDays === null) {
+          <span class="faint" i18n="@@leaveTypes.open">مفتوح</span>
+        } @else {
+          <span [class.off]="!row.isActive">{{ row.annualDays | srNumber }}</span>
+        }
+      </ng-template>
+
+      <ng-template srCell="isPaid" [srCellOf]="rows()" let-row>
+        @if (row.id === editing()) {
+          <sr-switch [checked]="typed('isPaid')" (checkedChange)="setPaid($event)" i18n-ariaLabel="@@leaveTypes.paid" ariaLabel="مدفوعة">
+            @if (typed('isPaid')) {
+              <ng-container i18n="@@leaveTypes.paid">مدفوعة</ng-container>
+            } @else {
+              <ng-container i18n="@@leaveTypes.unpaid">مش مدفوعة</ng-container>
+            }
+          </sr-switch>
+        } @else if (row.isPaid) {
+          <sr-chip tone="ok" [class.off]="!row.isActive" i18n="@@leaveTypes.paid">مدفوعة</sr-chip>
+        } @else {
+          <sr-chip [class.off]="!row.isActive" i18n="@@leaveTypes.unpaid">مش مدفوعة</sr-chip>
+        }
+      </ng-template>
+
+      <ng-template srCell="actions" [srCellOf]="rows()" let-row>
+        <span class="row-actions">
+          @if (row.id === editing()) {
+            <button srButton size="sm" variant="primary" type="button" [loading]="typeForm()().submitting()" (click)="saveType()" i18n="@@regions.saveRow">حفظ</button>
+            <button srButton size="sm" variant="ghost" type="button" (click)="cancelType()" i18n="@@regions.cancelRow">إلغاء</button>
+          } @else if (editing() === null) {
+            @if (canUpdate()) {
+              <button srButton size="sm" variant="ghost" type="button" (click)="startType(row)" i18n="@@regions.edit">تعديل</button>
+            }
+            @if (typeActions(row); as actions) {
+              @if (actions.length) {
+                <sr-menu-button compact i18n-label="@@leaveTypes.more" label="إجراءات تانية على نوع {{ row.name }}" [items]="actions" (picked)="runOnType($event, row)" />
+              }
+            }
+          }
+        </span>
+      </ng-template>
+
+      <span srTableNote i18n="@@leaveTypes.note">النوع اللي عليه أرصدة أو طلبات مينفعش يتمسح، ممكن يتوقف بس · الأيام بتتحسب في الأرصدة مع الرواتب</span>
+    </sr-table>
+  }
+
+  <!-- Public holidays -->
+  <section class="holidays" aria-labelledby="holidays-heading">
+    <div class="holidays-head">
+      <h2 class="h2" id="holidays-heading">
+        <ng-container i18n="@@holidays.heading">العطلات الرسمية</ng-container>
+        @if (shownYear(); as year) {
+          {{ yearText(year) }}
+        }
+      </h2>
+      <span class="years">
+        <button srButton size="sm" variant="ghost" type="button" class="arrow previous" i18n-aria-label="@@holidays.previousYear" aria-label="السنة اللي فاتت" [disabled]="!canGo(-1)" (click)="goToYear(-1)">
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg>
+        </button>
+        <button srButton size="sm" variant="ghost" type="button" class="arrow next" i18n-aria-label="@@holidays.nextYear" aria-label="السنة الجاية" [disabled]="!canGo(1)" (click)="goToYear(1)">
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+        </button>
+      </span>
+      <span class="grow"></span>
+      @if (canCreate()) {
+        <button srButton size="sm" variant="primary" type="button" (click)="openHoliday()" i18n="@@holidays.add">+ عطلة</button>
+      }
+    </div>
+
+    @if (holidaysError(); as failure) {
+      <sr-state kind="error" i18n-heading="@@holidays.loadFailed" heading="مقدرناش نجيب العطلات" [error]="failure" (retry)="holidays.reload()" />
+    } @else if (holidays.isLoading() && !holidays.hasValue()) {
+      <sr-skeleton [lines]="5" />
+    } @else {
+      @if (items().length) {
+        <ul class="list">
+          @for (holiday of items(); track holiday.id) {
+            <li>
+              @if (canOpenHoliday()) {
+                <button type="button" class="holiday" (click)="openHoliday(holiday)">
+                  <b>{{ holiday.name }}</b>
+                  <span class="when">{{ holidayDays(holiday) }}</span>
+                </button>
+              } @else {
+                <span class="holiday">
+                  <b>{{ holiday.name }}</b>
+                  <span class="when">{{ holidayDays(holiday) }}</span>
+                </span>
+              }
+            </li>
+          }
+        </ul>
+      } @else {
+        <sr-state
+          kind="empty"
+          i18n-heading="@@holidays.none"
+          heading="مفيش عطلات متسجلة في السنة دي"
+          [message]="canCreate() ? addHolidayHint : ''"
+        />
+      }
+
+      <h3 class="year-title" i18n="@@holidays.wholeYear">السنة على بعضها</h3>
+      <div class="months">
+        @for (month of months(); track $index) {
+          <div class="month" role="img" [attr.aria-label]="month.label">
+            <span class="month-name">{{ month.name }}</span>
+            <div class="grid" aria-hidden="true">
+              @for (week of month.weeks; track $index) {
+                @for (cell of week; track $index) {
+                  @if (cell) {
+                    <i [class.on]="cell.names.length" [attr.title]="cell.title || null"></i>
+                  } @else {
+                    <i class="blank"></i>
+                  }
+                }
+              }
+            </div>
+          </div>
+        }
+      </div>
+      <span class="hint" i18n="@@holidays.hint">التواريخ بتتغير كل سنة للأعياد — اتأكد منها أول السنة</span>
+    }
+  </section>
+</div>

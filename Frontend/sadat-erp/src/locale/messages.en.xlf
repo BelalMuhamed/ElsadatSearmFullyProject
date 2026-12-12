@@ -6542,5 +6542,515 @@
         <target>Clear the date</target>
       </segment>
     </unit>
+    <unit id="holidays.fromRequired">
+      <notes>
+        <note category="location">src/app/features/leave-types/holiday-modal.ts:32</note>
+      </notes>
+      <segment>
+        <source>اختار أول يوم.</source>
+        <target>Pick the first day.</target>
+      </segment>
+    </unit>
+    <unit id="holidays.invalidRange">
+      <notes>
+        <note category="location">src/app/features/leave-types/holiday-modal.ts:40</note>
+      </notes>
+      <segment>
+        <source>آخر يوم قبل أول يوم.</source>
+        <target>The last day is before the first day.</target>
+      </segment>
+    </unit>
+    <unit id="holidays.tooLong">
+      <notes>
+        <note category="location">src/app/features/leave-types/holiday-modal.ts:43</note>
+      </notes>
+      <segment>
+        <source>العطلة أطول من <ph id="0" equiv="max" disp="LeaveLimits.maxHolidayDays"/> يوم. راجع التواريخ.</source>
+        <target>The holiday is longer than <ph id="0" equiv="max" disp="LeaveLimits.maxHolidayDays"/> days. Check the dates.</target>
+      </segment>
+    </unit>
+    <unit id="holidays.nameAr">
+      <notes>
+        <note category="location">src/app/features/leave-types/holiday-modal.ts:62</note>
+      </notes>
+      <segment>
+        <source>اسم العطلة بالعربي</source>
+        <target>Holiday name in Arabic</target>
+      </segment>
+    </unit>
+    <unit id="holidays.from">
+      <notes>
+        <note category="location">src/app/features/leave-types/holiday-modal.ts:75</note>
+      </notes>
+      <segment>
+        <source>من</source>
+        <target>From</target>
+      </segment>
+    </unit>
+    <unit id="holidays.to">
+      <notes>
+        <note category="location">src/app/features/leave-types/holiday-modal.ts:78</note>
+      </notes>
+      <segment>
+        <source>لحد</source>
+        <target>To</target>
+      </segment>
+    </unit>
+    <unit id="holidays.delete">
+      <notes>
+        <note category="location">src/app/features/leave-types/holiday-modal.ts:86,87</note>
+      </notes>
+      <segment>
+        <source> امسح العطلة </source>
+        <target> Delete the holiday </target>
+      </segment>
+    </unit>
+    <unit id="holidays.edit">
+      <notes>
+        <note category="location">src/app/features/leave-types/holiday-modal.ts:124</note>
+      </notes>
+      <segment>
+        <source>تعديل العطلة</source>
+        <target>Edit holiday</target>
+      </segment>
+    </unit>
+    <unit id="holidays.new">
+      <notes>
+        <note category="location">src/app/features/leave-types/holiday-modal.ts:124</note>
+      </notes>
+      <segment>
+        <source>عطلة جديدة</source>
+        <target>New holiday</target>
+      </segment>
+    </unit>
+    <unit id="holidays.toHint">
+      <notes>
+        <note category="location">src/app/features/leave-types/holiday-modal.ts:147</note>
+      </notes>
+      <segment>
+        <source>سيبها فاضية لو العطلة يوم واحد.</source>
+        <target>Leave it empty for a one-day holiday.</target>
+      </segment>
+    </unit>
+    <unit id="holidays.deleteTitle">
+      <notes>
+        <note category="location">src/app/features/leave-types/holiday-modal.ts:179</note>
+      </notes>
+      <segment>
+        <source>تمسح عطلة «<ph id="0" equiv="name" disp="name"/>»؟</source>
+        <target>Delete the holiday “<ph id="0" equiv="name" disp="name"/>”?</target>
+      </segment>
+    </unit>
+    <unit id="holidays.deleteText">
+      <notes>
+        <note category="location">src/app/features/leave-types/holiday-modal.ts:180</note>
+      </notes>
+      <segment>
+        <source>الأيام دي هتتحسب أيام شغل عادية في الحضور والمرتبات.</source>
+        <target>These days will count as normal working days in attendance and payroll.</target>
+      </segment>
+    </unit>
+    <unit id="leaveTypes.sub">
+      <notes>
+        <note category="location">src/app/features/leave-types/leave-types-page.html:1,4</note>
+      </notes>
+      <segment>
+        <source>«الإجازات الثانوية» اسم كان ملخبط — بقى «العطلات الرسمية»</source>
+        <target>“Secondary leaves” was a confusing name — it is now “Public holidays”</target>
+      </segment>
+    </unit>
+    <unit id="leaveTypes.loadFailed">
+      <notes>
+        <note category="location">src/app/features/leave-types/leave-types-page.html:6</note>
+      </notes>
+      <segment>
+        <source>مقدرناش نجيب أنواع الإجازات</source>
+        <target>We couldn't load the leave types</target>
+      </segment>
+    </unit>
+    <unit id="leaveTypes.heading">
+      <notes>
+        <note category="location">src/app/features/leave-types/leave-types-page.html:11,13</note>
+        <note category="location">src/app/features/leave-types/leave-types-page.html:22,23</note>
+      </notes>
+      <segment>
+        <source>أنواع الإجازات</source>
+        <target>Leave types</target>
+      </segment>
+    </unit>
+    <unit id="leaveTypes.none">
+      <notes>
+        <note category="location">src/app/features/leave-types/leave-types-page.html:18,20</note>
+      </notes>
+      <segment>
+        <source>مفيش أنواع إجازات لسه</source>
+        <target>No leave types yet</target>
+      </segment>
+    </unit>
+    <unit id="leaveTypes.add">
+      <notes>
+        <note category="location">src/app/features/leave-types/leave-types-page.html:25,27</note>
+      </notes>
+      <segment>
+        <source>+ نوع</source>
+        <target>+ Type</target>
+      </segment>
+    </unit>
+    <unit id="leaveTypes.nameAr">
+      <notes>
+        <note category="location">src/app/features/leave-types/leave-types-page.html:36,37</note>
+      </notes>
+      <segment>
+        <source>اسم النوع بالعربي</source>
+        <target>Type name in Arabic</target>
+      </segment>
+    </unit>
+    <unit id="leaveTypes.stopped">
+      <notes>
+        <note category="location">src/app/features/leave-types/leave-types-page.html:52,54</note>
+      </notes>
+      <segment>
+        <source>موقوف</source>
+        <target>Stopped</target>
+      </segment>
+    </unit>
+    <unit id="leaveTypes.nameEn">
+      <notes>
+        <note category="location">src/app/features/leave-types/leave-types-page.html:66,67</note>
+      </notes>
+      <segment>
+        <source>اسم النوع بالإنجليزي</source>
+        <target>Type name in English</target>
+      </segment>
+    </unit>
+    <unit id="leaveTypes.annualDaysField">
+      <notes>
+        <note category="location">src/app/features/leave-types/leave-types-page.html:91,92</note>
+      </notes>
+      <segment>
+        <source>أيام في السنة، فاضي يعني مفتوح</source>
+        <target>Days a year, empty means no limit</target>
+      </segment>
+    </unit>
+    <unit id="leaveTypes.open">
+      <notes>
+        <note category="location">src/app/features/leave-types/leave-types-page.html:94</note>
+        <note category="location">src/app/features/leave-types/leave-types-page.html:103,105</note>
+      </notes>
+      <segment>
+        <source>مفتوح</source>
+        <target>No limit</target>
+      </segment>
+    </unit>
+    <unit id="leaveTypes.paid">
+      <notes>
+        <note category="location">src/app/features/leave-types/leave-types-page.html:112</note>
+        <note category="location">src/app/features/leave-types/leave-types-page.html:113,114</note>
+        <note category="location">src/app/features/leave-types/leave-types-page.html:119,121</note>
+        <note category="location">src/app/features/leave-types/leave-types-page.ts:165</note>
+      </notes>
+      <segment>
+        <source>مدفوعة</source>
+        <target>Paid</target>
+      </segment>
+    </unit>
+    <unit id="leaveTypes.unpaid">
+      <notes>
+        <note category="location">src/app/features/leave-types/leave-types-page.html:115,117</note>
+        <note category="location">src/app/features/leave-types/leave-types-page.html:121,123</note>
+      </notes>
+      <segment>
+        <source>مش مدفوعة</source>
+        <target>Unpaid</target>
+      </segment>
+    </unit>
+    <unit id="leaveTypes.more">
+      <notes>
+        <note category="location">src/app/features/leave-types/leave-types-page.html:136</note>
+      </notes>
+      <segment>
+        <source>إجراءات تانية على نوع <ph id="0" equiv="INTERPOLATION" disp="{{ row.name }}"/></source>
+        <target>More actions on type <ph id="0" equiv="INTERPOLATION" disp="{{ row.name }}"/></target>
+      </segment>
+    </unit>
+    <unit id="leaveTypes.note">
+      <notes>
+        <note category="location">src/app/features/leave-types/leave-types-page.html:143,147</note>
+      </notes>
+      <segment>
+        <source>النوع اللي عليه أرصدة أو طلبات مينفعش يتمسح، ممكن يتوقف بس · الأيام بتتحسب في الأرصدة مع الرواتب</source>
+        <target>A type with balances or requests can't be deleted, only stopped · Balances use these days once payroll is in place</target>
+      </segment>
+    </unit>
+    <unit id="holidays.heading">
+      <notes>
+        <note category="location">src/app/features/leave-types/leave-types-page.html:151,152</note>
+      </notes>
+      <segment>
+        <source>العطلات الرسمية</source>
+        <target>Public holidays</target>
+      </segment>
+    </unit>
+    <unit id="holidays.previousYear">
+      <notes>
+        <note category="location">src/app/features/leave-types/leave-types-page.html:157</note>
+      </notes>
+      <segment>
+        <source>السنة اللي فاتت</source>
+        <target>Previous year</target>
+      </segment>
+    </unit>
+    <unit id="holidays.nextYear">
+      <notes>
+        <note category="location">src/app/features/leave-types/leave-types-page.html:160</note>
+      </notes>
+      <segment>
+        <source>السنة الجاية</source>
+        <target>Next year</target>
+      </segment>
+    </unit>
+    <unit id="holidays.add">
+      <notes>
+        <note category="location">src/app/features/leave-types/leave-types-page.html:166,168</note>
+      </notes>
+      <segment>
+        <source>+ عطلة</source>
+        <target>+ Holiday</target>
+      </segment>
+    </unit>
+    <unit id="holidays.loadFailed">
+      <notes>
+        <note category="location">src/app/features/leave-types/leave-types-page.html:171</note>
+      </notes>
+      <segment>
+        <source>مقدرناش نجيب العطلات</source>
+        <target>We couldn't load the holidays</target>
+      </segment>
+    </unit>
+    <unit id="holidays.none">
+      <notes>
+        <note category="location">src/app/features/leave-types/leave-types-page.html:197,198</note>
+      </notes>
+      <segment>
+        <source>مفيش عطلات متسجلة في السنة دي</source>
+        <target>No holidays recorded in this year</target>
+      </segment>
+    </unit>
+    <unit id="holidays.wholeYear">
+      <notes>
+        <note category="location">src/app/features/leave-types/leave-types-page.html:202,204</note>
+      </notes>
+      <segment>
+        <source>السنة على بعضها</source>
+        <target>The whole year</target>
+      </segment>
+    </unit>
+    <unit id="holidays.hint">
+      <notes>
+        <note category="location">src/app/features/leave-types/leave-types-page.html:221,224</note>
+      </notes>
+      <segment>
+        <source>التواريخ بتتغير كل سنة للأعياد — اتأكد منها أول السنة</source>
+        <target>Feast dates change every year — check them at the start of the year</target>
+      </segment>
+    </unit>
+    <unit id="leaveTypes.invalidDays">
+      <notes>
+        <note category="location">src/app/features/leave-types/leave-types-page.ts:70</note>
+      </notes>
+      <segment>
+        <source>من <ph id="0" equiv="min" disp="LeaveLimits.minAnnualDays"/> لـ <ph id="1" equiv="max" disp="LeaveLimits.maxAnnualDays"/> يوم. لو مفتوحة سيبها فاضية.</source>
+        <target>From <ph id="0" equiv="min" disp="LeaveLimits.minAnnualDays"/> to <ph id="1" equiv="max" disp="LeaveLimits.maxAnnualDays"/> days. Leave it empty for no limit.</target>
+      </segment>
+    </unit>
+    <unit id="leaveTypes.title">
+      <notes>
+        <note category="location">src/app/features/leave-types/leave-types-page.ts:127</note>
+      </notes>
+      <segment>
+        <source>أنواع الإجازات والعطلات الرسمية</source>
+        <target>Leave types and public holidays</target>
+      </segment>
+    </unit>
+    <unit id="leaveTypes.saveFirst">
+      <notes>
+        <note category="location">src/app/features/leave-types/leave-types-page.ts:152</note>
+      </notes>
+      <segment>
+        <source>احفظ النوع اللي بتعدّله الأول</source>
+        <target>Save the type you're editing first</target>
+      </segment>
+    </unit>
+    <unit id="leaveTypes.annualDays">
+      <notes>
+        <note category="location">src/app/features/leave-types/leave-types-page.ts:164</note>
+      </notes>
+      <segment>
+        <source>أيام في السنة</source>
+        <target>Days a year</target>
+      </segment>
+    </unit>
+    <unit id="leaveTypes.inUse">
+      <notes>
+        <note category="location">src/app/features/leave-types/leave-types-page.ts:184</note>
+      </notes>
+      <segment>
+        <source>فيه موظفين عندهم رصيد أو طلبات منه. وقّفه بدل ما تمسحه.</source>
+        <target>Employees have balances or requests of it. Stop it instead of deleting it.</target>
+      </segment>
+    </unit>
+    <unit id="leaveTypes.saved">
+      <notes>
+        <note category="location">src/app/features/leave-types/leave-types-page.ts:250</note>
+      </notes>
+      <segment>
+        <source>نوع الإجازة اتحفظ.</source>
+        <target>Leave type saved.</target>
+      </segment>
+    </unit>
+    <unit id="leaveTypes.deleteTitle">
+      <notes>
+        <note category="location">src/app/features/leave-types/leave-types-page.ts:270</note>
+      </notes>
+      <segment>
+        <source>تمسح نوع «<ph id="0" equiv="name" disp="name"/>»؟</source>
+        <target>Delete the type “<ph id="0" equiv="name" disp="name"/>”?</target>
+      </segment>
+    </unit>
+    <unit id="leaveTypes.deleteText">
+      <notes>
+        <note category="location">src/app/features/leave-types/leave-types-page.ts:271</note>
+      </notes>
+      <segment>
+        <source>مش هينفع ترجّعه.</source>
+        <target>You can't bring it back.</target>
+      </segment>
+    </unit>
+    <unit id="leaveTypes.deleted">
+      <notes>
+        <note category="location">src/app/features/leave-types/leave-types-page.ts:276</note>
+      </notes>
+      <segment>
+        <source>نوع «<ph id="0" equiv="name" disp="name"/>» اتمسح.</source>
+        <target>Type “<ph id="0" equiv="name" disp="name"/>” deleted.</target>
+      </segment>
+    </unit>
+    <unit id="leaveTypes.stopTitle">
+      <notes>
+        <note category="location">src/app/features/leave-types/leave-types-page.ts:284</note>
+      </notes>
+      <segment>
+        <source>توقف نوع «<ph id="0" equiv="name" disp="name"/>»؟</source>
+        <target>Stop the type “<ph id="0" equiv="name" disp="name"/>”?</target>
+      </segment>
+    </unit>
+    <unit id="leaveTypes.stopText">
+      <notes>
+        <note category="location">src/app/features/leave-types/leave-types-page.ts:285</note>
+      </notes>
+      <segment>
+        <source>مش هيظهر في طلبات الإجازة الجديدة. الأرصدة والطلبات اللي عليه تفضل زي ما هي، وتقدر ترجّعه في أي وقت.</source>
+        <target>It won't be offered in new leave requests. Its balances and requests stay as they are, and you can bring it back any time.</target>
+      </segment>
+    </unit>
+    <unit id="leaveTypes.stoppedToast">
+      <notes>
+        <note category="location">src/app/features/leave-types/leave-types-page.ts:292</note>
+      </notes>
+      <segment>
+        <source>نوع «<ph id="0" equiv="name" disp="name"/>» اتوقف.</source>
+        <target>Type “<ph id="0" equiv="name" disp="name"/>” stopped.</target>
+      </segment>
+    </unit>
+    <unit id="leaveTypes.restarted">
+      <notes>
+        <note category="location">src/app/features/leave-types/leave-types-page.ts:292</note>
+      </notes>
+      <segment>
+        <source>نوع «<ph id="0" equiv="name" disp="name"/>» رجع.</source>
+        <target>Type “<ph id="0" equiv="name" disp="name"/>” is back.</target>
+      </segment>
+    </unit>
+    <unit id="holidays.noneHint">
+      <notes>
+        <note category="location">src/app/features/leave-types/leave-types-page.ts:342</note>
+      </notes>
+      <segment>
+        <source>ضيف أعياد السنة من «+ عطلة».</source>
+        <target>Add the year's feasts with “+ Holiday”.</target>
+      </segment>
+    </unit>
+    <unit id="holidays.deleted">
+      <notes>
+        <note category="location">src/app/features/leave-types/leave-types-page.ts:372</note>
+      </notes>
+      <segment>
+        <source>العطلة اتمسحت.</source>
+        <target>Holiday deleted.</target>
+      </segment>
+    </unit>
+    <unit id="holidays.saved">
+      <notes>
+        <note category="location">src/app/features/leave-types/leave-types-page.ts:376</note>
+      </notes>
+      <segment>
+        <source>العطلة اتحفظت.</source>
+        <target>Holiday saved.</target>
+      </segment>
+    </unit>
+    <unit id="holidays.monthLabel">
+      <notes>
+        <note category="location">src/app/features/leave-types/leave-types-page.ts:420</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="month" disp="name"/> · عطلات: <ph id="1" equiv="days" disp="days"/></source>
+        <target><ph id="0" equiv="month" disp="name"/> · holidays: <ph id="1" equiv="days" disp="days"/></target>
+      </segment>
+    </unit>
+    <unit id="count.days.zero">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:73</note>
+      </notes>
+      <segment>
+        <source>ولا يوم</source>
+        <target>no days</target>
+      </segment>
+    </unit>
+    <unit id="count.days.one">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:74</note>
+      </notes>
+      <segment>
+        <source>يوم واحد</source>
+        <target>one day</target>
+      </segment>
+    </unit>
+    <unit id="count.days.two">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:75</note>
+      </notes>
+      <segment>
+        <source>يومين</source>
+        <target>2 days</target>
+      </segment>
+    </unit>
+    <unit id="count.days.few">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:76</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="count" disp="n"/> أيام</source>
+        <target><ph id="0" equiv="count" disp="n"/> days</target>
+      </segment>
+    </unit>
+    <unit id="count.days.other">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:77</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="count" disp="n"/> يوم</source>
+        <target><ph id="0" equiv="count" disp="n"/> days</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

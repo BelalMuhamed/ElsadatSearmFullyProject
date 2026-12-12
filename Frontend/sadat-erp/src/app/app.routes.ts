@@ -21,6 +21,7 @@ const screens: Readonly<Record<string, Route['loadComponent']>> = {
   'admin/regions': () => import('./features/regions/regions-page').then((m) => m.RegionsPage),
   'admin/company': () => import('./features/company/company-page').then((m) => m.CompanyPage),
   'admin/regions/import': () => import('./features/regions/regions-import-page').then((m) => m.RegionsImportPage),
+  'admin/leave-types': () => import('./features/leave-types/leave-types-page').then((m) => m.LeaveTypesPage),
   approvals: () => import('./features/approvals/approvals-page').then((m) => m.ApprovalsPage),
   'me/profile': () => import('./features/me/profile-page').then((m) => m.ProfilePage),
 };
@@ -32,6 +33,7 @@ const guarded: Readonly<Record<string, Partial<Route>>> = {
   'admin/users/:id': { canDeactivate: [unsavedChangesGuard] },
   'admin/regions': { canDeactivate: [unsavedChangesGuard], runGuardsAndResolvers: 'paramsOrQueryParamsChange' },
   'admin/company': { canDeactivate: [unsavedChangesGuard] },
+  'admin/leave-types': { canDeactivate: [unsavedChangesGuard], runGuardsAndResolvers: 'paramsOrQueryParamsChange' },
 };
 
 const comingSoon = () => import('./features/placeholder/coming-soon-page').then((m) => m.ComingSoonPage);

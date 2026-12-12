@@ -67,6 +67,8 @@ export class DateInput implements FormValueControl<IsoDay | null> {
   readonly minDate = input<IsoDay | null>(null);
   /** The last day that can be picked. */
   readonly maxDate = input<IsoDay | null>(null);
+  /** The day the calendar opens on while the box is empty; default today. */
+  readonly openAt = input<IsoDay | null>(null);
   readonly placeholder = input($localize`:@@date.placeholder:اختار يوم`);
   /** The box's name for screen readers when it isn't inside an `sr-field`. */
   readonly ariaLabel = input('');
@@ -143,7 +145,7 @@ export class DateInput implements FormValueControl<IsoDay | null> {
     if (this.disabled()) {
       return;
     }
-    this.cursor.set(clampDay(this.value() ?? this.today, this.minDate(), this.maxDate()));
+    this.cursor.set(clampDay(this.value() ?? this.openAt() ?? this.today, this.minDate(), this.maxDate()));
     this.open.set(true);
     this.focusCursor();
   }

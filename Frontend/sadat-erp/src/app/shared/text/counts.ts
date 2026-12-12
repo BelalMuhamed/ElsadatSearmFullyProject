@@ -66,3 +66,14 @@ export function countCities(locale: string, count: number): string {
     other: (n) => $localize`:@@count.cities.other:${n}:count: مدينة`,
   });
 }
+
+/** «٣ أيام». */
+export function countDays(locale: string, count: number): string {
+  return counted(locale, count, {
+    zero: $localize`:@@count.days.zero:ولا يوم`,
+    one: $localize`:@@count.days.one:يوم واحد`,
+    two: $localize`:@@count.days.two:يومين`,
+    few: (n) => $localize`:@@count.days.few:${n}:count: أيام`,
+    other: (n) => $localize`:@@count.days.other:${n}:count: يوم`,
+  });
+}
