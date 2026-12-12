@@ -7242,5 +7242,32 @@
         <target>Department “<ph id="0" equiv="name" disp="name"/>” is back.</target>
       </segment>
     </unit>
+    <unit id="filter.from">
+      <notes>
+        <note category="location">src/app/shared/ui/filters/filters.ts:296</note>
+      </notes>
+      <segment>
+        <source>من</source>
+        <target>From</target>
+      </segment>
+    </unit>
+    <unit id="filter.to">
+      <notes>
+        <note category="location">src/app/shared/ui/filters/filters.ts:297</note>
+      </notes>
+      <segment>
+        <source>لحد</source>
+        <target>To</target>
+      </segment>
+    </unit>
+    <unit id="filter.anyDay">
+      <notes>
+        <note category="location">src/app/shared/ui/filters/filters.ts:298</note>
+      </notes>
+      <segment>
+        <source>أي يوم</source>
+        <target>Any day</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

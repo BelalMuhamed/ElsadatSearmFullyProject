@@ -20,6 +20,7 @@
   <sr-filter-bar label="فلاتر فواتير البيع">
     <sr-search label="رقم الفاتورة أو العميل" placeholder="رقم الفاتورة أو اسم العميل" [value]="list.filter('search')" (searched)="list.setFilter('search', $event)" />
     <sr-filter-select label="الحالة" [options]="statuses" [value]="list.filter('status') || null" (valueChange)="list.setFilter('status', $event)" />
+    <sr-filter-dates label="تاريخ الفاتورة" [from]="list.filter('from') || null" [to]="list.filter('to') || null" (fromChange)="list.setFilter('from', $event)" (toChange)="list.setFilter('to', $event)" />
     <sr-filter-toggle label="بتوعي بس" [(on)]="onlyMine" />
   </sr-filter-bar>
 

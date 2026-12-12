@@ -10,6 +10,8 @@ import {
   numberAttribute,
   output,
 } from '@angular/core';
+import { DateInput } from '../date/date-input';
+import { IsoDay } from '../date/days';
 
 /** One choice of a filter list («مؤكدة»). */
 export interface FilterOption {
@@ -233,4 +235,65 @@ export class FilterSelect {
 export class FilterToggle {
   readonly label = input.required<string>();
   readonly on = model(false);
+}
+
+/**
+ * A list's date filter (D105): «من» and «لحد» as two `sr-date` boxes in the filter bar, each
+ * clearable (empty = no limit on that side). «لحد» can't be picked before «من», and the reverse.
+ * The list keeps both in its URL as `from`/`to` (D58).
+ *
+ * ```html
+ * <sr-filter-dates i18n-label label="إمتى" [from]="list.filter('from') || null" [to]="list.filter('to') || null"
+ *                  (fromChange)="list.setFilter('from', $event)" (toChange)="list.setFilter('to', $event)" />
+ * ```
+ */
+@Component({
+  selector: 'sr-filter-dates',
+  imports: [DateInput],
+  template: `
+    <span class="side">
+      <span class="name" aria-hidden="true">{{ fromText }}</span>
+      <sr-date compact [(value)]="from" [maxDate]="to() ?? maxDate()" [placeholder]="anyDay" [ariaLabel]="label() + ': ' + fromText" />
+    </span>
+    <span class="side">
+      <span class="name" aria-hidden="true">{{ toText }}</span>
+      <sr-date compact [(value)]="to" [minDate]="from()" [maxDate]="maxDate()" [placeholder]="anyDay" [ariaLabel]="label() + ': ' + toText" />
+    </span>
+  `,
+  styles: `
+    :host {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .side {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .name {
+      color: var(--sr-text-soft);
+      font: 600 12.5px var(--sr-font);
+    }
+    sr-date {
+      inline-size: 170px;
+    }
+  `,
+  host: { role: 'group', '[attr.aria-label]': 'label()' },
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class FilterDates {
+  /** What the days are of («إمتى»), for screen readers. */
+  readonly label = input.required<string>();
+  /** The first day, included; null = from the start. */
+  readonly from = model<IsoDay | null>(null);
+  /** The last day, included; null = up to now. */
+  readonly to = model<IsoDay | null>(null);
+  /** The last day that can be picked on either side (e.g. today for things that already happened). */
+  readonly maxDate = input<IsoDay | null>(null);
+
+  protected readonly fromText = $localize`:@@filter.from:من`;
+  protected readonly toText = $localize`:@@filter.to:لحد`;
+  protected readonly anyDay = $localize`:@@filter.anyDay:أي يوم`;
 }

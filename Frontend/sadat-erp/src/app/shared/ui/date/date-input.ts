@@ -72,6 +72,8 @@ export class DateInput implements FormValueControl<IsoDay | null> {
   readonly placeholder = input($localize`:@@date.placeholder:اختار يوم`);
   /** The box's name for screen readers when it isn't inside an `sr-field`. */
   readonly ariaLabel = input('');
+  /** The filter bar's height (36px, like `.sr-filter`) instead of a form field's. */
+  readonly compact = input(false, { transform: booleanAttribute });
 
   /** The user left the box (Signal Forms marks the field touched). */
   readonly touch = output<void>();

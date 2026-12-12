@@ -26,6 +26,16 @@
   &[aria-expanded='true'] {
     border-color: var(--sr-input-focus-border);
   }
+
+  // In a filter bar, next to the 36px `.sr-filter` buttons.
+  &.compact {
+    block-size: 36px;
+    font-size: 12.5px;
+  }
+}
+
+.compact ~ .clear {
+  inset-block: 3px;
 }
 
 .text {

@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { FilterBar, FilterOption, FilterSelect, FilterToggle, Search } from '.';
+import { FilterBar, FilterDates, FilterOption, FilterSelect, FilterToggle, Search } from '.';
 
 @Component({
   imports: [FilterBar, Search, FilterSelect, FilterToggle],
@@ -99,5 +99,56 @@ describe('Filters (rule 8)', () => {
     expect(host.owed()).toBe(true);
     expect(button.getAttribute('aria-pressed')).toBe('true');
     expect(button.querySelector('svg')).not.toBeNull();
+  });
+});
+
+@Component({
+  imports: [FilterDates],
+  template: `<sr-filter-dates label="إمتى" maxDate="2026-12-12" [(from)]="from" [(to)]="to" />`,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class DatesHost {
+  readonly from = signal<string | null>('2026-12-06');
+  readonly to = signal<string | null>(null);
+}
+
+describe('FilterDates (D105)', () => {
+  afterEach(() => document.querySelectorAll('.cdk-overlay-container').forEach((node) => node.remove()));
+
+  async function renderDates() {
+    const fixture = TestBed.createComponent(DatesHost);
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+    const boxes = () => [...el.querySelectorAll<HTMLButtonElement>('sr-date .trigger')];
+    const day = (iso: string) => document.querySelector<HTMLButtonElement>(`.calendar [data-day="${iso}"]`)!;
+    return { fixture, host: fixture.componentInstance, el, boxes, day, stable: () => fixture.whenStable() };
+  }
+
+  it('shows «من» and «لحد» as a named group; an empty side reads «أي يوم»', async () => {
+    const { el, boxes } = await renderDates();
+    const group = el.querySelector('sr-filter-dates')!;
+    expect(group.getAttribute('role')).toBe('group');
+    expect(group.getAttribute('aria-label')).toBe('إمتى');
+    expect(boxes().map((b) => b.getAttribute('aria-label'))).toEqual(['إمتى: من', 'إمتى: لحد']);
+    expect(boxes()[0].textContent).toContain('٦ ديسمبر ٢٠٢٦');
+    expect(boxes()[1].textContent!.trim()).toBe('أي يوم');
+    expect(boxes()[0].classList).toContain('compact');
+  });
+
+  it('«لحد» starts at «من»: earlier days are locked, a later one is picked', async () => {
+    const { host, boxes, day, stable } = await renderDates();
+    boxes()[1].click();
+    await stable();
+    expect(day('2026-12-05').disabled).toBe(true);
+    day('2026-12-09').click();
+    await stable();
+    expect(host.to()).toBe('2026-12-09');
+  });
+
+  it('«✕» empties a side', async () => {
+    const { host, el, stable } = await renderDates();
+    el.querySelector<HTMLButtonElement>('sr-date .clear')!.click();
+    await stable();
+    expect(host.from()).toBeNull();
   });
 });

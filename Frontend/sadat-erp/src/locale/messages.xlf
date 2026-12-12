@@ -365,7 +365,7 @@
       <notes>
         <note category="location">src/app/features/approvals/approvals-page.ts:149</note>
         <note category="location">src/app/features/users/users-page.ts:109</note>
-        <note category="location">src/app/shared/ui/filters/filters.ts:195</note>
+        <note category="location">src/app/shared/ui/filters/filters.ts:197</note>
       </notes>
       <segment>
         <source>الكل</source>
@@ -6217,7 +6217,7 @@
     </unit>
     <unit id="date.today">
       <notes>
-        <note category="location">src/app/shared/ui/date/date-input.html:88,90</note>
+        <note category="location">src/app/shared/ui/date/date-input.html:89,91</note>
       </notes>
       <segment>
         <source>النهارده</source>
@@ -6233,7 +6233,7 @@
     </unit>
     <unit id="date.calendar">
       <notes>
-        <note category="location">src/app/shared/ui/date/date-input.ts:114</note>
+        <note category="location">src/app/shared/ui/date/date-input.ts:116</note>
       </notes>
       <segment>
         <source>اختار اليوم</source>
@@ -6241,7 +6241,7 @@
     </unit>
     <unit id="date.previousMonth">
       <notes>
-        <note category="location">src/app/shared/ui/date/date-input.ts:115</note>
+        <note category="location">src/app/shared/ui/date/date-input.ts:117</note>
       </notes>
       <segment>
         <source>الشهر اللي فات</source>
@@ -6249,7 +6249,7 @@
     </unit>
     <unit id="date.nextMonth">
       <notes>
-        <note category="location">src/app/shared/ui/date/date-input.ts:116</note>
+        <note category="location">src/app/shared/ui/date/date-input.ts:118</note>
       </notes>
       <segment>
         <source>الشهر الجاي</source>
@@ -6257,7 +6257,7 @@
     </unit>
     <unit id="date.clear">
       <notes>
-        <note category="location">src/app/shared/ui/date/date-input.ts:117</note>
+        <note category="location">src/app/shared/ui/date/date-input.ts:119</note>
       </notes>
       <segment>
         <source>امسح التاريخ</source>
@@ -6285,6 +6285,30 @@
       </notes>
       <segment>
         <source>اقفل</source>
+      </segment>
+    </unit>
+    <unit id="filter.from">
+      <notes>
+        <note category="location">src/app/shared/ui/filters/filters.ts:296</note>
+      </notes>
+      <segment>
+        <source>من</source>
+      </segment>
+    </unit>
+    <unit id="filter.to">
+      <notes>
+        <note category="location">src/app/shared/ui/filters/filters.ts:297</note>
+      </notes>
+      <segment>
+        <source>لحد</source>
+      </segment>
+    </unit>
+    <unit id="filter.anyDay">
+      <notes>
+        <note category="location">src/app/shared/ui/filters/filters.ts:298</note>
+      </notes>
+      <segment>
+        <source>أي يوم</source>
       </segment>
     </unit>
     <unit id="crumbs.label">
