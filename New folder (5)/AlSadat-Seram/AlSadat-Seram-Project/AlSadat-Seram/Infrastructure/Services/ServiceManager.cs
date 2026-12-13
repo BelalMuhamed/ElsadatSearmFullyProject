@@ -88,8 +88,6 @@ public class ServiceManager : IServiceManager
     private readonly Lazy<IRepresentativeService> _RepresentativeService;
     private readonly Lazy<IRepresentativeAttendanceService> _RepresentativeAttendanceService;
     private readonly Lazy<IPurchaseInvoiceContract> _purchaseInvoiceService;
-    private readonly Lazy<IjournalEntryDetails> _journalEntryDetails;
-    private readonly Lazy<IJounalEntryContract> _journalEntry;
     private readonly IExcelReaderService excelReader;
     private readonly Lazy<IWarehouseInventoryReportService> _warehouseInventoryReportService;
 
@@ -131,8 +129,6 @@ public class ServiceManager : IServiceManager
             _supplierService = new Lazy<ISupplierContract>(
         () => new SupplierService(UnitOfWork, ExcelReader, this));
             _PlumberService = new Lazy<IPlumberContract>(() => new PlumberService(UnitOfWork));
-            _journalEntry = new Lazy<IJounalEntryContract>(() => new JournalEntryService(UnitOfWork));
-            _journalEntryDetails = new Lazy<IjournalEntryDetails>(() => new JournalEntryDetailsService(UnitOfWork));
             _purchaseInvoiceService = new Lazy<IPurchaseInvoiceContract>(() => new PurchaseInvoiceService(UnitOfWork, _CurrentUserService.Value));
 
             _DistributorsAndMerchantsService = new Lazy<IDistributorsAndMerchantsService>(() => new DistributorsAndMerchantsService(UnitOfWork, this, _CurrentUserService.Value, ExcelReader));
@@ -172,8 +168,6 @@ public class ServiceManager : IServiceManager
     public ITreeAccounts treeService => _treeService.Value;
     public ISupplierContract supplierService => _supplierService.Value;
     public IPurchaseInvoiceContract purchaseInvoiceService => _purchaseInvoiceService.Value;
-    public IjournalEntryDetails journalEntryDeatils => _journalEntryDetails.Value;
-    public IJounalEntryContract journalEntry => _journalEntry.Value;
 
 
 

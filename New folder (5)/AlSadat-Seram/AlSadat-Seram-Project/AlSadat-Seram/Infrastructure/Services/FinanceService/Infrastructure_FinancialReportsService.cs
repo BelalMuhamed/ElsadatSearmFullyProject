@@ -3,7 +3,7 @@
 // =============================================================================
 // Resolves accounts via SystemAccountCode (no magic strings).
 // Uses projection (.Select) and AsNoTracking for performance.
-// All queries filter by JournalEntry.IsPosted == true (mirrors your existing convention).
+// All queries filter by JournalEntry.Status == Posted (only posted lines count, M3 §1.1).
 
 using Application.Common;
 using Application.DTOs.FinanceDtos.Reports;
@@ -43,7 +43,7 @@ namespace Infrastructure.Services.FinanceService
                     .GetQueryable()
                     .AsNoTracking()
                     .Include(d => d.JournalEntry)
-                    .Where(d => d.AccountId == cash.Id && d.JournalEntry.IsPosted == true);
+                    .Where(d => d.AccountId == cash.Id && d.JournalEntry.Status == JournalEntryStatus.Posted);
 
                 // Opening balance = sum of (debit - credit) BEFORE fromDate
                 var openingBalance = await details
@@ -159,7 +159,7 @@ namespace Infrastructure.Services.FinanceService
                     .GetQueryable()
                     .AsNoTracking()
                     .Where(d => partyAccountIds.Contains(d.AccountId)
-                                && d.JournalEntry.IsPosted == true
+                                && d.JournalEntry.Status == JournalEntryStatus.Posted
                                 && d.JournalEntry.EntryDate <= asOf)
                     .GroupBy(d => d.AccountId)
                     .Select(g => new
@@ -259,7 +259,7 @@ namespace Infrastructure.Services.FinanceService
                     .GetRepository<JournalEntryDetails, int>()
                     .GetQueryable().AsNoTracking()
                     .Where(d => partyIds.Contains(d.AccountId)
-                                && d.JournalEntry.IsPosted == true
+                                && d.JournalEntry.Status == JournalEntryStatus.Posted
                                 && d.JournalEntry.EntryDate <= asOf)
                     .Select(d => new
                     {
@@ -332,7 +332,7 @@ namespace Infrastructure.Services.FinanceService
                     .GetRepository<JournalEntryDetails, int>()
                     .GetQueryable().AsNoTracking()
                     .Include(d => d.JournalEntry)
-                    .Where(d => d.AccountId == inventory.Id && d.JournalEntry.IsPosted == true);
+                    .Where(d => d.AccountId == inventory.Id && d.JournalEntry.Status == JournalEntryStatus.Posted);
 
                 var openingValue = await details
                     .Where(d => d.JournalEntry.EntryDate < from)
@@ -393,7 +393,7 @@ namespace Infrastructure.Services.FinanceService
                 var totals = await _unitOfWork
                     .GetRepository<JournalEntryDetails, int>()
                     .GetQueryable().AsNoTracking()
-                    .Where(d => d.JournalEntry.IsPosted == true
+                    .Where(d => d.JournalEntry.Status == JournalEntryStatus.Posted
                                 && d.JournalEntry.EntryDate >= from
                                 && d.JournalEntry.EntryDate <= to)
                     .GroupBy(d => d.AccountId)

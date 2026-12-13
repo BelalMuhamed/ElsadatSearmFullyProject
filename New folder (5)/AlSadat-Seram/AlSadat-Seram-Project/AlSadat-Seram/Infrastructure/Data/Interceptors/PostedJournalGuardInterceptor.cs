@@ -1,20 +1,22 @@
-using Domain.Entities.Finance;
+﻿using Domain.Entities.Finance;
+using Domain.Enums;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 
 namespace Infrastructure.Data.Interceptors;
 
 /// <summary>
-/// A posted journal entry and its lines are never changed or deleted (D36): a mistake is
-/// corrected with a reversal (<c>IJournalPostingService.ReverseAsync</c>). Any save that modifies
-/// or deletes such a row — from any service — throws, so the request ends in a 500 and the
-/// caller's transaction rolls back.
+/// A posted journal entry and its lines are never changed or deleted, and a posted entry never gets
+/// a new line (D36, M3 §1.4): a mistake is corrected with a reversal
+/// (<c>IJournalPostingService.ReverseAsync</c>). Any save that does it — from any service — throws,
+/// so the request ends in a 500 and the caller's transaction rolls back.
 /// <para>
 /// The posted state is read from the database, not from the tracked entity, so an entity attached
 /// with <c>State = Modified</c> or removed by id can't slip through, and posting a draft
-/// (<c>IsPosted</c> false → true) is still allowed. Adding a line is not checked yet: the old
-/// services save the entry first and its lines in a second save (D35); M3 closes that once they
-/// are gone. <c>ExecuteUpdate</c>/<c>ExecuteDelete</c> bypass interceptors.
+/// (<c>Draft</c> → <c>Posted</c>) is still allowed. A new entry saved posted together with its lines
+/// isn't in the database yet, so it passes. The old services that save a posted entry first and its
+/// lines in a second save fail here until their module moves to the engine (D112).
+/// <c>ExecuteUpdate</c>/<c>ExecuteDelete</c> bypass interceptors.
 /// </para>
 /// </summary>
 public sealed class PostedJournalGuardInterceptor : SaveChangesInterceptor
@@ -48,12 +50,17 @@ public sealed class PostedJournalGuardInterceptor : SaveChangesInterceptor
 
         foreach (var line in context.ChangeTracker.Entries<JournalEntryDetails>())
         {
-            if (line.State is not (EntityState.Modified or EntityState.Deleted))
-                continue;
-
-            // Both sides, so a line can't be moved out of (or into) a posted entry.
-            entryIds.Add(line.Property(l => l.JournalEntryId).OriginalValue);
-            entryIds.Add(line.Entity.JournalEntryId);
+            switch (line.State)
+            {
+                case EntityState.Added:
+                    entryIds.Add(line.Entity.JournalEntryId);
+                    break;
+                case EntityState.Modified or EntityState.Deleted:
+                    // Both sides, so a line can't be moved out of (or into) a posted entry.
+                    entryIds.Add(line.Property(l => l.JournalEntryId).OriginalValue);
+                    entryIds.Add(line.Entity.JournalEntryId);
+                    break;
+            }
         }
 
         if (entryIds.Count == 0)
@@ -61,12 +68,12 @@ public sealed class PostedJournalGuardInterceptor : SaveChangesInterceptor
 
         var query = context.Set<JournalEntries>()
             .AsNoTracking()
-            .Where(e => entryIds.Contains(e.Id) && e.IsPosted == true)
+            .Where(e => entryIds.Contains(e.Id) && e.Status == JournalEntryStatus.Posted)
             .Select(e => e.Id);
         var posted = useAsync ? await query.ToListAsync(cancellationToken) : query.ToList();
 
         if (posted.Count > 0)
             throw new InvalidOperationException(
-                $"Posted journal entries can't be changed or deleted (D36): id {string.Join(", ", posted)}. Post a reversal instead.");
+                $"Posted journal entries can't be changed, deleted or given new lines (D36): id {string.Join(", ", posted)}. Post a reversal instead.");
     }
 }

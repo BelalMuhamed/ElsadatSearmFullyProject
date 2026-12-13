@@ -672,33 +672,45 @@ namespace Infrastructure.Migrations
                         .HasColumnType("nvarchar(500)");
 
                     b.Property<DateTime>("EntryDate")
-                        .HasColumnType("datetime2");
+                        .HasColumnType("date");
 
                     b.Property<string>("EntryNumber")
                         .HasMaxLength(20)
                         .HasColumnType("nvarchar(20)");
 
-                    b.Property<bool?>("IsPosted")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bit")
-                        .HasDefaultValue(true);
-
                     b.Property<bool>("IsSystemGenerated")
                         .HasColumnType("bit");
 
-                    b.Property<DateTime?>("PostedDate")
+                    b.Property<byte?>("ManualType")
+                        .HasColumnType("tinyint");
+
+                    b.Property<DateTime?>("PostedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("ReferenceNo")
+                    b.Property<string>("PostedBy")
+                        .HasMaxLength(450)
                         .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("ReferenceNo")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.Property<int?>("ReversalOfEntryId")
                         .HasColumnType("int");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
 
                     b.Property<int?>("SourceId")
                         .HasColumnType("int");
 
                     b.Property<byte?>("SourceType")
+                        .HasColumnType("tinyint");
+
+                    b.Property<byte>("Status")
                         .HasColumnType("tinyint");
 
                     b.Property<DateTime?>("UpdatedAt")
@@ -725,6 +737,8 @@ namespace Infrastructure.Migrations
                         .HasFilter("[ReversalOfEntryId] IS NOT NULL");
 
                     b.HasIndex("SourceType", "SourceId");
+
+                    b.HasIndex("Status", "EntryDate");
 
                     b.ToTable("journalEntries");
                 });

@@ -172,9 +172,6 @@ namespace Infrastructure.Data
                 .WithMany()
                 .HasForeignKey(a => a.ActorUserId)
                 .OnDelete(DeleteBehavior.NoAction);
-            builder.Entity<JournalEntries>()
-           .Property(x => x.IsPosted)
-           .HasDefaultValue(true);
            
             builder.Entity<Stock>()
                 .HasKey(x => new { x.StoreId,x.ProductId });
@@ -677,13 +674,19 @@ namespace Infrastructure.Data
             builder.Entity<JournalEntries>(entry =>
             {
                 entry.Property(e => e.Desc).HasMaxLength(JournalEntries.DescriptionMaxLength);
+                entry.Property(e => e.ReferenceNo).HasMaxLength(JournalEntries.ReferenceNoMaxLength);
                 entry.Property(e => e.EntryNumber).HasMaxLength(JournalEntries.EntryNumberMaxLength);
+                entry.Property(e => e.EntryDate).HasColumnType("date");
+                entry.Property(e => e.Status).HasConversion<byte>();
+                entry.Property(e => e.ManualType).HasConversion<byte?>();
                 entry.Property(e => e.SourceType).HasConversion<byte?>();
+                entry.Property(e => e.PostedBy).HasMaxLength(450);
                 entry.Property(e => e.CreatedBy).HasMaxLength(450);
                 entry.Property(e => e.UpdatedBy).HasMaxLength(450);
 
                 entry.HasIndex(e => e.EntryNumber).IsUnique().HasFilter("[EntryNumber] IS NOT NULL");
                 entry.HasIndex(e => new { e.SourceType, e.SourceId });
+                entry.HasIndex(e => new { e.Status, e.EntryDate });
                 entry.HasIndex(e => e.ReversalOfEntryId).IsUnique().HasFilter("[ReversalOfEntryId] IS NOT NULL");
 
                 entry.HasOne(e => e.ReversalOf)

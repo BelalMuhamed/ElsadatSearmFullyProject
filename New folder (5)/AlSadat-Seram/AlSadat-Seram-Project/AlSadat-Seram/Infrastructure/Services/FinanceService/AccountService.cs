@@ -378,7 +378,7 @@ public sealed class AccountService(
             .ToListAsync(cancellationToken);
 
         var totals = await context.journalEntriesDetails.AsNoTracking()
-            .Where(d => d.JournalEntry.IsPosted == true)
+            .Where(d => d.JournalEntry.Status == JournalEntryStatus.Posted)
             .GroupBy(d => d.AccountId)
             .Select(g => new { AccountId = g.Key, Debit = g.Sum(d => d.Debit), Credit = g.Sum(d => d.Credit) })
             .ToDictionaryAsync(t => t.AccountId, cancellationToken);
@@ -414,7 +414,7 @@ public sealed class AccountService(
     {
         var prefix = account.CodeSortKey + ".";
         var totals = await context.journalEntriesDetails.AsNoTracking()
-            .Where(d => d.JournalEntry.IsPosted == true
+            .Where(d => d.JournalEntry.Status == JournalEntryStatus.Posted
                 && (d.AccountId == account.Id || d.Account.CodeSortKey.StartsWith(prefix)))
             .GroupBy(_ => 1)
             .Select(g => new { Debit = g.Sum(d => d.Debit), Credit = g.Sum(d => d.Credit) })

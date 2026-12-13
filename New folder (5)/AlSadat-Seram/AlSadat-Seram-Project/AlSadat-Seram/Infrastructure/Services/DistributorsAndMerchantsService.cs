@@ -406,7 +406,7 @@ namespace Infrastructure.Services
                 if (account != null)
                 {
                     var totals = await detailsRepo.GetQueryable().Include(d=>d.JournalEntry)
-                        .Where(d => d.AccountId == account.Id &&  d.JournalEntry.IsPosted == true)
+                        .Where(d => d.AccountId == account.Id &&  d.JournalEntry.Status == JournalEntryStatus.Posted)
                         .GroupBy(d => d.AccountId)
                         .Select(g => new
                         {

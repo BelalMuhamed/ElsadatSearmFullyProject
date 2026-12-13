@@ -1,5 +1,6 @@
-using Application.Common;
+﻿using Application.Common;
 using Application.DTOs.FinanceDtos.Posting;
+using Application.Services.contract.CurrentUserService;
 using Application.Services.contract.Finance;
 using Application.Services.contract.Numbering;
 using Domain.Common;
@@ -19,6 +20,7 @@ namespace Infrastructure.Services.FinanceService;
 public sealed class JournalPostingService(
     AppDbContext context,
     IDocumentNumberService documentNumbers,
+    ICurrentUserService currentUser,
     TimeProvider timeProvider) : IJournalPostingService
 {
     private const string ReversalDescriptionFormat = "عكس قيد {0}: {1}";
@@ -52,7 +54,7 @@ public sealed class JournalPostingService(
                 e.Id,
                 e.EntryNumber,
                 e.EntryDate,
-                e.IsPosted,
+                e.Status,
                 e.ReversalOfEntryId,
                 e.SourceType,
                 e.SourceId,
@@ -68,7 +70,7 @@ public sealed class JournalPostingService(
 
         if (original is null)
             return Result<PostedJournalEntry>.FailureKey(JournalErrorCodes.EntryNotFound, HttpStatusCode.NotFound);
-        if (original.IsPosted != true)
+        if (original.Status != JournalEntryStatus.Posted)
             return Result<PostedJournalEntry>.FailureKey(JournalErrorCodes.NotPosted, HttpStatusCode.Conflict);
         if (original.ReversalOfEntryId is not null)
             return Result<PostedJournalEntry>.FailureKey(JournalErrorCodes.CannotReverseReversal, HttpStatusCode.Conflict);
@@ -150,8 +152,9 @@ public sealed class JournalPostingService(
             SourceId = draft.SourceId,
             IsSystemGenerated = draft.SourceType != JournalSourceType.Manual,
             ReversalOfEntryId = reversalOfEntryId,
-            IsPosted = true,
-            PostedDate = timeProvider.GetUtcNow().UtcDateTime,
+            Status = JournalEntryStatus.Posted,
+            PostedAt = timeProvider.GetUtcNow().UtcDateTime,
+            PostedBy = currentUser.UserId,
             Details = draft.Lines.Select((line, i) => new JournalEntryDetails
             {
                 AccountId = accountIds[i],

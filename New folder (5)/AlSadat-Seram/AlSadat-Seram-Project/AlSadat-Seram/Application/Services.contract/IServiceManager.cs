@@ -54,8 +54,6 @@ namespace Application.Services.contract
         public IRepresentativeAttendanceService RepresentativeAttendanceService { get; }
 
         public IPurchaseInvoiceContract purchaseInvoiceService { get; }
-        public IjournalEntryDetails journalEntryDeatils { get; }
-        public IJounalEntryContract journalEntry { get; }
         public IWarehouseInventoryReportService warehouseInventoryReportService { get; }
 
         public IFinancialReportsService financialReports { get; }

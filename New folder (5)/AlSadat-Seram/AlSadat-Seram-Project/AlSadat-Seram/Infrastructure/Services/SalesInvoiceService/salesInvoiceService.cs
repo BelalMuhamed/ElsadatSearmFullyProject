@@ -477,7 +477,7 @@ namespace Infrastructure.Services.SalesInvoiceService
                 var journalEntry = new JournalEntries
                 {
                     EntryDate = (DateTime)invoice.CreateAt,
-                    PostedDate = DateTime.Now,
+                    PostedAt = DateTime.UtcNow,
                     referenceType = ReferenceType.SalesInvoice,
                     Desc = $"قيد إثبات فاتورة بيع رقم {invoice.InvoiceNumber}",
                     ReferenceNo = invoice.Id.ToString()
@@ -1341,7 +1341,7 @@ namespace Infrastructure.Services.SalesInvoiceService
                 var reverseEntry = new JournalEntries
                 {
                     EntryDate = DateTime.Now,
-                    PostedDate = DateTime.Now,
+                    PostedAt = DateTime.UtcNow,
                     referenceType = ReferenceType.SalesInvoice,
                     Desc = $"قيد عكسي لفاتورة بيع رقم {invoice.InvoiceNumber}",
                     ReferenceNo = invoice.Id.ToString()
