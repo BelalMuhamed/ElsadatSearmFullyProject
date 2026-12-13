@@ -6,6 +6,8 @@ export interface TreeRow {
   /** It has sub-accounts in the list it was built from. */
   readonly hasChildren: boolean;
   readonly expanded: boolean;
+  /** The accounts above it, root first: one guide line each, down the left of their group. */
+  readonly guides: readonly number[];
 }
 
 /** The accounts that have sub-accounts in `items`. */
@@ -30,6 +32,7 @@ export function visibleRows(
   const parents = parentIds(items);
   const listed = new Set(items.map((item) => item.id));
   const shown = new Set<number>();
+  const guidesOf = new Map<number, readonly number[]>();
   const rows: TreeRow[] = [];
   for (const account of items) {
     const parent = account.parentId;
@@ -39,10 +42,13 @@ export function visibleRows(
       continue;
     }
     shown.add(account.id);
+    const guides = parent !== null && guidesOf.has(parent) ? [...guidesOf.get(parent)!, parent] : [];
+    guidesOf.set(account.id, guides);
     rows.push({
       account,
       hasChildren: parents.has(account.id),
       expanded: expanded.has(account.id),
+      guides,
     });
   }
   return rows;

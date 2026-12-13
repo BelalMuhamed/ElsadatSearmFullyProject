@@ -71,7 +71,6 @@
             [class.off]="!account.isActive"
             [class.dim]="!account.isMatch"
             [class.root]="account.depth === 0"
-            [style.--depth]="account.depth"
             [attr.aria-level]="account.depth + 1"
             [attr.aria-expanded]="row.hasChildren ? row.expanded : null"
             [attr.aria-selected]="account.id === chosenId()"
@@ -79,6 +78,11 @@
             (click)="rowClick(row, $event)"
             (keydown)="keyInTree($event)"
           >
+            <span class="guides" aria-hidden="true">
+              @for (guide of row.guides; track guide) {
+                <span class="guide" [class.mine]="guide === chosenId()"></span>
+              }
+            </span>
             <span class="chev" aria-hidden="true">
               @if (row.hasChildren) {
                 {{ row.expanded ? '▾' : '▸' }}

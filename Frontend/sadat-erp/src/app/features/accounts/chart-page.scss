@@ -43,19 +43,18 @@
 .tree {
   display: flex;
   flex-direction: column;
-  gap: 2px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .node {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 8px;
   min-block-size: 38px;
-  padding-block: 0;
-  padding-inline: calc(10px + var(--depth, 0) * 20px) 10px;
+  padding-inline: 10px;
   border-radius: 10px;
   color: var(--sr-text-soft);
   font-size: 13.5px;
@@ -70,9 +69,27 @@
     outline-offset: -2px;
   }
 
-  &.root .name {
-    color: var(--sr-text);
-    font-weight: 700;
+  // Each account type (the five roots) starts its own block, with a clear line above it.
+  &.root {
+    min-block-size: 42px;
+    font-size: 14.5px;
+
+    .name {
+      color: var(--sr-text);
+      font-weight: 700;
+    }
+
+    &:not(:first-child) {
+      margin-block-start: 13px;
+
+      &::before {
+        content: '';
+        position: absolute;
+        inset-inline: 0;
+        inset-block-start: -7px;
+        border-block-start: 1px solid var(--sr-line-strong);
+      }
+    }
   }
 
   &.on {
@@ -89,6 +106,36 @@
   &.off,
   &.dim {
     opacity: 0.55;
+  }
+}
+
+// One guide per account above the row, so a group reads as one block under its parent; the
+// chosen account's group gets a wide gold line.
+// Each line sits under its account's arrow: guides are 20px, the arrow's middle is 8px (gap) + 8px
+// (half its width) after them.
+.guides {
+  display: flex;
+  align-self: stretch;
+}
+
+.guide {
+  position: relative;
+  inline-size: 20px;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 15px;
+    inline-size: 1px;
+    background: var(--sr-line-strong);
+  }
+
+  &.mine::after {
+    inset-inline-start: 14px;
+    inline-size: 3px;
+    border-radius: 2px;
+    background: var(--sr-gold);
   }
 }
 

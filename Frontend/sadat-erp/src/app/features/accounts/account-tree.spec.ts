@@ -37,6 +37,17 @@ describe('account tree (screen 39)', () => {
     ]);
   });
 
+  it('each row carries a guide per account above it, root first', () => {
+    const rows = visibleRows(items, new Set([1, 10, 30]));
+    expect(rows.map((row) => [row.account.code, row.guides])).toEqual([
+      ['1', []],
+      ['1.1', [1]],
+      ['1.1.1', [1, 10]],
+      ['1.1.1.1', [1, 10, 30]],
+      ['2', []],
+    ]);
+  });
+
   it('walks up to the roots, nearest first', () => {
     expect(ancestorIds(items, 7)).toEqual([30, 10, 1]);
     expect(ancestorIds(items, 1)).toEqual([]);

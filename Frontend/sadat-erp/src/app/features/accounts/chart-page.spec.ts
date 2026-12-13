@@ -183,6 +183,17 @@ describe('ChartPage (screen 39)', () => {
     expect(await panelMenu()).toEqual(['وقّف الحساب حساب نظامي [x]']);
   });
 
+  it('guide lines: one per level, and a wide gold one down the chosen account’s group', async () => {
+    await open('?id=7');
+    expect(row('1.1.1.1').querySelectorAll('.guide').length).toBe(3);
+    expect(row('1').querySelectorAll('.guide').length).toBe(0);
+    expect(all('.guide.mine').length).toBe(0); // a leaf has no group of its own
+    row('1.1').click();
+    await serve();
+    const gold = all('[role=treeitem]').filter((item) => item.querySelector('.guide.mine'));
+    expect(gold.map((item) => text(item.querySelector('.code')!))).toEqual(['1.1.1', '1.1.1.1']);
+  });
+
   it('a click chooses the account in the URL; the arrow opens a parent', async () => {
     await open();
     row('1.1').querySelector<HTMLElement>('.chev')!.click();
