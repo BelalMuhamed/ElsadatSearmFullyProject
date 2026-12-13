@@ -1,3 +1,4 @@
+﻿using Application.CommonPagination;
 using Application.DTOs.Files;
 using Application.DTOs.FinanceDtos;
 using Application.DTOs.Settings;
@@ -47,4 +48,22 @@ public interface IAccountService
 
     /// <summary>The party was suspended or reactivated: its account follows, whatever its balance (it may still owe).</summary>
     Task SetPartyAccountActiveAsync(int accountId, bool isActive, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// An account's statement (contract M3 §2.2): the opening balance before <paramref name="from"/>, then
+    /// the posted lines in date order with a running balance computed in SQL, right on any page (C14).
+    /// A parent account sums its whole subtree. Also used by the customer and supplier files (M5, M6).
+    /// </summary>
+    /// <param name="accountId">The account.</param>
+    /// <param name="from">First date; default the first day of this month.</param>
+    /// <param name="to">Last date; default today. Before <paramref name="from"/> → <c>Common.InvalidDateRange</c>.</param>
+    /// <param name="page">The page of lines.</param>
+    /// <param name="cancellationToken">Cancels the reads.</param>
+    Task<Result<AccountStatementDto>> GetStatementAsync(int accountId, DateOnly? from, DateOnly? to, PageRequest page, CancellationToken cancellationToken = default);
+
+    /// <summary>The statement as Excel or PDF: «رصيد أول المدة» first, the totals last; more than 5000 lines is refused.</summary>
+    Task<Result<FileDownload>> ExportStatementAsync(int accountId, AccountStatementExportQuery query, CancellationToken cancellationToken = default);
+
+    /// <summary>The statement printed on A4 with the company header, logged in the print history.</summary>
+    Task<Result<FileDownload>> PrintStatementAsync(int accountId, AccountStatementPrintQuery query, CancellationToken cancellationToken = default);
 }

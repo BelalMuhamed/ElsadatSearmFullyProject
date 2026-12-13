@@ -1,4 +1,5 @@
-using Application.Common;
+﻿using Application.Common;
+using Application.CommonPagination;
 using Application.DTOs.Export;
 using Application.DTOs.Files;
 using Application.DTOs.FinanceDtos;
@@ -10,6 +11,7 @@ using Domain.Common;
 using Domain.Entities.Finance;
 using Domain.Enums;
 using Infrastructure.Data;
+using Infrastructure.Printing;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using System.Globalization;
@@ -21,8 +23,13 @@ namespace Infrastructure.Services.FinanceService;
 public sealed class AccountService(
     AppDbContext context,
     ILocalizationService localization,
-    IExportService export) : IAccountService
+    IExportService export,
+    IDocumentPrinter printer,
+    TimeProvider timeProvider) : IAccountService
 {
+    private const string StatementFileNamePrefix = "account-statement";
+    private const string StatementDateFormat = "yyyy-MM-dd";
+
     private const string NotFound = "Account.NotFound";
     private const string Saved = "Account.Saved";
     private const string FileNamePrefix = "accounts";
@@ -357,6 +364,226 @@ public sealed class AccountService(
         }
     }
 
+    /// <inheritdoc />
+    public async Task<Result<AccountStatementDto>> GetStatementAsync(
+        int accountId, DateOnly? from, DateOnly? to, PageRequest page, CancellationToken cancellationToken = default)
+    {
+        var scope = await StatementScopeAsync(accountId, from, to, cancellationToken);
+        if (!scope.IsSuccess)
+            return Result<AccountStatementDto>.FailureKey(scope.MessageKey!, scope.StatusCode);
+
+        var s = scope.Data!;
+        var count = await PeriodLines(s).CountAsync(cancellationToken);
+        var lines = await StatementLinesAsync(s, (page.Page - 1) * page.PageSize, page.PageSize, cancellationToken);
+        return Result<AccountStatementDto>.Success(StatementDto(s, new PagedResult<StatementLineDto>(lines, count, page.Page, page.PageSize)));
+    }
+
+    /// <inheritdoc />
+    public async Task<Result<FileDownload>> ExportStatementAsync(
+        int accountId, AccountStatementExportQuery query, CancellationToken cancellationToken = default)
+    {
+        var keys = (query.Columns ?? string.Empty)
+            .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            .Distinct(StringComparer.Ordinal)
+            .ToList();
+        if (keys.Count == 0)
+            keys = [.. AccountStatementColumns.All];
+        if (keys.FirstOrDefault(k => !AccountStatementColumns.All.Contains(k)) is { } unknown)
+            return Result<FileDownload>.FailureKey("Export.UnknownColumn", HttpStatusCode.BadRequest, unknown);
+
+        var scope = await StatementScopeAsync(accountId, query.From, query.To, cancellationToken);
+        if (!scope.IsSuccess)
+            return Result<FileDownload>.FailureKey(scope.MessageKey!, scope.StatusCode);
+
+        var s = scope.Data!;
+        var lines = await StatementLinesAsync(s, 0, ExportLimits.MaxRows + 1, cancellationToken);
+        var opening = new StatementLineDto(0, null, s.From, string.Empty, string.Empty,
+            localization.Resolve("Statement.OpeningBalance"), null, null, new JournalLinkDto(string.Empty, string.Empty), 0m, 0m, s.Opening);
+
+        var rows = new List<IReadOnlyList<object?>> { keys.Select(k => StatementCell(opening, k, isOpening: true)).ToList() };
+        rows.AddRange(lines.Select(line => (IReadOnlyList<object?>)keys.Select(k => StatementCell(line, k, isOpening: false)).ToList()));
+
+        var table = new ExportTable(
+            $"{localization.Resolve("Print.Template.AccountStatement")} · {s.Code} {s.Name}",
+            StatementFileNamePrefix,
+            keys.Select(StatementColumn).ToList(),
+            rows,
+            StatementFilters(s));
+        return await export.ExportAsync(table, query.Format, cancellationToken);
+    }
+
+    /// <inheritdoc />
+    public async Task<Result<FileDownload>> PrintStatementAsync(
+        int accountId, AccountStatementPrintQuery query, CancellationToken cancellationToken = default)
+    {
+        var scope = await StatementScopeAsync(accountId, query.From, query.To, cancellationToken);
+        if (!scope.IsSuccess)
+            return Result<FileDownload>.FailureKey(scope.MessageKey!, scope.StatusCode);
+
+        var s = scope.Data!;
+        if (await PeriodLines(s).CountAsync(cancellationToken) > ExportLimits.MaxRows)
+            return Result<FileDownload>.FailureKey("Export.TooManyRows");
+
+        var lines = await StatementLinesAsync(s, 0, ExportLimits.MaxRows, cancellationToken);
+        var statement = StatementDto(s, new PagedResult<StatementLineDto>(lines, lines.Count, 1, Math.Max(lines.Count, 1)));
+        var labels = new AccountStatementLabels(
+            localization.Resolve("Statement.Filter.Account"),
+            localization.Resolve("Statement.Filter.Period"),
+            localization.Resolve("Statement.Period", Day(s.From), Day(s.To)),
+            localization.Resolve("Statement.OpeningBalance"),
+            localization.Resolve("Statement.Totals"),
+            localization.Resolve("Statement.ClosingBalance"),
+            AccountStatementColumns.All.ToDictionary(k => k, k => localization.Resolve($"Statement.Column.{k}")));
+
+        var file = await printer.PrintAsync(
+            new PrintJob(PrintTemplate.AccountStatement, DocumentType.AccountStatement, s.Id, s.Code, PaperSize.A4),
+            context => new AccountStatementDocument(context, statement, labels),
+            cancellationToken);
+        return Result<FileDownload>.Success(file);
+    }
+
+    /// <summary>
+    /// The account, the period (defaults: this month up to today) and the opening and period totals,
+    /// in three small queries; a parent account covers every account under it.
+    /// </summary>
+    private async Task<Result<StatementScope>> StatementScopeAsync(
+        int accountId, DateOnly? from, DateOnly? to, CancellationToken cancellationToken)
+    {
+        var today = DateOnly.FromDateTime(CompanyClock.Now(timeProvider));
+        var start = from ?? new DateOnly(today.Year, today.Month, 1);
+        var end = to ?? today;
+        if (end < start)
+            return Result<StatementScope>.FailureKey(ErrorCodes.InvalidDateRange);
+
+        var account = await context.Accounts.AsNoTracking()
+            .Where(a => a.Id == accountId)
+            .Select(a => new { a.Id, a.AccountCode, a.NameAr, a.NameEn, a.Type, a.SystemCode, a.IsLeaf, a.CodeSortKey })
+            .FirstOrDefaultAsync(cancellationToken);
+        if (account is null)
+            return Result<StatementScope>.FailureKey(NotFound, HttpStatusCode.NotFound);
+
+        var scope = new StatementScope
+        {
+            Id = account.Id,
+            Code = account.AccountCode,
+            Name = LocalizedNames.Pick(account.NameAr, account.NameEn, localization.CurrentLanguage),
+            Nature = account.Type.Nature(account.SystemCode),
+            IsLeaf = account.IsLeaf,
+            SubtreePrefix = account.CodeSortKey + ".",
+            From = start,
+            To = end
+        };
+
+        var startDate = start.ToDateTime(TimeOnly.MinValue);
+        var before = await ScopeLines(scope)
+            .Where(d => d.JournalEntry.EntryDate < startDate)
+            .GroupBy(_ => 1)
+            .Select(g => new { Debit = g.Sum(d => d.Debit), Credit = g.Sum(d => d.Credit) })
+            .FirstOrDefaultAsync(cancellationToken);
+        var period = await PeriodLines(scope)
+            .GroupBy(_ => 1)
+            .Select(g => new { Debit = g.Sum(d => d.Debit), Credit = g.Sum(d => d.Credit) })
+            .FirstOrDefaultAsync(cancellationToken);
+
+        scope.Opening = AccountBalanceCalculator.NormalBalance(scope.Nature, before?.Debit ?? 0m, before?.Credit ?? 0m);
+        scope.TotalDebit = period?.Debit ?? 0m;
+        scope.TotalCredit = period?.Credit ?? 0m;
+        return Result<StatementScope>.Success(scope);
+    }
+
+    /// <summary>Posted lines on the account or any account under it.</summary>
+    private IQueryable<JournalEntryDetails> ScopeLines(StatementScope scope)
+        => context.journalEntriesDetails.AsNoTracking()
+            .Where(d => d.JournalEntry.Status == JournalEntryStatus.Posted
+                && (d.AccountId == scope.Id || d.Account.CodeSortKey.StartsWith(scope.SubtreePrefix)));
+
+    private IQueryable<JournalEntryDetails> PeriodLines(StatementScope scope)
+    {
+        var startDate = scope.From.ToDateTime(TimeOnly.MinValue);
+        var endDate = scope.To.ToDateTime(TimeOnly.MinValue);
+        return ScopeLines(scope).Where(d => d.JournalEntry.EntryDate >= startDate && d.JournalEntry.EntryDate <= endDate);
+    }
+
+    /// <summary>
+    /// One page of the period's lines with the running net (debit − credit) from the period's first
+    /// line, computed by a window function in SQL so every page continues the one before (C14).
+    /// Entry numbers sort by length first so <c>JE-10000</c> comes after <c>JE-9999</c>.
+    /// </summary>
+    private async Task<List<StatementLineDto>> StatementLinesAsync(StatementScope scope, int skip, int take, CancellationToken cancellationToken)
+    {
+        var startDate = scope.From.ToDateTime(TimeOnly.MinValue);
+        var endDate = scope.To.ToDateTime(TimeOnly.MinValue);
+        var prefix = scope.SubtreePrefix + "%";
+        var posted = (byte)JournalEntryStatus.Posted;
+
+        var rows = await context.Database.SqlQuery<StatementSqlRow>($"""
+            SELECT d.Id AS LineId, e.Id AS EntryId, e.EntryNumber, e.EntryDate, e.SourceType, e.SourceId,
+                   a.AccountCode, a.NameAr, a.NameEn, COALESCE(d.Description, e.[Desc]) AS Description,
+                   d.Debit, d.Credit,
+                   SUM(d.Debit - d.Credit) OVER (
+                       ORDER BY e.EntryDate, LEN(e.EntryNumber), e.EntryNumber, d.Id
+                       ROWS UNBOUNDED PRECEDING) AS RunningNet
+            FROM journalEntriesDetails AS d
+            JOIN journalEntries AS e ON e.Id = d.JournalEntryId
+            JOIN Accounts AS a ON a.Id = d.AccountId
+            WHERE e.Status = {posted} AND e.EntryDate >= {startDate} AND e.EntryDate <= {endDate}
+              AND (a.Id = {scope.Id} OR a.CodeSortKey LIKE {prefix})
+            ORDER BY e.EntryDate, LEN(e.EntryNumber), e.EntryNumber, d.Id
+            OFFSET {skip} ROWS FETCH NEXT {take} ROWS ONLY
+            """).ToListAsync(cancellationToken);
+
+        var language = localization.CurrentLanguage;
+        var sign = scope.Nature == AccountNature.Debit ? 1m : -1m;
+        return rows.Select(r =>
+        {
+            var source = r.SourceType is { } value ? (JournalSourceType?)value : null;
+            var link = source is { } kind && kind != JournalSourceType.Manual && r.SourceId is { } documentId
+                ? new JournalLinkDto(kind.ToString(), documentId.ToString(CultureInfo.InvariantCulture))
+                : new JournalLinkDto("JournalEntry", r.EntryId.ToString(CultureInfo.InvariantCulture));
+            return new StatementLineDto(
+                r.EntryId, r.EntryNumber, DateOnly.FromDateTime(r.EntryDate), r.AccountCode,
+                LocalizedNames.Pick(r.NameAr, r.NameEn, language), r.Description,
+                source?.ToString(), source is { } s ? localization.Resolve($"Journal.Source.{s}") : null,
+                link, r.Debit, r.Credit, scope.Opening + sign * r.RunningNet);
+        }).ToList();
+    }
+
+    private static AccountStatementDto StatementDto(StatementScope s, PagedResult<StatementLineDto> lines)
+        => new(
+            new StatementAccountDto(s.Id, s.Code, s.Name, s.Nature.ToString(), s.IsLeaf),
+            s.From, s.To, s.Opening, s.TotalDebit, s.TotalCredit,
+            s.Opening + AccountBalanceCalculator.NormalBalance(s.Nature, s.TotalDebit, s.TotalCredit),
+            lines);
+
+    private ExportColumn StatementColumn(string key) => key switch
+    {
+        AccountStatementColumns.EntryDate => new(localization.Resolve($"Statement.Column.{key}"), ExportColumnKind.Date),
+        AccountStatementColumns.Debit or AccountStatementColumns.Credit
+            => new(localization.Resolve($"Statement.Column.{key}"), ExportColumnKind.Money, Total: true),
+        AccountStatementColumns.Balance => new(localization.Resolve($"Statement.Column.{key}"), ExportColumnKind.Money),
+        _ => new(localization.Resolve($"Statement.Column.{key}"), ExportColumnKind.Text)
+    };
+
+    private static object? StatementCell(StatementLineDto line, string key, bool isOpening) => key switch
+    {
+        AccountStatementColumns.EntryDate => line.EntryDate,
+        AccountStatementColumns.EntryNumber => line.EntryNumber,
+        AccountStatementColumns.Account => isOpening ? null : $"{line.AccountCode} {line.AccountName}",
+        AccountStatementColumns.Description => line.Description,
+        AccountStatementColumns.Debit => isOpening ? null : line.Debit,
+        AccountStatementColumns.Credit => isOpening ? null : line.Credit,
+        AccountStatementColumns.Balance => line.Balance,
+        _ => null
+    };
+
+    private IReadOnlyList<ExportFilter> StatementFilters(StatementScope s) =>
+    [
+        new ExportFilter(localization.Resolve("Statement.Filter.Account"), $"{s.Code} {s.Name}"),
+        new ExportFilter(localization.Resolve("Statement.Filter.Period"), localization.Resolve("Statement.Period", Day(s.From), Day(s.To)))
+    ];
+
+    private static string Day(DateOnly day) => day.ToString(StatementDateFormat, CultureInfo.InvariantCulture);
+
     /// <summary>All accounts in code order, each with its balance and its sub-accounts' (posted lines only, §1.5).</summary>
     private async Task<List<TreeRow>> TreeRowsAsync(CancellationToken cancellationToken)
     {
@@ -560,5 +787,38 @@ public sealed class AccountService(
         public decimal Debit { get; set; }
         public decimal Credit { get; set; }
         public decimal Balance { get; set; }
+    }
+
+    private sealed class StatementScope
+    {
+        public int Id { get; init; }
+        public string Code { get; init; } = string.Empty;
+        public string Name { get; init; } = string.Empty;
+        public AccountNature Nature { get; init; }
+        public bool IsLeaf { get; init; }
+        public string SubtreePrefix { get; init; } = string.Empty;
+        public DateOnly From { get; init; }
+        public DateOnly To { get; init; }
+        public decimal Opening { get; set; }
+        public decimal TotalDebit { get; set; }
+        public decimal TotalCredit { get; set; }
+    }
+
+    /// <summary>A row of the statement query; the names match its columns.</summary>
+    private sealed class StatementSqlRow
+    {
+        public int LineId { get; init; }
+        public int EntryId { get; init; }
+        public string? EntryNumber { get; init; }
+        public DateTime EntryDate { get; init; }
+        public byte? SourceType { get; init; }
+        public int? SourceId { get; init; }
+        public string AccountCode { get; init; } = string.Empty;
+        public string NameAr { get; init; } = string.Empty;
+        public string? NameEn { get; init; }
+        public string? Description { get; init; }
+        public decimal Debit { get; init; }
+        public decimal Credit { get; init; }
+        public decimal RunningNet { get; init; }
     }
 }

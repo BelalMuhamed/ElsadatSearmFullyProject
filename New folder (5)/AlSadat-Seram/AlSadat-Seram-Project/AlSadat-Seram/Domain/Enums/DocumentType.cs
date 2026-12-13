@@ -1,4 +1,4 @@
-namespace Domain.Enums;
+﻿namespace Domain.Enums;
 
 /// <summary>
 /// The documents that get a human number (F4, D31–D34). Stored as <c>tinyint</c> in
@@ -31,5 +31,8 @@ public enum DocumentType : byte
     Warranty = 8,
 
     /// <summary>Journal entry — <c>JE-4471</c>.</summary>
-    JournalEntry = 9
+    JournalEntry = 9,
+
+    /// <summary>An account's statement (كشف حساب): printed and logged by account id, never numbered (no sequence row).</summary>
+    AccountStatement = 10
 }

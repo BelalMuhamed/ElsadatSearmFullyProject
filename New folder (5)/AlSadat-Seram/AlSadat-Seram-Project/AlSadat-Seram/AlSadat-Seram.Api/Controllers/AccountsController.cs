@@ -1,4 +1,4 @@
-using Application.DTOs.FinanceDtos;
+﻿using Application.DTOs.FinanceDtos;
 using Application.DTOs.Settings;
 using Application.Services.contract.CurrentUserService;
 using Application.Services.contract.Finance;
@@ -33,6 +33,24 @@ public sealed class AccountsController(
     [Authorize(Policy = AccountingPermissions.AccountsView)]
     public async Task<IActionResult> Get(int id, CancellationToken cancellationToken)
         => HandleResult(await accounts.GetAsync(id, cancellationToken));
+
+    /// <summary>The account's movement in a period with the running balance; a parent covers its sub-accounts.</summary>
+    [HttpGet("{id:int}/statement")]
+    [Authorize(Policy = AccountingPermissions.AccountsView)]
+    public async Task<IActionResult> Statement(int id, [FromQuery] AccountStatementQuery query, CancellationToken cancellationToken)
+        => HandleResult(await accounts.GetStatementAsync(id, query.From, query.To, query, cancellationToken));
+
+    /// <summary>The statement as Excel or PDF.</summary>
+    [HttpGet("{id:int}/statement/export")]
+    [Authorize(Policy = AccountingPermissions.AccountsExport)]
+    public async Task<IActionResult> ExportStatement(int id, [FromQuery] AccountStatementExportQuery query, CancellationToken cancellationToken)
+        => HandleFile(await accounts.ExportStatementAsync(id, query, cancellationToken));
+
+    /// <summary>The statement printed on A4.</summary>
+    [HttpGet("{id:int}/statement/print")]
+    [Authorize(Policy = AccountingPermissions.AccountsView)]
+    public async Task<IActionResult> PrintStatement(int id, [FromQuery] AccountStatementPrintQuery query, CancellationToken cancellationToken)
+        => HandleFile(await accounts.PrintStatementAsync(id, query, cancellationToken));
 
     /// <summary>A sub-account; the server picks its code and type.</summary>
     [HttpPost]

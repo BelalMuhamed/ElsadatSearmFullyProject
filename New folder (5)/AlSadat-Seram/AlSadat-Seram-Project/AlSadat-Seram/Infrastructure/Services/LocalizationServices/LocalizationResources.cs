@@ -197,6 +197,19 @@ namespace Infrastructure.Services.LocalizationServices
             ["Journal.Filter.To"] = ("لحد", "To"),
             ["Journal.Filter.ManualType"] = ("النوع", "Type"),
             ["Journal.Filter.Search"] = ("بحث", "Search"),
+            ["Statement.OpeningBalance"] = ("رصيد أول المدة", "Opening balance"),
+            ["Statement.Totals"] = ("الإجماليات", "Totals"),
+            ["Statement.ClosingBalance"] = ("الرصيد في الآخر", "Closing balance"),
+            ["Statement.Filter.Account"] = ("الحساب", "Account"),
+            ["Statement.Filter.Period"] = ("الفترة", "Period"),
+            ["Statement.Period"] = ("من {0} لحد {1}", "From {0} to {1}"),
+            ["Statement.Column.entryDate"] = ("التاريخ", "Date"),
+            ["Statement.Column.entryNumber"] = ("رقم القيد", "Entry no."),
+            ["Statement.Column.account"] = ("الحساب", "Account"),
+            ["Statement.Column.description"] = ("البيان", "Description"),
+            ["Statement.Column.debit"] = ("مدين", "Debit"),
+            ["Statement.Column.credit"] = ("دائن", "Credit"),
+            ["Statement.Column.balance"] = ("الرصيد", "Balance"),
 
             // ---- Chart of accounts (contract M3 §3.1) ----
             ["Account.NotFound"] = ("الحساب ده مش موجود", "Account not found"),
@@ -283,6 +296,7 @@ namespace Infrastructure.Services.LocalizationServices
             ["Print.TaxCard"] = ("بطاقة ضريبية {0}", "Tax card {0}"),
             ["Print.Template.CustomerInvoice"] = ("فاتورة بيع", "Sales invoice"),
             ["Print.Template.WarehouseIssueNote"] = ("إذن صرف مخزن", "Warehouse issue note"),
+            ["Print.Template.AccountStatement"] = ("كشف حساب", "Account statement"),
             // Export (F10)
             ["Export.TooManyRows"] = ("التصدير ممكن لحد ٥٠٠٠ صف بس. ضيّق الفلاتر وجرّب تاني", "Exports are limited to 5,000 rows. Narrow the filters and try again"),
             ["Export.ExportedBy"] = ("صدّره {0} · {1}", "Exported by {0} · {1}"),
