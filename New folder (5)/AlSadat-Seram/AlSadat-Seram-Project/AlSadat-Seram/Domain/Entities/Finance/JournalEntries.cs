@@ -10,7 +10,8 @@ namespace Domain.Entities.Finance
     /// <c>IJournalPostingService</c> (D35); once posted, the entry and its lines never change —
     /// a mistake is corrected by a reversal entry (D36, D37).
     /// </summary>
-    [Audited(AuditAreas.Accounting, ReferenceProperty = nameof(EntryNumber))]
+    [Audited(AuditAreas.Accounting, ReferenceProperty = nameof(EntryNumber),
+        Only = [nameof(Status), nameof(EntryDate), nameof(Desc), nameof(ReferenceNo), nameof(ManualType)])]
     public class JournalEntries : BaseEntity, IAuditedEntity
     {
         public const int EntryNumberMaxLength = 20;

@@ -1,4 +1,4 @@
-using Domain.Enums;
+﻿using Domain.Enums;
 
 namespace Application.DTOs.FinanceDtos.Posting;
 
@@ -12,12 +12,16 @@ namespace Application.DTOs.FinanceDtos.Posting;
 /// <param name="SourceType">The kind of document the entry comes from.</param>
 /// <param name="SourceId">The document's id; null only for <see cref="JournalSourceType.Manual"/>.</param>
 /// <param name="Lines">At least two lines, debits equal to credits.</param>
+/// <param name="ManualType">The kind of a manual entry (a reversal keeps the original's); null on a system entry.</param>
+/// <param name="ReferenceNo">An optional outside reference, e.g. <c>BILL-7712</c>.</param>
 public sealed record JournalDraft(
     DateTime EntryDate,
     string Description,
     JournalSourceType SourceType,
     int? SourceId,
-    IReadOnlyList<JournalDraftLine> Lines);
+    IReadOnlyList<JournalDraftLine> Lines,
+    ManualJournalType? ManualType = null,
+    string? ReferenceNo = null);
 
 /// <summary>
 /// One line of a <see cref="JournalDraft"/>: a system account (by <see cref="SystemAccountCode"/>,

@@ -1,4 +1,4 @@
-using Application.Common;
+﻿using Application.Common;
 using Application.CommonPagination;
 using Application.DTOs.Audit;
 using Application.DTOs.Export;
@@ -170,8 +170,9 @@ public sealed class ChangeLogService(
 
     private string Title(LogRow row)
     {
+        // An event's {0} is its reference, e.g. «رحّل القيد JE-0093».
         if (row.EventKey is not null)
-            return localization.Resolve(row.EventKey);
+            return localization.Resolve(row.EventKey, row.Reference ?? string.Empty);
         return string.IsNullOrEmpty(row.Reference)
             ? localization.Resolve($"Audit.TitleNoName.{row.Action}")
             : localization.Resolve($"Audit.Title.{row.Action}", row.Reference);

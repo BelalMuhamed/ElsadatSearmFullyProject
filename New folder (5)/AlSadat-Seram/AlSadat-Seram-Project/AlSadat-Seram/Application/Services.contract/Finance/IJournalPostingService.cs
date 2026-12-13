@@ -1,4 +1,4 @@
-using Application.DTOs.FinanceDtos.Posting;
+﻿using Application.DTOs.FinanceDtos.Posting;
 using Domain.Common;
 
 namespace Application.Services.contract.Finance;
@@ -39,4 +39,21 @@ public interface IJournalPostingService
     /// <exception cref="ArgumentException">The reason is empty or the date is before the original entry.</exception>
     /// <exception cref="InvalidOperationException">No transaction is open.</exception>
     Task<Result<PostedJournalEntry>> ReverseAsync(int entryId, DateTime reversalDate, string reason, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Posts a manual draft (M3 §1.6): the same checks as <see cref="PostAsync"/> (balanced, two
+    /// lines, leaf and active accounts) plus a date that isn't in the future, then the next
+    /// <c>JE-</c> number, <c>PostedAt</c>/<c>PostedBy</c> and the «posted» change-log event.
+    /// </summary>
+    /// <param name="entryId">The draft.</param>
+    /// <param name="rowVersion">The version the user opened; another save in between ends in 409 (D33).</param>
+    /// <param name="cancellationToken">Cancels the database calls.</param>
+    /// <returns>
+    /// The posted entry, or <see cref="JournalErrorCodes.EntryNotFound"/>, <see cref="JournalErrorCodes.NotDraft"/>,
+    /// <see cref="JournalErrorCodes.TooFewLines"/>, <see cref="JournalErrorCodes.UnbalancedDebit"/>,
+    /// <see cref="JournalErrorCodes.UnbalancedCredit"/>, <see cref="JournalErrorCodes.FutureDate"/>,
+    /// <see cref="JournalErrorCodes.AccountNotPostable"/>.
+    /// </returns>
+    /// <exception cref="InvalidOperationException">No transaction is open.</exception>
+    Task<Result<PostedJournalEntry>> PostDraftAsync(int entryId, byte[] rowVersion, CancellationToken cancellationToken = default);
 }

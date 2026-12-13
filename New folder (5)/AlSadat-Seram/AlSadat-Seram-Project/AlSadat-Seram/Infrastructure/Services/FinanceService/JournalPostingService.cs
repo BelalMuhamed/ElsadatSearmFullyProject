@@ -1,4 +1,6 @@
 ﻿using Application.Common;
+using Application.DTOs.Audit;
+using Application.Services.contract.AuditTrail;
 using Application.DTOs.FinanceDtos.Posting;
 using Application.Services.contract.CurrentUserService;
 using Application.Services.contract.Finance;
@@ -7,7 +9,9 @@ using Domain.Common;
 using Domain.Entities.Finance;
 using Domain.Enums;
 using Infrastructure.Data;
+using Infrastructure.Printing;
 using Microsoft.EntityFrameworkCore;
+using System.Globalization;
 using System.Net;
 
 namespace Infrastructure.Services.FinanceService;
@@ -21,9 +25,11 @@ public sealed class JournalPostingService(
     AppDbContext context,
     IDocumentNumberService documentNumbers,
     ICurrentUserService currentUser,
+    IAuditTrail auditTrail,
     TimeProvider timeProvider) : IJournalPostingService
 {
     private const string ReversalDescriptionFormat = "عكس قيد {0}: {1}";
+    private const string PostedEvent = "Audit.JournalPosted";
 
     /// <inheritdoc />
     public async Task<Result<PostedJournalEntry>> PostAsync(JournalDraft draft, CancellationToken cancellationToken = default)
@@ -58,6 +64,8 @@ public sealed class JournalPostingService(
                 e.ReversalOfEntryId,
                 e.SourceType,
                 e.SourceId,
+                e.ManualType,
+                e.ReferenceNo,
                 Lines = e.Details.Select(d => new JournalDraftLine
                 {
                     AccountId = d.AccountId,
@@ -90,7 +98,9 @@ public sealed class JournalPostingService(
             ReversalDescription(original.EntryNumber ?? $"#{original.Id}", reason),
             sourceType,
             sourceType == JournalSourceType.Manual ? null : original.SourceId,
-            JournalDraftRules.Reversed(original.Lines));
+            JournalDraftRules.Reversed(original.Lines),
+            original.ManualType,
+            original.ReferenceNo);
         JournalDraftRules.EnsureValid(draft);
 
         // No leaf/active check: undoing an entry must work even after its account was deactivated.
@@ -98,6 +108,56 @@ public sealed class JournalPostingService(
         return Result<PostedJournalEntry>.Success(
             await SaveAsync(draft, accountIds, original.Id, cancellationToken));
     }
+
+    /// <inheritdoc />
+    public async Task<Result<PostedJournalEntry>> PostDraftAsync(int entryId, byte[] rowVersion, CancellationToken cancellationToken = default)
+    {
+        EnsureTransaction();
+
+        var entry = await context.journalEntries
+            .Include(e => e.Details)
+            .FirstOrDefaultAsync(e => e.Id == entryId, cancellationToken);
+        if (entry is null)
+            return Result<PostedJournalEntry>.FailureKey(JournalErrorCodes.EntryNotFound, HttpStatusCode.NotFound);
+        if (entry.Status != JournalEntryStatus.Draft)
+            return Result<PostedJournalEntry>.FailureKey(JournalErrorCodes.NotDraft, HttpStatusCode.Conflict);
+
+        var amounts = entry.Details.Select(d => new JournalAmounts(d.Debit, d.Credit)).ToList();
+        switch (ManualJournalRules.PostBlocker(amounts))
+        {
+            case JournalPostBlock.TooFewLines:
+                return Result<PostedJournalEntry>.FailureKey(JournalErrorCodes.TooFewLines);
+            case JournalPostBlock.Unbalanced:
+                var difference = ManualJournalRules.Difference(amounts);
+                return Result<PostedJournalEntry>.FailureKey(
+                    difference > 0 ? JournalErrorCodes.UnbalancedDebit : JournalErrorCodes.UnbalancedCredit,
+                    HttpStatusCode.BadRequest,
+                    Money(Math.Abs(difference)));
+        }
+
+        var today = DateOnly.FromDateTime(CompanyClock.Now(timeProvider));
+        if (ManualJournalRules.IsFuture(DateOnly.FromDateTime(entry.EntryDate), today))
+            return Result<PostedJournalEntry>.FailureKey(JournalErrorCodes.FutureDate);
+
+        var accountIds = entry.Details.Select(d => d.AccountId).Distinct().ToList();
+        var postable = await context.Accounts.CountAsync(
+            a => accountIds.Contains(a.Id) && a.IsLeaf && a.IsActive, cancellationToken);
+        if (postable != accountIds.Count)
+            return Result<PostedJournalEntry>.FailureKey(JournalErrorCodes.AccountNotPostable);
+
+        context.Entry(entry).Property(e => e.RowVersion).OriginalValue = rowVersion;
+        entry.EntryNumber = await documentNumbers.NextAsync(DocumentType.JournalEntry, cancellationToken);
+        entry.Status = JournalEntryStatus.Posted;
+        entry.PostedAt = timeProvider.GetUtcNow().UtcDateTime;
+        entry.PostedBy = currentUser.UserId;
+
+        auditTrail.Record(new AuditEvent(
+            AuditAreas.Accounting, PostedEvent, nameof(JournalEntries), entry.Id.ToString(CultureInfo.InvariantCulture), entry.EntryNumber));
+        await context.SaveChangesAsync(cancellationToken);
+        return Result<PostedJournalEntry>.Success(new PostedJournalEntry(entry.Id, entry.EntryNumber));
+    }
+
+    private static string Money(decimal amount) => amount.ToString("N2", CultureInfo.InvariantCulture);
 
     private void EnsureTransaction()
     {
@@ -152,6 +212,8 @@ public sealed class JournalPostingService(
             SourceId = draft.SourceId,
             IsSystemGenerated = draft.SourceType != JournalSourceType.Manual,
             ReversalOfEntryId = reversalOfEntryId,
+            ManualType = draft.ManualType,
+            ReferenceNo = draft.ReferenceNo,
             Status = JournalEntryStatus.Posted,
             PostedAt = timeProvider.GetUtcNow().UtcDateTime,
             PostedBy = currentUser.UserId,

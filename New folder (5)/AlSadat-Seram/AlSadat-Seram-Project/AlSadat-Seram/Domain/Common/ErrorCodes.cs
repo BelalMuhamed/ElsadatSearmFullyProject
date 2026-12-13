@@ -1,4 +1,4 @@
-using System.Net;
+﻿using System.Net;
 
 namespace Domain.Common;
 
@@ -18,6 +18,9 @@ public static class ErrorCodes
 
     /// <summary>Someone saved the same row first (optimistic concurrency, F5).</summary>
     public const string ConcurrencyConflict = "Common.ConcurrencyConflict";
+
+    /// <summary>A «to» date before the «from» date (M3).</summary>
+    public const string InvalidDateRange = "Common.InvalidDateRange";
     public const string UnsupportedMediaType = "Common.UnsupportedMediaType";
     public const string TooManyRequests = "Common.TooManyRequests";
     public const string ServerError = "Common.ServerError";
