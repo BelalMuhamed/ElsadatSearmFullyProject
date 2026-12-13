@@ -96,4 +96,12 @@ public static class AccountRules
         => kind == AccountKind.Normal
            || parentSortKey == cashAndBanksSortKey
            || parentSortKey.StartsWith(cashAndBanksSortKey + ".", StringComparison.Ordinal);
+
+    /// <summary>
+    /// True when a treasury or a bank may be added under the account whose sort key is <paramref name="sortKey"/>,
+    /// so screen 39 asks for the kind (D116).
+    /// </summary>
+    /// <param name="cashAndBanksSortKey">The sort key of «النقدية والبنوك»; null when it is missing.</param>
+    public static bool AllowsCashOrBank(string sortKey, string? cashAndBanksSortKey)
+        => cashAndBanksSortKey is not null && KindAllowed(AccountKind.Cash, sortKey, cashAndBanksSortKey);
 }

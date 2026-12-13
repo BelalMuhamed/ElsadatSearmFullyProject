@@ -85,6 +85,7 @@ public sealed class AccountService(
         var childCount = await context.Accounts.CountAsync(a => a.ParentAccountId == id, cancellationToken);
         var party = await LinkedPartyAsync(id, cancellationToken);
         var state = await StateAsync(account, party, parent?.IsActive ?? true, cancellationToken);
+        var cashAndBanks = await SortKeyOfAsync(SystemAccountCode.CashAndBanks, cancellationToken);
 
         var addChild = AccountRules.AddChildBlocker(state);
         var deactivate = account.IsActive ? AccountRules.DeactivateBlocker(state) : DeactivateBlock.None;
@@ -100,6 +101,7 @@ public sealed class AccountService(
             account.Type.Nature(account.SystemCode).ToString(),
             parent is null ? null : LocalizedNames.Pick(parent.NameAr, parent.NameEn, language),
             account.Kind.ToString(),
+            AccountRules.AllowsCashOrBank(account.CodeSortKey, cashAndBanks),
             account.IsLeaf,
             account.IsActive,
             account.SystemCode is not null,

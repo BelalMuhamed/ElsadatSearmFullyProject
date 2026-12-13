@@ -29,6 +29,7 @@ public sealed record AccountTreeItemDto(
 public sealed record LinkedPartyDto(string Kind, string Id, string Name);
 
 /// <summary>An account's panel on screen 39 (contract M3 §2.1); every <c>canX: false</c> comes with its reason.</summary>
+/// <param name="AllowsCashOrBank">A sub-account added under it may be a treasury or a bank (D116).</param>
 public sealed record AccountDetailDto(
     int Id,
     string Code,
@@ -39,6 +40,7 @@ public sealed record AccountDetailDto(
     string Nature,
     string? ParentName,
     string Kind,
+    bool AllowsCashOrBank,
     bool IsLeaf,
     bool IsActive,
     bool IsSystem,

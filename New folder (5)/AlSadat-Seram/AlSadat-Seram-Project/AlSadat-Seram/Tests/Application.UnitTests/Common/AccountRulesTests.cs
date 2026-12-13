@@ -58,6 +58,15 @@ public class AccountRulesTests
     public void Treasuries_and_banks_live_under_cash_and_banks(AccountKind kind, string parentSortKey, bool allowed)
         => Assert.Equal(allowed, AccountRules.KindAllowed(kind, parentSortKey, "0001.0001.0001"));
 
+    [Theory]
+    [InlineData("0001.0001.0001", "0001.0001.0001", true)]
+    [InlineData("0001.0001.0001.0002", "0001.0001.0001", true)]
+    [InlineData("0001.0001", "0001.0001.0001", false)]
+    [InlineData("0005.0003", "0001.0001.0001", false)]
+    [InlineData("0001.0001.0001", null, false)]
+    public void The_kind_is_asked_inside_cash_and_banks_only(string sortKey, string? cashAndBanksSortKey, bool asked)
+        => Assert.Equal(asked, AccountRules.AllowsCashOrBank(sortKey, cashAndBanksSortKey));
+
     [Fact]
     public void Sales_returns_is_a_debit_income_account()
     {

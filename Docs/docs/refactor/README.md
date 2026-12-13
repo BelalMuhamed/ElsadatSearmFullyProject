@@ -1535,11 +1535,11 @@ SELECT name FROM sys.tables WHERE name LIKE 'AspNet%Role%';   -- فاضي
 **الوضع قبلها:** الباك جاهز (`AccountsController`)؛ سطر «شجرة الحسابات» في `layout/nav/nav-items.ts` من غير صلاحية وبيفتح «لسه بتتبني»؛ مفيش `AccountingPermissions` في الفرونت ولا route ولا `features/accounts`؛ شاشة 75 من غير خانة الضريبة فـ `vatRate` اختياري في الـ `PUT` مؤقتًا؛ `ChartOfAccounts` ملوش «افتح» في سجل التغييرات؛ تفاصيل الحساب مبتقولش إمتى ينفع خزنة/بنك.
 
 **المخطط (6 أجزاء، commit بعد كل واحد):**
-1. باك صغير: `CompanyProfileRequest.VatRate` مطلوب (ومن غير الاحتفاظ بالمحفوظ) + test؛ `AccountDetailDto.AllowsCashOrBank` من `AccountRules.KindAllowed` + test + سطر في العقد §2.1 (D116).
+1. باك صغير: `AccountDetailDto.AllowsCashOrBank` من `AccountRules.AllowsCashOrBank` (على `KindAllowed`) + test + سطر في العقد §2.1 (D116). ✔ `VatRate` المطلوب اتنقل للجزء 6 مع الخانة، عشان شاشة 75 متقعش بين الـ commits.
 2. الأساس: `AccountingPermissions` في `core/permissions/permission-codes.ts`، صلاحية سطر القايمة، route `accounts/chart`، `features/accounts/accounts.models.ts` + `accounts.service.ts`.
 3. الشجرة: flat ← شجرة من `parentId`، فتح/قفل وافتح الكل/اقفل الكل، أول مستويين مفتوحين + الطريق للمختار، البحث على السيرفر في الـ URL (`q`) والمختار (`id`)، قفل للنظامي، الموقوف باهت، الرصيد زي الديزاين (المليون مختصر)، كيبورد.
 4. اللوحة: الكود والاسم و«نظامي» والرصيد والنوع والأب وخزنة/بنك وعدد الفرعي والـ `systemNote` والطرف المربوط؛ «تعديل الاسم» (modal بالاسمين)؛ «⋯» وقّف/رجّع بالسبب (D115).
 5. «+ حساب فرعي» تحت الحساب المختار (D117)، وسؤال النوع لو `allowsCashOrBank` (D116)؛ و«تصدير» بالـ export dialog المشترك.
-6. خانة الضريبة في `features/company/company-page.html`، و`ChartOfAccounts` في `features/change-log/change-log-links.ts`.
+6. `UpdateCompanyProfileRequest.VatRate` مطلوب (ومن غير الاحتفاظ بالمحفوظ) + خانة الضريبة في `features/company/company-page.html`، و`ChartOfAccounts` في `features/change-log/change-log-links.ts`.
 
 **القرارات (2026-12-13):** D114 أ: «عرض الحركة» مستخبي لحد M3-S5 · D115 أ: وقّف/رجّع في «⋯» في اللوحة · D116 أ: `allowsCashOrBank` في تفاصيل الحساب · D117 أ: الحساب الفرعي تحت المختار في الشجرة.
