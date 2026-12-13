@@ -264,7 +264,6 @@ public sealed class JournalEntryService(
         await using var transaction = await context.Database.BeginTransactionAsync(cancellationToken);
         context.Entry(entry).Property(e => e.RowVersion).OriginalValue = rowVersion;
         context.journalEntriesDetails.RemoveRange(entry.Details);
-        entry.Details = [];
         Apply(entry, request);
         // The row is written even when only the lines change, so its version guards those too.
         entry.UpdatedAt = timeProvider.GetUtcNow().UtcDateTime;
