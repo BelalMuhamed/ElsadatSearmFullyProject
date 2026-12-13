@@ -11,6 +11,8 @@ export interface CompanyProfile {
   readonly invoiceFooter: string | null;
   /** False = the original logo prints. */
   readonly hasCustomLogo: boolean;
+  /** The VAT rate every new invoice starts with, 0–100 (D10, contract M3 §1.7); not printed. */
+  readonly vatRate: number;
   readonly rowVersion: string;
   readonly updatedByName: string | null;
   readonly updatedAt: string | null;
@@ -22,8 +24,8 @@ export type CompanyDetails = Pick<
   'nameAr' | 'nameEn' | 'commercialRegister' | 'taxCard' | 'address' | 'phone' | 'phone2' | 'invoiceFooter'
 >;
 
-/** The details as they are typed (empty instead of null). */
-export type CompanyForm = { -readonly [K in keyof CompanyDetails]: string };
+/** The details as they are typed (empty instead of null), and the VAT rate, which is saved but not printed. */
+export type CompanyForm = { -readonly [K in keyof CompanyDetails]: string } & { vatRate: string };
 
 /** The paper sizes the header is previewed on. */
 export type Paper = 'A4' | 'A5';
@@ -34,13 +36,15 @@ export const CompanyLimits = {
   register: 50,
   line: 300,
   phone: /^[\d\s+-]{5,20}$/,
+  /** 0 to 100 with at most two decimals (`CompanyProfile.IsValidVatRate`). */
+  vatRate: /^\s*(100(\.0{1,2})?|\d{1,2}(\.\d{1,2})?)\s*$/,
 } as const;
 
 /** A save over someone else's. */
 export const conflictCode = 'Common.ConcurrencyConflict';
 
 /** The fields from the saved details. */
-export function toCompanyForm(details: CompanyDetails): CompanyForm {
+export function toCompanyForm(details: CompanyDetails & { readonly vatRate?: number }): CompanyForm {
   return {
     nameAr: details.nameAr,
     nameEn: details.nameEn,
@@ -50,6 +54,7 @@ export function toCompanyForm(details: CompanyDetails): CompanyForm {
     phone: details.phone ?? '',
     phone2: details.phone2 ?? '',
     invoiceFooter: details.invoiceFooter ?? '',
+    vatRate: details.vatRate === undefined ? '' : String(details.vatRate),
   };
 }
 
@@ -66,4 +71,9 @@ export function toCompanyDetails(form: CompanyForm): CompanyDetails {
     phone2: optional(form.phone2),
     invoiceFooter: optional(form.invoiceFooter),
   };
+}
+
+/** The typed VAT rate as the server takes it. */
+export function toVatRate(form: CompanyForm): number {
+  return Number(form.vatRate.trim());
 }

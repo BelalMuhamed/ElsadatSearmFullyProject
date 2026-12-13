@@ -45,6 +45,16 @@
             <sr-field i18n-label="@@company.taxCard" label="البطاقة الضريبية" [error]="errorOf(form.taxCard)">
               <input srInput ltr type="text" autocomplete="off" [formField]="form.taxCard" />
             </sr-field>
+            <sr-field
+              i18n-label="@@company.vatRate"
+              label="نسبة الضريبة ٪"
+              required
+              i18n-hint="@@company.vatRateHint"
+              hint="كل فاتورة جديدة بتبدأ بيها، وتتعدّل في الفاتورة نفسها. مش بتتطبع هنا."
+              [error]="errorOf(form.vatRate)"
+            >
+              <input srInput ltr type="text" inputmode="decimal" autocomplete="off" [formField]="form.vatRate" />
+            </sr-field>
           </div>
         </div>
 

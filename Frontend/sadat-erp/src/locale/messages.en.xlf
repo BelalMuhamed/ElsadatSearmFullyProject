@@ -7443,5 +7443,619 @@
         <target>→</target>
       </segment>
     </unit>
+    <unit id="accounts.renameTitle">
+      <notes>
+        <note category="location">src/app/features/accounts/account-modals.ts:99,101</note>
+      </notes>
+      <segment>
+        <source>تعديل اسم الحساب</source>
+        <target>Rename account</target>
+      </segment>
+    </unit>
+    <unit id="accounts.nameAr">
+      <notes>
+        <note category="location">src/app/features/accounts/account-modals.ts:107</note>
+        <note category="location">src/app/features/accounts/account-modals.ts:181</note>
+      </notes>
+      <segment>
+        <source>الاسم بالعربي</source>
+        <target>Arabic name</target>
+      </segment>
+    </unit>
+    <unit id="accounts.nameEn">
+      <notes>
+        <note category="location">src/app/features/accounts/account-modals.ts:112,113</note>
+        <note category="location">src/app/features/accounts/account-modals.ts:186,187</note>
+      </notes>
+      <segment>
+        <source>الاسم بالإنجليزي</source>
+        <target>English name</target>
+      </segment>
+    </unit>
+    <unit id="accounts.nameEnHint">
+      <notes>
+        <note category="location">src/app/features/accounts/account-modals.ts:114,115</note>
+        <note category="location">src/app/features/accounts/account-modals.ts:188,189</note>
+      </notes>
+      <segment>
+        <source>بيظهر في النسخة الإنجليزي. لو سبته فاضي هيظهر العربي.</source>
+        <target>Shown in the English version. Left empty, the Arabic name shows.</target>
+      </segment>
+    </unit>
+    <unit id="accounts.save">
+      <notes>
+        <note category="location">src/app/features/accounts/account-modals.ts:129,131</note>
+      </notes>
+      <segment>
+        <source> احفظ </source>
+        <target> Save </target>
+      </segment>
+    </unit>
+    <unit id="accounts.newTitle">
+      <notes>
+        <note category="location">src/app/features/accounts/account-modals.ts:172,174</note>
+      </notes>
+      <segment>
+        <source>حساب فرعي جديد</source>
+        <target>New sub-account</target>
+      </segment>
+    </unit>
+    <unit id="accounts.under">
+      <notes>
+        <note category="location">src/app/features/accounts/account-modals.ts:175</note>
+      </notes>
+      <segment>
+        <source>تحت:</source>
+        <target>Under:</target>
+      </segment>
+    </unit>
+    <unit id="accounts.kind">
+      <notes>
+        <note category="location">src/app/features/accounts/account-modals.ts:195,197</note>
+        <note category="location">src/app/features/accounts/account-modals.ts:198,199</note>
+        <note category="location">src/app/features/accounts/chart-page.html:172,173</note>
+      </notes>
+      <segment>
+        <source>نوع الحساب</source>
+        <target>Account kind</target>
+      </segment>
+    </unit>
+    <unit id="accounts.codeHint">
+      <notes>
+        <note category="location">src/app/features/accounts/account-modals.ts:204,206</note>
+      </notes>
+      <segment>
+        <source>الكود بيتعمل لوحده بعد آخر حساب تحت الأب.</source>
+        <target>The code is made automatically after the last account under the parent.</target>
+      </segment>
+    </unit>
+    <unit id="accounts.add">
+      <notes>
+        <note category="location">src/app/features/accounts/account-modals.ts:215,216</note>
+      </notes>
+      <segment>
+        <source> ضيف الحساب </source>
+        <target> Add account </target>
+      </segment>
+    </unit>
+    <unit id="accounts.kind.normal">
+      <notes>
+        <note category="location">src/app/features/accounts/account-modals.ts:232</note>
+      </notes>
+      <segment>
+        <source>عادي</source>
+        <target>Normal</target>
+      </segment>
+    </unit>
+    <unit id="accounts.kind.cash">
+      <notes>
+        <note category="location">src/app/features/accounts/account-modals.ts:233</note>
+        <note category="location">src/app/features/accounts/chart-page.ts:216</note>
+      </notes>
+      <segment>
+        <source>خزنة</source>
+        <target>Treasury</target>
+      </segment>
+    </unit>
+    <unit id="accounts.kind.bank">
+      <notes>
+        <note category="location">src/app/features/accounts/account-modals.ts:234</note>
+        <note category="location">src/app/features/accounts/chart-page.ts:217</note>
+      </notes>
+      <segment>
+        <source>بنك</source>
+        <target>Bank</target>
+      </segment>
+    </unit>
+    <unit id="accounts.sub">
+      <notes>
+        <note category="location">src/app/features/accounts/chart-page.html:5,8</note>
+      </notes>
+      <segment>
+        <source>الترتيب بالأرقام مش بالحروف · الحسابات اللي عليها قفل بيعملها السيستم ومتتمسحش</source>
+        <target>Sorted by number, not by letter · locked accounts are made by the system and can’t be deleted</target>
+      </segment>
+    </unit>
+    <unit id="accounts.addChild">
+      <notes>
+        <note category="location">src/app/features/accounts/chart-page.html:13,16</note>
+      </notes>
+      <segment>
+        <source>+ حساب فرعي</source>
+        <target>+ Sub-account</target>
+      </segment>
+    </unit>
+    <unit id="accounts.treeLabel">
+      <notes>
+        <note category="location">src/app/features/accounts/chart-page.html:18,20</note>
+        <note category="location">src/app/features/accounts/chart-page.html:62,65</note>
+      </notes>
+      <segment>
+        <source>الحسابات</source>
+        <target>Accounts</target>
+      </segment>
+    </unit>
+    <unit id="accounts.search">
+      <notes>
+        <note category="location">src/app/features/accounts/chart-page.html:23,25</note>
+      </notes>
+      <segment>
+        <source>دوّر بالاسم أو الكود</source>
+        <target>Search by name or code</target>
+      </segment>
+    </unit>
+    <unit id="accounts.openAll">
+      <notes>
+        <note category="location">src/app/features/accounts/chart-page.html:28,30</note>
+      </notes>
+      <segment>
+        <source> افتح الكل </source>
+        <target> Expand all </target>
+      </segment>
+    </unit>
+    <unit id="accounts.closeAll">
+      <notes>
+        <note category="location">src/app/features/accounts/chart-page.html:31,33</note>
+      </notes>
+      <segment>
+        <source> اقفل الكل </source>
+        <target> Collapse all </target>
+      </segment>
+    </unit>
+    <unit id="accounts.loadFailed">
+      <notes>
+        <note category="location">src/app/features/accounts/chart-page.html:39,41</note>
+      </notes>
+      <segment>
+        <source>مقدرناش نجيب الحسابات</source>
+        <target>We couldn’t load the accounts</target>
+      </segment>
+    </unit>
+    <unit id="accounts.noMatch">
+      <notes>
+        <note category="location">src/app/features/accounts/chart-page.html:50,51</note>
+      </notes>
+      <segment>
+        <source>مفيش حساب بالاسم أو الكود ده</source>
+        <target>No account with this name or code</target>
+      </segment>
+    </unit>
+    <unit id="accounts.noMatchHint">
+      <notes>
+        <note category="location">src/app/features/accounts/chart-page.html:52,55</note>
+      </notes>
+      <segment>
+        <source>جرّب جزء من الاسم أو أول أرقام الكود.</source>
+        <target>Try part of the name or the first digits of the code.</target>
+      </segment>
+    </unit>
+    <unit id="accounts.none">
+      <notes>
+        <note category="location">src/app/features/accounts/chart-page.html:55,58</note>
+      </notes>
+      <segment>
+        <source>مفيش حسابات</source>
+        <target>No accounts</target>
+      </segment>
+    </unit>
+    <unit id="accounts.systemLock">
+      <notes>
+        <note category="location">src/app/features/accounts/chart-page.html:97,99</note>
+      </notes>
+      <segment>
+        <source>حساب نظامي</source>
+        <target>System account</target>
+      </segment>
+    </unit>
+    <unit id="accounts.stopped">
+      <notes>
+        <note category="location">src/app/features/accounts/chart-page.html:103,105</note>
+        <note category="location">src/app/features/accounts/chart-page.html:147,149</note>
+      </notes>
+      <segment>
+        <source>موقوف</source>
+        <target>Inactive</target>
+      </segment>
+    </unit>
+    <unit id="accounts.pick">
+      <notes>
+        <note category="location">src/app/features/accounts/chart-page.html:123,124</note>
+      </notes>
+      <segment>
+        <source>اختار حساب من الشجرة</source>
+        <target>Choose an account from the tree</target>
+      </segment>
+    </unit>
+    <unit id="accounts.pickHint">
+      <notes>
+        <note category="location">src/app/features/accounts/chart-page.html:125,128</note>
+      </notes>
+      <segment>
+        <source>هتلاقي هنا رصيده ونوعه، وتقدر تعدّل اسمه أو تضيف تحته.</source>
+        <target>Its balance and type show here, and you can rename it or add under it.</target>
+      </segment>
+    </unit>
+    <unit id="accounts.detailFailed">
+      <notes>
+        <note category="location">src/app/features/accounts/chart-page.html:133,135</note>
+      </notes>
+      <segment>
+        <source>مقدرناش نجيب الحساب</source>
+        <target>We couldn’t load the account</target>
+      </segment>
+    </unit>
+    <unit id="accounts.system">
+      <notes>
+        <note category="location">src/app/features/accounts/chart-page.html:144,146</note>
+      </notes>
+      <segment>
+        <source>نظامي</source>
+        <target>System</target>
+      </segment>
+    </unit>
+    <unit id="accounts.balance">
+      <notes>
+        <note category="location">src/app/features/accounts/chart-page.html:153,154</note>
+        <note category="location">src/app/features/accounts/chart-page.ts:198</note>
+      </notes>
+      <segment>
+        <source>الرصيد</source>
+        <target>Balance</target>
+      </segment>
+    </unit>
+    <unit id="accounts.amount">
+      <notes>
+        <note category="location">src/app/features/accounts/chart-page.html:156,157</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="INTERPOLATION" disp="{{ fullBalance(account.balance) }}"/> ج.م</source>
+        <target><ph id="0" equiv="INTERPOLATION" disp="{{ fullBalance(account.balance) }}"/> EGP</target>
+      </segment>
+    </unit>
+    <unit id="accounts.type">
+      <notes>
+        <note category="location">src/app/features/accounts/chart-page.html:161,162</note>
+        <note category="location">src/app/features/accounts/chart-page.ts:197</note>
+      </notes>
+      <segment>
+        <source>النوع</source>
+        <target>Type</target>
+      </segment>
+    </unit>
+    <unit id="accounts.parent">
+      <notes>
+        <note category="location">src/app/features/accounts/chart-page.html:167</note>
+      </notes>
+      <segment>
+        <source>تحت</source>
+        <target>Under</target>
+      </segment>
+    </unit>
+    <unit id="accounts.children">
+      <notes>
+        <note category="location">src/app/features/accounts/chart-page.html:178,179</note>
+      </notes>
+      <segment>
+        <source>حسابات فرعية</source>
+        <target>Sub-accounts</target>
+      </segment>
+    </unit>
+    <unit id="accounts.owner">
+      <notes>
+        <note category="location">src/app/features/accounts/chart-page.html:184,185</note>
+      </notes>
+      <segment>
+        <source>صاحبه</source>
+        <target>Owner</target>
+      </segment>
+    </unit>
+    <unit id="accounts.rename">
+      <notes>
+        <note category="location">src/app/features/accounts/chart-page.html:196,197</note>
+      </notes>
+      <segment>
+        <source>تعديل الاسم</source>
+        <target>Rename</target>
+      </segment>
+    </unit>
+    <unit id="accounts.more">
+      <notes>
+        <note category="location">src/app/features/accounts/chart-page.html:200,201</note>
+      </notes>
+      <segment>
+        <source>إجراءات تانية على حساب <ph id="0" equiv="INTERPOLATION" disp="{{ account.name }}"/></source>
+        <target>More actions on account <ph id="0" equiv="INTERPOLATION" disp="{{ account.name }}"/></target>
+      </segment>
+    </unit>
+    <unit id="accounts.pickParent">
+      <notes>
+        <note category="location">src/app/features/accounts/chart-page.ts:166</note>
+      </notes>
+      <segment>
+        <source>اختار الحساب الأب من الشجرة الأول.</source>
+        <target>Choose the parent account in the tree first.</target>
+      </segment>
+    </unit>
+    <unit id="accounts.waiting">
+      <notes>
+        <note category="location">src/app/features/accounts/chart-page.ts:170</note>
+      </notes>
+      <segment>
+        <source>استنى لما الحساب يحمّل.</source>
+        <target>Wait for the account to load.</target>
+      </segment>
+    </unit>
+    <unit id="accounts.renameFromParty">
+      <notes>
+        <note category="location">src/app/features/accounts/chart-page.ts:178</note>
+      </notes>
+      <segment>
+        <source>الحساب ده بتاع <ph id="0" equiv="name" disp="name"/>، فاسمه بيتغير من ملفه.</source>
+        <target>This account belongs to <ph id="0" equiv="name" disp="name"/>, so it is renamed from their profile.</target>
+      </segment>
+    </unit>
+    <unit id="accounts.stop">
+      <notes>
+        <note category="location">src/app/features/accounts/chart-page.ts:187</note>
+      </notes>
+      <segment>
+        <source>وقّف الحساب</source>
+        <target>Deactivate account</target>
+      </segment>
+    </unit>
+    <unit id="accounts.restart">
+      <notes>
+        <note category="location">src/app/features/accounts/chart-page.ts:188</note>
+      </notes>
+      <segment>
+        <source>رجّع الحساب</source>
+        <target>Reactivate account</target>
+      </segment>
+    </unit>
+    <unit id="accounts.col.code">
+      <notes>
+        <note category="location">src/app/features/accounts/chart-page.ts:195</note>
+      </notes>
+      <segment>
+        <source>الكود</source>
+        <target>Code</target>
+      </segment>
+    </unit>
+    <unit id="accounts.col.name">
+      <notes>
+        <note category="location">src/app/features/accounts/chart-page.ts:196</note>
+      </notes>
+      <segment>
+        <source>الحساب</source>
+        <target>Account</target>
+      </segment>
+    </unit>
+    <unit id="accounts.col.active">
+      <notes>
+        <note category="location">src/app/features/accounts/chart-page.ts:199</note>
+      </notes>
+      <segment>
+        <source>شغال</source>
+        <target>Active</target>
+      </segment>
+    </unit>
+    <unit id="accounts.type.assets">
+      <notes>
+        <note category="location">src/app/features/accounts/chart-page.ts:205</note>
+      </notes>
+      <segment>
+        <source>أصول</source>
+        <target>Assets</target>
+      </segment>
+    </unit>
+    <unit id="accounts.type.liabilities">
+      <notes>
+        <note category="location">src/app/features/accounts/chart-page.ts:206</note>
+      </notes>
+      <segment>
+        <source>خصوم</source>
+        <target>Liabilities</target>
+      </segment>
+    </unit>
+    <unit id="accounts.type.equity">
+      <notes>
+        <note category="location">src/app/features/accounts/chart-page.ts:207</note>
+      </notes>
+      <segment>
+        <source>حقوق ملكية</source>
+        <target>Equity</target>
+      </segment>
+    </unit>
+    <unit id="accounts.type.income">
+      <notes>
+        <note category="location">src/app/features/accounts/chart-page.ts:208</note>
+      </notes>
+      <segment>
+        <source>إيرادات</source>
+        <target>Income</target>
+      </segment>
+    </unit>
+    <unit id="accounts.type.expenses">
+      <notes>
+        <note category="location">src/app/features/accounts/chart-page.ts:209</note>
+      </notes>
+      <segment>
+        <source>مصروفات</source>
+        <target>Expenses</target>
+      </segment>
+    </unit>
+    <unit id="accounts.nature.debit">
+      <notes>
+        <note category="location">src/app/features/accounts/chart-page.ts:212</note>
+      </notes>
+      <segment>
+        <source>مدين</source>
+        <target>Debit</target>
+      </segment>
+    </unit>
+    <unit id="accounts.nature.credit">
+      <notes>
+        <note category="location">src/app/features/accounts/chart-page.ts:213</note>
+      </notes>
+      <segment>
+        <source>دائن</source>
+        <target>Credit</target>
+      </segment>
+    </unit>
+    <unit id="accounts.party.customer">
+      <notes>
+        <note category="location">src/app/features/accounts/chart-page.ts:220</note>
+      </notes>
+      <segment>
+        <source>حساب العميل</source>
+        <target>Customer account</target>
+      </segment>
+    </unit>
+    <unit id="accounts.party.supplier">
+      <notes>
+        <note category="location">src/app/features/accounts/chart-page.ts:221</note>
+      </notes>
+      <segment>
+        <source>حساب المورد</source>
+        <target>Supplier account</target>
+      </segment>
+    </unit>
+    <unit id="accounts.party.rep">
+      <notes>
+        <note category="location">src/app/features/accounts/chart-page.ts:222</note>
+      </notes>
+      <segment>
+        <source>عهدة المندوب</source>
+        <target>Sales-rep custody</target>
+      </segment>
+    </unit>
+    <unit id="accounts.childrenAutomatic">
+      <notes>
+        <note category="location">src/app/features/accounts/chart-page.ts:234</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="count" disp="count"/> · بتتعمل لوحدها مع أصحابها</source>
+        <target><ph id="0" equiv="count" disp="count"/> · made automatically with their owners</target>
+      </segment>
+    </unit>
+    <unit id="accounts.millions">
+      <notes>
+        <note category="location">src/app/features/accounts/chart-page.ts:250</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="amount" disp="millions"/> مليون</source>
+        <target><ph id="0" equiv="amount" disp="millions"/> million</target>
+      </segment>
+    </unit>
+    <unit id="accounts.added">
+      <notes>
+        <note category="location">src/app/features/accounts/chart-page.ts:278</note>
+      </notes>
+      <segment>
+        <source>الحساب <ph id="0" equiv="code" disp="code"/> اتعمل.</source>
+        <target>Account <ph id="0" equiv="code" disp="code"/> was added.</target>
+      </segment>
+    </unit>
+    <unit id="accounts.renamed">
+      <notes>
+        <note category="location">src/app/features/accounts/chart-page.ts:293</note>
+      </notes>
+      <segment>
+        <source>الاسم اتحفظ.</source>
+        <target>The name was saved.</target>
+      </segment>
+    </unit>
+    <unit id="accounts.stopTitle">
+      <notes>
+        <note category="location">src/app/features/accounts/chart-page.ts:304</note>
+      </notes>
+      <segment>
+        <source>توقف حساب «<ph id="0" equiv="name" disp="name"/>»؟</source>
+        <target>Deactivate account “<ph id="0" equiv="name" disp="name"/>”?</target>
+      </segment>
+    </unit>
+    <unit id="accounts.stopText">
+      <notes>
+        <note category="location">src/app/features/accounts/chart-page.ts:305</note>
+      </notes>
+      <segment>
+        <source>مش هيظهر في اختيارات القيود والسندات الجديدة، ومينفعش قيد جديد يتكتب عليه. بيفضل في الشجرة وفي كشف الحساب، وتقدر ترجّعه في أي وقت.</source>
+        <target>It won’t be offered in new entries and vouchers, and no new entry can be posted to it. It stays in the tree and in the statement, and you can reactivate it any time.</target>
+      </segment>
+    </unit>
+    <unit id="accounts.stopConfirm">
+      <notes>
+        <note category="location">src/app/features/accounts/chart-page.ts:306</note>
+      </notes>
+      <segment>
+        <source>وقّف</source>
+        <target>Deactivate</target>
+      </segment>
+    </unit>
+    <unit id="accounts.stopped.toast">
+      <notes>
+        <note category="location">src/app/features/accounts/chart-page.ts:314</note>
+      </notes>
+      <segment>
+        <source>حساب «<ph id="0" equiv="name" disp="name"/>» اتوقف.</source>
+        <target>Account “<ph id="0" equiv="name" disp="name"/>” was deactivated.</target>
+      </segment>
+    </unit>
+    <unit id="accounts.restarted.toast">
+      <notes>
+        <note category="location">src/app/features/accounts/chart-page.ts:315</note>
+      </notes>
+      <segment>
+        <source>حساب «<ph id="0" equiv="name" disp="name"/>» رجع.</source>
+        <target>Account “<ph id="0" equiv="name" disp="name"/>” was reactivated.</target>
+      </segment>
+    </unit>
+    <unit id="company.vatRate">
+      <notes>
+        <note category="location">src/app/features/company/company-page.html:50,52</note>
+      </notes>
+      <segment>
+        <source>نسبة الضريبة ٪</source>
+        <target>VAT rate %</target>
+      </segment>
+    </unit>
+    <unit id="company.vatRateHint">
+      <notes>
+        <note category="location">src/app/features/company/company-page.html:53,54</note>
+      </notes>
+      <segment>
+        <source>كل فاتورة جديدة بتبدأ بيها، وتتعدّل في الفاتورة نفسها. مش بتتطبع هنا.</source>
+        <target>Every new invoice starts with it, and it can be changed on the invoice. It isn’t printed here.</target>
+      </segment>
+    </unit>
+    <unit id="company.vatRateInvalid">
+      <notes>
+        <note category="location">src/app/features/company/company-page.ts:102</note>
+      </notes>
+      <segment>
+        <source>رقم من ٠ لـ ١٠٠، ورقمين بعد العلامة بالكتير.</source>
+        <target>A number from 0 to 100, with at most two decimals.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

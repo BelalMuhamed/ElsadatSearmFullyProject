@@ -15,8 +15,8 @@ export class CompanyService {
   }
 
   /** Saves over the version that was read; answers the saved details and their new version. */
-  update(details: CompanyDetails, rowVersion: string): Observable<CompanyProfile> {
-    return this.api.put<CompanyProfile>(path, { ...details, rowVersion });
+  update(details: CompanyDetails, vatRate: number, rowVersion: string): Observable<CompanyProfile> {
+    return this.api.put<CompanyProfile>(path, { ...details, vatRate, rowVersion });
   }
 
   /** The logo that prints: the uploaded one, or the original. */

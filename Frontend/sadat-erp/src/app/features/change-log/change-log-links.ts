@@ -1,5 +1,5 @@
 import { Params } from '@angular/router';
-import { AdminPermissions, HrPermissions } from '../../core/permissions/permission-codes';
+import { AccountingPermissions, AdminPermissions, HrPermissions } from '../../core/permissions/permission-codes';
 import { ChangeLogLink } from './change-log.models';
 
 /** Where «افتح» goes: the route and its query. */
@@ -16,7 +16,7 @@ interface Opener {
 
 /**
  * The page of each audited entity (D78: the server sends `{ kind, id }`). A module adds its own
- * entities here when it builds their screens (products in M4, suppliers in M5, entries in M3);
+ * entities here when it builds their screens (products in M4, suppliers in M5, entries in M3-S5);
  * until then their lines have no «افتح».
  */
 const openers: Readonly<Record<string, Opener>> = {
@@ -28,6 +28,7 @@ const openers: Readonly<Record<string, Opener>> = {
   LeaveType: { permission: AdminPermissions.leaveTypesView, target: () => ({ commands: ['/admin/leave-types'] }) },
   PublicHoliday: { permission: AdminPermissions.leaveTypesView, target: () => ({ commands: ['/admin/leave-types'] }) },
   Department: { permission: HrPermissions.departmentsView, target: () => ({ commands: ['/hr/departments'] }) },
+  ChartOfAccounts: { permission: AccountingPermissions.accountsView, target: (id) => ({ commands: ['/accounts/chart'], queryParams: { id } }) },
   ApprovalRequest: { permission: null, target: () => ({ commands: ['/approvals'] }) },
 };
 

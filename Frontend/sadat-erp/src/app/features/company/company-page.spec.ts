@@ -24,6 +24,7 @@ const saved: CompanyProfile = {
   phone2: null,
   invoiceFooter: null,
   hasCustomLogo: false,
+  vatRate: 14,
   rowVersion: 'v1',
   updatedByName: null,
   updatedAt: null,
@@ -103,6 +104,7 @@ describe('CompanyPage (screen 75)', () => {
       phone: '048 260 1122',
       phone2: '01001234500',
       invoiceFooter: null,
+      vatRate: 14,
       rowVersion: 'v1',
     });
     call.flush(ok({ ...saved, address: 'مدينة السادات', phone2: '01001234500', rowVersion: 'v2' }));
@@ -120,6 +122,31 @@ describe('CompanyPage (screen 75)', () => {
     const errors = [...root().querySelectorAll('.errt')].map((error) => error.textContent!.trim());
     expect(errors).toContain('اكتب اسم الشركة بالعربي.');
     expect(errors).toContain('أرقام ومسافات و + و - بس، من ٥ لـ ٢٠.');
+  });
+
+  it('the VAT rate (M3, D10): shown, saved as a number, and refused above 100 or with three decimals', async () => {
+    await open();
+    expect(input('نسبة الضريبة').value).toBe('14');
+
+    type(input('نسبة الضريبة'), '120');
+    saveButton()!.click();
+    await settle();
+    backend.expectNone('/api/company-profile');
+    expect([...root().querySelectorAll('.errt')].map((error) => error.textContent!.trim())).toContain('رقم من ٠ لـ ١٠٠، ورقمين بعد العلامة بالكتير.');
+
+    type(input('نسبة الضريبة'), '14.125');
+    saveButton()!.click();
+    await settle();
+    backend.expectNone('/api/company-profile');
+
+    type(input('نسبة الضريبة'), ' 14.5 ');
+    saveButton()!.click();
+    await settle();
+    const call = backend.expectOne('/api/company-profile');
+    expect(call.request.body.vatRate).toBe(14.5);
+    call.flush(ok({ ...saved, vatRate: 14.5, rowVersion: 'v2' }));
+    await settle();
+    expect(input('نسبة الضريبة').value).toBe('14.5');
   });
 
   it('offers to load the other version when someone saved first', async () => {

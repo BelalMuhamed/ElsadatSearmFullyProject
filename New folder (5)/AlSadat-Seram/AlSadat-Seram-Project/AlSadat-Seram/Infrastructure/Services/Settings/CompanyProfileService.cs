@@ -49,7 +49,7 @@ public sealed class CompanyProfileService(
         if (!RowVersions.TryRead(request.RowVersion, out var rowVersion))
             return Result<CompanyProfileDto>.ValidationFailure(new Dictionary<string, string[]> { ["rowVersion"] = ["Common.InvalidBody"] });
 
-        if (request.VatRate is { } rate && !CompanyProfile.IsValidVatRate(rate))
+        if (request.VatRate is not { } vatRate || !CompanyProfile.IsValidVatRate(vatRate))
             return Result<CompanyProfileDto>.ValidationFailure(new Dictionary<string, string[]> { ["vatRate"] = ["Company.InvalidVatRate"] });
 
         var profile = await context.CompanyProfiles.SingleAsync(cancellationToken);
@@ -62,8 +62,7 @@ public sealed class CompanyProfileService(
         profile.Phone = Blank(request.Phone);
         profile.Phone2 = Blank(request.Phone2);
         profile.InvoiceFooter = Blank(request.InvoiceFooter);
-        if (request.VatRate is { } vatRate)
-            profile.VatRate = vatRate;
+        profile.VatRate = vatRate;
         await context.SaveChangesAsync(cancellationToken);
         await printProfile.InvalidateAsync(CancellationToken.None);
 

@@ -1,0 +1,211 @@
+<sr-page-header
+  [crumbs]="crumbs"
+  [heading]="title"
+  i18n-sub="@@accounts.sub"
+  sub="الترتيب بالأرقام مش بالحروف · الحسابات اللي عليها قفل بيعملها السيستم ومتتمسحش"
+>
+  @if (canExport()) {
+    <button srButton type="button" [disabledReason]="items() === null ? exportWaiting : ''" (click)="export()">
+      <ng-container i18n="@@export.button">تصدير Excel / PDF</ng-container>
+    </button>
+  }
+  @if (canCreate()) {
+    <button srButton variant="primary" type="button" [disabledReason]="addBlocked()" (click)="addChild()" i18n="@@accounts.addChild">+ حساب فرعي</button>
+  }
+</sr-page-header>
+
+<div class="split">
+  <section class="tree-card" i18n-aria-label="@@accounts.treeLabel" aria-label="الحسابات">
+    <div class="tools">
+      <sr-search
+        class="find"
+        i18n-label="@@accounts.search"
+        label="دوّر بالاسم أو الكود"
+        [value]="search()"
+        (searched)="searchFor($event)"
+      />
+      <button srButton size="sm" type="button" (click)="openAll()" i18n="@@accounts.openAll">
+        افتح الكل
+      </button>
+      <button srButton size="sm" type="button" (click)="closeAll()" i18n="@@accounts.closeAll">
+        اقفل الكل
+      </button>
+    </div>
+
+    @if (treeError(); as failure) {
+      <sr-state
+        kind="error"
+        i18n-heading="@@accounts.loadFailed"
+        heading="مقدرناش نجيب الحسابات"
+        [error]="failure"
+        (retry)="reload()"
+      />
+    } @else if (items() === null) {
+      <sr-skeleton [lines]="10" />
+    } @else if (!rows().length) {
+      @if (search()) {
+        <sr-state
+          kind="empty"
+          i18n-heading="@@accounts.noMatch"
+          heading="مفيش حساب بالاسم أو الكود ده"
+          i18n-message="@@accounts.noMatchHint"
+          message="جرّب جزء من الاسم أو أول أرقام الكود."
+        />
+      } @else {
+        <sr-state kind="empty" i18n-heading="@@accounts.none" heading="مفيش حسابات" />
+      }
+    } @else {
+      <ul
+        class="tree"
+        role="tree"
+        i18n-aria-label="@@accounts.treeLabel"
+        aria-label="الحسابات"
+        
+      >
+        @for (row of rows(); track row.account.id) {
+          @let account = row.account;
+          <li
+            role="treeitem"
+            class="node"
+            [class.on]="account.id === chosenId()"
+            [class.off]="!account.isActive"
+            [class.dim]="!account.isMatch"
+            [class.root]="account.depth === 0"
+            [style.--depth]="account.depth"
+            [attr.aria-level]="account.depth + 1"
+            [attr.aria-expanded]="row.hasChildren ? row.expanded : null"
+            [attr.aria-selected]="account.id === chosenId()"
+            [tabindex]="account.id === tabStop() ? 0 : -1"
+            (click)="rowClick(row, $event)"
+            (keydown)="keyInTree($event)"
+          >
+            <span class="chev" aria-hidden="true">
+              @if (row.hasChildren) {
+                {{ row.expanded ? '▾' : '▸' }}
+              }
+            </span>
+            <bdi class="code">{{ account.code }}</bdi>
+            <span class="name">{{ account.name }}</span>
+            @if (account.isSystem) {
+              <svg
+                class="lock"
+                width="13"
+                height="13"
+                viewBox="0 0 24 24"
+                role="img"
+                i18n-aria-label="@@accounts.systemLock"
+                aria-label="حساب نظامي"
+              >
+                <path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z" />
+              </svg>
+            }
+            @if (!account.isActive) {
+              <sr-chip i18n="@@accounts.stopped">موقوف</sr-chip>
+            }
+            <span
+              class="bal"
+              [class.neg]="account.balance < 0"
+              [attr.title]="fullBalance(account.balance)"
+              >{{ treeBalance(account.balance) }}</span
+            >
+          </li>
+        }
+      </ul>
+    }
+  </section>
+
+  <aside class="panel">
+    @if (chosenId() === null) {
+      <div class="card">
+        <sr-state
+          kind="empty"
+          i18n-heading="@@accounts.pick"
+          heading="اختار حساب من الشجرة"
+          i18n-message="@@accounts.pickHint"
+          message="هتلاقي هنا رصيده ونوعه، وتقدر تعدّل اسمه أو تضيف تحته."
+        />
+      </div>
+    } @else if (detailError(); as failure) {
+      <div class="card">
+        <sr-state
+          kind="error"
+          i18n-heading="@@accounts.detailFailed"
+          heading="مقدرناش نجيب الحساب"
+          [error]="failure"
+          (retry)="reload()"
+        />
+      </div>
+    } @else if (detail(); as account) {
+      <div class="card">
+        <div class="head">
+          <bdi class="code">{{ account.code }}</bdi>
+          <h2 class="h2">{{ account.name }}</h2>
+          @if (account.isSystem) {
+            <sr-chip i18n="@@accounts.system">نظامي</sr-chip>
+          }
+          @if (!account.isActive) {
+            <sr-chip i18n="@@accounts.stopped">موقوف</sr-chip>
+          }
+        </div>
+
+        <dl class="facts">
+          <div class="fact big">
+            <dt i18n="@@accounts.balance">الرصيد</dt>
+            <dd [class.neg]="account.balance < 0">
+              <ng-container i18n="@@accounts.amount"
+                >{{ fullBalance(account.balance) }} ج.م</ng-container
+              >
+            </dd>
+          </div>
+          <div class="fact">
+            <dt i18n="@@accounts.type">النوع</dt>
+            <dd>{{ typeText(account) }}</dd>
+          </div>
+          @if (account.parentName) {
+            <div class="fact">
+              <dt i18n="@@accounts.parent">تحت</dt>
+              <dd>{{ account.parentName }}</dd>
+            </div>
+          }
+          @if (account.kind !== 'Normal') {
+            <div class="fact">
+              <dt i18n="@@accounts.kind">نوع الحساب</dt>
+              <dd>{{ kindNames[account.kind] }}</dd>
+            </div>
+          }
+          @if (!account.isLeaf) {
+            <div class="fact">
+              <dt i18n="@@accounts.children">حسابات فرعية</dt>
+              <dd>{{ childrenText(account) }}</dd>
+            </div>
+          }
+          @if (partyText(account); as party) {
+            <div class="fact">
+              <dt i18n="@@accounts.owner">صاحبه</dt>
+              <dd>{{ party }}</dd>
+            </div>
+          }
+        </dl>
+
+        @if (account.systemNote) {
+          <p class="note">{{ account.systemNote }}</p>
+        }
+
+        @if (canUpdate()) {
+          <div class="actions">
+            <button srButton type="button" [disabledReason]="renameBlocked(account)" (click)="rename(account)" i18n="@@accounts.rename">تعديل الاسم</button>
+            <sr-menu-button
+              compact
+              i18n-label="@@accounts.more"
+              label="إجراءات تانية على حساب {{ account.name }}"
+              [items]="panelActions(account)"
+              (picked)="runOnAccount($event, account)"
+            />
+          </div>
+        }
+      </div>
+    } @else {
+      <div class="card"><sr-skeleton [lines]="5" /></div>
+    }
+  </aside>
+</div>

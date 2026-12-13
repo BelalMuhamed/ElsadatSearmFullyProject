@@ -79,6 +79,17 @@ describe('Export (screen 65, D59)', () => {
     expect(dialog.querySelector('.file bdi')!.textContent).toMatch(/^sales-invoices-\d{8}-\d{4}\.xlsx$/);
   });
 
+  it('a whole list (the accounts tree): no scope choice, no page or ids sent', async () => {
+    const { dialog, primary, http } = await open(request({ whole: true, filters: {}, total: 40, pageCount: 40 }));
+    expect(dialog.querySelector('input[type=radio]')).toBeNull();
+    expect(primary().textContent!.trim()).toBe('صدّر Excel (٤٠)');
+    primary().click();
+    const sent = http.expectOne((r) => r.url === '/api/sales/invoices/export');
+    expect(sent.request.params.has('page')).toBe(false);
+    expect(sent.request.params.has('ids')).toBe(false);
+    sent.flush(new Blob(['x']));
+  });
+
   it('sends the filters, the format, the ticked columns in table order and the scope', async () => {
     const { dialog, stable, primary, http } = await open(request({ selection: [1038, 1040] }));
     expect(dialog.querySelector<HTMLInputElement>('input[value=selected]')!.checked).toBe(true);

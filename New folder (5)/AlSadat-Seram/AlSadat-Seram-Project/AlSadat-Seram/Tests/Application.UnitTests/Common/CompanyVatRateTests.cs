@@ -1,4 +1,6 @@
+using Application.DTOs.Settings;
 using Domain.Entities.Settings;
+using System.ComponentModel.DataAnnotations;
 using Xunit;
 
 namespace Application.UnitTests.Common;
@@ -20,4 +22,17 @@ public class CompanyVatRateTests
     [Fact]
     public void A_new_profile_starts_at_14_percent()
         => Assert.Equal(14m, new CompanyProfile().VatRate);
+
+    [Fact]
+    public void Saving_needs_the_rate_since_screen_75_has_its_field()
+    {
+        var request = new UpdateCompanyProfileRequest { NameAr = "السادات", NameEn = "Sadat", RowVersion = "AAAAAAAAB9E=" };
+        var errors = new List<ValidationResult>();
+
+        Assert.False(Validator.TryValidateObject(request, new ValidationContext(request), errors, validateAllProperties: true));
+        Assert.Contains(errors, error => error.MemberNames.Contains(nameof(UpdateCompanyProfileRequest.VatRate)));
+
+        request.VatRate = 14m;
+        Assert.True(Validator.TryValidateObject(request, new ValidationContext(request), [], validateAllProperties: true));
+    }
 }

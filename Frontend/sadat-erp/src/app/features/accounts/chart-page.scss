@@ -1,0 +1,221 @@
+// Screen 39 — ChartOfAccounts.dc.html.
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.split {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.tree-card,
+.card {
+  border: 1px solid var(--sr-surface-border);
+  border-radius: var(--sr-radius-card);
+  background: var(--sr-surface);
+  box-shadow: var(--sr-surface-shadow);
+}
+
+.tree-card {
+  display: flex;
+  flex: 1 1 560px;
+  flex-direction: column;
+  gap: 10px;
+  min-inline-size: 0;
+  padding: 14px;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+
+  .find {
+    flex: 1 1 220px;
+  }
+}
+
+.tree {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.node {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-block-size: 38px;
+  padding-block: 0;
+  padding-inline: calc(10px + var(--depth, 0) * 20px) 10px;
+  border-radius: 10px;
+  color: var(--sr-text-soft);
+  font-size: 13.5px;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--sr-tbl-row-hover);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--sr-input-focus-border);
+    outline-offset: -2px;
+  }
+
+  &.root .name {
+    color: var(--sr-text);
+    font-weight: 700;
+  }
+
+  &.on {
+    background: var(--sr-gold-bg);
+    box-shadow: inset 0 0 0 1px var(--sr-gold-border);
+
+    .name {
+      color: var(--sr-gold);
+      font-weight: 700;
+    }
+  }
+
+  // Deactivated: faded, still in the tree. A parent shown only as the way to a match: quieter.
+  &.off,
+  &.dim {
+    opacity: 0.55;
+  }
+}
+
+.chev {
+  inline-size: 16px;
+  color: var(--sr-text-muted);
+  font-size: 11px;
+  text-align: center;
+}
+
+.code {
+  min-inline-size: 44px;
+  color: var(--sr-text-muted);
+  font: 500 12px var(--sr-font-mono, monospace);
+}
+
+.name {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lock {
+  flex: none;
+  fill: none;
+  stroke: var(--sr-text-muted);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bal {
+  margin-inline-start: auto;
+  color: var(--sr-text-soft);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.neg {
+  color: var(--sr-bad);
+}
+
+.panel {
+  display: flex;
+  flex: 0 1 320px;
+  flex-direction: column;
+  gap: 12px;
+  min-inline-size: 260px;
+  position: sticky;
+  inset-block-start: 16px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+
+  .h2 {
+    margin: 0;
+  }
+}
+
+.facts {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.fact {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 10px;
+  border-block-start: 1px solid var(--sr-surface-border);
+  font-size: 13px;
+
+  dt {
+    color: var(--sr-text-muted);
+  }
+
+  dd {
+    margin: 0;
+    color: var(--sr-text);
+    text-align: end;
+  }
+
+  &.big dd {
+    font-size: 20px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.note {
+  margin: 0;
+  padding-block-start: 12px;
+  border-block-start: 1px solid var(--sr-surface-border);
+  color: var(--sr-text-muted);
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 900px) {
+  .split {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .panel {
+    position: static;
+    flex-basis: auto;
+  }
+}

@@ -10,7 +10,7 @@ import { errorOf, serverErrors } from '../../shared/forms/forms';
 import { HasUnsavedChanges } from '../../shared/forms/unsaved-changes';
 import { SrWhenPipe } from '../../shared/pipes/format.pipes';
 import { Button, Card, ConfirmService, Crumb, Field, InputControl, Note, PageHeader, Skeleton, State, ToastService } from '../../shared/ui';
-import { CompanyDetails, CompanyForm, CompanyLimits, CompanyProfile, conflictCode, toCompanyDetails, toCompanyForm } from './company.models';
+import { CompanyDetails, CompanyForm, CompanyLimits, CompanyProfile, conflictCode, toCompanyDetails, toCompanyForm, toVatRate } from './company.models';
 import { CompanyService } from './company.service';
 
 /** The pictures the server takes for a logo, and how big (same as attachments, F10). */
@@ -99,6 +99,9 @@ export class CompanyPage implements HasUnsavedChanges {
       const phone = { message: $localize`:@@company.phoneInvalid:أرقام ومسافات و + و - بس، من ٥ لـ ٢٠.` };
       pattern(path.phone, CompanyLimits.phone, phone);
       pattern(path.phone2, CompanyLimits.phone, phone);
+      const vatRate = { message: $localize`:@@company.vatRateInvalid:رقم من ٠ لـ ١٠٠، ورقمين بعد العلامة بالكتير.` };
+      required(path.vatRate, vatRate);
+      pattern(path.vatRate, CompanyLimits.vatRate, vatRate);
       readonly(path, () => !this.canUpdate());
     },
     { submission: { action: () => this.save() } },
@@ -168,7 +171,7 @@ export class CompanyPage implements HasUnsavedChanges {
     }
     this.error.set(null);
     try {
-      this.profile.set(await firstValueFrom(this.company.update(toCompanyDetails(this.model()), profile.rowVersion)));
+      this.profile.set(await firstValueFrom(this.company.update(toCompanyDetails(this.model()), toVatRate(this.model()), profile.rowVersion)));
       this.toast.success($localize`:@@company.saved:بيانات الشركة اتحفظت، وأول طباعة جاية هتطلع بيها.`);
       return undefined;
     } catch (error: unknown) {

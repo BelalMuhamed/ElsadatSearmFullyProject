@@ -37,6 +37,8 @@ export interface ExportRequest {
   readonly total: number;
   /** Picked rows (kept across pages). */
   readonly selection: readonly RowKey[];
+  /** The file is always the whole list (a tree without pages, screen 39): no «what to export» choice. */
+  readonly whole?: boolean;
 }
 
 /**
@@ -57,37 +59,39 @@ export interface ExportRequest {
         <sr-seg i18n-ariaLabel="@@export.format" ariaLabel="الشكل" [options]="formats" [(value)]="format" />
       </div>
 
-      <fieldset class="group">
-        <legend class="label" i18n="@@export.scope">إيه اللي يتصدّر</legend>
-        <label class="choice">
-          <input type="radio" name="export-scope" value="page" [checked]="scope() === 'page'" (change)="scope.set('page')" />
-          <span i18n="@@export.scopePage">الصفحة الحالية</span>
-          <span class="count">({{ number(data.pageCount) }})</span>
-        </label>
-        <label class="choice">
-          <input type="radio" name="export-scope" value="all" [checked]="scope() === 'all'" (change)="scope.set('all')" />
-          <span i18n="@@export.scopeAll">كل النتايج بالفلاتر دي</span>
-          <span class="count">({{ number(data.total) }})</span>
-        </label>
-        <label class="choice" [class.off]="!data.selection.length">
-          <input
-            type="radio"
-            name="export-scope"
-            value="selected"
-            [disabled]="!data.selection.length"
-            [checked]="scope() === 'selected'"
-            (change)="scope.set('selected')"
-          />
-          <span i18n="@@export.scopeSelected">المحددين بس</span>
-          <span class="count">
-            @if (data.selection.length) {
-              ({{ number(data.selection.length) }})
-            } @else {
-              (<ng-container i18n="@@export.noneSelected">محددتش حاجة</ng-container>)
-            }
-          </span>
-        </label>
-      </fieldset>
+      @if (!data.whole) {
+        <fieldset class="group">
+          <legend class="label" i18n="@@export.scope">إيه اللي يتصدّر</legend>
+          <label class="choice">
+            <input type="radio" name="export-scope" value="page" [checked]="scope() === 'page'" (change)="scope.set('page')" />
+            <span i18n="@@export.scopePage">الصفحة الحالية</span>
+            <span class="count">({{ number(data.pageCount) }})</span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="export-scope" value="all" [checked]="scope() === 'all'" (change)="scope.set('all')" />
+            <span i18n="@@export.scopeAll">كل النتايج بالفلاتر دي</span>
+            <span class="count">({{ number(data.total) }})</span>
+          </label>
+          <label class="choice" [class.off]="!data.selection.length">
+            <input
+              type="radio"
+              name="export-scope"
+              value="selected"
+              [disabled]="!data.selection.length"
+              [checked]="scope() === 'selected'"
+              (change)="scope.set('selected')"
+            />
+            <span i18n="@@export.scopeSelected">المحددين بس</span>
+            <span class="count">
+              @if (data.selection.length) {
+                ({{ number(data.selection.length) }})
+              } @else {
+                (<ng-container i18n="@@export.noneSelected">محددتش حاجة</ng-container>)
+              }
+            </span>
+          </label>
+        </fieldset>
+      }
 
       <fieldset class="group">
         <legend class="label"><ng-container i18n="@@export.columns">الأعمدة</ng-container></legend>

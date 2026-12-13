@@ -36,6 +36,16 @@ export const AdminPermissions = {
   changeLogExport: 'Admin.ChangeLog.Export',
 } as const;
 
+/** Accounting codes (`Domain/Common/AccountingPermissions.cs`, D109). */
+export const AccountingPermissions = {
+  accountsView: 'Accounting.Accounts.View',
+  /** Adding a sub-account. */
+  accountsCreate: 'Accounting.Accounts.Create',
+  /** Renaming, stopping and restarting. */
+  accountsUpdate: 'Accounting.Accounts.Update',
+  accountsExport: 'Accounting.Accounts.Export',
+} as const;
+
 /** HR codes the screens built so far ask about (`Domain/Common/DepartmentPermissions.cs`, D100). */
 export const HrPermissions = {
   departmentsView: 'HR.Departments.View',

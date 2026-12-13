@@ -69,9 +69,7 @@ public sealed class UpdateCompanyProfileRequest : CompanyProfileRequest
     [Required(ErrorMessage = "Common.Required")]
     public string RowVersion { get; set; } = string.Empty;
 
-    /// <summary>
-    /// The VAT rate (D10), 0–100 with at most two decimals. Empty keeps the saved rate until screen 75
-    /// gets its field in M3's frontend, which then makes it required (contract M3 §2.5).
-    /// </summary>
+    /// <summary>The VAT rate (D10), 0–100 with at most two decimals (contract M3 §2.5).</summary>
+    [Required(ErrorMessage = "Common.Required")]
     public decimal? VatRate { get; set; }
 }

@@ -115,7 +115,7 @@ export const navGroups: readonly NavGroup[] = [
       { path: 'receipts', label: $localize`:@@nav.accounts.receipts:سندات القبض` },
       { path: 'payments', label: $localize`:@@nav.accounts.payments:سندات الصرف` },
       { path: 'journal', label: $localize`:@@nav.accounts.journal:القيود اليومية` },
-      { path: 'chart', label: $localize`:@@nav.accounts.chart:شجرة الحسابات` },
+      { path: 'chart', label: $localize`:@@nav.accounts.chart:شجرة الحسابات`, permission: 'Accounting.Accounts.View' },
       { path: 'expenses', label: $localize`:@@nav.accounts.expenses:مصروفات الشركة` },
     ],
   },
