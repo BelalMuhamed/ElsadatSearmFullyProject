@@ -1,4 +1,4 @@
-using Application.DTOs.FinanceDtos;
+﻿using Application.DTOs.FinanceDtos;
 using Application.Services.contract.CurrentUserService;
 using Application.Services.contract.Finance;
 using Application.Services.contract.LocalizationService;
@@ -20,6 +20,12 @@ public sealed class JournalEntriesController(
     [Authorize(Policy = AccountingPermissions.JournalEntriesView)]
     public async Task<IActionResult> List([FromQuery] JournalEntryFilters filters, CancellationToken cancellationToken)
         => HandleResult(await entries.ListAsync(filters, cancellationToken));
+
+    /// <summary>The journal as Excel or PDF: one row per entry or per line.</summary>
+    [HttpGet("export")]
+    [Authorize(Policy = AccountingPermissions.JournalEntriesExport)]
+    public async Task<IActionResult> Export([FromQuery] JournalEntryExportQuery query, CancellationToken cancellationToken)
+        => HandleFile(await entries.ExportAsync(query, cancellationToken));
 
     /// <summary>One entry with its lines and what the caller may do with it.</summary>
     [HttpGet("{id:int}")]

@@ -1,4 +1,5 @@
-using Application.CommonPagination;
+﻿using Application.CommonPagination;
+using Application.DTOs.Files;
 using Application.DTOs.FinanceDtos;
 using Domain.Common;
 
@@ -13,6 +14,9 @@ public interface IJournalEntryService
 {
     /// <summary>The journal, newest first, with the filters of <paramref name="filters"/>.</summary>
     Task<Result<PagedResult<JournalEntryListItemDto>>> ListAsync(JournalEntryFilters filters, CancellationToken cancellationToken = default);
+
+    /// <summary>The journal as Excel or PDF; more than 5000 rows is refused (D45).</summary>
+    Task<Result<FileDownload>> ExportAsync(JournalEntryExportQuery query, CancellationToken cancellationToken = default);
 
     /// <summary>One entry with its lines and what the caller may do with it.</summary>
     Task<Result<JournalEntryDetailDto>> GetAsync(int id, CancellationToken cancellationToken = default);

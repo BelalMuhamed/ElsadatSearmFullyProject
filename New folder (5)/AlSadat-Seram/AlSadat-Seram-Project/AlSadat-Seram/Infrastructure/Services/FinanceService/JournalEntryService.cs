@@ -1,10 +1,13 @@
 ﻿using Application.Common;
 using Application.CommonPagination;
 using Application.DTOs.Audit;
+using Application.DTOs.Export;
+using Application.DTOs.Files;
 using Application.DTOs.FinanceDtos;
 using Application.DTOs.FinanceDtos.Posting;
 using Application.Services.contract.AuditTrail;
 using Application.Services.contract.CurrentUserService;
+using Application.Services.contract.Export;
 using Application.Services.contract.Finance;
 using Application.Services.contract.LocalizationService;
 using Domain.Common;
@@ -28,6 +31,7 @@ public sealed class JournalEntryService(
     ICurrentUserService currentUser,
     ILocalizationService localization,
     IAuditTrail auditTrail,
+    IExportService export,
     TimeProvider timeProvider) : IJournalEntryService
 {
     private const string DraftSaved = "Journal.DraftSaved";
@@ -36,6 +40,8 @@ public sealed class JournalEntryService(
     private const string Reversed = "Journal.Reversed";
     private const string ReversedEvent = "Audit.JournalReversed";
     private const string ReversedByField = "ReversedBy";
+    private const string FileNamePrefix = "journal-entries";
+    private const string DateFormat = "yyyy-MM-dd";
 
     /// <inheritdoc />
     public async Task<Result<PagedResult<JournalEntryListItemDto>>> ListAsync(JournalEntryFilters filters, CancellationToken cancellationToken = default)
@@ -79,6 +85,59 @@ public sealed class JournalEntryService(
             DocumentLink(r.SourceType, r.SourceId))).ToList();
         return Result<PagedResult<JournalEntryListItemDto>>.Success(
             new PagedResult<JournalEntryListItemDto>(items, page.TotalCount, page.Page, page.PageSize));
+    }
+
+    /// <inheritdoc />
+    public async Task<Result<FileDownload>> ExportAsync(JournalEntryExportQuery query, CancellationToken cancellationToken = default)
+    {
+        if (query.From is { } from && query.To is { } to && to < from)
+            return Result<FileDownload>.FailureKey(ErrorCodes.InvalidDateRange);
+        if (!Enum.IsDefined(query.Layout))
+            return Result<FileDownload>.FailureKey("Common.InvalidValue");
+
+        var keys = (query.Columns ?? string.Empty)
+            .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            .Distinct(StringComparer.Ordinal)
+            .ToList();
+        if (keys.Count == 0)
+            keys = [.. JournalExportColumns.All];
+        if (keys.FirstOrDefault(k => !JournalExportColumns.All.Contains(k)) is { } unknown)
+            return Result<FileDownload>.FailureKey("Export.UnknownColumn", HttpStatusCode.BadRequest, unknown);
+
+        var byLine = query.Layout == JournalExportLayout.Lines;
+        if (byLine)
+            keys = [.. keys.Where(k => k != JournalExportColumns.Total), .. JournalExportColumns.LineColumns];
+
+        var entries = Filtered(query).OrderByDescending(e => e.EntryDate).ThenByDescending(e => e.Id);
+        IQueryable<JournalEntries> chosen = entries;
+        if (query.Page is { } pageNumber)
+        {
+            var page = new PageRequest { Page = pageNumber, PageSize = query.PageSize ?? PageRequest.DefaultPageSize };
+            chosen = entries.Skip((page.Page - 1) * page.PageSize).Take(page.PageSize);
+        }
+
+        var rows = byLine
+            ? await LineRows(chosen).Take(ExportLimits.MaxRows + 1).ToListAsync(cancellationToken)
+            : await chosen.Take(ExportLimits.MaxRows + 1).Select(e => new ExportRow
+            {
+                EntryNumber = e.EntryNumber,
+                EntryDate = e.EntryDate,
+                Status = e.Status,
+                SourceType = e.SourceType,
+                Description = e.Desc,
+                ReferenceNo = e.ReferenceNo,
+                Total = e.Details.Sum(d => (decimal?)d.Debit) ?? 0m,
+                CreatedByName = context.Users.Where(u => u.Id == e.CreatedBy).Select(u => u.FullName).FirstOrDefault()
+            }).ToListAsync(cancellationToken);
+
+        var language = localization.CurrentLanguage;
+        var table = new ExportTable(
+            localization.Resolve(byLine ? "Journal.LinesTitle" : "Journal.ListTitle"),
+            FileNamePrefix,
+            keys.Select(Column).ToList(),
+            rows.Select(row => (IReadOnlyList<object?>)keys.Select(key => Cell(row, key, language)).ToList()).ToList(),
+            await ExportFiltersAsync(query, cancellationToken));
+        return await export.ExportAsync(table, query.Format, cancellationToken);
     }
 
     /// <inheritdoc />
@@ -355,7 +414,89 @@ public sealed class JournalEntryService(
         }).ToList();
     }
 
-    private IQueryable<JournalEntries> Filtered(JournalEntryFilters filters)
+    /// <summary>Every line of <paramref name="entries"/>, newest entry first, lines in their order.</summary>
+    private IQueryable<ExportRow> LineRows(IQueryable<JournalEntries> entries)
+    {
+        var ids = entries.Select(e => e.Id);
+        return context.journalEntriesDetails.AsNoTracking()
+            .Where(d => ids.Contains(d.JournalEntryId))
+            .OrderByDescending(d => d.JournalEntry.EntryDate)
+            .ThenByDescending(d => d.JournalEntryId)
+            .ThenBy(d => d.Id)
+            .Select(d => new ExportRow
+            {
+                EntryNumber = d.JournalEntry.EntryNumber,
+                EntryDate = d.JournalEntry.EntryDate,
+                Status = d.JournalEntry.Status,
+                SourceType = d.JournalEntry.SourceType,
+                Description = d.Description ?? d.JournalEntry.Desc,
+                ReferenceNo = d.JournalEntry.ReferenceNo,
+                CreatedByName = context.Users.Where(u => u.Id == d.JournalEntry.CreatedBy).Select(u => u.FullName).FirstOrDefault(),
+                AccountCode = d.Account.AccountCode,
+                AccountNameAr = d.Account.NameAr,
+                AccountNameEn = d.Account.NameEn,
+                Debit = d.Debit,
+                Credit = d.Credit
+            });
+    }
+
+    /// <summary>The header is <c>Journal.Column.{key}</c>; amounts get a total row.</summary>
+    private ExportColumn Column(string key) => key switch
+    {
+        JournalExportColumns.EntryDate => new(localization.Resolve($"Journal.Column.{key}"), ExportColumnKind.Date),
+        JournalExportColumns.Total or JournalExportColumns.Debit or JournalExportColumns.Credit
+            => new(localization.Resolve($"Journal.Column.{key}"), ExportColumnKind.Money, Total: true),
+        _ => new(localization.Resolve($"Journal.Column.{key}"), ExportColumnKind.Text)
+    };
+
+    private object? Cell(ExportRow row, string key, string language) => key switch
+    {
+        JournalExportColumns.EntryNumber => row.EntryNumber,
+        JournalExportColumns.EntryDate => DateOnly.FromDateTime(row.EntryDate),
+        JournalExportColumns.Status => localization.Resolve($"Journal.Status.{row.Status}"),
+        JournalExportColumns.Source => SourceName(row.SourceType),
+        JournalExportColumns.Description => row.Description,
+        JournalExportColumns.ReferenceNo => row.ReferenceNo,
+        JournalExportColumns.Total => row.Total,
+        JournalExportColumns.CreatedBy => row.CreatedByName,
+        JournalExportColumns.Account => row.AccountCode is null
+            ? null
+            : $"{row.AccountCode} {LocalizedNames.Pick(row.AccountNameAr ?? string.Empty, row.AccountNameEn, language)}",
+        JournalExportColumns.Debit => row.Debit,
+        JournalExportColumns.Credit => row.Credit,
+        _ => null
+    };
+
+    /// <summary>The filters in effect, printed above the table.</summary>
+    private async Task<IReadOnlyList<ExportFilter>> ExportFiltersAsync(JournalEntryExportQuery query, CancellationToken cancellationToken)
+    {
+        var list = new List<ExportFilter>();
+        if (query.From is { } from)
+            list.Add(new ExportFilter(localization.Resolve("Journal.Filter.From"), from.ToString(DateFormat, CultureInfo.InvariantCulture)));
+        if (query.To is { } to)
+            list.Add(new ExportFilter(localization.Resolve("Journal.Filter.To"), to.ToString(DateFormat, CultureInfo.InvariantCulture)));
+        if (query.Status is { } status)
+            list.Add(new ExportFilter(localization.Resolve("Journal.Column.status"), localization.Resolve($"Journal.Status.{status}")));
+        if (query.Source is { } source)
+            list.Add(new ExportFilter(localization.Resolve("Journal.Column.source"), SourceName(source)!));
+        if (query.ManualType is { } type)
+            list.Add(new ExportFilter(localization.Resolve("Journal.Filter.ManualType"), localization.Resolve($"Journal.ManualType.{type}")));
+        if (query.AccountId is { } accountId)
+        {
+            var account = await context.Accounts.AsNoTracking()
+                .Where(a => a.Id == accountId)
+                .Select(a => new { a.AccountCode, a.NameAr, a.NameEn })
+                .FirstOrDefaultAsync(cancellationToken);
+            if (account is not null)
+                list.Add(new ExportFilter(localization.Resolve("Journal.Column.account"),
+                    $"{account.AccountCode} {LocalizedNames.Pick(account.NameAr, account.NameEn, localization.CurrentLanguage)}"));
+        }
+        if (query.Search?.Trim() is { Length: > 0 } search)
+            list.Add(new ExportFilter(localization.Resolve("Journal.Filter.Search"), search));
+        return list;
+    }
+
+    private IQueryable<JournalEntries> Filtered(IJournalEntryFilter filters)
     {
         var query = context.journalEntries.AsNoTracking();
         if (filters.From is { } from)
@@ -439,6 +580,23 @@ public sealed class JournalEntryService(
             MessageArgs = failure.MessageArgs,
             Message = failure.Message
         };
+
+    private sealed class ExportRow
+    {
+        public string? EntryNumber { get; init; }
+        public DateTime EntryDate { get; init; }
+        public JournalEntryStatus Status { get; init; }
+        public JournalSourceType? SourceType { get; init; }
+        public string Description { get; init; } = string.Empty;
+        public string? ReferenceNo { get; init; }
+        public decimal Total { get; init; }
+        public string? CreatedByName { get; init; }
+        public string? AccountCode { get; init; }
+        public string? AccountNameAr { get; init; }
+        public string? AccountNameEn { get; init; }
+        public decimal? Debit { get; init; }
+        public decimal? Credit { get; init; }
+    }
 
     private sealed class EntryRow
     {
