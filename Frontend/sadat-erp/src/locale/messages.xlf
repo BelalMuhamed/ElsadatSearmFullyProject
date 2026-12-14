@@ -3,7 +3,7 @@
   <file id="ngi18n" original="ng.template">
     <unit id="route.login">
       <notes>
-        <note category="location">src/app/app.routes.ts:78</note>
+        <note category="location">src/app/app.routes.ts:80</note>
       </notes>
       <segment>
         <source>تسجيل الدخول</source>
@@ -11,7 +11,7 @@
     </unit>
     <unit id="route.forgotPassword">
       <notes>
-        <note category="location">src/app/app.routes.ts:84</note>
+        <note category="location">src/app/app.routes.ts:86</note>
       </notes>
       <segment>
         <source>نسيت كلمة المرور</source>
@@ -19,7 +19,7 @@
     </unit>
     <unit id="route.changePassword">
       <notes>
-        <note category="location">src/app/app.routes.ts:90</note>
+        <note category="location">src/app/app.routes.ts:92</note>
       </notes>
       <segment>
         <source>تغيير كلمة المرور</source>
@@ -27,7 +27,7 @@
     </unit>
     <unit id="route.userPermissions">
       <notes>
-        <note category="location">src/app/app.routes.ts:102</note>
+        <note category="location">src/app/app.routes.ts:104</note>
       </notes>
       <segment>
         <source>صلاحيات مستخدم</source>
@@ -35,7 +35,7 @@
     </unit>
     <unit id="route.newCategory">
       <notes>
-        <note category="location">src/app/app.routes.ts:103</note>
+        <note category="location">src/app/app.routes.ts:105</note>
         <note category="location">src/app/features/categories/new-category-page.ts:68</note>
       </notes>
       <segment>
@@ -44,7 +44,7 @@
     </unit>
     <unit id="route.regionsImport">
       <notes>
-        <note category="location">src/app/app.routes.ts:104</note>
+        <note category="location">src/app/app.routes.ts:106</note>
       </notes>
       <segment>
         <source>استيراد مدن</source>
@@ -52,7 +52,7 @@
     </unit>
     <unit id="route.newJournalEntry">
       <notes>
-        <note category="location">src/app/app.routes.ts:105</note>
+        <note category="location">src/app/app.routes.ts:107</note>
       </notes>
       <segment>
         <source>قيد يدوي جديد</source>
@@ -60,7 +60,7 @@
     </unit>
     <unit id="route.journalEntry">
       <notes>
-        <note category="location">src/app/app.routes.ts:106</note>
+        <note category="location">src/app/app.routes.ts:108</note>
       </notes>
       <segment>
         <source>قيد يومية</source>
@@ -68,7 +68,7 @@
     </unit>
     <unit id="route.accountStatement">
       <notes>
-        <note category="location">src/app/app.routes.ts:107</note>
+        <note category="location">src/app/app.routes.ts:109</note>
       </notes>
       <segment>
         <source>كشف حساب</source>
@@ -76,7 +76,7 @@
     </unit>
     <unit id="route.approvals">
       <notes>
-        <note category="location">src/app/app.routes.ts:108</note>
+        <note category="location">src/app/app.routes.ts:110</note>
         <note category="location">src/app/features/approvals/approvals-page.ts:116</note>
       </notes>
       <segment>
@@ -85,7 +85,7 @@
     </unit>
     <unit id="route.notifications">
       <notes>
-        <note category="location">src/app/app.routes.ts:109</note>
+        <note category="location">src/app/app.routes.ts:111</note>
       </notes>
       <segment>
         <source>الإشعارات</source>
@@ -93,7 +93,7 @@
     </unit>
     <unit id="route.forbidden">
       <notes>
-        <note category="location">src/app/app.routes.ts:112</note>
+        <note category="location">src/app/app.routes.ts:114</note>
       </notes>
       <segment>
         <source>مش معاك صلاحية</source>
@@ -101,7 +101,7 @@
     </unit>
     <unit id="route.notFound">
       <notes>
-        <note category="location">src/app/app.routes.ts:117</note>
+        <note category="location">src/app/app.routes.ts:119</note>
       </notes>
       <segment>
         <source>الصفحة مش موجودة</source>
@@ -584,6 +584,7 @@
     <unit id="nav.accounts">
       <notes>
         <note category="location">src/app/features/accounts/chart-page.ts:86</note>
+        <note category="location">src/app/features/journal/entry-page.ts:142</note>
         <note category="location">src/app/layout/nav/nav-items.ts:112</note>
       </notes>
       <segment>
@@ -1952,6 +1953,7 @@
       <notes>
         <note category="location">src/app/features/categories/categories-page.ts:311</note>
         <note category="location">src/app/features/company/company-page.ts:237</note>
+        <note category="location">src/app/features/journal/entry-page.ts:384</note>
         <note category="location">src/app/features/users/user-permissions-page.ts:356</note>
       </notes>
       <segment>
@@ -3223,6 +3225,643 @@
       </notes>
       <segment>
         <source>مسودة</source>
+      </segment>
+    </unit>
+    <unit id="journal.sub">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.html:5,7</note>
+      </notes>
+      <segment>
+        <source>للحاجات اللي ملهاش سند — القبض والصرف ليهم شاشات أسهل</source>
+      </segment>
+    </unit>
+    <unit id="journal.draft">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.html:10,11</note>
+        <note category="location">src/app/features/journal/entry-page.ts:144</note>
+      </notes>
+      <segment>
+        <source>مسودة</source>
+      </segment>
+    </unit>
+    <unit id="journal.postedChip">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.html:12,14</note>
+      </notes>
+      <segment>
+        <source>مرحّل</source>
+      </segment>
+    </unit>
+    <unit id="journal.systemChip">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.html:15,18</note>
+      </notes>
+      <segment>
+        <source>قيد نظامي</source>
+      </segment>
+    </unit>
+    <unit id="journal.loadFailed">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.html:22</note>
+      </notes>
+      <segment>
+        <source>مقدرناش نجيب القيد</source>
+      </segment>
+    </unit>
+    <unit id="journal.viewOnly">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.html:32,35</note>
+      </notes>
+      <segment>
+        <source>معاك صلاحية العرض بس.</source>
+      </segment>
+    </unit>
+    <unit id="journal.date">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.html:37</note>
+        <note category="location">src/app/features/journal/entry-page.html:190,191</note>
+      </notes>
+      <segment>
+        <source>التاريخ</source>
+      </segment>
+    </unit>
+    <unit id="journal.type">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.html:40</note>
+        <note category="location">src/app/features/journal/entry-page.html:194,195</note>
+      </notes>
+      <segment>
+        <source>نوع المرجع</source>
+      </segment>
+    </unit>
+    <unit id="journal.typePick">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.html:42,43</note>
+      </notes>
+      <segment>
+        <source>اختار النوع</source>
+      </segment>
+    </unit>
+    <unit id="journal.reference">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.html:48</note>
+      </notes>
+      <segment>
+        <source>رقم المرجع · اختياري</source>
+      </segment>
+    </unit>
+    <unit id="journal.description">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.html:51</note>
+        <note category="location">src/app/features/journal/entry-page.html:202,203</note>
+      </notes>
+      <segment>
+        <source>البيان</source>
+      </segment>
+    </unit>
+    <unit id="journal.lines">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.html:59,60</note>
+        <note category="location">src/app/features/journal/entry-page.html:60,61</note>
+        <note category="location">src/app/features/journal/entry-page.html:210,211</note>
+      </notes>
+      <segment>
+        <source>السطور</source>
+      </segment>
+    </unit>
+    <unit id="journal.account">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.html:62,63</note>
+        <note category="location">src/app/features/journal/entry-page.html:214,215</note>
+      </notes>
+      <segment>
+        <source>الحساب</source>
+      </segment>
+    </unit>
+    <unit id="journal.lineDescription">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.html:63,64</note>
+        <note category="location">src/app/features/journal/entry-page.html:215,216</note>
+      </notes>
+      <segment>
+        <source>البيان</source>
+      </segment>
+    </unit>
+    <unit id="journal.debit">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.html:64,65</note>
+        <note category="location">src/app/features/journal/entry-page.html:216,217</note>
+      </notes>
+      <segment>
+        <source>مدين</source>
+      </segment>
+    </unit>
+    <unit id="journal.credit">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.html:65,66</note>
+        <note category="location">src/app/features/journal/entry-page.html:217,219</note>
+      </notes>
+      <segment>
+        <source>دائن</source>
+      </segment>
+    </unit>
+    <unit id="journal.remove">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.html:66,67</note>
+      </notes>
+      <segment>
+        <source>حذف</source>
+      </segment>
+    </unit>
+    <unit id="journal.lineAccount">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.html:77,78</note>
+      </notes>
+      <segment>
+        <source>حساب السطر <ph id="0" equiv="INTERPOLATION" disp="{{ index + 1 }}"/></source>
+      </segment>
+    </unit>
+    <unit id="journal.accountPlaceholder">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.html:79,81</note>
+      </notes>
+      <segment>
+        <source>اكتب كود أو اسم الحساب</source>
+      </segment>
+    </unit>
+    <unit id="journal.lineDescriptionLabel">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.html:89,90</note>
+      </notes>
+      <segment>
+        <source>بيان السطر <ph id="0" equiv="INTERPOLATION" disp="{{ index + 1 }}"/></source>
+      </segment>
+    </unit>
+    <unit id="journal.lineDebit">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.html:103,104</note>
+      </notes>
+      <segment>
+        <source>مدين السطر <ph id="0" equiv="INTERPOLATION" disp="{{ index + 1 }}"/></source>
+      </segment>
+    </unit>
+    <unit id="journal.lineCredit">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.html:117,118</note>
+      </notes>
+      <segment>
+        <source>دائن السطر <ph id="0" equiv="INTERPOLATION" disp="{{ index + 1 }}"/></source>
+      </segment>
+    </unit>
+    <unit id="journal.removeLine">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.html:125,126</note>
+      </notes>
+      <segment>
+        <source>امسح السطر <ph id="0" equiv="INTERPOLATION" disp="{{ index + 1 }}"/></source>
+      </segment>
+    </unit>
+    <unit id="journal.removeLineTitle">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.html:127,128</note>
+      </notes>
+      <segment>
+        <source>امسح السطر</source>
+      </segment>
+    </unit>
+    <unit id="journal.addLine">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.html:140,142</note>
+      </notes>
+      <segment>
+        <source>+ سطر جديد</source>
+      </segment>
+    </unit>
+    <unit id="journal.total">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.html:143,144</note>
+        <note category="location">src/app/features/journal/entry-page.html:232,233</note>
+      </notes>
+      <segment>
+        <source>الإجمالي</source>
+      </segment>
+    </unit>
+    <unit id="journal.balance">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.html:153,154</note>
+      </notes>
+      <segment>
+        <source>الميزان</source>
+      </segment>
+    </unit>
+    <unit id="journal.difference">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.html:155,156</note>
+      </notes>
+      <segment>
+        <source>الفرق <ph id="0" equiv="INTERPOLATION" disp="{{ money(gap()) }}"/></source>
+      </segment>
+    </unit>
+    <unit id="journal.balancedValue">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.html:157,159</note>
+      </notes>
+      <segment>
+        <source>متوازن</source>
+      </segment>
+    </unit>
+    <unit id="journal.post">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.html:174,175</note>
+      </notes>
+      <segment>
+        <source> رحّل القيد </source>
+      </segment>
+    </unit>
+    <unit id="journal.saveDraft">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.html:176,177</note>
+      </notes>
+      <segment>
+        <source>احفظ كمسودة</source>
+      </segment>
+    </unit>
+    <unit id="journal.deleteDraft">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.html:178,180</note>
+      </notes>
+      <segment>
+        <source>امسح المسودة</source>
+      </segment>
+    </unit>
+    <unit id="journal.systemNote">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.html:181,183</note>
+        <note category="location">src/app/features/journal/entry-page.html:282,286</note>
+      </notes>
+      <segment>
+        <source>القيود اللي طلعت من فاتورة أو سند أو مرتب مش بتتعدل من هنا — بتفتح لمصدرها.</source>
+      </segment>
+    </unit>
+    <unit id="journal.referenceShort">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.html:198,199</note>
+      </notes>
+      <segment>
+        <source>رقم المرجع</source>
+      </segment>
+    </unit>
+    <unit id="journal.createdBy">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.html:244,245</note>
+      </notes>
+      <segment>
+        <source>عمله</source>
+      </segment>
+    </unit>
+    <unit id="journal.postedBy">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.html:249,250</note>
+      </notes>
+      <segment>
+        <source>رحّله</source>
+      </segment>
+    </unit>
+    <unit id="journal.reversalOfLabel">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.html:255,256</note>
+      </notes>
+      <segment>
+        <source>بيعكس</source>
+      </segment>
+    </unit>
+    <unit id="journal.reversedByLabel">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.html:261,262</note>
+      </notes>
+      <segment>
+        <source>اتعكس بالقيد</source>
+      </segment>
+    </unit>
+    <unit id="journal.reverse">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.html:279,280</note>
+      </notes>
+      <segment>
+        <source> اعكس القيد </source>
+      </segment>
+    </unit>
+    <unit id="journal.type.operating">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.ts:67</note>
+      </notes>
+      <segment>
+        <source>مصروفات تشغيل</source>
+      </segment>
+    </unit>
+    <unit id="journal.type.adjustment">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.ts:68</note>
+      </notes>
+      <segment>
+        <source>تسوية</source>
+      </segment>
+    </unit>
+    <unit id="journal.type.opening">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.ts:69</note>
+      </notes>
+      <segment>
+        <source>قيد افتتاحي</source>
+      </segment>
+    </unit>
+    <unit id="journal.notFound">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.ts:121</note>
+      </notes>
+      <segment>
+        <source>القيد ده مش موجود.</source>
+      </segment>
+    </unit>
+    <unit id="journal.newTitle">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.ts:132</note>
+      </notes>
+      <segment>
+        <source>قيد يدوي جديد</source>
+      </segment>
+    </unit>
+    <unit id="journal.entryTitle">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.ts:135</note>
+      </notes>
+      <segment>
+        <source>قيد يومية</source>
+      </segment>
+    </unit>
+    <unit id="journal.numberedTitle">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.ts:138</note>
+      </notes>
+      <segment>
+        <source>القيد <ph id="0" equiv="number" disp="entry.entryNumber"/></source>
+      </segment>
+    </unit>
+    <unit id="journal.draftTitle">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.ts:139</note>
+      </notes>
+      <segment>
+        <source>مسودة قيد · <ph id="0" equiv="date" disp="this.day(entry.entryDate)"/></source>
+      </segment>
+    </unit>
+    <unit id="nav.accounts.journal">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.ts:143</note>
+        <note category="location">src/app/layout/nav/nav-items.ts:117</note>
+      </notes>
+      <segment>
+        <source>القيود اليومية</source>
+      </segment>
+    </unit>
+    <unit id="journal.newCrumb">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.ts:144</note>
+      </notes>
+      <segment>
+        <source>قيد جديد</source>
+      </segment>
+    </unit>
+    <unit id="journal.dateRequired">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.ts:161</note>
+      </notes>
+      <segment>
+        <source>اختار تاريخ القيد.</source>
+      </segment>
+    </unit>
+    <unit id="journal.futureDate">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.ts:163</note>
+      </notes>
+      <segment>
+        <source>التاريخ مينفعش يبقى بعد النهارده.</source>
+      </segment>
+    </unit>
+    <unit id="journal.typeRequired">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.ts:165</note>
+      </notes>
+      <segment>
+        <source>اختار نوع المرجع.</source>
+      </segment>
+    </unit>
+    <unit id="journal.descriptionRequired">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.ts:167</note>
+      </notes>
+      <segment>
+        <source>اكتب البيان.</source>
+      </segment>
+    </unit>
+    <unit id="journal.amountInvalid">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.ts:173</note>
+      </notes>
+      <segment>
+        <source>رقم موجب، ورقمين بعد العلامة بالكتير.</source>
+      </segment>
+    </unit>
+    <unit id="journal.debitBigger">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.ts:195</note>
+      </notes>
+      <segment>
+        <source>المدين أكبر من الدائن بـ <ph id="0" equiv="amount" disp="this.money(difference)"/> ج.م</source>
+      </segment>
+    </unit>
+    <unit id="journal.creditBigger">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.ts:198</note>
+      </notes>
+      <segment>
+        <source>الدائن أكبر من المدين بـ <ph id="0" equiv="amount" disp="this.money(-difference)"/> ج.م</source>
+      </segment>
+    </unit>
+    <unit id="journal.balancedText">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.ts:201</note>
+      </notes>
+      <segment>
+        <source>المدين بيساوي الدائن.</source>
+      </segment>
+    </unit>
+    <unit id="journal.emptyBalance">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.ts:202</note>
+      </notes>
+      <segment>
+        <source>اكتب المبالغ في السطور.</source>
+      </segment>
+    </unit>
+    <unit id="journal.noPostPermission">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.ts:208</note>
+      </notes>
+      <segment>
+        <source>ملكش صلاحية ترحيل القيود.</source>
+      </segment>
+    </unit>
+    <unit id="journal.tooFewLines">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.ts:211</note>
+      </notes>
+      <segment>
+        <source>محتاج سطرين على الأقل فيهم مبالغ.</source>
+      </segment>
+    </unit>
+    <unit id="journal.unbalancedReason">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.ts:214</note>
+      </notes>
+      <segment>
+        <source>مقفول لحد ما المدين يساوي الدائن</source>
+      </segment>
+    </unit>
+    <unit id="journal.maxLines">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.ts:219</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="max" disp="MAX_JOURNAL_LINES"/> سطر بالكتير في القيد.</source>
+      </segment>
+    </unit>
+    <unit id="journal.accountRequired">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.ts:330</note>
+      </notes>
+      <segment>
+        <source>اختار الحساب.</source>
+      </segment>
+    </unit>
+    <unit id="journal.amountRequired">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.ts:333</note>
+      </notes>
+      <segment>
+        <source>اكتب المبلغ في المدين أو الدائن.</source>
+      </segment>
+    </unit>
+    <unit id="journal.posted">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.ts:344</note>
+      </notes>
+      <segment>
+        <source>القيد <ph id="0" equiv="number" disp="saved.entryNumber"/> اترحّل والأرصدة اتغيّرت.</source>
+      </segment>
+    </unit>
+    <unit id="journal.draftSaved">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.ts:345</note>
+      </notes>
+      <segment>
+        <source>القيد اتحفظ مسودة.</source>
+      </segment>
+    </unit>
+    <unit id="journal.conflictTitle">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.ts:382</note>
+      </notes>
+      <segment>
+        <source>حد تاني غيّر القيد ده</source>
+      </segment>
+    </unit>
+    <unit id="journal.conflictText">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.ts:383</note>
+      </notes>
+      <segment>
+        <source>اتعدّل أو اترحّل بعد ما فتحته. حمّل النسخة الجديدة؛ تعديلاتك اللي متحفظتش هتروح.</source>
+      </segment>
+    </unit>
+    <unit id="journal.deleteTitle">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.ts:398</note>
+      </notes>
+      <segment>
+        <source>تمسح المسودة دي؟</source>
+      </segment>
+    </unit>
+    <unit id="journal.deleteText">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.ts:399</note>
+      </notes>
+      <segment>
+        <source>هتتمسح بسطورها خالص، ومفيش رقم قيد بيضيع لأنها لسه ملهاش رقم.</source>
+      </segment>
+    </unit>
+    <unit id="journal.deleteConfirm">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.ts:400</note>
+      </notes>
+      <segment>
+        <source>امسح المسودة</source>
+      </segment>
+    </unit>
+    <unit id="journal.deleted">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.ts:410</note>
+      </notes>
+      <segment>
+        <source>المسودة اتمسحت.</source>
+      </segment>
+    </unit>
+    <unit id="journal.reverseTitle">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.ts:428</note>
+      </notes>
+      <segment>
+        <source>تعكس القيد <ph id="0" equiv="number" disp="entry.entryNumber"/>؟</source>
+      </segment>
+    </unit>
+    <unit id="journal.reverseEffect1">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.ts:430</note>
+      </notes>
+      <segment>
+        <source>هيتعمل قيد جديد مرحّل بنفس السطور معكوسة، بتاريخ النهارده.</source>
+      </segment>
+    </unit>
+    <unit id="journal.reverseEffect2">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.ts:431</note>
+      </notes>
+      <segment>
+        <source>القيد ده بيفضل زي ما هو، والاتنين بيشاوروا على بعض. مينفعش يتعكس تاني.</source>
+      </segment>
+    </unit>
+    <unit id="journal.reverseConfirm">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.ts:433</note>
+      </notes>
+      <segment>
+        <source>اعكس القيد</source>
+      </segment>
+    </unit>
+    <unit id="journal.reversed">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.ts:443</note>
+      </notes>
+      <segment>
+        <source>اتعمل القيد العكسي <ph id="0" equiv="number" disp="reversal.entryNumber"/>.</source>
+      </segment>
+    </unit>
+    <unit id="journal.tooLong">
+      <notes>
+        <note category="location">src/app/features/journal/entry-page.ts:463</note>
+      </notes>
+      <segment>
+        <source>طويل أوي: <ph id="0" equiv="max" disp="max"/> حرف بالكتير.</source>
       </segment>
     </unit>
     <unit id="holidays.fromRequired">
@@ -5792,14 +6431,6 @@
       </notes>
       <segment>
         <source>سندات الصرف</source>
-      </segment>
-    </unit>
-    <unit id="nav.accounts.journal">
-      <notes>
-        <note category="location">src/app/layout/nav/nav-items.ts:117</note>
-      </notes>
-      <segment>
-        <source>القيود اليومية</source>
       </segment>
     </unit>
     <unit id="nav.accounts.expenses">

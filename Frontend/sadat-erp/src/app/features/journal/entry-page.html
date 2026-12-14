@@ -1,0 +1,285 @@
+<sr-page-header
+  [crumbs]="crumbs()"
+  [heading]="title()"
+  i18n-sub="@@journal.sub"
+  sub="للحاجات اللي ملهاش سند — القبض والصرف ليهم شاشات أسهل"
+>
+  @if (entry(); as saved) {
+    <div class="status">
+      @if (saved.status === 'Draft') {
+        <sr-chip tone="warn" i18n="@@journal.draft">مسودة</sr-chip>
+      } @else {
+        <sr-chip tone="ok" i18n="@@journal.postedChip">مرحّل</sr-chip>
+      }
+      @if (saved.source && saved.source !== 'Manual') {
+        <sr-chip tone="neu" i18n="@@journal.systemChip">قيد نظامي</sr-chip>
+      }
+    </div>
+  }
+</sr-page-header>
+
+@if (loadError(); as failure) {
+  <sr-state kind="error" i18n-heading="@@journal.loadFailed" heading="مقدرناش نجيب القيد" [error]="failure" (retry)="reload()" />
+} @else if (!ready()) {
+  <sr-card><sr-skeleton [lines]="6" /></sr-card>
+} @else if (editable()) {
+  <!-- New entry or a draft: the form. -->
+  <form class="entry" novalidate (submit)="$event.preventDefault()">
+    @if (error(); as failure) {
+      <sr-note tone="bad" role="alert">{{ failure.message }}</sr-note>
+    }
+    @if (!canCreate()) {
+      <sr-note i18n="@@journal.viewOnly">معاك صلاحية العرض بس.</sr-note>
+    }
+
+    <sr-card class="head">
+      <div class="head-grid">
+        <sr-field i18n-label="@@journal.date" label="التاريخ" required [error]="errorOf(form.entryDate)">
+          <sr-date [formField]="form.entryDate" [maxDate]="today" />
+        </sr-field>
+        <sr-field i18n-label="@@journal.type" label="نوع المرجع" required [error]="errorOf(form.manualType)">
+          <select srInput [formField]="form.manualType">
+            <option value="" disabled i18n="@@journal.typePick">اختار النوع</option>
+            @for (type of manualTypes; track type.value) {
+              <option [value]="type.value">{{ type.label }}</option>
+            }
+          </select>
+        </sr-field>
+        <sr-field i18n-label="@@journal.reference" label="رقم المرجع · اختياري" [error]="errorOf(form.referenceNo)">
+          <input srInput ltr type="text" autocomplete="off" placeholder="BILL-7712" [formField]="form.referenceNo" />
+        </sr-field>
+        <sr-field class="wide" i18n-label="@@journal.description" label="البيان" required [error]="errorOf(form.description)">
+          <input srInput type="text" autocomplete="off" [formField]="form.description" />
+        </sr-field>
+      </div>
+    </sr-card>
+
+    <div class="body">
+      <sr-card class="lines" flush>
+        <h2 class="lines-title" i18n="@@journal.lines">السطور</h2>
+        <div class="grid" role="table" i18n-aria-label="@@journal.lines" aria-label="السطور">
+          <div class="row header" role="row">
+            <span role="columnheader" i18n="@@journal.account">الحساب</span>
+            <span role="columnheader" i18n="@@journal.lineDescription">البيان</span>
+            <span role="columnheader" i18n="@@journal.debit">مدين</span>
+            <span role="columnheader" i18n="@@journal.credit">دائن</span>
+            <span role="columnheader"><span class="sr-only" i18n="@@journal.remove">حذف</span></span>
+          </div>
+          @for (line of model().lines; track line.key; let index = $index) {
+            @let row = lineField(index);
+            @let rowError = errorOf(row.account) || errorOf(row.debit) || errorOf(row.credit) || errorOf(row.description);
+            <div class="row" role="row">
+              <span role="cell">
+                <sr-combobox
+                  [formField]="row.account"
+                  [search]="searchAccounts"
+                  i18n-ariaLabel="@@journal.lineAccount"
+                  ariaLabel="حساب السطر {{ index + 1 }}"
+                  i18n-placeholder="@@journal.accountPlaceholder"
+                  placeholder="اكتب كود أو اسم الحساب"
+                />
+              </span>
+              <span role="cell">
+                <input
+                  srInput
+                  type="text"
+                  autocomplete="off"
+                  [formField]="row.description"
+                  i18n-aria-label="@@journal.lineDescriptionLabel"
+                  aria-label="بيان السطر {{ index + 1 }}"
+                />
+              </span>
+              <span role="cell">
+                <input
+                  srInput
+                  ltr
+                  class="amount"
+                  type="text"
+                  inputmode="decimal"
+                  autocomplete="off"
+                  [formField]="row.debit"
+                  (input)="typedAmount(index, 'debit', $event)"
+                  i18n-aria-label="@@journal.lineDebit"
+                  aria-label="مدين السطر {{ index + 1 }}"
+                />
+              </span>
+              <span role="cell">
+                <input
+                  srInput
+                  ltr
+                  class="amount"
+                  type="text"
+                  inputmode="decimal"
+                  autocomplete="off"
+                  [formField]="row.credit"
+                  (input)="typedAmount(index, 'credit', $event)"
+                  i18n-aria-label="@@journal.lineCredit"
+                  aria-label="دائن السطر {{ index + 1 }}"
+                />
+              </span>
+              <span role="cell">
+                <button
+                  type="button"
+                  class="remove"
+                  i18n-aria-label="@@journal.removeLine"
+                  aria-label="امسح السطر {{ index + 1 }}"
+                  i18n-title="@@journal.removeLineTitle"
+                  title="امسح السطر"
+                  (click)="removeLine(index)"
+                >
+                  <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+                </button>
+              </span>
+            </div>
+            @if (rowError) {
+              <p class="row-error" role="alert">{{ rowError }}</p>
+            }
+          }
+        </div>
+        <div class="add">
+          <button srButton size="sm" variant="ghost" type="button" [disabledReason]="addLineBlockedReason()" (click)="addLine()" i18n="@@journal.addLine">+ سطر جديد</button>
+        </div>
+        <div class="row total">
+          <span class="total-label" i18n="@@journal.total">الإجمالي</span>
+          <span></span>
+          <span class="amount-text" dir="ltr">{{ money(balance().debit) }}</span>
+          <span class="amount-text" dir="ltr">{{ money(balance().credit) }}</span>
+          <span></span>
+        </div>
+      </sr-card>
+
+      <aside class="side">
+        <sr-card class="balance" [class.ok]="balanced()" [class.off]="balance().difference !== 0">
+          <span class="balance-label" i18n="@@journal.balance">الميزان</span>
+          @if (balance().difference !== 0) {
+            <strong class="balance-value" i18n="@@journal.difference">الفرق {{ money(gap()) }}</strong>
+          } @else if (balanced()) {
+            <strong class="balance-value" i18n="@@journal.balancedValue">متوازن</strong>
+          }
+          <p class="balance-text" aria-live="polite">{{ balanceText() }}</p>
+        </sr-card>
+
+        @if (canCreate()) {
+          <button
+            srButton
+            type="button"
+            variant="primary"
+            size="lg"
+            block
+            [loading]="busy() === 'post'"
+            [disabledReason]="busy() && busy() !== 'post' ? ' ' : postBlockedReason()"
+            (click)="post()"
+            i18n="@@journal.post"
+          >
+            رحّل القيد
+          </button>
+          <button srButton type="button" size="lg" block [loading]="busy() === 'draft'" (click)="saveDraft()" i18n="@@journal.saveDraft">احفظ كمسودة</button>
+          @if (entry()) {
+            <button srButton type="button" variant="text" block [loading]="busy() === 'delete'" (click)="deleteDraft()" i18n="@@journal.deleteDraft">امسح المسودة</button>
+          }
+        }
+        <p class="side-note" i18n="@@journal.systemNote">القيود اللي طلعت من فاتورة أو سند أو مرتب مش بتتعدل من هنا — بتفتح لمصدرها.</p>
+      </aside>
+    </div>
+  </form>
+} @else if (entry(); as saved) {
+  <!-- Posted or system entry: read-only (D119). -->
+  <sr-card class="head">
+    <dl class="facts">
+      <div>
+        <dt i18n="@@journal.date">التاريخ</dt>
+        <dd>{{ day(saved.entryDate) }}</dd>
+      </div>
+      <div>
+        <dt i18n="@@journal.type">نوع المرجع</dt>
+        <dd>{{ typeLabel(saved) }}</dd>
+      </div>
+      <div>
+        <dt i18n="@@journal.referenceShort">رقم المرجع</dt>
+        <dd><bdi>{{ saved.referenceNo || '—' }}</bdi></dd>
+      </div>
+      <div class="wide">
+        <dt i18n="@@journal.description">البيان</dt>
+        <dd>{{ saved.description }}</dd>
+      </div>
+    </dl>
+  </sr-card>
+
+  <div class="body">
+    <sr-card class="lines" flush>
+      <h2 class="lines-title" i18n="@@journal.lines">السطور</h2>
+      <table class="read">
+        <thead>
+          <tr>
+            <th scope="col" i18n="@@journal.account">الحساب</th>
+            <th scope="col" i18n="@@journal.lineDescription">البيان</th>
+            <th scope="col" class="num" i18n="@@journal.debit">مدين</th>
+            <th scope="col" class="num" i18n="@@journal.credit">دائن</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (line of saved.lines; track line.id) {
+            <tr>
+              <td><span class="code" dir="ltr">{{ line.accountCode }}</span> {{ line.accountName }}</td>
+              <td>{{ line.description || '—' }}</td>
+              <td class="num" dir="ltr">{{ line.debit ? money(line.debit) : '' }}</td>
+              <td class="num" dir="ltr">{{ line.credit ? money(line.credit) : '' }}</td>
+            </tr>
+          }
+        </tbody>
+        <tfoot>
+          <tr>
+            <th scope="row" colspan="2" i18n="@@journal.total">الإجمالي</th>
+            <td class="num" dir="ltr">{{ money(saved.totalDebit) }}</td>
+            <td class="num" dir="ltr">{{ money(saved.totalCredit) }}</td>
+          </tr>
+        </tfoot>
+      </table>
+    </sr-card>
+
+    <aside class="side">
+      <sr-card>
+        <dl class="facts stacked">
+          <div>
+            <dt i18n="@@journal.createdBy">عمله</dt>
+            <dd>{{ saved.createdByName || '—' }} · {{ saved.createdAt | srWhen }}</dd>
+          </div>
+          @if (saved.postedAt) {
+            <div>
+              <dt i18n="@@journal.postedBy">رحّله</dt>
+              <dd>{{ saved.postedByName || '—' }} · {{ saved.postedAt | srWhen }}</dd>
+            </div>
+          }
+          @if (saved.reversalOf; as original) {
+            <div>
+              <dt i18n="@@journal.reversalOfLabel">بيعكس</dt>
+              <dd><a [routerLink]="['/accounts/journal', original.id]" dir="ltr">{{ original.entryNumber }}</a></dd>
+            </div>
+          }
+          @if (saved.reversedBy; as reversal) {
+            <div>
+              <dt i18n="@@journal.reversedByLabel">اتعكس بالقيد</dt>
+              <dd><a [routerLink]="['/accounts/journal', reversal.id]" dir="ltr">{{ reversal.entryNumber }}</a></dd>
+            </div>
+          }
+        </dl>
+      </sr-card>
+
+      @if (saved.canReverse || saved.reverseBlockedReason) {
+        <button
+          srButton
+          type="button"
+          variant="danger"
+          block
+          [loading]="busy() === 'reverse'"
+          [disabledReason]="saved.canReverse ? '' : saved.reverseBlockedReason"
+          (click)="reverse()"
+          i18n="@@journal.reverse"
+        >
+          اعكس القيد
+        </button>
+      }
+      <p class="side-note" i18n="@@journal.systemNote">القيود اللي طلعت من فاتورة أو سند أو مرتب مش بتتعدل من هنا — بتفتح لمصدرها.</p>
+    </aside>
+  </div>
+}
