@@ -56,6 +56,11 @@ export function addMonths(day: IsoDay, count: number): IsoDay {
   return isoDay(first.getUTCFullYear(), first.getUTCMonth(), Math.min(date.getUTCDate(), last));
 }
 
+/** The first day of `day`'s month. */
+export function firstOfMonth(day: IsoDay): IsoDay {
+  return `${day.slice(0, 7)}-01`;
+}
+
 export function daysInMonth(year: number, month: number): number {
   return new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
 }

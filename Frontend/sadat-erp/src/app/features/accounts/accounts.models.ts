@@ -1,4 +1,6 @@
+import { PagedResult } from '../../core/api/api.models';
 import { Names } from '../../shared/forms/names';
+import { IsoDay } from '../../shared/ui/date/days';
 
 /** The five account types (`AccountTypes` on the server). */
 export type AccountType = 'Assets' | 'Liabilities' | 'Equity' | 'Income' | 'Expenses';
@@ -85,3 +87,54 @@ export interface CreatedAccount {
 export const AccountErrors = {
   nameTaken: 'Account.NameTaken',
 } as const;
+
+/** An account to pick (`GET /api/lookups/accounts`): active sub-accounts only, in code order, 50 at most. */
+export interface AccountOption {
+  readonly id: number;
+  readonly code: string;
+  readonly name: string;
+  readonly kind: AccountKind;
+}
+
+/** Which accounts a picker offers (`AccountLookupPurpose`). */
+export type AccountLookupPurpose = 'Posting' | 'Payment' | 'Expense';
+
+/** The account a statement is for. */
+export interface StatementAccount {
+  readonly id: number;
+  readonly code: string;
+  readonly name: string;
+  readonly nature: AccountNature;
+  /** False = a parent: the statement sums every account under it and each line names its own. */
+  readonly isLeaf: boolean;
+}
+
+/** One posted line of a statement, with the running balance up to it (right on any page, C14). */
+export interface StatementLine {
+  readonly entryId: number;
+  readonly entryNumber: string | null;
+  readonly entryDate: IsoDay;
+  readonly accountCode: string;
+  readonly accountName: string;
+  /** The line's own text, or the entry's. */
+  readonly description: string | null;
+  readonly sourceType: string | null;
+  readonly sourceName: string | null;
+  /** The document it opens (D78); `JournalEntry` for a manual entry. */
+  readonly link: { readonly kind: string; readonly id: string };
+  readonly debit: number;
+  readonly credit: number;
+  readonly balance: number;
+}
+
+/** «عرض الحركة» (`GET /api/accounts/{id}/statement`, contract M3 §2.2); balances in the account's natural direction. */
+export interface AccountStatement {
+  readonly account: StatementAccount;
+  readonly from: IsoDay;
+  readonly to: IsoDay;
+  readonly openingBalance: number;
+  readonly totalDebit: number;
+  readonly totalCredit: number;
+  readonly closingBalance: number;
+  readonly lines: PagedResult<StatementLine>;
+}

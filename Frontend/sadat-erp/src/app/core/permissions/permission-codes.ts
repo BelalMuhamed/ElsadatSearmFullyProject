@@ -44,6 +44,13 @@ export const AccountingPermissions = {
   /** Renaming, stopping and restarting. */
   accountsUpdate: 'Accounting.Accounts.Update',
   accountsExport: 'Accounting.Accounts.Export',
+  journalView: 'Accounting.JournalEntries.View',
+  /** Adding, editing and deleting drafts. */
+  journalCreate: 'Accounting.JournalEntries.Create',
+  journalPost: 'Accounting.JournalEntries.Post',
+  /** Sensitive (▲): reversing a posted manual entry with a reason (D110). */
+  journalReverse: 'Accounting.JournalEntries.Reverse',
+  journalExport: 'Accounting.JournalEntries.Export',
 } as const;
 
 /** HR codes the screens built so far ask about (`Domain/Common/DepartmentPermissions.cs`, D100). */

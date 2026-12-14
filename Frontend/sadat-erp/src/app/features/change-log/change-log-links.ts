@@ -29,6 +29,7 @@ const openers: Readonly<Record<string, Opener>> = {
   PublicHoliday: { permission: AdminPermissions.leaveTypesView, target: () => ({ commands: ['/admin/leave-types'] }) },
   Department: { permission: HrPermissions.departmentsView, target: () => ({ commands: ['/hr/departments'] }) },
   ChartOfAccounts: { permission: AccountingPermissions.accountsView, target: (id) => ({ commands: ['/accounts/chart'], queryParams: { id } }) },
+  JournalEntries: { permission: AccountingPermissions.journalView, target: (id) => ({ commands: ['/accounts/journal', id] }) },
   ApprovalRequest: { permission: null, target: () => ({ commands: ['/approvals'] }) },
 };
 

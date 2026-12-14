@@ -1,11 +1,11 @@
 import { isDevMode } from '@angular/core';
 import { Params, Route, Routes } from '@angular/router';
 import { authGuard, guestGuard, permissionGuard } from './core/auth/auth.guards';
-import { AdminPermissions } from './core/permissions/permission-codes';
+import { AccountingPermissions, AdminPermissions } from './core/permissions/permission-codes';
 import { navGroups } from './layout/nav/nav-items';
 import { unsavedChangesGuard } from './shared/forms/unsaved-changes';
 import { defaultFiltersGuard } from './shared/list/list-query';
-import { WEEK_DAYS, addDays, today } from './shared/ui/date/days';
+import { WEEK_DAYS, addDays, firstOfMonth, today } from './shared/ui/date/days';
 
 /** Development-only pages (FE-S1 tokens, FE-S3 components, FE-S4 lists): not present in production builds. */
 const devRoutes: Routes = [
@@ -40,11 +40,15 @@ const guarded: Readonly<Record<string, Partial<Route>>> = {
   'admin/company': { canDeactivate: [unsavedChangesGuard] },
   'admin/leave-types': { canDeactivate: [unsavedChangesGuard], runGuardsAndResolvers: 'paramsOrQueryParamsChange' },
   'hr/departments': { canDeactivate: [unsavedChangesGuard] },
+  'accounts/journal/new': { canDeactivate: [unsavedChangesGuard] },
+  'accounts/journal/:id': { canDeactivate: [unsavedChangesGuard] },
 };
 
 /** Lists that open on starting filters when the URL has none (screen 78: the last 7 days). */
 const startingFilters: Readonly<Record<string, () => Params>> = {
   'admin/change-log': () => ({ from: addDays(today(), -(WEEK_DAYS - 1)) }),
+  // The entries list and the statement open on the current month (D111).
+  'accounts/journal': () => ({ from: firstOfMonth(today()) }),
 };
 
 const comingSoon = () => import('./features/placeholder/coming-soon-page').then((m) => m.ComingSoonPage);
@@ -98,6 +102,9 @@ export const routes: Routes = [
       page('admin/users/:id', $localize`:@@route.userPermissions:صلاحيات مستخدم`, AdminPermissions.userPermissionsView),
       page('admin/permission-categories/new', $localize`:@@route.newCategory:فئة صلاحيات جديدة`, AdminPermissions.categoriesCreate),
       page('admin/regions/import', $localize`:@@route.regionsImport:استيراد مدن`, AdminPermissions.regionsCreate),
+      page('accounts/journal/new', $localize`:@@route.newJournalEntry:قيد يدوي جديد`, AccountingPermissions.journalCreate),
+      page('accounts/journal/:id', $localize`:@@route.journalEntry:قيد يومية`, AccountingPermissions.journalView),
+      page('accounts/statement/:id', $localize`:@@route.accountStatement:كشف حساب`, AccountingPermissions.accountsView),
       page('approvals', $localize`:@@route.approvals:مركز الموافقات`),
       page('notifications', $localize`:@@route.notifications:الإشعارات`),
       {
