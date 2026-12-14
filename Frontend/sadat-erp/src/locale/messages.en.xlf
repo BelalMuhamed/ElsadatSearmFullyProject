@@ -9106,5 +9106,231 @@
         <target>An entry line</target>
       </segment>
     </unit>
+    <unit id="accounts.statement">
+      <notes>
+        <note category="location">src/app/features/accounts/chart-page.html:199,200</note>
+      </notes>
+      <segment>
+        <source>عرض الحركة</source>
+        <target>View movements</target>
+      </segment>
+    </unit>
+    <unit id="statement.print">
+      <notes>
+        <note category="location">src/app/features/accounts/statement-page.html:6,8</note>
+      </notes>
+      <segment>
+        <source>اطبع A4</source>
+        <target>Print A4</target>
+      </segment>
+    </unit>
+    <unit id="statement.loadFailed">
+      <notes>
+        <note category="location">src/app/features/accounts/statement-page.html:11</note>
+      </notes>
+      <segment>
+        <source>مقدرناش نجيب كشف الحساب</source>
+        <target>Couldn't load the statement</target>
+      </segment>
+    </unit>
+    <unit id="statement.filters">
+      <notes>
+        <note category="location">src/app/features/accounts/statement-page.html:13,15</note>
+      </notes>
+      <segment>
+        <source>فلاتر كشف الحساب</source>
+        <target>Statement filters</target>
+      </segment>
+    </unit>
+    <unit id="statement.account">
+      <notes>
+        <note category="location">src/app/features/accounts/statement-page.html:20</note>
+        <note category="location">src/app/features/accounts/statement-page.ts:133</note>
+      </notes>
+      <segment>
+        <source>الحساب</source>
+        <target>Account</target>
+      </segment>
+    </unit>
+    <unit id="statement.pickAccount">
+      <notes>
+        <note category="location">src/app/features/accounts/statement-page.html:21,23</note>
+      </notes>
+      <segment>
+        <source>اختار حساب</source>
+        <target>Pick an account</target>
+      </segment>
+    </unit>
+    <unit id="statement.period">
+      <notes>
+        <note category="location">src/app/features/accounts/statement-page.html:29,30</note>
+      </notes>
+      <segment>
+        <source>الفترة</source>
+        <target>Period</target>
+      </segment>
+    </unit>
+    <unit id="statement.opening">
+      <notes>
+        <note category="location">src/app/features/accounts/statement-page.html:39,40</note>
+      </notes>
+      <segment>
+        <source>رصيد أول المدة</source>
+        <target>Opening balance</target>
+      </segment>
+    </unit>
+    <unit id="statement.totalDebit">
+      <notes>
+        <note category="location">src/app/features/accounts/statement-page.html:42,43</note>
+      </notes>
+      <segment>
+        <source>إجمالي المدين</source>
+        <target>Total debit</target>
+      </segment>
+    </unit>
+    <unit id="statement.totalCredit">
+      <notes>
+        <note category="location">src/app/features/accounts/statement-page.html:45,46</note>
+      </notes>
+      <segment>
+        <source>إجمالي الدائن</source>
+        <target>Total credit</target>
+      </segment>
+    </unit>
+    <unit id="statement.closing">
+      <notes>
+        <note category="location">src/app/features/accounts/statement-page.html:48</note>
+      </notes>
+      <segment>
+        <source>الرصيد الأخير</source>
+        <target>Closing balance</target>
+      </segment>
+    </unit>
+    <unit id="statement.empty">
+      <notes>
+        <note category="location">src/app/features/accounts/statement-page.html:61,62</note>
+      </notes>
+      <segment>
+        <source>مفيش حركة في الفترة دي</source>
+        <target>No movements in this period</target>
+      </segment>
+    </unit>
+    <unit id="statement.emptyHint">
+      <notes>
+        <note category="location">src/app/features/accounts/statement-page.html:63,65</note>
+      </notes>
+      <segment>
+        <source>القيود المرحّلة بس بتظهر هنا. وسّع الفترة.</source>
+        <target>Only posted entries show here. Widen the period.</target>
+      </segment>
+    </unit>
+    <unit id="statement.notFound">
+      <notes>
+        <note category="location">src/app/features/accounts/statement-page.ts:98</note>
+      </notes>
+      <segment>
+        <source>الحساب ده مش موجود.</source>
+        <target>This account doesn't exist.</target>
+      </segment>
+    </unit>
+    <unit id="statement.title">
+      <notes>
+        <note category="location">src/app/features/accounts/statement-page.ts:104</note>
+      </notes>
+      <segment>
+        <source>كشف حساب <ph id="0" equiv="name" disp="account.name"/></source>
+        <target>Statement of <ph id="0" equiv="name" disp="account.name"/></target>
+      </segment>
+    </unit>
+    <unit id="statement.debitNature">
+      <notes>
+        <note category="location">src/app/features/accounts/statement-page.ts:116</note>
+      </notes>
+      <segment>
+        <source>طبيعته مدين</source>
+        <target>Debit nature</target>
+      </segment>
+    </unit>
+    <unit id="statement.creditNature">
+      <notes>
+        <note category="location">src/app/features/accounts/statement-page.ts:116</note>
+      </notes>
+      <segment>
+        <source>طبيعته دائن</source>
+        <target>Credit nature</target>
+      </segment>
+    </unit>
+    <unit id="statement.withChildren">
+      <notes>
+        <note category="location">src/app/features/accounts/statement-page.ts:120</note>
+      </notes>
+      <segment>
+        <source>بكل الحسابات اللي تحته</source>
+        <target>with every account under it</target>
+      </segment>
+    </unit>
+    <unit id="statement.date">
+      <notes>
+        <note category="location">src/app/features/accounts/statement-page.ts:130</note>
+      </notes>
+      <segment>
+        <source>التاريخ</source>
+        <target>Date</target>
+      </segment>
+    </unit>
+    <unit id="statement.entry">
+      <notes>
+        <note category="location">src/app/features/accounts/statement-page.ts:131</note>
+      </notes>
+      <segment>
+        <source>رقم القيد</source>
+        <target>Entry no.</target>
+      </segment>
+    </unit>
+    <unit id="statement.description">
+      <notes>
+        <note category="location">src/app/features/accounts/statement-page.ts:135</note>
+      </notes>
+      <segment>
+        <source>البيان</source>
+        <target>Description</target>
+      </segment>
+    </unit>
+    <unit id="statement.source">
+      <notes>
+        <note category="location">src/app/features/accounts/statement-page.ts:136</note>
+      </notes>
+      <segment>
+        <source>المصدر</source>
+        <target>Source</target>
+      </segment>
+    </unit>
+    <unit id="statement.debit">
+      <notes>
+        <note category="location">src/app/features/accounts/statement-page.ts:137</note>
+      </notes>
+      <segment>
+        <source>مدين</source>
+        <target>Debit</target>
+      </segment>
+    </unit>
+    <unit id="statement.credit">
+      <notes>
+        <note category="location">src/app/features/accounts/statement-page.ts:138</note>
+      </notes>
+      <segment>
+        <source>دائن</source>
+        <target>Credit</target>
+      </segment>
+    </unit>
+    <unit id="statement.balance">
+      <notes>
+        <note category="location">src/app/features/accounts/statement-page.ts:139</note>
+      </notes>
+      <segment>
+        <source>الرصيد</source>
+        <target>Balance</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

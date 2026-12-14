@@ -1,0 +1,91 @@
+<sr-page-header [crumbs]="crumbs()" [heading]="title()" [sub]="sub()">
+  @if (statement()) {
+    @if (canExport()) {
+      <button srButton type="button" (click)="export()" i18n="@@export.button">تصدير Excel / PDF</button>
+    }
+    <button srButton type="button" [loading]="printing()" (click)="print()" i18n="@@statement.print">اطبع A4</button>
+  }
+</sr-page-header>
+
+@if (error(); as failure) {
+  <sr-state kind="error" i18n-heading="@@statement.loadFailed" heading="مقدرناش نجيب كشف الحساب" [error]="failure" (retry)="reload()" />
+} @else {
+  <sr-filter-bar i18n-label="@@statement.filters" label="فلاتر كشف الحساب">
+    <sr-combobox
+      class="account"
+      compact
+      required
+      i18n-ariaLabel="@@statement.account"
+      ariaLabel="الحساب"
+      i18n-placeholder="@@statement.pickAccount"
+      placeholder="اختار حساب"
+      [search]="searchAccounts"
+      [value]="account()"
+      (valueChange)="pickAccount($event)"
+    />
+    <sr-filter-dates
+      i18n-label="@@statement.period"
+      label="الفترة"
+      [maxDate]="today"
+      [from]="from() ?? statement()?.from ?? null"
+      [to]="to() ?? statement()?.to ?? null"
+      (fromChange)="setDate('from', $event)"
+      (toChange)="setDate('to', $event)"
+    />
+  </sr-filter-bar>
+
+  @if (statement(); as shown) {
+    <div class="sr-kpis">
+      <sr-kpi i18n-label="@@statement.opening" label="رصيد أول المدة" [sub]="day(shown.from)">
+        <bdi>{{ money(shown.openingBalance) }}</bdi>
+      </sr-kpi>
+      <sr-kpi i18n-label="@@statement.totalDebit" label="إجمالي المدين">
+        <bdi>{{ money(shown.totalDebit) }}</bdi>
+      </sr-kpi>
+      <sr-kpi i18n-label="@@statement.totalCredit" label="إجمالي الدائن">
+        <bdi>{{ money(shown.totalCredit) }}</bdi>
+      </sr-kpi>
+      <sr-kpi gold i18n-label="@@statement.closing" label="الرصيد الأخير" [sub]="day(shown.to)" [tone]="shown.closingBalance < 0 ? 'bad' : ''">
+        <bdi>{{ money(shown.closingBalance) }}</bdi>
+      </sr-kpi>
+    </div>
+  }
+
+  <sr-table
+    [caption]="title()"
+    [columns]="columns()"
+    [rows]="statement()?.lines?.items ?? []"
+    [rowKey]="lineKey"
+    [loading]="loading()"
+    i18n-emptyHeading="@@statement.empty"
+    emptyHeading="مفيش حركة في الفترة دي"
+    i18n-emptyMessage="@@statement.emptyHint"
+    emptyMessage="القيود المرحّلة بس بتظهر هنا. وسّع الفترة."
+    [page]="page()"
+    [pageSize]="pageSize()"
+    [total]="statement()?.lines?.totalCount ?? null"
+    (pageChange)="setPage($event)"
+    (pageSizeChange)="setPageSize($event)"
+    minWidth="960px"
+  >
+    <ng-template srCell="entryDate" [srCellOf]="statement()?.lines?.items ?? []" let-line>
+      {{ day(line.entryDate) }}
+    </ng-template>
+
+    <ng-template srCell="entryNumber" [srCellOf]="statement()?.lines?.items ?? []" let-line>
+      <a class="number" [routerLink]="['/accounts/journal', line.entryId]"><bdi>{{ line.entryNumber }}</bdi></a>
+    </ng-template>
+
+    <ng-template srCell="account" [srCellOf]="statement()?.lines?.items ?? []" let-line>
+      <span class="code" dir="ltr">{{ line.accountCode }}</span> {{ line.accountName }}
+    </ng-template>
+
+    <ng-template srCell="description" [srCellOf]="statement()?.lines?.items ?? []" let-line>
+      <span class="description" [title]="line.description ?? ''">{{ line.description || '—' }}</span>
+    </ng-template>
+
+    <ng-template srCell="balance" [srCellOf]="statement()?.lines?.items ?? []" let-line>
+      <b class="balance" [class.neg]="line.balance < 0" dir="ltr">{{ money(line.balance) }}</b>
+    </ng-template>
+  </sr-table>
+}

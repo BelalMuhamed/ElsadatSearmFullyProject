@@ -3,7 +3,7 @@
   <file id="ngi18n" original="ng.template">
     <unit id="route.login">
       <notes>
-        <note category="location">src/app/app.routes.ts:81</note>
+        <note category="location">src/app/app.routes.ts:82</note>
       </notes>
       <segment>
         <source>تسجيل الدخول</source>
@@ -11,7 +11,7 @@
     </unit>
     <unit id="route.forgotPassword">
       <notes>
-        <note category="location">src/app/app.routes.ts:87</note>
+        <note category="location">src/app/app.routes.ts:88</note>
       </notes>
       <segment>
         <source>نسيت كلمة المرور</source>
@@ -19,7 +19,7 @@
     </unit>
     <unit id="route.changePassword">
       <notes>
-        <note category="location">src/app/app.routes.ts:93</note>
+        <note category="location">src/app/app.routes.ts:94</note>
       </notes>
       <segment>
         <source>تغيير كلمة المرور</source>
@@ -27,7 +27,7 @@
     </unit>
     <unit id="route.userPermissions">
       <notes>
-        <note category="location">src/app/app.routes.ts:105</note>
+        <note category="location">src/app/app.routes.ts:106</note>
       </notes>
       <segment>
         <source>صلاحيات مستخدم</source>
@@ -35,7 +35,7 @@
     </unit>
     <unit id="route.newCategory">
       <notes>
-        <note category="location">src/app/app.routes.ts:106</note>
+        <note category="location">src/app/app.routes.ts:107</note>
         <note category="location">src/app/features/categories/new-category-page.ts:68</note>
       </notes>
       <segment>
@@ -44,7 +44,7 @@
     </unit>
     <unit id="route.regionsImport">
       <notes>
-        <note category="location">src/app/app.routes.ts:107</note>
+        <note category="location">src/app/app.routes.ts:108</note>
       </notes>
       <segment>
         <source>استيراد مدن</source>
@@ -52,7 +52,7 @@
     </unit>
     <unit id="route.newJournalEntry">
       <notes>
-        <note category="location">src/app/app.routes.ts:108</note>
+        <note category="location">src/app/app.routes.ts:109</note>
       </notes>
       <segment>
         <source>قيد يدوي جديد</source>
@@ -60,7 +60,7 @@
     </unit>
     <unit id="route.journalEntry">
       <notes>
-        <note category="location">src/app/app.routes.ts:109</note>
+        <note category="location">src/app/app.routes.ts:110</note>
       </notes>
       <segment>
         <source>قيد يومية</source>
@@ -68,7 +68,9 @@
     </unit>
     <unit id="route.accountStatement">
       <notes>
-        <note category="location">src/app/app.routes.ts:110</note>
+        <note category="location">src/app/app.routes.ts:111</note>
+        <note category="location">src/app/features/accounts/statement-page.ts:104</note>
+        <note category="location">src/app/features/accounts/statement-page.ts:109</note>
       </notes>
       <segment>
         <source>كشف حساب</source>
@@ -76,7 +78,7 @@
     </unit>
     <unit id="route.approvals">
       <notes>
-        <note category="location">src/app/app.routes.ts:111</note>
+        <note category="location">src/app/app.routes.ts:112</note>
         <note category="location">src/app/features/approvals/approvals-page.ts:116</note>
       </notes>
       <segment>
@@ -85,7 +87,7 @@
     </unit>
     <unit id="route.notifications">
       <notes>
-        <note category="location">src/app/app.routes.ts:112</note>
+        <note category="location">src/app/app.routes.ts:113</note>
       </notes>
       <segment>
         <source>الإشعارات</source>
@@ -93,7 +95,7 @@
     </unit>
     <unit id="route.forbidden">
       <notes>
-        <note category="location">src/app/app.routes.ts:115</note>
+        <note category="location">src/app/app.routes.ts:116</note>
       </notes>
       <segment>
         <source>مش معاك صلاحية</source>
@@ -101,7 +103,7 @@
     </unit>
     <unit id="route.notFound">
       <notes>
-        <note category="location">src/app/app.routes.ts:120</note>
+        <note category="location">src/app/app.routes.ts:121</note>
       </notes>
       <segment>
         <source>الصفحة مش موجودة</source>
@@ -369,7 +371,7 @@
     </unit>
     <unit id="accounts.sub">
       <notes>
-        <note category="location">src/app/features/accounts/chart-page.html:5,8</note>
+        <note category="location">src/app/features/accounts/chart-page.html:5,7</note>
       </notes>
       <segment>
         <source>الترتيب بالأرقام مش بالحروف · الحسابات اللي عليها قفل بيعملها السيستم ومتتمسحش</source>
@@ -378,6 +380,7 @@
     <unit id="export.button">
       <notes>
         <note category="location">src/app/features/accounts/chart-page.html:9,10</note>
+        <note category="location">src/app/features/accounts/statement-page.html:4,6</note>
         <note category="location">src/app/shared/export/export-button.ts:22,23</note>
       </notes>
       <segment>
@@ -386,7 +389,7 @@
     </unit>
     <unit id="accounts.addChild">
       <notes>
-        <note category="location">src/app/features/accounts/chart-page.html:13,16</note>
+        <note category="location">src/app/features/accounts/chart-page.html:13,15</note>
       </notes>
       <segment>
         <source>+ حساب فرعي</source>
@@ -403,7 +406,7 @@
     </unit>
     <unit id="accounts.search">
       <notes>
-        <note category="location">src/app/features/accounts/chart-page.html:23,25</note>
+        <note category="location">src/app/features/accounts/chart-page.html:23,24</note>
       </notes>
       <segment>
         <source>دوّر بالاسم أو الكود</source>
@@ -451,7 +454,7 @@
     </unit>
     <unit id="accounts.none">
       <notes>
-        <note category="location">src/app/features/accounts/chart-page.html:55,58</note>
+        <note category="location">src/app/features/accounts/chart-page.html:55,57</note>
       </notes>
       <segment>
         <source>مفيش حسابات</source>
@@ -534,7 +537,7 @@
     </unit>
     <unit id="accounts.parent">
       <notes>
-        <note category="location">src/app/features/accounts/chart-page.html:171</note>
+        <note category="location">src/app/features/accounts/chart-page.html:170,171</note>
       </notes>
       <segment>
         <source>تحت</source>
@@ -556,9 +559,17 @@
         <source>صاحبه</source>
       </segment>
     </unit>
+    <unit id="accounts.statement">
+      <notes>
+        <note category="location">src/app/features/accounts/chart-page.html:199,200</note>
+      </notes>
+      <segment>
+        <source>عرض الحركة</source>
+      </segment>
+    </unit>
     <unit id="accounts.rename">
       <notes>
-        <note category="location">src/app/features/accounts/chart-page.html:200,201</note>
+        <note category="location">src/app/features/accounts/chart-page.html:201,202</note>
       </notes>
       <segment>
         <source>تعديل الاسم</source>
@@ -566,7 +577,7 @@
     </unit>
     <unit id="accounts.more">
       <notes>
-        <note category="location">src/app/features/accounts/chart-page.html:204,205</note>
+        <note category="location">src/app/features/accounts/chart-page.html:205,206</note>
       </notes>
       <segment>
         <source>إجراءات تانية على حساب <ph id="0" equiv="INTERPOLATION" disp="{{ account.name }}"/></source>
@@ -575,6 +586,7 @@
     <unit id="nav.accounts.chart">
       <notes>
         <note category="location">src/app/features/accounts/chart-page.ts:84</note>
+        <note category="location">src/app/features/accounts/statement-page.ts:108</note>
         <note category="location">src/app/layout/nav/nav-items.ts:118</note>
       </notes>
       <segment>
@@ -584,6 +596,7 @@
     <unit id="nav.accounts">
       <notes>
         <note category="location">src/app/features/accounts/chart-page.ts:86</note>
+        <note category="location">src/app/features/accounts/statement-page.ts:107</note>
         <note category="location">src/app/features/journal/entry-page.ts:143</note>
         <note category="location">src/app/features/journal/journal-list-page.ts:73</note>
         <note category="location">src/app/layout/nav/nav-items.ts:112</note>
@@ -815,6 +828,199 @@
       </notes>
       <segment>
         <source>حساب «<ph id="0" equiv="name" disp="name"/>» رجع.</source>
+      </segment>
+    </unit>
+    <unit id="statement.print">
+      <notes>
+        <note category="location">src/app/features/accounts/statement-page.html:6,8</note>
+      </notes>
+      <segment>
+        <source>اطبع A4</source>
+      </segment>
+    </unit>
+    <unit id="statement.loadFailed">
+      <notes>
+        <note category="location">src/app/features/accounts/statement-page.html:11</note>
+      </notes>
+      <segment>
+        <source>مقدرناش نجيب كشف الحساب</source>
+      </segment>
+    </unit>
+    <unit id="statement.filters">
+      <notes>
+        <note category="location">src/app/features/accounts/statement-page.html:13,15</note>
+      </notes>
+      <segment>
+        <source>فلاتر كشف الحساب</source>
+      </segment>
+    </unit>
+    <unit id="statement.account">
+      <notes>
+        <note category="location">src/app/features/accounts/statement-page.html:20</note>
+        <note category="location">src/app/features/accounts/statement-page.ts:133</note>
+      </notes>
+      <segment>
+        <source>الحساب</source>
+      </segment>
+    </unit>
+    <unit id="statement.pickAccount">
+      <notes>
+        <note category="location">src/app/features/accounts/statement-page.html:21,23</note>
+      </notes>
+      <segment>
+        <source>اختار حساب</source>
+      </segment>
+    </unit>
+    <unit id="statement.period">
+      <notes>
+        <note category="location">src/app/features/accounts/statement-page.html:29,30</note>
+      </notes>
+      <segment>
+        <source>الفترة</source>
+      </segment>
+    </unit>
+    <unit id="statement.opening">
+      <notes>
+        <note category="location">src/app/features/accounts/statement-page.html:39,40</note>
+      </notes>
+      <segment>
+        <source>رصيد أول المدة</source>
+      </segment>
+    </unit>
+    <unit id="statement.totalDebit">
+      <notes>
+        <note category="location">src/app/features/accounts/statement-page.html:42,43</note>
+      </notes>
+      <segment>
+        <source>إجمالي المدين</source>
+      </segment>
+    </unit>
+    <unit id="statement.totalCredit">
+      <notes>
+        <note category="location">src/app/features/accounts/statement-page.html:45,46</note>
+      </notes>
+      <segment>
+        <source>إجمالي الدائن</source>
+      </segment>
+    </unit>
+    <unit id="statement.closing">
+      <notes>
+        <note category="location">src/app/features/accounts/statement-page.html:48</note>
+      </notes>
+      <segment>
+        <source>الرصيد الأخير</source>
+      </segment>
+    </unit>
+    <unit id="statement.empty">
+      <notes>
+        <note category="location">src/app/features/accounts/statement-page.html:61,62</note>
+      </notes>
+      <segment>
+        <source>مفيش حركة في الفترة دي</source>
+      </segment>
+    </unit>
+    <unit id="statement.emptyHint">
+      <notes>
+        <note category="location">src/app/features/accounts/statement-page.html:63,65</note>
+      </notes>
+      <segment>
+        <source>القيود المرحّلة بس بتظهر هنا. وسّع الفترة.</source>
+      </segment>
+    </unit>
+    <unit id="statement.notFound">
+      <notes>
+        <note category="location">src/app/features/accounts/statement-page.ts:98</note>
+      </notes>
+      <segment>
+        <source>الحساب ده مش موجود.</source>
+      </segment>
+    </unit>
+    <unit id="statement.title">
+      <notes>
+        <note category="location">src/app/features/accounts/statement-page.ts:104</note>
+      </notes>
+      <segment>
+        <source>كشف حساب <ph id="0" equiv="name" disp="account.name"/></source>
+      </segment>
+    </unit>
+    <unit id="statement.debitNature">
+      <notes>
+        <note category="location">src/app/features/accounts/statement-page.ts:116</note>
+      </notes>
+      <segment>
+        <source>طبيعته مدين</source>
+      </segment>
+    </unit>
+    <unit id="statement.creditNature">
+      <notes>
+        <note category="location">src/app/features/accounts/statement-page.ts:116</note>
+      </notes>
+      <segment>
+        <source>طبيعته دائن</source>
+      </segment>
+    </unit>
+    <unit id="statement.withChildren">
+      <notes>
+        <note category="location">src/app/features/accounts/statement-page.ts:120</note>
+      </notes>
+      <segment>
+        <source>بكل الحسابات اللي تحته</source>
+      </segment>
+    </unit>
+    <unit id="statement.date">
+      <notes>
+        <note category="location">src/app/features/accounts/statement-page.ts:130</note>
+      </notes>
+      <segment>
+        <source>التاريخ</source>
+      </segment>
+    </unit>
+    <unit id="statement.entry">
+      <notes>
+        <note category="location">src/app/features/accounts/statement-page.ts:131</note>
+      </notes>
+      <segment>
+        <source>رقم القيد</source>
+      </segment>
+    </unit>
+    <unit id="statement.description">
+      <notes>
+        <note category="location">src/app/features/accounts/statement-page.ts:135</note>
+      </notes>
+      <segment>
+        <source>البيان</source>
+      </segment>
+    </unit>
+    <unit id="statement.source">
+      <notes>
+        <note category="location">src/app/features/accounts/statement-page.ts:136</note>
+      </notes>
+      <segment>
+        <source>المصدر</source>
+      </segment>
+    </unit>
+    <unit id="statement.debit">
+      <notes>
+        <note category="location">src/app/features/accounts/statement-page.ts:137</note>
+      </notes>
+      <segment>
+        <source>مدين</source>
+      </segment>
+    </unit>
+    <unit id="statement.credit">
+      <notes>
+        <note category="location">src/app/features/accounts/statement-page.ts:138</note>
+      </notes>
+      <segment>
+        <source>دائن</source>
+      </segment>
+    </unit>
+    <unit id="statement.balance">
+      <notes>
+        <note category="location">src/app/features/accounts/statement-page.ts:139</note>
+      </notes>
+      <segment>
+        <source>الرصيد</source>
       </segment>
     </unit>
     <unit id="approvals.view">

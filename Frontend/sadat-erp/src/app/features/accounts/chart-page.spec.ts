@@ -180,6 +180,8 @@ describe('ChartPage (screen 39)', () => {
       'نوع الحساب: خزنة',
     ]);
     expect(text(root().querySelector('.panel .note')!)).toBe('السيستم بيقيد عليه');
+    const statement = all('.panel a').find((link) => text(link) === 'عرض الحركة')!;
+    expect(statement.getAttribute('href')).toBe('/accounts/statement/7');
     expect(await panelMenu()).toEqual(['وقّف الحساب حساب نظامي [x]']);
   });
 

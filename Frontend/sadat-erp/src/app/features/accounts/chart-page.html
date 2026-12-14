@@ -195,8 +195,9 @@
           <p class="note">{{ account.systemNote }}</p>
         }
 
-        @if (canUpdate()) {
-          <div class="actions">
+        <div class="actions">
+          <a srButton variant="primary" [routerLink]="['/accounts/statement', account.id]" i18n="@@accounts.statement">عرض الحركة</a>
+          @if (canUpdate()) {
             <button srButton type="button" [disabledReason]="renameBlocked(account)" (click)="rename(account)" i18n="@@accounts.rename">تعديل الاسم</button>
             <sr-menu-button
               compact
@@ -205,8 +206,8 @@
               [items]="panelActions(account)"
               (picked)="runOnAccount($event, account)"
             />
-          </div>
-        }
+          }
+        </div>
       </div>
     } @else {
       <div class="card"><sr-skeleton [lines]="5" /></div>

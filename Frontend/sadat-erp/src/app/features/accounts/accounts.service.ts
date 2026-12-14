@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
-import { ApiClient } from '../../core/api/api-client';
+import { ApiClient, DownloadedFile } from '../../core/api/api-client';
 import { Names } from '../../shared/forms/names';
 import {
   AccountDetail,
@@ -53,5 +53,10 @@ export class AccountsService {
   /** One page of an account's posted lines between `from` and `to` (the current month when left out). */
   statement(id: number, query: { readonly from?: string; readonly to?: string; readonly page: number; readonly pageSize: number }): Observable<AccountStatement> {
     return this.api.get<AccountStatement>(`${accounts}/${id}/statement`, query);
+  }
+
+  /** The statement as an A4 PDF (contract M3 §2.2). */
+  printStatement(id: number, query: { readonly from?: string; readonly to?: string }): Observable<DownloadedFile> {
+    return this.api.download(`${accounts}/${id}/statement/print`, query);
   }
 }

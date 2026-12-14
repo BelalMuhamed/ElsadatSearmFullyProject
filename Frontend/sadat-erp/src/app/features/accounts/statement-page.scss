@@ -1,0 +1,47 @@
+// «عرض الحركة» — the account statement (D108, D120), on the list pattern.
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.account {
+  inline-size: 280px;
+}
+
+.number {
+  color: var(--sr-gold);
+  font-family: var(--sr-font-mono);
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.code {
+  margin-inline-end: 4px;
+  font-family: var(--sr-font-mono);
+  font-size: 12px;
+  color: var(--sr-text-muted);
+  unicode-bidi: isolate;
+}
+
+.description {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.balance {
+  display: block;
+  text-align: end;
+  font-family: var(--sr-font-mono);
+
+  &.neg {
+    color: var(--sr-bad);
+  }
+}

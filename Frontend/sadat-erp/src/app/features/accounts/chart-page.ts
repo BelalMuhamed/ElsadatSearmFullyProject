@@ -13,7 +13,7 @@ import {
   untracked,
 } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { Observable, firstValueFrom, of } from 'rxjs';
 import { ApiError } from '../../core/api/api.models';
 import { resourceError } from '../../core/api/resource-error';
@@ -60,7 +60,7 @@ type PanelAction = 'stop' | 'restart';
  */
 @Component({
   selector: 'sr-chart-page',
-  imports: [Button, Chip, MenuButton, PageHeader, Search, Skeleton, State],
+  imports: [Button, Chip, MenuButton, PageHeader, RouterLink, Search, Skeleton, State],
   templateUrl: './chart-page.html',
   styleUrl: './chart-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
