@@ -78,6 +78,7 @@
       <div class="two">
         <sr-field label="تاريخ الفاتورة" required hint="القيمة: {{ invoiceDay() ?? '—' }}"><sr-date required [(value)]="invoiceDay" /></sr-field>
         <sr-field label="تاريخ الاستحقاق" hint="اختياري، جوه ٢٠٢٦ بس: {{ dueDay() ?? '—' }}"><sr-date minDate="2026-01-01" maxDate="2026-12-31" [(value)]="dueDay" /></sr-field>
+        <sr-field label="الحساب" hint="بيدوّر على السيرفر: {{ account()?.id ?? '—' }}"><sr-combobox [search]="searchAccounts" [(value)]="account" /></sr-field>
       </div>
       <label class="row dim">كمية من غير field: <input srInput invalid class="small" aria-label="الكمية" [value]="quantity()" /></label>
     </sr-card>

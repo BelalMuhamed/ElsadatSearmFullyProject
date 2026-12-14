@@ -3,7 +3,7 @@
   <file id="ngi18n" original="ng.template">
     <unit id="route.login">
       <notes>
-        <note category="location">src/app/app.routes.ts:74</note>
+        <note category="location">src/app/app.routes.ts:78</note>
       </notes>
       <segment>
         <source>تسجيل الدخول</source>
@@ -11,7 +11,7 @@
     </unit>
     <unit id="route.forgotPassword">
       <notes>
-        <note category="location">src/app/app.routes.ts:80</note>
+        <note category="location">src/app/app.routes.ts:84</note>
       </notes>
       <segment>
         <source>نسيت كلمة المرور</source>
@@ -19,7 +19,7 @@
     </unit>
     <unit id="route.changePassword">
       <notes>
-        <note category="location">src/app/app.routes.ts:86</note>
+        <note category="location">src/app/app.routes.ts:90</note>
       </notes>
       <segment>
         <source>تغيير كلمة المرور</source>
@@ -27,7 +27,7 @@
     </unit>
     <unit id="route.userPermissions">
       <notes>
-        <note category="location">src/app/app.routes.ts:98</note>
+        <note category="location">src/app/app.routes.ts:102</note>
       </notes>
       <segment>
         <source>صلاحيات مستخدم</source>
@@ -35,7 +35,7 @@
     </unit>
     <unit id="route.newCategory">
       <notes>
-        <note category="location">src/app/app.routes.ts:99</note>
+        <note category="location">src/app/app.routes.ts:103</note>
         <note category="location">src/app/features/categories/new-category-page.ts:68</note>
       </notes>
       <segment>
@@ -44,15 +44,39 @@
     </unit>
     <unit id="route.regionsImport">
       <notes>
-        <note category="location">src/app/app.routes.ts:100</note>
+        <note category="location">src/app/app.routes.ts:104</note>
       </notes>
       <segment>
         <source>استيراد مدن</source>
       </segment>
     </unit>
+    <unit id="route.newJournalEntry">
+      <notes>
+        <note category="location">src/app/app.routes.ts:105</note>
+      </notes>
+      <segment>
+        <source>قيد يدوي جديد</source>
+      </segment>
+    </unit>
+    <unit id="route.journalEntry">
+      <notes>
+        <note category="location">src/app/app.routes.ts:106</note>
+      </notes>
+      <segment>
+        <source>قيد يومية</source>
+      </segment>
+    </unit>
+    <unit id="route.accountStatement">
+      <notes>
+        <note category="location">src/app/app.routes.ts:107</note>
+      </notes>
+      <segment>
+        <source>كشف حساب</source>
+      </segment>
+    </unit>
     <unit id="route.approvals">
       <notes>
-        <note category="location">src/app/app.routes.ts:101</note>
+        <note category="location">src/app/app.routes.ts:108</note>
         <note category="location">src/app/features/approvals/approvals-page.ts:116</note>
       </notes>
       <segment>
@@ -61,7 +85,7 @@
     </unit>
     <unit id="route.notifications">
       <notes>
-        <note category="location">src/app/app.routes.ts:102</note>
+        <note category="location">src/app/app.routes.ts:109</note>
       </notes>
       <segment>
         <source>الإشعارات</source>
@@ -69,7 +93,7 @@
     </unit>
     <unit id="route.forbidden">
       <notes>
-        <note category="location">src/app/app.routes.ts:105</note>
+        <note category="location">src/app/app.routes.ts:112</note>
       </notes>
       <segment>
         <source>مش معاك صلاحية</source>
@@ -77,7 +101,7 @@
     </unit>
     <unit id="route.notFound">
       <notes>
-        <note category="location">src/app/app.routes.ts:110</note>
+        <note category="location">src/app/app.routes.ts:117</note>
       </notes>
       <segment>
         <source>الصفحة مش موجودة</source>
@@ -295,7 +319,7 @@
       <notes>
         <note category="location">src/app/features/accounts/account-modals.ts:195,197</note>
         <note category="location">src/app/features/accounts/account-modals.ts:198,199</note>
-        <note category="location">src/app/features/accounts/chart-page.html:172,173</note>
+        <note category="location">src/app/features/accounts/chart-page.html:176,177</note>
       </notes>
       <segment>
         <source>نوع الحساب</source>
@@ -435,7 +459,7 @@
     </unit>
     <unit id="accounts.systemLock">
       <notes>
-        <note category="location">src/app/features/accounts/chart-page.html:97,99</note>
+        <note category="location">src/app/features/accounts/chart-page.html:101,103</note>
       </notes>
       <segment>
         <source>حساب نظامي</source>
@@ -443,8 +467,8 @@
     </unit>
     <unit id="accounts.stopped">
       <notes>
-        <note category="location">src/app/features/accounts/chart-page.html:103,105</note>
-        <note category="location">src/app/features/accounts/chart-page.html:147,149</note>
+        <note category="location">src/app/features/accounts/chart-page.html:107,109</note>
+        <note category="location">src/app/features/accounts/chart-page.html:151,153</note>
       </notes>
       <segment>
         <source>موقوف</source>
@@ -452,7 +476,7 @@
     </unit>
     <unit id="accounts.pick">
       <notes>
-        <note category="location">src/app/features/accounts/chart-page.html:123,124</note>
+        <note category="location">src/app/features/accounts/chart-page.html:127,128</note>
       </notes>
       <segment>
         <source>اختار حساب من الشجرة</source>
@@ -460,7 +484,7 @@
     </unit>
     <unit id="accounts.pickHint">
       <notes>
-        <note category="location">src/app/features/accounts/chart-page.html:125,128</note>
+        <note category="location">src/app/features/accounts/chart-page.html:129,132</note>
       </notes>
       <segment>
         <source>هتلاقي هنا رصيده ونوعه، وتقدر تعدّل اسمه أو تضيف تحته.</source>
@@ -468,7 +492,7 @@
     </unit>
     <unit id="accounts.detailFailed">
       <notes>
-        <note category="location">src/app/features/accounts/chart-page.html:133,135</note>
+        <note category="location">src/app/features/accounts/chart-page.html:137,139</note>
       </notes>
       <segment>
         <source>مقدرناش نجيب الحساب</source>
@@ -476,7 +500,7 @@
     </unit>
     <unit id="accounts.system">
       <notes>
-        <note category="location">src/app/features/accounts/chart-page.html:144,146</note>
+        <note category="location">src/app/features/accounts/chart-page.html:148,150</note>
       </notes>
       <segment>
         <source>نظامي</source>
@@ -484,7 +508,7 @@
     </unit>
     <unit id="accounts.balance">
       <notes>
-        <note category="location">src/app/features/accounts/chart-page.html:153,154</note>
+        <note category="location">src/app/features/accounts/chart-page.html:157,158</note>
         <note category="location">src/app/features/accounts/chart-page.ts:198</note>
       </notes>
       <segment>
@@ -493,7 +517,7 @@
     </unit>
     <unit id="accounts.amount">
       <notes>
-        <note category="location">src/app/features/accounts/chart-page.html:156,157</note>
+        <note category="location">src/app/features/accounts/chart-page.html:160,161</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="INTERPOLATION" disp="{{ fullBalance(account.balance) }}"/> ج.م</source>
@@ -501,7 +525,7 @@
     </unit>
     <unit id="accounts.type">
       <notes>
-        <note category="location">src/app/features/accounts/chart-page.html:161,162</note>
+        <note category="location">src/app/features/accounts/chart-page.html:165,166</note>
         <note category="location">src/app/features/accounts/chart-page.ts:197</note>
       </notes>
       <segment>
@@ -510,7 +534,7 @@
     </unit>
     <unit id="accounts.parent">
       <notes>
-        <note category="location">src/app/features/accounts/chart-page.html:167</note>
+        <note category="location">src/app/features/accounts/chart-page.html:171</note>
       </notes>
       <segment>
         <source>تحت</source>
@@ -518,7 +542,7 @@
     </unit>
     <unit id="accounts.children">
       <notes>
-        <note category="location">src/app/features/accounts/chart-page.html:178,179</note>
+        <note category="location">src/app/features/accounts/chart-page.html:182,183</note>
       </notes>
       <segment>
         <source>حسابات فرعية</source>
@@ -526,7 +550,7 @@
     </unit>
     <unit id="accounts.owner">
       <notes>
-        <note category="location">src/app/features/accounts/chart-page.html:184,185</note>
+        <note category="location">src/app/features/accounts/chart-page.html:188,189</note>
       </notes>
       <segment>
         <source>صاحبه</source>
@@ -534,7 +558,7 @@
     </unit>
     <unit id="accounts.rename">
       <notes>
-        <note category="location">src/app/features/accounts/chart-page.html:196,197</note>
+        <note category="location">src/app/features/accounts/chart-page.html:200,201</note>
       </notes>
       <segment>
         <source>تعديل الاسم</source>
@@ -542,7 +566,7 @@
     </unit>
     <unit id="accounts.more">
       <notes>
-        <note category="location">src/app/features/accounts/chart-page.html:200,201</note>
+        <note category="location">src/app/features/accounts/chart-page.html:204,205</note>
       </notes>
       <segment>
         <source>إجراءات تانية على حساب <ph id="0" equiv="INTERPOLATION" disp="{{ account.name }}"/></source>
@@ -6923,6 +6947,46 @@
       </notes>
       <segment>
         <source>سبّاك</source>
+      </segment>
+    </unit>
+    <unit id="combobox.loading">
+      <notes>
+        <note category="location">src/app/shared/ui/combobox/combobox.html:77,80</note>
+      </notes>
+      <segment>
+        <source>بيدوّر…</source>
+      </segment>
+    </unit>
+    <unit id="combobox.failed">
+      <notes>
+        <note category="location">src/app/shared/ui/combobox/combobox.html:81,83</note>
+      </notes>
+      <segment>
+        <source>ماقدرناش نجيب القايمة. اكتب تاني.</source>
+      </segment>
+    </unit>
+    <unit id="combobox.empty">
+      <notes>
+        <note category="location">src/app/shared/ui/combobox/combobox.html:85,88</note>
+      </notes>
+      <segment>
+        <source>مفيش نتايج بالكلام ده</source>
+      </segment>
+    </unit>
+    <unit id="combobox.placeholder">
+      <notes>
+        <note category="location">src/app/shared/ui/combobox/combobox.ts:85</note>
+      </notes>
+      <segment>
+        <source>اكتب للبحث</source>
+      </segment>
+    </unit>
+    <unit id="combobox.clear">
+      <notes>
+        <note category="location">src/app/shared/ui/combobox/combobox.ts:123</note>
+      </notes>
+      <segment>
+        <source>امسح الاختيار</source>
       </segment>
     </unit>
     <unit id="date.today">

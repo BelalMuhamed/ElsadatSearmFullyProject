@@ -1,0 +1,90 @@
+<div class="box">
+  <input
+    #box
+    type="text"
+    class="sr-inp"
+    role="combobox"
+    autocomplete="off"
+    aria-autocomplete="list"
+    [class.err]="isInvalid()"
+    [class.clearable]="canClear()"
+    [class.compact]="compact()"
+    [attr.id]="controlId"
+    [disabled]="disabled()"
+    [placeholder]="placeholder()"
+    [value]="text()"
+    [attr.aria-expanded]="open()"
+    [attr.aria-controls]="listId"
+    [attr.aria-activedescendant]="activeId()"
+    [attr.aria-label]="field ? null : ariaLabel() || null"
+    [attr.aria-describedby]="field?.describedBy() ?? null"
+    [attr.aria-invalid]="isInvalid() ? 'true' : null"
+    [attr.aria-required]="required() ? 'true' : null"
+    (focus)="focused()"
+    (click)="focused()"
+    (input)="typed($any($event.target).value)"
+    (keydown)="keydown($event)"
+    (blur)="blurred($event)"
+  />
+  <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="11" cy="11" r="6.5" />
+    <path d="m20 20-4.2-4.2" />
+  </svg>
+  @if (canClear()) {
+    <button type="button" class="clear" tabindex="-1" [attr.aria-label]="clearLabel" [title]="clearLabel" (click)="clear()">
+      <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+    </button>
+  }
+</div>
+
+<ng-template
+  cdkConnectedOverlay
+  [cdkConnectedOverlayOrigin]="box"
+  [cdkConnectedOverlayOpen]="open()"
+  [cdkConnectedOverlayPositions]="positions"
+  [cdkConnectedOverlayMinWidth]="box.offsetWidth"
+  (overlayOutsideClick)="clickedOutside($event)"
+  (detach)="detached()"
+>
+  <div class="pop">
+    <ul #list class="list" role="listbox" [id]="listId" tabindex="-1" [attr.aria-busy]="results().state === 'loading' ? 'true' : null">
+      @for (option of options(); track option.id; let index = $index) {
+        <!-- The ARIA combobox pattern: the focus stays in the box, whose keys move and pick (aria-activedescendant); the options take the mouse only. -->
+        <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
+        <li
+          role="option"
+          class="option"
+          [id]="optionId(index)"
+          [class.active]="index === active()"
+          [attr.aria-selected]="isPicked(option)"
+          (mousedown)="$event.preventDefault()"
+          (mouseenter)="active.set(index)"
+          (click)="pick(option)"
+        >
+          @if (option.code) {
+            <span class="code" dir="ltr">{{ option.code }}</span>
+          }
+          <span class="label">{{ option.label }}</span>
+          @if (isPicked(option)) {
+            <svg class="tick" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg>
+          }
+        </li>
+      }
+    </ul>
+    @switch (results().state) {
+      @case ('loading') {
+        @if (!options().length) {
+          <p class="msg" role="status" i18n="@@combobox.loading">بيدوّر…</p>
+        }
+      }
+      @case ('failed') {
+        <p class="msg bad" role="alert" i18n="@@combobox.failed">ماقدرناش نجيب القايمة. اكتب تاني.</p>
+      }
+      @case ('ready') {
+        @if (!options().length) {
+          <p class="msg" role="status" i18n="@@combobox.empty">مفيش نتايج بالكلام ده</p>
+        }
+      }
+    }
+  </div>
+</ng-template>

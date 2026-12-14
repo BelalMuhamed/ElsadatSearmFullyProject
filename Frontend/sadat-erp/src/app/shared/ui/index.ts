@@ -9,6 +9,7 @@ export * from './field/field';
 export * from './password/password';
 export * from './date/date-input';
 export * from './date/days';
+export * from './combobox/combobox';
 export * from './seg/seg';
 export * from './tabs/tabs';
 export * from './switch/switch';

@@ -1,0 +1,146 @@
+:host {
+  display: block;
+  min-inline-size: 0;
+}
+
+.box {
+  position: relative;
+}
+
+input {
+  padding-inline-end: 38px;
+
+  &.clearable {
+    padding-inline-end: 70px;
+  }
+
+  &[aria-expanded='true'] {
+    border-color: var(--sr-input-focus-border);
+  }
+
+  // In a filter bar, next to the 36px `.sr-filter` buttons.
+  &.compact {
+    block-size: 36px;
+    font-size: 12.5px;
+  }
+}
+
+svg {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: 12px;
+  translate: 0 -50%;
+  color: var(--sr-text-muted);
+  pointer-events: none;
+}
+
+.clear {
+  position: absolute;
+  inset-block: 5px;
+  inset-inline-end: 34px;
+  display: grid;
+  place-items: center;
+  inline-size: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--sr-text-muted);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--sr-text);
+    background: var(--sr-control-bg);
+  }
+}
+
+.compact ~ .clear {
+  inset-block: 3px;
+}
+
+// The list opens in the overlay at the end of <body>; these rules still reach it because they
+// belong to this component's template.
+.pop {
+  max-inline-size: min(480px, 92vw);
+  border-radius: var(--sr-radius-control);
+  border: 1px solid var(--sr-pop-border);
+  background: var(--sr-pop);
+  box-shadow: var(--sr-pop-shadow);
+  color: var(--sr-text);
+  font-family: var(--sr-font);
+  overflow: hidden;
+}
+
+.list {
+  max-block-size: 280px;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  overflow-y: auto;
+
+  &:empty {
+    display: none;
+  }
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--sr-text-soft);
+  cursor: pointer;
+
+  &.active {
+    background: var(--sr-control-bg);
+    color: var(--sr-text);
+  }
+
+  &[aria-selected='true'] {
+    color: var(--sr-gold);
+    font-weight: 600;
+  }
+}
+
+.code {
+  flex: none;
+  min-inline-size: 56px;
+  font-family: var(--sr-font-mono);
+  font-size: 12px;
+  color: var(--sr-text-muted);
+  unicode-bidi: isolate;
+}
+
+.label {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.tick {
+  color: var(--sr-gold);
+}
+
+.msg {
+  margin: 0;
+  padding: 12px 14px;
+  font-size: 12.5px;
+  color: var(--sr-text-muted);
+
+  &.bad {
+    color: var(--sr-bad);
+  }
+}

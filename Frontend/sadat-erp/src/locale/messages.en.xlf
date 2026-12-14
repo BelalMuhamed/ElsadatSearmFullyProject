@@ -8057,5 +8057,77 @@
         <target>A number from 0 to 100, with at most two decimals.</target>
       </segment>
     </unit>
+    <unit id="route.newJournalEntry">
+      <notes>
+        <note category="location">src/app/app.routes.ts:105</note>
+      </notes>
+      <segment>
+        <source>قيد يدوي جديد</source>
+        <target>New manual entry</target>
+      </segment>
+    </unit>
+    <unit id="route.journalEntry">
+      <notes>
+        <note category="location">src/app/app.routes.ts:106</note>
+      </notes>
+      <segment>
+        <source>قيد يومية</source>
+        <target>Journal entry</target>
+      </segment>
+    </unit>
+    <unit id="route.accountStatement">
+      <notes>
+        <note category="location">src/app/app.routes.ts:107</note>
+      </notes>
+      <segment>
+        <source>كشف حساب</source>
+        <target>Account statement</target>
+      </segment>
+    </unit>
+    <unit id="combobox.loading">
+      <notes>
+        <note category="location">src/app/shared/ui/combobox/combobox.html:77,80</note>
+      </notes>
+      <segment>
+        <source>بيدوّر…</source>
+        <target>Searching…</target>
+      </segment>
+    </unit>
+    <unit id="combobox.failed">
+      <notes>
+        <note category="location">src/app/shared/ui/combobox/combobox.html:81,83</note>
+      </notes>
+      <segment>
+        <source>ماقدرناش نجيب القايمة. اكتب تاني.</source>
+        <target>Couldn't load the list. Type again.</target>
+      </segment>
+    </unit>
+    <unit id="combobox.empty">
+      <notes>
+        <note category="location">src/app/shared/ui/combobox/combobox.html:85,88</note>
+      </notes>
+      <segment>
+        <source>مفيش نتايج بالكلام ده</source>
+        <target>Nothing matches that</target>
+      </segment>
+    </unit>
+    <unit id="combobox.placeholder">
+      <notes>
+        <note category="location">src/app/shared/ui/combobox/combobox.ts:85</note>
+      </notes>
+      <segment>
+        <source>اكتب للبحث</source>
+        <target>Type to search</target>
+      </segment>
+    </unit>
+    <unit id="combobox.clear">
+      <notes>
+        <note category="location">src/app/shared/ui/combobox/combobox.ts:123</note>
+      </notes>
+      <segment>
+        <source>امسح الاختيار</source>
+        <target>Clear the choice</target>
+      </segment>
+    </unit>
   </file>
 </xliff>
