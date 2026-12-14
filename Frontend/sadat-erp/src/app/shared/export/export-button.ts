@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core
 import { ListQuery } from '../list/list-query';
 import { Button, ModalService } from '../ui';
 import { RowKey, TableColumn } from '../ui/table/table.models';
-import { ExportDialog, ExportRequest } from './export-dialog';
+import { ExportChoice, ExportDialog, ExportRequest } from './export-dialog';
 
 /**
  * «تصدير Excel / PDF» at the top of a list (screen 15, 65). It opens the export dialog with what the
@@ -44,6 +44,8 @@ export class ExportButton {
   readonly columns = input.required<readonly TableColumn<never>[]>();
   readonly list = input.required<ListQuery<unknown>>();
   readonly selection = input<readonly RowKey[]>([]);
+  /** One more choice the export takes (`ExportChoice`). */
+  readonly choice = input<ExportChoice>();
 
   protected readonly waiting = $localize`:@@export.waiting:استنى لما القايمة تحمّل.`;
 
@@ -60,6 +62,7 @@ export class ExportButton {
       pageCount: list.items().length,
       total: list.total() ?? 0,
       selection: this.selection(),
+      choice: this.choice(),
     };
     this.modal.open<boolean, ExportRequest>(ExportDialog, { data: request });
   }

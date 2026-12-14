@@ -1,0 +1,117 @@
+<sr-page-header [crumbs]="crumbs" [heading]="title" i18n-sub="@@journal.listSub" sub="كل القيود، اليدوي واللي طلع من المستندات — الأحدث الأول">
+  @if (canExport()) {
+    <sr-export-button [title]="title" path="journal-entries/export" fileNamePrefix="journal-entries" [columns]="columns" [list]="list" [choice]="layout" />
+  }
+  @if (canCreate()) {
+    <a srButton variant="primary" routerLink="/accounts/journal/new" i18n="@@journal.newButton">+ قيد جديد</a>
+  }
+</sr-page-header>
+
+<sr-filter-bar i18n-label="@@journal.filters" label="فلاتر القيود">
+  <sr-filter-dates
+    i18n-label="@@journal.date"
+    label="التاريخ"
+    [maxDate]="today"
+    [from]="list.filter('from') || null"
+    [to]="list.filter('to') || null"
+    (fromChange)="setDates('from', $event)"
+    (toChange)="setDates('to', $event)"
+  />
+  <sr-filter-select
+    i18n-label="@@journal.col.status"
+    label="الحالة"
+    [options]="statusOptions"
+    [value]="list.filter('status') || null"
+    (valueChange)="list.setFilter('status', $event)"
+  />
+  <sr-filter-select
+    i18n-label="@@journal.col.source"
+    label="المصدر"
+    [options]="sourceOptions"
+    [value]="list.filter('source') || null"
+    (valueChange)="list.setFilter('source', $event)"
+  />
+  <sr-filter-select
+    i18n-label="@@journal.type"
+    label="نوع المرجع"
+    [options]="typeOptions"
+    [value]="list.filter('manualType') || null"
+    (valueChange)="list.setFilter('manualType', $event)"
+  />
+  <sr-combobox
+    class="account"
+    compact
+    i18n-ariaLabel="@@journal.account"
+    ariaLabel="الحساب"
+    i18n-placeholder="@@journal.accountFilter"
+    placeholder="الحساب: الكل"
+    [search]="searchAccounts"
+    [value]="account()"
+    (valueChange)="pickAccount($event)"
+  />
+  <sr-search
+    i18n-label="@@journal.search"
+    label="رقم القيد أو البيان أو المرجع"
+    [value]="list.filter('search')"
+    (searched)="list.setFilter('search', $event)"
+  />
+</sr-filter-bar>
+
+<sr-table
+  [caption]="title"
+  [columns]="columns"
+  [rows]="list.items()"
+  [rowKey]="rowKey"
+  [loading]="list.loading()"
+  [error]="list.error()"
+  (retry)="list.reload()"
+  i18n-errorHeading="@@journal.listFailed"
+  errorHeading="مقدرناش نجيب القيود"
+  i18n-emptyHeading="@@journal.listEmpty"
+  emptyHeading="مفيش قيود بالفلاتر دي"
+  i18n-emptyMessage="@@journal.listEmptyHint"
+  emptyMessage="وسّع الفترة أو غيّر الفلاتر."
+  [page]="list.page()"
+  [pageSize]="list.pageSize()"
+  [total]="list.total()"
+  (pageChange)="list.setPage($event)"
+  (pageSizeChange)="list.setPageSize($event)"
+  minWidth="1040px"
+>
+  <ng-template srCell="entryNumber" [srCellOf]="list.items()" let-row>
+    <a class="number" [routerLink]="['/accounts/journal', row.id]">
+      @if (row.entryNumber) {
+        <bdi>{{ row.entryNumber }}</bdi>
+      } @else {
+        <ng-container i18n="@@journal.draft">مسودة</ng-container>
+      }
+    </a>
+  </ng-template>
+
+  <ng-template srCell="entryDate" [srCellOf]="list.items()" let-row>
+    {{ day(row.entryDate) }}
+  </ng-template>
+
+  <ng-template srCell="source" [srCellOf]="list.items()" let-row>
+    <span class="source">{{ sourceText(row) }}</span>
+  </ng-template>
+
+  <ng-template srCell="description" [srCellOf]="list.items()" let-row>
+    <span class="description" [title]="row.description">{{ row.description }}</span>
+  </ng-template>
+
+  <ng-template srCell="status" [srCellOf]="list.items()" let-row>
+    <span class="chips">
+      @if (row.status === 'Draft') {
+        <sr-chip tone="neu" i18n="@@journal.draft">مسودة</sr-chip>
+        @if (!row.isBalanced) {
+          <sr-chip tone="bad" i18n="@@journal.unbalanced">غير متوازن</sr-chip>
+        }
+      } @else if (row.reversedBy) {
+        <sr-chip tone="warn" [title]="row.reversedBy.entryNumber ?? ''" i18n="@@journal.reversedChip">اتعكس</sr-chip>
+      } @else {
+        <sr-chip tone="ok" i18n="@@journal.postedChip">مرحّل</sr-chip>
+      }
+    </span>
+  </ng-template>
+</sr-table>

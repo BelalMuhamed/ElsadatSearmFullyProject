@@ -8834,5 +8834,277 @@
         <target>Too long: <ph id="0" equiv="max" disp="max"/> characters at most.</target>
       </segment>
     </unit>
+    <unit id="journal.listSub">
+      <notes>
+        <note category="location">src/app/features/journal/journal-list-page.html:1,3</note>
+      </notes>
+      <segment>
+        <source>كل القيود، اليدوي واللي طلع من المستندات — الأحدث الأول</source>
+        <target>Every entry, manual and from documents — newest first</target>
+      </segment>
+    </unit>
+    <unit id="journal.newButton">
+      <notes>
+        <note category="location">src/app/features/journal/journal-list-page.html:6,10</note>
+      </notes>
+      <segment>
+        <source>+ قيد جديد</source>
+        <target>+ New entry</target>
+      </segment>
+    </unit>
+    <unit id="journal.filters">
+      <notes>
+        <note category="location">src/app/features/journal/journal-list-page.html:10,12</note>
+      </notes>
+      <segment>
+        <source>فلاتر القيود</source>
+        <target>Entry filters</target>
+      </segment>
+    </unit>
+    <unit id="journal.col.status">
+      <notes>
+        <note category="location">src/app/features/journal/journal-list-page.html:23,24</note>
+        <note category="location">src/app/features/journal/journal-list-page.ts:96</note>
+      </notes>
+      <segment>
+        <source>الحالة</source>
+        <target>Status</target>
+      </segment>
+    </unit>
+    <unit id="journal.col.source">
+      <notes>
+        <note category="location">src/app/features/journal/journal-list-page.html:30,31</note>
+        <note category="location">src/app/features/journal/journal-list-page.ts:92</note>
+      </notes>
+      <segment>
+        <source>المصدر</source>
+        <target>Source</target>
+      </segment>
+    </unit>
+    <unit id="journal.accountFilter">
+      <notes>
+        <note category="location">src/app/features/journal/journal-list-page.html:47,49</note>
+      </notes>
+      <segment>
+        <source>الحساب: الكل</source>
+        <target>Account: all</target>
+      </segment>
+    </unit>
+    <unit id="journal.search">
+      <notes>
+        <note category="location">src/app/features/journal/journal-list-page.html:54,55</note>
+      </notes>
+      <segment>
+        <source>رقم القيد أو البيان أو المرجع</source>
+        <target>Entry no., description or reference</target>
+      </segment>
+    </unit>
+    <unit id="journal.listFailed">
+      <notes>
+        <note category="location">src/app/features/journal/journal-list-page.html:69,70</note>
+      </notes>
+      <segment>
+        <source>مقدرناش نجيب القيود</source>
+        <target>Couldn't load the entries</target>
+      </segment>
+    </unit>
+    <unit id="journal.listEmpty">
+      <notes>
+        <note category="location">src/app/features/journal/journal-list-page.html:71,72</note>
+      </notes>
+      <segment>
+        <source>مفيش قيود بالفلاتر دي</source>
+        <target>No entries with these filters</target>
+      </segment>
+    </unit>
+    <unit id="journal.listEmptyHint">
+      <notes>
+        <note category="location">src/app/features/journal/journal-list-page.html:73,75</note>
+      </notes>
+      <segment>
+        <source>وسّع الفترة أو غيّر الفلاتر.</source>
+        <target>Widen the dates or change the filters.</target>
+      </segment>
+    </unit>
+    <unit id="journal.unbalanced">
+      <notes>
+        <note category="location">src/app/features/journal/journal-list-page.html:108,110</note>
+      </notes>
+      <segment>
+        <source>غير متوازن</source>
+        <target>Unbalanced</target>
+      </segment>
+    </unit>
+    <unit id="journal.reversedChip">
+      <notes>
+        <note category="location">src/app/features/journal/journal-list-page.html:111,113</note>
+      </notes>
+      <segment>
+        <source>اتعكس</source>
+        <target>Reversed</target>
+      </segment>
+    </unit>
+    <unit id="journal.source.manual">
+      <notes>
+        <note category="location">src/app/features/journal/journal-list-page.ts:39</note>
+      </notes>
+      <segment>
+        <source>يدوي</source>
+        <target>Manual</target>
+      </segment>
+    </unit>
+    <unit id="journal.source.salesInvoice">
+      <notes>
+        <note category="location">src/app/features/journal/journal-list-page.ts:40</note>
+      </notes>
+      <segment>
+        <source>فاتورة بيع</source>
+        <target>Sales invoice</target>
+      </segment>
+    </unit>
+    <unit id="journal.source.salesReturn">
+      <notes>
+        <note category="location">src/app/features/journal/journal-list-page.ts:41</note>
+      </notes>
+      <segment>
+        <source>مرتجع بيع</source>
+        <target>Sales return</target>
+      </segment>
+    </unit>
+    <unit id="journal.source.purchaseInvoice">
+      <notes>
+        <note category="location">src/app/features/journal/journal-list-page.ts:42</note>
+      </notes>
+      <segment>
+        <source>فاتورة شراء</source>
+        <target>Purchase invoice</target>
+      </segment>
+    </unit>
+    <unit id="journal.source.purchaseReturn">
+      <notes>
+        <note category="location">src/app/features/journal/journal-list-page.ts:43</note>
+      </notes>
+      <segment>
+        <source>مرتجع شراء</source>
+        <target>Purchase return</target>
+      </segment>
+    </unit>
+    <unit id="journal.source.receipt">
+      <notes>
+        <note category="location">src/app/features/journal/journal-list-page.ts:44</note>
+      </notes>
+      <segment>
+        <source>سند قبض</source>
+        <target>Receipt voucher</target>
+      </segment>
+    </unit>
+    <unit id="journal.source.payment">
+      <notes>
+        <note category="location">src/app/features/journal/journal-list-page.ts:45</note>
+      </notes>
+      <segment>
+        <source>سند صرف</source>
+        <target>Payment voucher</target>
+      </segment>
+    </unit>
+    <unit id="journal.source.expense">
+      <notes>
+        <note category="location">src/app/features/journal/journal-list-page.ts:46</note>
+      </notes>
+      <segment>
+        <source>مصروف</source>
+        <target>Expense</target>
+      </segment>
+    </unit>
+    <unit id="journal.source.payroll">
+      <notes>
+        <note category="location">src/app/features/journal/journal-list-page.ts:47</note>
+      </notes>
+      <segment>
+        <source>مرتبات</source>
+        <target>Payroll</target>
+      </segment>
+    </unit>
+    <unit id="journal.source.loan">
+      <notes>
+        <note category="location">src/app/features/journal/journal-list-page.ts:48</note>
+      </notes>
+      <segment>
+        <source>قرض موظف</source>
+        <target>Employee loan</target>
+      </segment>
+    </unit>
+    <unit id="journal.source.custody">
+      <notes>
+        <note category="location">src/app/features/journal/journal-list-page.ts:49</note>
+      </notes>
+      <segment>
+        <source>عهدة</source>
+        <target>Custody</target>
+      </segment>
+    </unit>
+    <unit id="journal.source.stockCount">
+      <notes>
+        <note category="location">src/app/features/journal/journal-list-page.ts:50</note>
+      </notes>
+      <segment>
+        <source>جرد</source>
+        <target>Stock count</target>
+      </segment>
+    </unit>
+    <unit id="journal.source.gifts">
+      <notes>
+        <note category="location">src/app/features/journal/journal-list-page.ts:51</note>
+      </notes>
+      <segment>
+        <source>هدايا</source>
+        <target>Gifts</target>
+      </segment>
+    </unit>
+    <unit id="journal.col.number">
+      <notes>
+        <note category="location">src/app/features/journal/journal-list-page.ts:90</note>
+      </notes>
+      <segment>
+        <source>الرقم</source>
+        <target>No.</target>
+      </segment>
+    </unit>
+    <unit id="journal.col.createdBy">
+      <notes>
+        <note category="location">src/app/features/journal/journal-list-page.ts:97</note>
+      </notes>
+      <segment>
+        <source>عمله مين</source>
+        <target>Made by</target>
+      </segment>
+    </unit>
+    <unit id="journal.exportLayout">
+      <notes>
+        <note category="location">src/app/features/journal/journal-list-page.ts:103</note>
+      </notes>
+      <segment>
+        <source>كل سطر في الملف</source>
+        <target>Each row in the file</target>
+      </segment>
+    </unit>
+    <unit id="journal.layoutEntries">
+      <notes>
+        <note category="location">src/app/features/journal/journal-list-page.ts:105</note>
+      </notes>
+      <segment>
+        <source>قيد</source>
+        <target>An entry</target>
+      </segment>
+    </unit>
+    <unit id="journal.layoutLines">
+      <notes>
+        <note category="location">src/app/features/journal/journal-list-page.ts:106</note>
+      </notes>
+      <segment>
+        <source>سطر قيد</source>
+        <target>An entry line</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

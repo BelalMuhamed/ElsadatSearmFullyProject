@@ -17,6 +17,18 @@ export type ExportScope = 'page' | 'all' | 'selected';
 /** The most rows a direct export returns (D45, `ExportLimits.MaxRows` on the server) until F14. */
 export const EXPORT_MAX_ROWS = 5000;
 
+/**
+ * One more choice a list's export takes, shown as a switch under «الشكل» (the journal's «قيد في
+ * كل سطر / سطر قيد في كل سطر»); sent as `key=value`.
+ */
+export interface ExportChoice {
+  readonly key: string;
+  readonly label: string;
+  readonly options: readonly SegOption<string>[];
+  /** The starting option. */
+  readonly value: string;
+}
+
 /** What a list screen hands the export dialog: a snapshot of the table as the user sees it. */
 export interface ExportRequest {
   /** The list's title («فواتير البيع»); the dialog says «تصدير فواتير البيع». */
@@ -39,6 +51,7 @@ export interface ExportRequest {
   readonly selection: readonly RowKey[];
   /** The file is always the whole list (a tree without pages, screen 39): no «what to export» choice. */
   readonly whole?: boolean;
+  readonly choice?: ExportChoice;
 }
 
 /**
@@ -58,6 +71,13 @@ export interface ExportRequest {
         <span class="label" aria-hidden="true" i18n="@@export.format">الشكل</span>
         <sr-seg i18n-ariaLabel="@@export.format" ariaLabel="الشكل" [options]="formats" [(value)]="format" />
       </div>
+
+      @if (data.choice; as choice) {
+        <div class="group">
+          <span class="label" aria-hidden="true">{{ choice.label }}</span>
+          <sr-seg [ariaLabel]="choice.label" [options]="choice.options" [(value)]="choiceValue" />
+        </div>
+      }
 
       @if (!data.whole) {
         <fieldset class="group">
@@ -194,6 +214,7 @@ export class ExportDialog {
   protected readonly columns = this.data.columns.filter((column) => column.exportable !== false);
 
   protected readonly format = signal<ExportFormat>('excel');
+  protected readonly choiceValue = signal<string | null>(this.data.choice?.value ?? null);
   protected readonly scope = signal<ExportScope>(this.data.selection.length ? 'selected' : 'all');
   protected readonly picked = signal(new Set(this.columns.map((column) => column.key)));
   protected readonly busy = signal(false);
@@ -257,6 +278,7 @@ export class ExportDialog {
     const scope = this.scope();
     return {
       ...this.data.filters,
+      ...(this.data.choice ? { [this.data.choice.key]: this.choiceValue() } : {}),
       format: this.format(),
       // In the table's order, not the order they were ticked.
       columns: this.columns.filter((column) => this.picked().has(column.key)).map((column) => column.key).join(','),

@@ -25,6 +25,7 @@ const screens: Readonly<Record<string, Route['loadComponent']>> = {
   'admin/regions/import': () => import('./features/regions/regions-import-page').then((m) => m.RegionsImportPage),
   'admin/leave-types': () => import('./features/leave-types/leave-types-page').then((m) => m.LeaveTypesPage),
   'hr/departments': () => import('./features/departments/departments-page').then((m) => m.DepartmentsPage),
+  'accounts/journal': () => import('./features/journal/journal-list-page').then((m) => m.JournalListPage),
   'accounts/journal/new': () => import('./features/journal/entry-page').then((m) => m.EntryPage),
   'accounts/journal/:id': () => import('./features/journal/entry-page').then((m) => m.EntryPage),
   'accounts/chart': () => import('./features/accounts/chart-page').then((m) => m.ChartPage),

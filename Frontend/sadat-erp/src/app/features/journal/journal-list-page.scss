@@ -1,0 +1,40 @@
+// «القيود اليومية» — on the list pattern (D108).
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.account {
+  inline-size: 240px;
+}
+
+.number {
+  color: var(--sr-gold);
+  font-family: var(--sr-font-mono);
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.source {
+  color: var(--sr-text-soft);
+  font-size: 12.5px;
+}
+
+.description {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}

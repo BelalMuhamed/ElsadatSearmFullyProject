@@ -111,6 +111,19 @@ describe('Export (screen 65, D59)', () => {
     sent.flush(new Blob(['x']));
   });
 
+  it('an extra choice of the list (the journal layout) is shown and sent', async () => {
+    const choice = { key: 'layout', label: 'كل سطر في الملف', options: [{ value: 'Entries', label: 'قيد' }, { value: 'Lines', label: 'سطر قيد' }], value: 'Entries' };
+    const { dialog, stable, primary, http } = await open(request({ choice }));
+    const segs = dialog.querySelectorAll('sr-seg');
+    expect(segs.length).toBe(2);
+    segs[1].querySelectorAll<HTMLButtonElement>('button')[1].click();
+    await stable();
+    primary().click();
+    const sent = http.expectOne((r) => r.url === '/api/sales/invoices/export');
+    expect(sent.request.params.get('layout')).toBe('Lines');
+    sent.flush(new Blob(['x']));
+  });
+
   it('current page sends page and pageSize', async () => {
     const { dialog, stable, primary, http } = await open(request());
     dialog.querySelector<HTMLInputElement>('input[value=page]')!.click();
