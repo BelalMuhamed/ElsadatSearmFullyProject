@@ -2,9 +2,9 @@
 _Last updated: 2026-12-15 (M3-S5 closed, next M4-S1) · Read this first in any new session · Update it with `/handoff` at the end of every session._
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
-- **Step:** M4-S1 (M4 products & warehouses: screen review + contract `Docs/docs/contracts/M4.md`) — decisions taken, contract not written yet.
-- **Done in this step:** decisions D123–D127 recorded (`68a198b`); contract `Docs/docs/contracts/M4.md` §1 (tables, `IStockLedger`, transfers, counts, opening stock, permissions, old code touched, `5565dda`) and §2 (endpoints for products, categories, warehouses, matrix, item card, transfers, counts, lookups, change log, deleted code).
-- **In progress / next part:** finish `Docs/docs/contracts/M4.md`: (3) §3 messages ar/en + §4 review points. Then Belal approves the contract → close M4-S1.
+- **Step:** M4-S1 (M4 products & warehouses: screen review + contract `Docs/docs/contracts/M4.md`) — contract written (§1–§4), waiting for Belal's approval of the 14 review points (§4).
+- **Done in this step:** decisions D123–D127 recorded (`68a198b`); contract `Docs/docs/contracts/M4.md` §1 (tables, `IStockLedger`, transfers, counts, opening stock, permissions, old code touched, `5565dda`) §2 (endpoints, `33e073c`) and §3 messages ar/en + §4 14 review points. Product categories use `ProductCategory.*` keys (`Category.*` belongs to permission categories); file errors reuse `File.*`.
+- **In progress / next part:** Belal answers the 14 review points in contract M4 §4 → apply the answers, mark the contract «اتوافق عليه», record the review as one decision (like D111), close M4-S1 (tracker خلص, README) → next M4-S2.
 - **Uncommitted changes:** none after the part-1 commit. Build 0 errors (2026-12-15, before any change). Belal's own `Frontend/sadat-erp/angular.json` left untouched.
 - **Decisions taken in this step:** D123 a, D124 b, D125 a, D126 a, D127 b (2026-12-15).
 - **Gotcha:** an API on 5036 locks the Debug `bin`: build/test with `--artifacts-path <scratchpad>/artifacts`; `dotnet test` on the `.slnx` does not build `AlSadat-Seram.Api`, so run `dotnet build` too. Migrations with `--configuration Release`. `dotnet run` without a launch profile is Production → old DB; use `--launch-profile http`. Frontend: `npx ng serve --port 4400 --host 127.0.0.1`. Dev DB = `SadatSearmErp` on `.\SQLEXPRESS` (Windows login; `sqlcmd -I` for writes, filtered indexes). The dev DB has 0 products and 0 warehouses.
