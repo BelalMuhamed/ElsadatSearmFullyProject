@@ -15,6 +15,7 @@ using Infrastructure.Printing;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using System.Globalization;
+using System.Linq.Expressions;
 using System.Net;
 
 namespace Infrastructure.Services.FinanceService;
@@ -267,8 +268,18 @@ public sealed class AccountService(
                 accounts = accounts.Where(a => a.CodeSortKey.StartsWith(operating) || a.CodeSortKey.StartsWith(selling));
                 break;
         }
+        var parents = new List<LookupRow>();
         if (query.Search?.Trim() is { Length: > 0 } term)
-            accounts = accounts.Where(a => a.AccountCode.StartsWith(term) || a.NameAr.Contains(term) || (a.NameEn != null && a.NameEn.Contains(term)));
+        {
+            // A parent's name or code opens its accounts too: «تشغيل» lists what is under «مصروفات تشغيل» (D122).
+            parents = await context.Accounts.AsNoTracking()
+                .Where(a => !a.IsLeaf && a.IsActive && (a.AccountCode.StartsWith(term) || a.NameAr.Contains(term) || (a.NameEn != null && a.NameEn.Contains(term))))
+                .OrderBy(a => a.CodeSortKey)
+                .Take(AccountLookupQuery.MaxParents)
+                .Select(a => new LookupRow(a.Id, a.AccountCode, a.CodeSortKey, a.NameAr, a.NameEn, a.Kind))
+                .ToListAsync(cancellationToken);
+            accounts = accounts.Where(MatchesOrIsUnder(term, parents.Select(p => p.SortKey + ".")));
+        }
 
         var rows = await accounts
             .OrderBy(a => a.CodeSortKey)
@@ -282,12 +293,18 @@ public sealed class AccountService(
                 .Select(a => new LookupRow(a.Id, a.AccountCode, a.CodeSortKey, a.NameAr, a.NameEn, a.Kind))
                 .FirstOrDefaultAsync(cancellationToken);
             if (held is not null)
-                rows = [.. rows.Append(held).OrderBy(r => r.SortKey, StringComparer.Ordinal)];
+                rows = [.. rows.Append(held)];
         }
 
+        var shownParents = AccountRules.ParentsToShow(parents.Select(p => p.SortKey), rows.Select(r => r.SortKey).ToList()).ToHashSet();
+        var ordered = rows.Select(r => (Row: r, IsPostable: true))
+            .Concat(parents.Where(p => shownParents.Contains(p.SortKey)).Select(p => (Row: p, IsPostable: false)))
+            .OrderBy(item => item.Row.SortKey, StringComparer.Ordinal);
+
         var language = localization.CurrentLanguage;
-        IReadOnlyList<AccountLookupDto> items = rows
-            .Select(r => new AccountLookupDto(r.Id, r.Code, LocalizedNames.Pick(r.NameAr, r.NameEn, language), r.Kind.ToString()))
+        IReadOnlyList<AccountLookupDto> items = ordered
+            .Select(item => new AccountLookupDto(
+                item.Row.Id, item.Row.Code, LocalizedNames.Pick(item.Row.NameAr, item.Row.NameEn, language), item.Row.Kind.ToString(), item.IsPostable))
             .ToList();
         return Result<IReadOnlyList<AccountLookupDto>>.Success(items);
     }
@@ -688,6 +705,23 @@ public sealed class AccountService(
         => context.Accounts.AnyAsync(
             a => a.ParentAccountId == parentId && a.NameAr == nameAr && (exceptId == null || a.Id != exceptId),
             cancellationToken);
+
+    /// <summary>
+    /// An account whose code starts with <paramref name="term"/> or whose name holds it, or one under any of
+    /// <paramref name="prefixes"/> (a matched parent's sort key + «.»), as one SQL condition.
+    /// </summary>
+    private static Expression<Func<ChartOfAccounts, bool>> MatchesOrIsUnder(string term, IEnumerable<string> prefixes)
+    {
+        Expression<Func<ChartOfAccounts, bool>> matches =
+            a => a.AccountCode.StartsWith(term) || a.NameAr.Contains(term) || (a.NameEn != null && a.NameEn.Contains(term));
+        var account = matches.Parameters[0];
+        var body = matches.Body;
+        var startsWith = typeof(string).GetMethod(nameof(string.StartsWith), [typeof(string)])!;
+        var sortKey = Expression.Property(account, nameof(ChartOfAccounts.CodeSortKey));
+        foreach (var prefix in prefixes)
+            body = Expression.OrElse(body, Expression.Call(sortKey, startsWith, Expression.Constant(prefix)));
+        return Expression.Lambda<Func<ChartOfAccounts, bool>>(body, account);
+    }
 
     private Task<string?> SortKeyOfAsync(SystemAccountCode code, CancellationToken cancellationToken)
         => context.Accounts.Where(a => a.SystemCode == code).Select(a => a.CodeSortKey).FirstOrDefaultAsync(cancellationToken);

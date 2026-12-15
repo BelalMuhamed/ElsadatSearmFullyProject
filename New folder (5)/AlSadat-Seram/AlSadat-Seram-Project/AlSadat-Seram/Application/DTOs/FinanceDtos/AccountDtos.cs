@@ -1,4 +1,4 @@
-using Application.DTOs.Export;
+﻿using Application.DTOs.Export;
 using Application.DTOs.Settings;
 using Domain.Enums;
 using System.ComponentModel.DataAnnotations;
@@ -107,7 +107,11 @@ public enum AccountLookupPurpose
 }
 
 /// <summary>An account in a form's list: code and name, no balance.</summary>
-public sealed record AccountLookupDto(int Id, string Code, string Name, string Kind);
+/// <param name="IsPostable">
+/// False for a parent whose name or code matched the search: shown as a locked header above its accounts,
+/// never picked (D122).
+/// </param>
+public sealed record AccountLookupDto(int Id, string Code, string Name, string Kind, bool IsPostable);
 
 /// <summary>The search of a form's account list.</summary>
 public sealed class AccountLookupQuery
@@ -117,6 +121,9 @@ public sealed class AccountLookupQuery
 
     /// <summary>The longest search text.</summary>
     public const int SearchMaxLength = 100;
+
+    /// <summary>The most parents a search opens (their accounts are listed under them, D122).</summary>
+    public const int MaxParents = 10;
 
     public AccountLookupPurpose Purpose { get; set; } = AccountLookupPurpose.Posting;
 

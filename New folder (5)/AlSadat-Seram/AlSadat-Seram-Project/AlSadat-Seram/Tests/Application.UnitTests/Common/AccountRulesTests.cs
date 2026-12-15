@@ -1,4 +1,4 @@
-using Application.Common;
+﻿using Application.Common;
 using Domain.Enums;
 using Xunit;
 
@@ -73,5 +73,20 @@ public class AccountRulesTests
         Assert.Equal(AccountNature.Debit, AccountTypes.Income.Nature(SystemAccountCode.SalesReturns));
         Assert.Equal(AccountNature.Credit, AccountTypes.Income.Nature(SystemAccountCode.SalesRevenue));
         Assert.Equal(AccountNature.Credit, AccountTypes.Income.Nature(null));
+    }
+
+    [Fact]
+    public void Under_means_a_descendant_not_a_code_that_only_starts_the_same()
+    {
+        Assert.True(AccountRules.IsUnder("0005.0003.0001", "0005.0003"));
+        Assert.False(AccountRules.IsUnder("0005.0003", "0005.0003"));
+        Assert.False(AccountRules.IsUnder("0005.00031", "0005.0003"));
+    }
+
+    [Fact]
+    public void A_matched_parent_shows_only_when_an_offered_account_is_under_it()
+    {
+        var shown = AccountRules.ParentsToShow(["0005.0003", "0005.0004", "0001"], ["0005.0003.0001", "0001.0001.0001"]);
+        Assert.Equal(["0005.0003", "0001"], shown);
     }
 }

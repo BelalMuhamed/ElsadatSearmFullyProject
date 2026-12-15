@@ -1,4 +1,4 @@
-using Domain.Enums;
+﻿using Domain.Enums;
 
 namespace Application.Common;
 
@@ -104,4 +104,17 @@ public static class AccountRules
     /// <param name="cashAndBanksSortKey">The sort key of «النقدية والبنوك»; null when it is missing.</param>
     public static bool AllowsCashOrBank(string sortKey, string? cashAndBanksSortKey)
         => cashAndBanksSortKey is not null && KindAllowed(AccountKind.Cash, sortKey, cashAndBanksSortKey);
+
+    /// <summary>True when the account with <paramref name="sortKey"/> sits somewhere under <paramref name="parentSortKey"/>.</summary>
+    public static bool IsUnder(string sortKey, string parentSortKey)
+        => sortKey.StartsWith(parentSortKey + ".", StringComparison.Ordinal);
+
+    /// <summary>
+    /// The parents a picker's search shows as locked headers (D122): only those with at least one of the
+    /// offered accounts under them, so a header never stands alone.
+    /// </summary>
+    /// <param name="matchedParentKeys">Sort keys of the parents whose code or name matched the search.</param>
+    /// <param name="offeredKeys">Sort keys of the postable accounts the answer holds.</param>
+    public static IReadOnlyList<string> ParentsToShow(IEnumerable<string> matchedParentKeys, IReadOnlyCollection<string> offeredKeys)
+        => matchedParentKeys.Where(parent => offeredKeys.Any(key => IsUnder(key, parent))).ToList();
 }
