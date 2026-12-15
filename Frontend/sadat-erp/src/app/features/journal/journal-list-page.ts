@@ -113,7 +113,7 @@ export class JournalListPage {
   // ---- The account filter (D118) --------------------------------------------------------------
 
   protected readonly searchAccounts: ComboboxSearch = (term) =>
-    this.accounts.lookup('Posting', term || null).pipe(map((options) => options.map((option) => ({ id: option.id, code: option.code, label: option.name }))));
+    this.accounts.choices('Posting', term || null);
 
   /** The account in the URL, with its code and name (read once for a shared link). */
   private readonly accountInUrl = rxResource({

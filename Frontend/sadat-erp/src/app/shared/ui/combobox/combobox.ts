@@ -29,6 +29,11 @@ export interface ComboboxOption {
   /** Shown before the label in Latin mono (an account's `5.4.2`, a product's SKU); optional. */
   readonly code?: string | null;
   readonly label: string;
+  /**
+   * Shown but can't be picked, with why next to it (rule 5): a parent account above the accounts
+   * under it (D122). The arrows pass over it.
+   */
+  readonly lockedReason?: string | null;
 }
 
 /** Looks up the choices whose code or name holds the typed text (the server limits how many). */
@@ -191,13 +196,13 @@ export class Combobox implements FormValueControl<ComboboxOption | null> {
         if (!this.open()) {
           this.show(true);
         } else if (count) {
-          this.moveTo((this.active() + 1) % count);
+          this.moveTo(this.nextOpen(this.active(), 1));
         }
         break;
       case 'ArrowUp':
         event.preventDefault();
         if (this.open() && count) {
-          this.moveTo(this.active() <= 0 ? count - 1 : this.active() - 1);
+          this.moveTo(this.nextOpen(this.active(), -1));
         }
         break;
       case 'Enter':
@@ -217,6 +222,9 @@ export class Combobox implements FormValueControl<ComboboxOption | null> {
   }
 
   protected pick(option: ComboboxOption): void {
+    if (option.lockedReason) {
+      return;
+    }
     this.typing = false;
     this.value.set(option);
     this.text.set(this.labelOf(option));
@@ -273,6 +281,18 @@ export class Combobox implements FormValueControl<ComboboxOption | null> {
     this.text.set(this.labelOf(this.value()));
   }
 
+  /** The next option that can be picked from `from` in `step`'s direction, going round; `from` when none. */
+  private nextOpen(from: number, step: 1 | -1): number {
+    const options = this.options();
+    for (let turn = 1; turn <= options.length; turn++) {
+      const index = (((from + step * turn) % options.length) + options.length) % options.length;
+      if (!options[index].lockedReason) {
+        return index;
+      }
+    }
+    return from;
+  }
+
   private moveTo(index: number): void {
     this.active.set(index);
     afterNextRender(() => this.listbox()?.nativeElement.querySelector(`#${this.optionId(index)}`)?.scrollIntoView({ block: 'nearest' }), {
@@ -282,7 +302,7 @@ export class Combobox implements FormValueControl<ComboboxOption | null> {
 
   private pickedIndex(options: readonly ComboboxOption[]): number {
     const index = options.findIndex((option) => this.isPicked(option));
-    return index >= 0 ? index : 0;
+    return index >= 0 ? index : options.findIndex((option) => !option.lockedReason);
   }
 
   private labelOf(option: ComboboxOption | null): string {

@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, linkedSign
 import { rxResource } from '@angular/core/rxjs-interop';
 import { FieldTree, FormField, TreeValidationResult, ValidationError, applyEach, form, maxLength, required, submit, validate } from '@angular/forms/signals';
 import { Router, RouterLink } from '@angular/router';
-import { firstValueFrom, map, of } from 'rxjs';
+import { firstValueFrom, of } from 'rxjs';
 import { ApiError } from '../../core/api/api.models';
 import { resourceError } from '../../core/api/resource-error';
 import { AuthService } from '../../core/auth/auth.service';
@@ -238,7 +238,7 @@ export class EntryPage implements HasUnsavedChanges {
 
   /** The accounts a line can take: active sub-accounts (contract M3 §2.4), searched on the server (D118). */
   protected readonly searchAccounts: ComboboxSearch = (term) =>
-    this.accounts.lookup('Posting', term || null).pipe(map((options) => options.map((option) => ({ id: option.id, code: option.code, label: option.name }))));
+    this.accounts.choices('Posting', term || null);
 
   hasUnsavedChanges(): boolean {
     return this.dirty() && this.busy() === null;

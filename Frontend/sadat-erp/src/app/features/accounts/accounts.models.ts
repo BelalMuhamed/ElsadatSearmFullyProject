@@ -94,6 +94,8 @@ export interface AccountOption {
   readonly code: string;
   readonly name: string;
   readonly kind: AccountKind;
+  /** False: a parent that matched the search, shown locked above its accounts (D122). */
+  readonly isPostable: boolean;
 }
 
 /** Which accounts a picker offers (`AccountLookupPurpose`). */

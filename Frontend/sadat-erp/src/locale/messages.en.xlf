@@ -9332,5 +9332,14 @@
         <target>Balance</target>
       </segment>
     </unit>
+    <unit id="accounts.parentLocked">
+      <notes>
+        <note category="location">src/app/features/accounts/accounts.service.ts:19</note>
+      </notes>
+      <segment>
+        <source>حساب أب · اختار حساب تحته</source>
+        <target>Parent account · pick one under it</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

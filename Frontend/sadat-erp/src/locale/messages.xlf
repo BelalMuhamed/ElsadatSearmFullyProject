@@ -69,8 +69,8 @@
     <unit id="route.accountStatement">
       <notes>
         <note category="location">src/app/app.routes.ts:111</note>
-        <note category="location">src/app/features/accounts/statement-page.ts:104</note>
-        <note category="location">src/app/features/accounts/statement-page.ts:109</note>
+        <note category="location">src/app/features/accounts/statement-page.ts:108</note>
+        <note category="location">src/app/features/accounts/statement-page.ts:113</note>
       </notes>
       <segment>
         <source>كشف حساب</source>
@@ -369,6 +369,14 @@
         <source>بنك</source>
       </segment>
     </unit>
+    <unit id="accounts.parentLocked">
+      <notes>
+        <note category="location">src/app/features/accounts/accounts.service.ts:19</note>
+      </notes>
+      <segment>
+        <source>حساب أب · اختار حساب تحته</source>
+      </segment>
+    </unit>
     <unit id="accounts.sub">
       <notes>
         <note category="location">src/app/features/accounts/chart-page.html:5,7</note>
@@ -586,7 +594,7 @@
     <unit id="nav.accounts.chart">
       <notes>
         <note category="location">src/app/features/accounts/chart-page.ts:84</note>
-        <note category="location">src/app/features/accounts/statement-page.ts:108</note>
+        <note category="location">src/app/features/accounts/statement-page.ts:112</note>
         <note category="location">src/app/layout/nav/nav-items.ts:118</note>
       </notes>
       <segment>
@@ -596,7 +604,7 @@
     <unit id="nav.accounts">
       <notes>
         <note category="location">src/app/features/accounts/chart-page.ts:86</note>
-        <note category="location">src/app/features/accounts/statement-page.ts:107</note>
+        <note category="location">src/app/features/accounts/statement-page.ts:111</note>
         <note category="location">src/app/features/journal/entry-page.ts:143</note>
         <note category="location">src/app/features/journal/journal-list-page.ts:73</note>
         <note category="location">src/app/layout/nav/nav-items.ts:112</note>
@@ -857,7 +865,7 @@
     <unit id="statement.account">
       <notes>
         <note category="location">src/app/features/accounts/statement-page.html:20</note>
-        <note category="location">src/app/features/accounts/statement-page.ts:133</note>
+        <note category="location">src/app/features/accounts/statement-page.ts:137</note>
       </notes>
       <segment>
         <source>الحساب</source>
@@ -929,7 +937,7 @@
     </unit>
     <unit id="statement.notFound">
       <notes>
-        <note category="location">src/app/features/accounts/statement-page.ts:98</note>
+        <note category="location">src/app/features/accounts/statement-page.ts:102</note>
       </notes>
       <segment>
         <source>الحساب ده مش موجود.</source>
@@ -937,7 +945,7 @@
     </unit>
     <unit id="statement.title">
       <notes>
-        <note category="location">src/app/features/accounts/statement-page.ts:104</note>
+        <note category="location">src/app/features/accounts/statement-page.ts:108</note>
       </notes>
       <segment>
         <source>كشف حساب <ph id="0" equiv="name" disp="account.name"/></source>
@@ -945,7 +953,7 @@
     </unit>
     <unit id="statement.debitNature">
       <notes>
-        <note category="location">src/app/features/accounts/statement-page.ts:116</note>
+        <note category="location">src/app/features/accounts/statement-page.ts:120</note>
       </notes>
       <segment>
         <source>طبيعته مدين</source>
@@ -953,7 +961,7 @@
     </unit>
     <unit id="statement.creditNature">
       <notes>
-        <note category="location">src/app/features/accounts/statement-page.ts:116</note>
+        <note category="location">src/app/features/accounts/statement-page.ts:120</note>
       </notes>
       <segment>
         <source>طبيعته دائن</source>
@@ -961,7 +969,7 @@
     </unit>
     <unit id="statement.withChildren">
       <notes>
-        <note category="location">src/app/features/accounts/statement-page.ts:120</note>
+        <note category="location">src/app/features/accounts/statement-page.ts:124</note>
       </notes>
       <segment>
         <source>بكل الحسابات اللي تحته</source>
@@ -969,7 +977,7 @@
     </unit>
     <unit id="statement.date">
       <notes>
-        <note category="location">src/app/features/accounts/statement-page.ts:130</note>
+        <note category="location">src/app/features/accounts/statement-page.ts:134</note>
       </notes>
       <segment>
         <source>التاريخ</source>
@@ -977,7 +985,7 @@
     </unit>
     <unit id="statement.entry">
       <notes>
-        <note category="location">src/app/features/accounts/statement-page.ts:131</note>
+        <note category="location">src/app/features/accounts/statement-page.ts:135</note>
       </notes>
       <segment>
         <source>رقم القيد</source>
@@ -985,7 +993,7 @@
     </unit>
     <unit id="statement.description">
       <notes>
-        <note category="location">src/app/features/accounts/statement-page.ts:135</note>
+        <note category="location">src/app/features/accounts/statement-page.ts:139</note>
       </notes>
       <segment>
         <source>البيان</source>
@@ -993,7 +1001,7 @@
     </unit>
     <unit id="statement.source">
       <notes>
-        <note category="location">src/app/features/accounts/statement-page.ts:136</note>
+        <note category="location">src/app/features/accounts/statement-page.ts:140</note>
       </notes>
       <segment>
         <source>المصدر</source>
@@ -1001,7 +1009,7 @@
     </unit>
     <unit id="statement.debit">
       <notes>
-        <note category="location">src/app/features/accounts/statement-page.ts:137</note>
+        <note category="location">src/app/features/accounts/statement-page.ts:141</note>
       </notes>
       <segment>
         <source>مدين</source>
@@ -1009,7 +1017,7 @@
     </unit>
     <unit id="statement.credit">
       <notes>
-        <note category="location">src/app/features/accounts/statement-page.ts:138</note>
+        <note category="location">src/app/features/accounts/statement-page.ts:142</note>
       </notes>
       <segment>
         <source>دائن</source>
@@ -1017,7 +1025,7 @@
     </unit>
     <unit id="statement.balance">
       <notes>
-        <note category="location">src/app/features/accounts/statement-page.ts:139</note>
+        <note category="location">src/app/features/accounts/statement-page.ts:143</note>
       </notes>
       <segment>
         <source>الرصيد</source>
@@ -8047,7 +8055,7 @@
     </unit>
     <unit id="combobox.loading">
       <notes>
-        <note category="location">src/app/shared/ui/combobox/combobox.html:77,80</note>
+        <note category="location">src/app/shared/ui/combobox/combobox.html:82,85</note>
       </notes>
       <segment>
         <source>بيدوّر…</source>
@@ -8055,7 +8063,7 @@
     </unit>
     <unit id="combobox.failed">
       <notes>
-        <note category="location">src/app/shared/ui/combobox/combobox.html:81,83</note>
+        <note category="location">src/app/shared/ui/combobox/combobox.html:86,88</note>
       </notes>
       <segment>
         <source>ماقدرناش نجيب القايمة. اكتب تاني.</source>
@@ -8063,7 +8071,7 @@
     </unit>
     <unit id="combobox.empty">
       <notes>
-        <note category="location">src/app/shared/ui/combobox/combobox.html:85,88</note>
+        <note category="location">src/app/shared/ui/combobox/combobox.html:90,93</note>
       </notes>
       <segment>
         <source>مفيش نتايج بالكلام ده</source>
@@ -8071,7 +8079,7 @@
     </unit>
     <unit id="combobox.placeholder">
       <notes>
-        <note category="location">src/app/shared/ui/combobox/combobox.ts:85</note>
+        <note category="location">src/app/shared/ui/combobox/combobox.ts:90</note>
       </notes>
       <segment>
         <source>اكتب للبحث</source>
@@ -8079,7 +8087,7 @@
     </unit>
     <unit id="combobox.clear">
       <notes>
-        <note category="location">src/app/shared/ui/combobox/combobox.ts:123</note>
+        <note category="location">src/app/shared/ui/combobox/combobox.ts:128</note>
       </notes>
       <segment>
         <source>امسح الاختيار</source>

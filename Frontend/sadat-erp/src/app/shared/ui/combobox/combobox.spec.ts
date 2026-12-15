@@ -6,6 +6,7 @@ import { Field } from '../field/field';
 import { Combobox, ComboboxOption } from './combobox';
 
 const accounts: readonly ComboboxOption[] = [
+  { id: 5, code: '5.4', label: 'مصروفات بيع وتوزيع', lockedReason: 'حساب أب' },
   { id: 7, code: '1.1.1.1', label: 'الخزنة الرئيسية' },
   { id: 57, code: '5.4.2', label: 'مصروفات نقل وشحن' },
   { id: 58, code: '5.4.3', label: 'صيانة عربيات' },
@@ -24,7 +25,7 @@ const accounts: readonly ComboboxOption[] = [
 class ComboboxHost {
   readonly model = signal<{ account: ComboboxOption | null }>({ account: null });
   readonly entry = form(this.model, (path) => required(path.account));
-  readonly filter = signal<ComboboxOption | null>(accounts[1]);
+  readonly filter = signal<ComboboxOption | null>(accounts[2]);
   readonly error = signal('');
   readonly terms: string[] = [];
   fail = false;
@@ -72,7 +73,7 @@ describe('Combobox (sr-combobox, D118)', () => {
     box('line').dispatchEvent(new Event('focus'));
     await fixture.whenStable();
     expect(fixture.componentInstance.terms).toEqual(['']);
-    expect(options().length).toBe(3);
+    expect(options().length).toBe(4);
     expect(box('line').getAttribute('aria-expanded')).toBe('true');
     await type(box('line'), ' صيانة ');
     expect(fixture.componentInstance.terms.at(-1)).toBe('صيانة');
@@ -84,12 +85,13 @@ describe('Combobox (sr-combobox, D118)', () => {
     const { fixture, box, options, key } = await render();
     box('line').dispatchEvent(new Event('focus'));
     await fixture.whenStable();
-    expect(box('line').getAttribute('aria-activedescendant')).toBe(options()[0].id);
+    // The locked parent on top is passed over.
+    expect(box('line').getAttribute('aria-activedescendant')).toBe(options()[1].id);
     await key(box('line'), 'ArrowDown');
     await key(box('line'), 'ArrowDown');
-    expect(box('line').getAttribute('aria-activedescendant')).toBe(options()[2].id);
+    expect(box('line').getAttribute('aria-activedescendant')).toBe(options()[3].id);
     await key(box('line'), 'ArrowDown');
-    expect(box('line').getAttribute('aria-activedescendant')).toBe(options()[0].id);
+    expect(box('line').getAttribute('aria-activedescendant')).toBe(options()[1].id);
     await key(box('line'), 'ArrowUp');
     await key(box('line'), 'Enter');
     expect(fixture.componentInstance.model().account?.id).toBe(58);
@@ -101,8 +103,8 @@ describe('Combobox (sr-combobox, D118)', () => {
     const { fixture, box, options } = await render();
     box('filter').dispatchEvent(new Event('focus'));
     await fixture.whenStable();
-    expect(options()[1].getAttribute('aria-selected')).toBe('true');
-    options()[0].click();
+    expect(options()[2].getAttribute('aria-selected')).toBe('true');
+    options()[1].click();
     await fixture.whenStable();
     expect(fixture.componentInstance.filter()?.id).toBe(7);
   });
@@ -119,6 +121,17 @@ describe('Combobox (sr-combobox, D118)', () => {
     await fixture.whenStable();
     expect(box('filter').value).toBe('5.4.2 مصروفات نقل وشحن');
     expect(fixture.componentInstance.filter()?.id).toBe(57);
+  });
+
+  it('a locked choice says why and is never picked (D122)', async () => {
+    const { fixture, box, options } = await render();
+    box('line').dispatchEvent(new Event('focus'));
+    await fixture.whenStable();
+    expect(options()[0].getAttribute('aria-disabled')).toBe('true');
+    expect(options()[0].textContent).toContain('حساب أب');
+    options()[0].click();
+    await fixture.whenStable();
+    expect(fixture.componentInstance.model().account).toBeNull();
   });
 
   it('says when nothing matches and when the search failed', async () => {

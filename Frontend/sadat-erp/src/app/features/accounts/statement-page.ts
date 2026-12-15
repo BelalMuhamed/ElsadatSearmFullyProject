@@ -2,7 +2,7 @@ import { DOCUMENT } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { rxResource, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Params, Router, RouterLink } from '@angular/router';
-import { firstValueFrom, map } from 'rxjs';
+import { firstValueFrom } from 'rxjs';
 import { ApiError } from '../../core/api/api.models';
 import { resourceError } from '../../core/api/resource-error';
 import { AuthService } from '../../core/auth/auth.service';
@@ -145,7 +145,7 @@ export class StatementPage {
   protected readonly lineKey = (line: StatementLine) => `${line.entryId}-${line.accountCode}-${line.balance}`;
 
   protected readonly searchAccounts: ComboboxSearch = (term) =>
-    this.accounts.lookup('Posting', term || null).pipe(map((options) => options.map((option) => ({ id: option.id, code: option.code, label: option.name }))));
+    this.accounts.choices('Posting', term || null);
 
   protected day(value: string): string {
     return formatDay(this.language.intlLocale(), value);

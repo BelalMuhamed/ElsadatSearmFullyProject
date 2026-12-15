@@ -56,15 +56,20 @@
           class="option"
           [id]="optionId(index)"
           [class.active]="index === active()"
+          [class.locked]="!!option.lockedReason"
           [attr.aria-selected]="isPicked(option)"
+          [attr.aria-disabled]="option.lockedReason ? 'true' : null"
           (mousedown)="$event.preventDefault()"
-          (mouseenter)="active.set(index)"
+          (mouseenter)="!option.lockedReason && active.set(index)"
           (click)="pick(option)"
         >
           @if (option.code) {
             <span class="code" dir="ltr">{{ option.code }}</span>
           }
           <span class="label">{{ option.label }}</span>
+          @if (option.lockedReason) {
+            <span class="reason">{{ option.lockedReason }}</span>
+          }
           @if (isPicked(option)) {
             <svg class="tick" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg>
           }

@@ -111,7 +111,7 @@ describe('JournalListPage (D108)', () => {
     backend.expectOne('/api/journal-entries?accountId=7&page=1&pageSize=25').flush(ok(page([])));
     backend
       .expectOne((request) => request.url === '/api/lookups/accounts' && request.params.get('includeId') === '7')
-      .flush(ok([{ id: 7, code: '1.1.1.1', name: 'الخزنة الرئيسية', kind: 'Cash' }]));
+      .flush(ok([{ id: 7, code: '1.1.1.1', name: 'الخزنة الرئيسية', kind: 'Cash', isPostable: true }]));
     await settle();
     expect(root().querySelector<HTMLInputElement>('sr-combobox input')!.value).toBe('1.1.1.1 الخزنة الرئيسية');
   });

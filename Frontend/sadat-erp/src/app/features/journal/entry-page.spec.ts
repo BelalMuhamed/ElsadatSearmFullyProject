@@ -15,8 +15,8 @@ const refusal = (statusCode: number, code: string, message: string, errors: Reco
   [{ isSuccess: false, statusCode, code, message, errors }, { status: statusCode, statusText: 'x' }] as const;
 
 const accounts = [
-  { id: 57, code: '5.4.2', name: 'مصروفات نقل وشحن', kind: 'Normal' },
-  { id: 7, code: '1.1.1.1', name: 'الخزنة الرئيسية', kind: 'Cash' },
+  { id: 57, code: '5.4.2', name: 'مصروفات نقل وشحن', kind: 'Normal', isPostable: true },
+  { id: 7, code: '1.1.1.1', name: 'الخزنة الرئيسية', kind: 'Cash', isPostable: true },
 ];
 
 const posted = (more: Partial<JournalEntryDetail> = {}): JournalEntryDetail => ({

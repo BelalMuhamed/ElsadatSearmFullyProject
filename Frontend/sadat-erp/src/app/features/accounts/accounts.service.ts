@@ -1,5 +1,6 @@
 import { Injectable, inject } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Observable, map } from 'rxjs';
+import { ComboboxOption } from '../../shared/ui/combobox/combobox';
 import { ApiClient, DownloadedFile } from '../../core/api/api-client';
 import { Names } from '../../shared/forms/names';
 import {
@@ -13,6 +14,9 @@ import {
 } from './accounts.models';
 
 const accounts = 'accounts';
+
+/** Why a parent in a picker can't be chosen (D122). */
+const parentLocked = $localize`:@@accounts.parentLocked:حساب أب · اختار حساب تحته`;
 
 /** The API calls of «شجرة الحسابات», screen 39, its statement and the account pickers (contract M3 §2.1, §2.2, §2.4). */
 @Injectable({ providedIn: 'root' })
@@ -48,6 +52,23 @@ export class AccountsService {
    */
   lookup(purpose: AccountLookupPurpose, search: string | null, includeId?: number | null): Observable<readonly AccountOption[]> {
     return this.api.get<readonly AccountOption[]>('lookups/accounts', { purpose, search, includeId });
+  }
+
+  /**
+   * The same accounts as combobox choices (D118); a parent that matched the search comes locked,
+   * with its reason, above the accounts under it (D122).
+   */
+  choices(purpose: AccountLookupPurpose, search: string | null): Observable<readonly ComboboxOption[]> {
+    return this.lookup(purpose, search).pipe(
+      map((options) =>
+        options.map((option) => ({
+          id: option.id,
+          code: option.code,
+          label: option.name,
+          lockedReason: option.isPostable ? null : parentLocked,
+        })),
+      ),
+    );
   }
 
   /** One page of an account's posted lines between `from` and `to` (the current month when left out). */
