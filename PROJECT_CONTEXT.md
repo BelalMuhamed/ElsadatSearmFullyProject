@@ -2,13 +2,13 @@
 _Last updated: 2026-12-15 (M3-S5 closed, next M4-S1) · Read this first in any new session · Update it with `/handoff` at the end of every session._
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
-- **Step:** M4-S1 (M4 products & warehouses: screen review + contract `Docs/docs/contracts/M4.md`) — not started.
-- **Done in this step:** nothing yet. M3-S5 closed: `852e403`, `5a8d103`, `903e665`, `ef2e969`, `5aef990`, `23e2533`, `7e1628f` + docs.
-- **In progress / next part:** start M4-S1 with `/start`: match the inventory, products, transfer, stock-count and warehouses screens against the code and write the M4 contract for Belal's approval (same shape as `contracts/M3.md`). The `sr-combobox` (D118, D122 locked rows) is ready for product/warehouse pickers.
-- **Uncommitted changes:** none (Belal's own `Frontend/sadat-erp/angular.json` left untouched). Backend build 0 errors, 313/313; frontend 324/324, lint clean, `ng build --localize` OK. Servers started by Claude may still run: API 5036 and `ng serve` 4400 — stop them before the next change that needs their files.
-- **Decisions taken in this step:** D118 a, D119 a, D120 a, D121 a, D122 b (all in CLAUDE.md and the Decisions table).
-- **Gotcha:** an API on 5036 locks the Debug `bin`: build/test with `--artifacts-path <scratchpad>/artifacts`; `dotnet test` on the `.slnx` does not build `AlSadat-Seram.Api`, so run `dotnet build` too. Migrations with `--configuration Release`. `dotnet run` without a launch profile is Production → old DB; use `--launch-profile http`. Frontend: `npx ng serve --port 4400 --host 127.0.0.1`. Dev DB = `SadatSearmErp` on `.\SQLEXPRESS` (Windows login; `sqlcmd -I` for writes, filtered indexes). The journal is empty after D113. No servers running.
-- **Open questions:** Hosting: Huawei Cloud Egypt instead of Azure — not decided, revisit at the deploy session. `TaxCard` = "14" stays on purpose (D102). Draft vs confirm numbering for invoices — decide in M6/M7. The design writes account codes without dots (`1101`); we keep D9 (dotted).
+- **Step:** M4-S1 (M4 products & warehouses: screen review + contract `Docs/docs/contracts/M4.md`) — decisions taken, contract not written yet.
+- **Done in this step:** decisions D123–D127 recorded (CLAUDE.md, Decisions table, tracker, README › M4-S1 «مخطط»).
+- **In progress / next part:** write `Docs/docs/contracts/M4.md` in 3 parts, commit + push after each: (1) §1 tables + permissions + `IStockLedger` (categories, products, warehouses, `StockMovements`, transfers, counts, quantity `decimal(18,3)` D124, count lock D127, opening import D125, old invoice writers D126); (2) §2 endpoints (products, categories, warehouses, matrix, item card, transfers, counts, lookups) + what gets deleted; (3) §3 messages ar/en + §4 review points. Then Belal approves the contract → close M4-S1.
+- **Uncommitted changes:** CLAUDE.md, PROJECT_CONTEXT.md, TRACKER.xlsx, README (decisions). Build 0 errors (2026-12-15, before any change). Belal's own `Frontend/sadat-erp/angular.json` left untouched.
+- **Decisions taken in this step:** D123 a, D124 b, D125 a, D126 a, D127 b (2026-12-15).
+- **Gotcha:** an API on 5036 locks the Debug `bin`: build/test with `--artifacts-path <scratchpad>/artifacts`; `dotnet test` on the `.slnx` does not build `AlSadat-Seram.Api`, so run `dotnet build` too. Migrations with `--configuration Release`. `dotnet run` without a launch profile is Production → old DB; use `--launch-profile http`. Frontend: `npx ng serve --port 4400 --host 127.0.0.1`. Dev DB = `SadatSearmErp` on `.\SQLEXPRESS` (Windows login; `sqlcmd -I` for writes, filtered indexes). The dev DB has 0 products and 0 warehouses.
+- **Open questions:** D127 b contradicts screen 34's line «لحد الاعتماد، الحركات على المخزن ده بتتسجل عادي» — the contract replaces it with «المخزن مقفول للحركة لحد الاعتماد أو الإلغاء» (Belal's choice). Hosting: Huawei Cloud Egypt instead of Azure — not decided, revisit at the deploy session. `TaxCard` = "14" stays on purpose (D102). Draft vs confirm numbering for invoices — decide in M6/M7. The design writes account codes without dots (`1101`); we keep D9 (dotted).
 
 ## Overview
 ERP for Sadat Searm (sanitary-ware / plumbing products manufacturer & distributor): sales/purchase invoices, stock & warehouses,
@@ -192,6 +192,11 @@ Plan: `Docs/docs/refactor/PLAN.md` (online original: https://claude.ai/artifact/
 | 2026-12-13 | **D120** (M3-S5) «عرض الحركة» is its own page `/accounts/statement/{id}` | full-width table, shareable link | drawer over the tree |
 | 2026-12-13 | **D121** (M3-S5) The balance card shows the difference only | no misleading guess of the wrong line | guess when one line is on the smaller side |
 | 2026-12-15 | **D122** (M3-S5) A picker search matching a parent account lists the accounts under it, the parent as a locked row (`isPostable: false`) | the accountant searches by the group he knows and sees why the parent can't be picked | leave as is; allow posting on parents |
+| 2026-12-15 | **D123** (M4-S1) Inventory permission codes: `Inventory.Products/ProductCategories/Warehouses/Stock/Transfers/StockCounts`, cost behind `Stock.ViewCost`, approve and deactivate ▲ | matches the design («الجرد · تأكيد»، «عرض التكلفة») and lets each job get only its part | fewer codes (categories inside products, transfer inside stock) |
+| 2026-12-15 | **D124** (M4-S1) Quantities `decimal(18,3)` everywhere, sales/inspection items move off `int` | any unit (metre, kilo) works later without another migration | `int` pieces everywhere |
+| 2026-12-15 | **D125** (M4-S1) Opening stock by Excel import per warehouse with unit cost → opening movements + Dr Inventory / Cr Opening balances | cost is right from day one and the books balance | first count as opening; purchase invoices only |
+| 2026-12-15 | **D126** (M4-S1) Old purchase/sales services move `Stock` only through `IStockLedger` from M4-S3 | the item card and the balance always agree | leave them until M6/M7 |
+| 2026-12-15 | **D127** (M4-S1) A warehouse under a running count accepts no movement; difference = counted − book | no mismatch from sales during the count | movements continue, difference against the start snapshot (the design's text) |
 
 ## Pending decisions (decide when their module comes)
 D6 BackgroundService jobs · D11 wallet+ledger · D12 HR questions · D13 loyalty cash expense account · D14 warranty duration · D15 purchases before sales.
