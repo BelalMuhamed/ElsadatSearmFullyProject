@@ -58,6 +58,8 @@ using System.Security.Claims;
 using System.Text;
 using Application.Services.contract.Settings;
 using Infrastructure.Services.Settings;
+using Application.Services.contract.Inventory;
+using Infrastructure.Services.Inventory;
 using System.Text.Encodings.Web;
 using System.Threading.RateLimiting;
 internal class Program
@@ -108,6 +110,7 @@ internal class Program
         builder.Services.AddScoped<ILeaveTypeService, LeaveTypeService>();
         builder.Services.AddScoped<IHolidayService, HolidayService>();
         builder.Services.AddScoped<IDepartmentService, DepartmentService>();
+        builder.Services.AddScoped<IProductCategoryService, ProductCategoryService>();
         builder.Services.AddScoped<ILookupService, LookupService>();
         builder.Services.AddScoped<IChangeLogService, ChangeLogService>();
         builder.Services.Configure<FileStorageOptions>(builder.Configuration.GetSection(FileStorageOptions.SectionName));
@@ -147,6 +150,8 @@ internal class Program
                 policy.Requirements.Add(new Infrastructure.Authorization.PermissionRequirement(Domain.Common.PermissionPolicies.CatalogReadCodes)));
             options.AddPolicy(Domain.Common.PermissionPolicies.CategoryListRead, policy =>
                 policy.Requirements.Add(new Infrastructure.Authorization.PermissionRequirement(Domain.Common.PermissionPolicies.CategoryListReadCodes)));
+            options.AddPolicy(Domain.Common.PermissionPolicies.ProductCategoryListRead, policy =>
+                policy.Requirements.Add(new Infrastructure.Authorization.PermissionRequirement(Domain.Common.PermissionPolicies.ProductCategoryListReadCodes)));
         });
         builder.Services.AddSingleton<IAuthorizationHandler, Infrastructure.Authorization.PermissionAuthorizationHandler>();
         builder.Services.AddSingleton<IAuthorizationHandler, Infrastructure.Authorization.SuperAdminRolesHandler>();

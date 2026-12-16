@@ -19,4 +19,11 @@ public static class PermissionPolicies
     /// <summary>The codes behind <see cref="CategoryListRead"/>.</summary>
     public static readonly string[] CategoryListReadCodes =
         [AdminPermissions.UsersView, AdminPermissions.PermissionCategoriesView];
+
+    /// <summary><c>GET /api/product-categories</c>: the categories tab and the products screen (contract M4 §2.2).</summary>
+    public const string ProductCategoryListRead = "Policy.ProductCategories.List";
+
+    /// <summary>The codes behind <see cref="ProductCategoryListRead"/>.</summary>
+    public static readonly string[] ProductCategoryListReadCodes =
+        [InventoryPermissions.ProductCategoriesView, InventoryPermissions.ProductsView];
 }
