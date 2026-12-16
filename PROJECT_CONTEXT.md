@@ -2,13 +2,13 @@
 _Last updated: 2026-12-15 (M3-S5 closed, next M4-S1) · Read this first in any new session · Update it with `/handoff` at the end of every session._
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
-- **Step:** M4-S2 (backend: product categories, products, warehouses + `Inventory` permissions; contract `Docs/docs/contracts/M4.md` §1.1–§1.5, §1.11, §2.1–§2.3, §2.8–§2.9) — not started.
-- **Done in this step:** nothing yet. M4-S1 closed: contract M4 approved (`68a198b`, `5565dda`, `33e073c`, `c031b41` + close commit).
-- **In progress / next part:** start M4-S2 with `/start`: read §1.1–§1.5 + §1.11 of contract M4 and the old `ProductServcie`/`StoreService`/`ProductController`/`StoreController`, then explain the parts and wait for OK. Movements/ledger are M4-S3; transfers/counts/matrix are M4-S4.
-- **Uncommitted changes:** none (Belal's own `Frontend/sadat-erp/angular.json` left untouched). Backend build 0 errors (2026-12-15).
-- **Decisions taken in this step:** none yet. M4-S1: D123 a, D124 b, D125 a, D126 a, D127 b, D128 (all 14 review points a).
+- **Step:** M4-S2 (backend: product categories, products, warehouses + `Inventory` permissions; contract `Docs/docs/contracts/M4.md` §1.1–§1.5, §1.11, §2.1–§2.3, §2.8–§2.9). Parts: 1 tables+permissions+migration+delete old code · 2 categories API · 3 products API (image, export, import) · 4 warehouses API (no deactivate, D129) · 5 lookups + audit fields + tests.
+- **Done in this step:** explanation approved (D129 a, D130 a).
+- **In progress / next part:** part 1 — entities `ProductCategory`, `Products` (NameAr/NameEn/Code/CategoryId/PointsPerUnit/MinStockPerWarehouse/IsActive, IAuditedEntity), `Store`→`Warehouse`, `Stock.WarehouseId` decimal(18,3); `InventoryPermissions` + catalog + seed categories; `AuditAreas.Inventory`; delete old controllers/services (D130); rename uses in purchase/sales services; migration `M4ProductsWarehouses`.
+- **Uncommitted changes:** decisions D129/D130 docs (CLAUDE.md, PROJECT_CONTEXT, tracker, README, contract). Belal's `Frontend/sadat-erp/angular.json` untouched. Backend build 0 errors (2026-12-15).
+- **Decisions taken in this step:** D129 a, D130 a (2026-12-16).
 - **Gotcha:** an API on 5036 locks the Debug `bin`: build/test with `--artifacts-path <scratchpad>/artifacts`; `dotnet test` on the `.slnx` does not build `AlSadat-Seram.Api`, so run `dotnet build` too. Migrations with `--configuration Release`. `dotnet run` without a launch profile is Production → old DB; use `--launch-profile http`. Frontend: `npx ng serve --port 4400 --host 127.0.0.1`. Dev DB = `SadatSearmErp` on `.\SQLEXPRESS` (Windows login; `sqlcmd -I` for writes, filtered indexes); 0 products and 0 warehouses. `Category.*` message keys belong to permission categories — product categories use `ProductCategory.*`.
-- **Open questions:** Hosting: Huawei Cloud Egypt instead of Azure — not decided, revisit at the deploy session. `TaxCard` = "14" stays on purpose (D102). Draft vs confirm numbering for invoices — decide in M6/M7. The design writes account codes without dots (`1101`); we keep D9 (dotted). Screen 34's line about movements during a count is replaced by D127 (warehouse locked).
+- **Open questions:** Hosting: Huawei Cloud Egypt instead of Azure — not decided, revisit at the deploy session. `TaxCard` = "14" stays on purpose (D102). Draft vs confirm numbering for invoices — decide in M6/M7. The design writes account codes without dots (`1101`); we keep D9 (dotted).
 
 ## Overview
 ERP for Sadat Searm (sanitary-ware / plumbing products manufacturer & distributor): sales/purchase invoices, stock & warehouses,
@@ -198,6 +198,8 @@ Plan: `Docs/docs/refactor/PLAN.md` (online original: https://claude.ai/artifact/
 | 2026-12-15 | **D126** (M4-S1) Old purchase/sales services move `Stock` only through `IStockLedger` from M4-S3 | the item card and the balance always agree | leave them until M6/M7 |
 | 2026-12-15 | **D127** (M4-S1) A warehouse under a running count accepts no movement; difference = counted − book | no mismatch from sales during the count | movements continue, difference against the start snapshot (the design's text) |
 | 2026-12-15 | **D128** (M4-S1) M4 contract review: all 14 points (a) | see contract M4 §4 | the (b) options listed there |
+| 2026-12-16 | **D129** (M4-S2) Warehouse deactivate/activate/preview built in M4-S4 with transfers | the deactivation moves stock by a transfer; written once | empty-warehouse-only version now |
+| 2026-12-16 | **D130** (M4-S2) Delete the 5 old inventory controllers + 6 services + DTOs in M4-S2 | the renames break them and no screen uses them | patch the 3 stock/transfer ones until M4-S3/S4 |
 
 ## Pending decisions (decide when their module comes)
 D6 BackgroundService jobs · D11 wallet+ledger · D12 HR questions · D13 loyalty cash expense account · D14 warranty duration · D15 purchases before sales.
