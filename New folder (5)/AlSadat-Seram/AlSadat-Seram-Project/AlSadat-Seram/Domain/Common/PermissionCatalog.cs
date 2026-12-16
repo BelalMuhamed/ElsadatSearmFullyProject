@@ -16,6 +16,7 @@ public sealed class PermissionCatalog : IPermissionCatalog
         [
             EmployeePermissions.Module,
             GeneralSettingsPermissions.Module,
+            InventoryPermissions.Module,
             AccountingPermissions.Module,
             AdminPermissions.Module,
         ];

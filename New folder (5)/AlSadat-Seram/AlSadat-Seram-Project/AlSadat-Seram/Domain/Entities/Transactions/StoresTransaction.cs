@@ -17,8 +17,8 @@ namespace Domain.Entities.Transactions
         [ForeignKey(nameof(Destenation))]
 
         public int? DestenationId { get; set; }
-        public  Store? Source { get; set; }
-        public Store? Destenation { get; set; }
+        public  Warehouse? Source { get; set; }
+        public Warehouse? Destenation { get; set; }
         public string MakeTransactionUser { get; set; }
         public DateTime CreatedAt { get; set; } 
 

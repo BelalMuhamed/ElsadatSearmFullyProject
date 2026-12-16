@@ -18,4 +18,7 @@ public static class AuditAreas
     public const string CompanyProfile = "CompanyProfile";
     public const string LeaveTypes = "LeaveTypes";
     public const string Departments = "Departments";
+
+    /// <summary>Product categories and warehouses (contract M4 §1.1).</summary>
+    public const string Inventory = "Inventory";
 }

@@ -79,7 +79,8 @@ namespace Infrastructure.Data
         public DbSet<Copoun> CopounGeneralSetting { get; set; }
         public DbSet<Billdiscounts> BillDiscounts { get; set; }
         public DbSet<Stock> Stocks { get; set; }
-        public DbSet<Store> Stores { get; set; }
+        public DbSet<Warehouse> Warehouses { get; set; }
+        public DbSet<ProductCategory> ProductCategories { get; set; }
         public DbSet<StoresTransaction> StoresTransaction { get; set; }
         public DbSet<TransactionProducts> transactionProducts { get; set; }
         public DbSet<JournalEntries> journalEntries { get; set; }
@@ -174,7 +175,7 @@ namespace Infrastructure.Data
                 .OnDelete(DeleteBehavior.NoAction);
            
             builder.Entity<Stock>()
-                .HasKey(x => new { x.StoreId,x.ProductId });
+                .HasKey(x => new { x.WarehouseId, x.ProductId });
 
             builder.Entity<TransactionProducts>()
                 .HasKey(s => new { s.ProductId,s.TransactionId });
@@ -209,17 +210,6 @@ namespace Infrastructure.Data
                 .WithMany()
                 .HasForeignKey(p => p.RepresentativeID)
                 .OnDelete(DeleteBehavior.Restrict); 
-            builder.Entity<Products>()
-             .HasIndex(p => p.productCode)
-             .IsUnique()     
-             .HasDatabaseName("IX_Product_Code") 
-             .IsClustered(false);
-
-            // Non-unique non-clustered index على الاسم
-            builder.Entity<Products>()
-               .HasIndex(p => p.Name)
-                .HasDatabaseName("IX_Product_Name")
-                .IsClustered(false);
             builder.Entity<Previews>()
                 .HasOne(p => p.City)
                 .WithMany(c => c.Previews)
@@ -399,12 +389,6 @@ namespace Infrastructure.Data
             builder.Entity<JournalEntries>()
                .HasIndex(j => j.ReferenceNo)
                .HasDatabaseName("IX_JournalEntries_ReferenceNo");
-            builder.Entity<Products>()
-      .HasIndex(p => p.productCode)
-      .IsUnique()
-      .HasFilter("[productCode] IS NOT NULL")
-      .HasDatabaseName("IX_Prroducts_ReferenceNo")
-      .IsClustered(false);
             builder.Entity<ChartOfAccounts>()
     .HasIndex(x => x.AccountCode)
     .HasDatabaseName("IX_ChartOfAccounts_AccountCode");
@@ -427,6 +411,7 @@ namespace Infrastructure.Data
             ConfigureNotifications(builder);
             ConfigurePrintLogs(builder);
             ConfigureAttachments(builder);
+            ConfigureInventory(builder);
             ConfigurePermissionCatalog(builder);
             builder.ApplyConfiguration(new ChartOfAccountsConfiguration());
             PartyAccountLinks.Configure(builder);
@@ -461,6 +446,40 @@ namespace Infrastructure.Data
         /// Stored files (F11, D8): read by owner, newest first. No foreign key to the owner (any table can own
         /// files); the owning module checks the owner before every call.
         /// </summary>
+        /// <summary>
+        /// Product categories, products and warehouses (contract M4 §1.2–§1.4): unique Arabic names, a
+        /// unique product code, and at most one default warehouse (filtered unique index).
+        /// </summary>
+        private static void ConfigureInventory(ModelBuilder builder)
+        {
+            builder.Entity<ProductCategory>(category =>
+            {
+                ConfigureReference(category);
+                category.HasIndex(c => c.NameAr).IsUnique();
+            });
+
+            builder.Entity<Products>(product =>
+            {
+                ConfigureReference(product);
+                product.Property(p => p.NameAr).IsRequired();
+                product.HasIndex(p => p.NameAr).IsUnique();
+                product.Property(p => p.Code).HasMaxLength(Domain.Entities.Products.CodeMaxLength).IsRequired();
+                product.HasIndex(p => p.Code).IsUnique();
+                product.HasOne(p => p.Category).WithMany().HasForeignKey(p => p.CategoryId).OnDelete(DeleteBehavior.NoAction);
+            });
+
+            builder.Entity<Warehouse>(warehouse =>
+            {
+                warehouse.ToTable("Warehouses");
+                warehouse.Property(w => w.NameAr).HasMaxLength(ILocalizedName.MaxLength).IsRequired();
+                warehouse.Property(w => w.NameEn).HasMaxLength(ILocalizedName.MaxLength);
+                warehouse.HasIndex(w => w.NameAr).IsUnique();
+                warehouse.HasIndex(w => w.IsDefault).IsUnique().HasFilter("[IsDefault] = 1");
+                warehouse.Property(w => w.Status).HasDefaultValue(WarehouseStatus.Active);
+                warehouse.HasOne(w => w.Keeper).WithMany().HasForeignKey(w => w.KeeperUserId).OnDelete(DeleteBehavior.NoAction);
+            });
+        }
+
         private static void ConfigureAttachments(ModelBuilder builder)
         {
             builder.Entity<Attachment>(attachment =>

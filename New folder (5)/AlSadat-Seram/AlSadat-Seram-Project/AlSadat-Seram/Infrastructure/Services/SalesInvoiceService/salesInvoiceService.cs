@@ -271,7 +271,7 @@ namespace Infrastructure.Services.SalesInvoiceService
                     var PointsPerItemUnit = await unitOfWork.GetRepository<Products, int>()
                         .GetQueryable()
                         .Where(p => p.Id == itemDto.productID)
-                        .Select(p => p.PointPerUnit)
+                        .Select(p => p.PointsPerUnit)
                         .FirstOrDefaultAsync();
 
                     if (PointsPerItemUnit == null)
@@ -420,7 +420,7 @@ namespace Infrastructure.Services.SalesInvoiceService
 
                         withdrawnquantityPerProduct += (int)stock.withdrawnQuantity;
                        
-                        var targetStock = await unitOfWork.GetRepository<Stock, int>().FindAsync(s => s.StoreId == stock.storeId && s.ProductId == pro.productId);
+                        var targetStock = await unitOfWork.GetRepository<Stock, int>().FindAsync(s => s.WarehouseId == stock.storeId && s.ProductId == pro.productId);
                         if (targetStock == null)
                             return Result<string>.Failure($"{pro.productName}عفوا لا يوجد مخزون من المنتج " + $"{stock.storeName} داخل المخزن ", HttpStatusCode.BadRequest);
                         TotalCostAmount += ((decimal)targetStock.AvgCost * (decimal)stock.withdrawnQuantity);
@@ -658,7 +658,7 @@ namespace Infrastructure.Services.SalesInvoiceService
                         .GetRepository<Products, int>()
                         .GetQueryable()
                         .Where(p => p.Id == item.productID)
-                        .Select(p => p.PointPerUnit)
+                        .Select(p => p.PointsPerUnit)
                         .FirstOrDefaultAsync();
 
                     if (pointsPerUnit == null)
@@ -955,7 +955,7 @@ namespace Infrastructure.Services.SalesInvoiceService
                         sellingPrice=i.SellingPrice,
                         precentageRival=i.PrecentageRival,
                         productID=(int)i.ProductID,
-                        productName=i.Product.Name + i.Product.productCode,
+                        productName=i.Product.NameAr + i.Product.Code,
                         quantity=i.Quantity,
                         rivalValue=i.RivalValue,
                         totalGrowthAmount=i.TotalGrowthAmount,
@@ -991,7 +991,7 @@ namespace Infrastructure.Services.SalesInvoiceService
                 // جلب كل السحوبات المرتبطة بالـ invoiceId
                 var withdrawnList = await unitOfWork.GetRepository<SalesInvoiceItemStoresQuantities, int>()
                     .GetQueryable()
-                    .Include(s => s.Store)
+                    .Include(s => s.Warehouse)
                     .Where(s => s.InvoiceId == id)
                     .ToListAsync();
 
@@ -1003,7 +1003,7 @@ namespace Infrastructure.Services.SalesInvoiceService
                         .Select(s => new ProductStockPerStoreDto
                         {
                             storeId = s.StoreID,
-                            storeName = s.Store?.StoreName,
+                            storeName = s.Warehouse?.NameAr,
                             avaliableQuantity = null,
                             withdrawnQuantity = s.Quantity
                         })
@@ -1013,7 +1013,7 @@ namespace Infrastructure.Services.SalesInvoiceService
                     {
                         id = i.Id,
                         productID = (int)i.ProductID,
-                        productName = i.Product.Name + (i.Product.productCode ?? ""),
+                        productName = i.Product.NameAr + i.Product.Code,
                         sellingPrice = i.SellingPrice,
                         quantity = i.Quantity,
                         precentageRival = i.PrecentageRival,
@@ -1272,7 +1272,7 @@ namespace Infrastructure.Services.SalesInvoiceService
                 {
                     var stock = await unitOfWork
                         .GetRepository<Stock, int>()
-                        .FindAsync(s => s.StoreId == item.StoreID && s.ProductId == item.ProductId);
+                        .FindAsync(s => s.WarehouseId == item.StoreID && s.ProductId == item.ProductId);
 
                     if (stock == null)
                         return Result<string>.Failure("المخزون غير موجود", HttpStatusCode.BadRequest);

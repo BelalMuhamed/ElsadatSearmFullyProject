@@ -55,9 +55,28 @@ public class AuditedColumnsTests
     {
         var columns = AuditEntriesInterceptor.DiffedColumnsOf(Entity<Products>());
 
-        Assert.Contains(nameof(Products.Name), columns);
-        Assert.DoesNotContain("IsDeleted", columns);
-        Assert.DoesNotContain("CreateBy", columns);
+        Assert.Equal(
+            new[]
+            {
+                nameof(Products.CategoryId), nameof(Products.Code), nameof(Products.IsActive),
+                nameof(Products.MinStockPerWarehouse), nameof(Products.NameAr), nameof(Products.NameEn),
+                nameof(Products.PointsPerUnit), nameof(Products.SellingPrice)
+            },
+            columns.Order(StringComparer.Ordinal));
+    }
+
+    [Fact]
+    public void A_warehouse_is_diffed_on_its_screen_fields_only()
+    {
+        var columns = AuditEntriesInterceptor.DiffedColumnsOf(Entity<Warehouse>());
+
+        Assert.Equal(
+            new[]
+            {
+                nameof(Warehouse.IsDefault), nameof(Warehouse.KeeperUserId), nameof(Warehouse.NameAr),
+                nameof(Warehouse.NameEn), nameof(Warehouse.Status)
+            },
+            columns.Order(StringComparer.Ordinal));
     }
 
     [Fact]

@@ -2367,6 +2367,48 @@ namespace Infrastructure.Migrations
                     b.ToTable("PrintLogs");
                 });
 
+            modelBuilder.Entity("Domain.Entities.ProductCategory", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsActive")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
+
+                    b.Property<string>("NameAr")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("NameEn")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("NameAr")
+                        .IsUnique();
+
+                    b.ToTable("ProductCategories");
+                });
+
             modelBuilder.Entity("Domain.Entities.Products", b =>
                 {
                     b.Property<int>("Id")
@@ -2375,57 +2417,58 @@ namespace Infrastructure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<DateTime?>("CreateAt")
-                        .HasColumnType("datetime2");
+                    b.Property<int>("CategoryId")
+                        .HasColumnType("int");
 
-                    b.Property<string>("CreateBy")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<DateTime?>("DeleteAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("DeleteBy")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<bool>("IsDeleted")
-                        .HasColumnType("bit");
-
-                    b.Property<string>("Name")
+                    b.Property<string>("Code")
                         .IsRequired()
-                        .HasColumnType("nvarchar(450)");
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
-                    b.Property<int>("PointPerUnit")
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsActive")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
+
+                    b.Property<decimal>("MinStockPerWarehouse")
+                        .HasColumnType("decimal(18,3)");
+
+                    b.Property<string>("NameAr")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("NameEn")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<int>("PointsPerUnit")
                         .HasColumnType("int");
 
                     b.Property<decimal>("SellingPrice")
                         .HasColumnType("money");
 
-                    b.Property<int>("TheSmallestPossibleQuantity")
-                        .HasColumnType("int");
-
-                    b.Property<DateTime?>("UpdateAt")
+                    b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("UpdateBy")
+                    b.Property<string>("UpdatedBy")
                         .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("productCode")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(450)");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("Name")
-                        .HasDatabaseName("IX_Product_Name");
+                    b.HasIndex("CategoryId");
 
-                    SqlServerIndexBuilderExtensions.IsClustered(b.HasIndex("Name"), false);
+                    b.HasIndex("Code")
+                        .IsUnique();
 
-                    b.HasIndex("productCode")
-                        .IsUnique()
-                        .HasDatabaseName("IX_Prroducts_ReferenceNo")
-                        .HasFilter("[productCode] IS NOT NULL");
-
-                    SqlServerIndexBuilderExtensions.IsClustered(b.HasIndex("productCode"), false);
+                    b.HasIndex("NameAr")
+                        .IsUnique();
 
                     b.ToTable("Products");
                 });
@@ -2542,7 +2585,7 @@ namespace Infrastructure.Migrations
 
             modelBuilder.Entity("Domain.Entities.Stock", b =>
                 {
-                    b.Property<int>("StoreId")
+                    b.Property<int>("WarehouseId")
                         .HasColumnType("int");
 
                     b.Property<int>("ProductId")
@@ -2552,7 +2595,7 @@ namespace Infrastructure.Migrations
                         .HasColumnType("money");
 
                     b.Property<decimal>("Quantity")
-                        .HasColumnType("decimal(18,2)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<byte[]>("RowVersion")
                         .IsConcurrencyToken()
@@ -2560,31 +2603,11 @@ namespace Infrastructure.Migrations
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("rowversion");
 
-                    b.HasKey("StoreId", "ProductId");
+                    b.HasKey("WarehouseId", "ProductId");
 
                     b.HasIndex("ProductId");
 
                     b.ToTable("Stocks");
-                });
-
-            modelBuilder.Entity("Domain.Entities.Store", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("StoreName")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<bool>("isDeleted")
-                        .HasColumnType("bit");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("Stores");
                 });
 
             modelBuilder.Entity("Domain.Entities.Supplier", b =>
@@ -3222,6 +3245,66 @@ namespace Infrastructure.Migrations
                     b.ToTable("UserPreferences");
                 });
 
+            modelBuilder.Entity("Domain.Entities.Warehouse", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsDefault")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("KeeperUserId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("NameAr")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("NameEn")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<byte>("Status")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("tinyint")
+                        .HasDefaultValue((byte)1);
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("IsDefault")
+                        .IsUnique()
+                        .HasFilter("[IsDefault] = 1");
+
+                    b.HasIndex("KeeperUserId");
+
+                    b.HasIndex("NameAr")
+                        .IsUnique();
+
+                    b.ToTable("Warehouses", (string)null);
+                });
+
             modelBuilder.Entity("Domain.Entities.WarrantCertificates", b =>
                 {
                     b.Property<int>("Id")
@@ -3627,7 +3710,7 @@ namespace Infrastructure.Migrations
                         .WithMany()
                         .HasForeignKey("JournalEntryId");
 
-                    b.HasOne("Domain.Entities.Store", "Store")
+                    b.HasOne("Domain.Entities.Warehouse", "Warehouse")
                         .WithMany()
                         .HasForeignKey("SetteledStoreId");
 
@@ -3637,7 +3720,7 @@ namespace Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.ClientCascade)
                         .IsRequired();
 
-                    b.Navigation("Store");
+                    b.Navigation("Warehouse");
 
                     b.Navigation("journalEntry");
 
@@ -3673,7 +3756,7 @@ namespace Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.ClientCascade)
                         .IsRequired();
 
-                    b.HasOne("Domain.Entities.Store", "Store")
+                    b.HasOne("Domain.Entities.Warehouse", "Warehouse")
                         .WithMany()
                         .HasForeignKey("StoreID")
                         .OnDelete(DeleteBehavior.ClientCascade)
@@ -3683,7 +3766,7 @@ namespace Infrastructure.Migrations
 
                     b.Navigation("SalesInvoice");
 
-                    b.Navigation("Store");
+                    b.Navigation("Warehouse");
                 });
 
             modelBuilder.Entity("Domain.Entities.Invoices.SalesInvoiceItems", b =>
@@ -3830,6 +3913,17 @@ namespace Infrastructure.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("Domain.Entities.Products", b =>
+                {
+                    b.HasOne("Domain.Entities.ProductCategory", "Category")
+                        .WithMany()
+                        .HasForeignKey("CategoryId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("Category");
+                });
+
             modelBuilder.Entity("Domain.Entities.Settings.CompanyProfile", b =>
                 {
                     b.HasOne("Domain.Entities.Files.Attachment", null)
@@ -3865,15 +3959,15 @@ namespace Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.ClientCascade)
                         .IsRequired();
 
-                    b.HasOne("Domain.Entities.Store", "Store")
+                    b.HasOne("Domain.Entities.Warehouse", "Warehouse")
                         .WithMany()
-                        .HasForeignKey("StoreId")
+                        .HasForeignKey("WarehouseId")
                         .OnDelete(DeleteBehavior.ClientCascade)
                         .IsRequired();
 
                     b.Navigation("Product");
 
-                    b.Navigation("Store");
+                    b.Navigation("Warehouse");
                 });
 
             modelBuilder.Entity("Domain.Entities.Supplier", b =>
@@ -3937,11 +4031,11 @@ namespace Infrastructure.Migrations
 
             modelBuilder.Entity("Domain.Entities.Transactions.StoresTransaction", b =>
                 {
-                    b.HasOne("Domain.Entities.Store", "Destenation")
+                    b.HasOne("Domain.Entities.Warehouse", "Destenation")
                         .WithMany()
                         .HasForeignKey("DestenationId");
 
-                    b.HasOne("Domain.Entities.Store", "Source")
+                    b.HasOne("Domain.Entities.Warehouse", "Source")
                         .WithMany()
                         .HasForeignKey("SourceId");
 
@@ -4067,6 +4161,16 @@ namespace Infrastructure.Migrations
                         .HasForeignKey("Domain.Entities.Users.UserPreferences", "UserId")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("Domain.Entities.Warehouse", b =>
+                {
+                    b.HasOne("Domain.Entities.Users.ApplicationUser", "Keeper")
+                        .WithMany()
+                        .HasForeignKey("KeeperUserId")
+                        .OnDelete(DeleteBehavior.NoAction);
+
+                    b.Navigation("Keeper");
                 });
 
             modelBuilder.Entity("Domain.Entities.WarrantCertificates", b =>

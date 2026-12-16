@@ -10,9 +10,9 @@ namespace Domain.Entities.Invoices
 {
     public class SalesInvoiceItemStoresQuantities:BaseEntity
     {
-        [ForeignKey(nameof(Store))]
+        [ForeignKey(nameof(Warehouse))]
         public int StoreID { get; set; }
-        public Store Store { get; set; }
+        public Warehouse Warehouse { get; set; }
         [ForeignKey(nameof(SalesInvoice))]
         public int InvoiceId { get; set; }
         public SalesInvoices SalesInvoice { get; set; }

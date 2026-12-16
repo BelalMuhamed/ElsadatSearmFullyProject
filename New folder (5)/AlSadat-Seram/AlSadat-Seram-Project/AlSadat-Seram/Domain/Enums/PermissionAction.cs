@@ -35,5 +35,17 @@ public enum PermissionAction : byte
     Post = 9,
 
     /// <summary>عكس (a posted entry, contract M3 §1.8).</summary>
-    Reverse = 10
+    Reverse = 10,
+
+    /// <summary>استيراد (Excel, contract M4 §1.11).</summary>
+    Import = 11,
+
+    /// <summary>عرض التكلفة: costs and stock values (contract M4 §1.11).</summary>
+    ViewCost = 12,
+
+    /// <summary>إدارة: add, edit, deactivate and delete in one cell (contract M4 §1.11).</summary>
+    Manage = 13,
+
+    /// <summary>إيقاف وتشغيل (a warehouse, contract M4 §1.11).</summary>
+    Deactivate = 14
 }

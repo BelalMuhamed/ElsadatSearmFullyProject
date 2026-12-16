@@ -34,12 +34,8 @@ namespace Application.Services.contract
         public ICopounService CopounService { get; }
         public IBillDiscount BillService { get; }
         public IEmployeeService EmployeeService { get; }
-        public IProductService ProductService { get; }
         public IDistributorsAndMerchantsService DistributorsAndMerchantsService { get; }
         public ICollectionRepresentiveRateService CollectionRepresentiveRateService { get; }
-        public IStoreTransactionService storeTransactionService { get; }
-        public IStore storeService { get; }
-        public IStockService stockService { get; }
         public ITreeAccounts treeService { get; }
         public ISupplierContract supplierService { get; }
 
@@ -54,11 +50,8 @@ namespace Application.Services.contract
         public IRepresentativeAttendanceService RepresentativeAttendanceService { get; }
 
         public IPurchaseInvoiceContract purchaseInvoiceService { get; }
-        public IWarehouseInventoryReportService warehouseInventoryReportService { get; }
-
         public IFinancialReportsService financialReports { get; }
         public ISystemAccountGuard systemAccountGuard { get; }
-        public IStoreTransactionValidator storeTransactionValidator { get; }
         /// <summary>Plumber master-data service (no chart-of-accounts integration).</summary>
         public IPlumberContract plumberService { get; }
         public IPermissionCatalogService PermissionCatalogService { get; }

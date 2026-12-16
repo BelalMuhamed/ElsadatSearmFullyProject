@@ -43,8 +43,6 @@ using Infrastructure.Services.PayrollDeductionServices;
 using Infrastructure.Services.RepresentativeAttendanceServices;
 using Infrastructure.Services.RepresentativeServices;
 using Infrastructure.Services.SalesInvoiceService;
-using Infrastructure.Services.StoreTransactionServices;
-using Infrastructure.Services.StoreTransactionServices.Validators;
 using Infrastructure.UnitOfWork;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
@@ -67,13 +65,9 @@ public class ServiceManager : IServiceManager
     private readonly Lazy<IEmployeeAttendanceService> _EmployeeAttendanceService;
     private readonly Lazy<ICopounService> _CopounService;
     private readonly Lazy<IBillDiscount> _BillDiscountService;
-    private readonly Lazy<IProductService> _ProductService;
     private readonly Lazy<IDistributorsAndMerchantsService> _DistributorsAndMerchantsService;
     private readonly Lazy<IEmployeeService> _EmployeeService;
     private readonly Lazy<ICollectionRepresentiveRateService> _CollectionRepresentiveRateService;
-    private readonly Lazy<IStoreTransactionService> _StoreTransactionService;
-    private readonly Lazy<IStore> _StoreService;
-    private readonly Lazy<IStockService> _stockService;
     private readonly Lazy<ITreeAccounts> _treeService;
     private readonly Lazy<ISupplierContract> _supplierService;
     private readonly Lazy<IPlumberContract> _PlumberService;
@@ -89,11 +83,9 @@ public class ServiceManager : IServiceManager
     private readonly Lazy<IRepresentativeAttendanceService> _RepresentativeAttendanceService;
     private readonly Lazy<IPurchaseInvoiceContract> _purchaseInvoiceService;
     private readonly IExcelReaderService excelReader;
-    private readonly Lazy<IWarehouseInventoryReportService> _warehouseInventoryReportService;
 
     private readonly Lazy<IFinancialReportsService> _financialReports;
     private readonly Lazy<ISystemAccountGuard> _systemGuard;
-    private readonly Lazy<IStoreTransactionValidator> _StoreTransactionValidator;
 
     private readonly Lazy<IPermissionCatalogService> _PermissionCatalogService;
     public ServiceManager(
@@ -116,12 +108,7 @@ public class ServiceManager : IServiceManager
             _salesInvoiceService = new Lazy<IsalesInvoiceService>(() => new salesInvoiceService(UnitOfWork, _CurrentUserService.Value));
             _CopounService = new Lazy<ICopounService>(() => new CopounService(UnitOfWork));
             _BillDiscountService = new Lazy<IBillDiscount>(() => new BillsDiscountSr(UnitOfWork));
-            _ProductService = new Lazy<IProductService>(() => new ProductServcie(UnitOfWork, _CurrentUserService.Value, ExcelReader));
             // مفيش أي:
-            _StoreTransactionValidator = new Lazy<IStoreTransactionValidator>(() => new StoreTransactionValidator(UnitOfWork));
-            _StoreTransactionService = new Lazy<IStoreTransactionService>(() => new StoreTransactionService(UnitOfWork, _StoreTransactionValidator.Value));
-            _StoreService = new Lazy<IStore>(() => new StoreService(UnitOfWork));
-            _stockService = new Lazy<IStockService>(() => new StockService(UnitOfWork));
             _systemGuard = new Lazy<ISystemAccountGuard>(() => new SystemAccountGuard(UnitOfWork));
             _financialReports = new Lazy<IFinancialReportsService>(
                 () => new FinancialReportsService(UnitOfWork, _systemGuard.Value));
@@ -144,8 +131,6 @@ public class ServiceManager : IServiceManager
 
             _EmployeeBonusService = new Lazy<IEmployeeBonusService>(() => new EmployeeBonusService(UnitOfWork, _CurrentUserService.Value));
             _RepresentativeAttendanceService = new Lazy<IRepresentativeAttendanceService>(() => new RepresentativeAttendanceService(UnitOfWork, _CurrentUserService.Value, UserManager));
-            _warehouseInventoryReportService = new Lazy<IWarehouseInventoryReportService>(
-                () => new WarehouseInventoryReportService(UnitOfWork));
             excelReader = ExcelReader;
         
     }
@@ -158,13 +143,9 @@ public class ServiceManager : IServiceManager
     public IEmployeeAttendanceService EmployeeAttendanceService => _EmployeeAttendanceService.Value;
     public ICopounService CopounService => _CopounService.Value;
     public IBillDiscount BillService => _BillDiscountService.Value;
-    public IProductService ProductService => _ProductService.Value;
     public IDistributorsAndMerchantsService DistributorsAndMerchantsService => _DistributorsAndMerchantsService.Value;
     public IEmployeeService EmployeeService => _EmployeeService.Value;
     public ICollectionRepresentiveRateService CollectionRepresentiveRateService => _CollectionRepresentiveRateService.Value;
-    public IStoreTransactionService storeTransactionService => _StoreTransactionService.Value;
-    public IStore storeService => _StoreService.Value;
-    public IStockService stockService => _stockService.Value;
     public ITreeAccounts treeService => _treeService.Value;
     public ISupplierContract supplierService => _supplierService.Value;
     public IPurchaseInvoiceContract purchaseInvoiceService => _purchaseInvoiceService.Value;
@@ -188,13 +169,10 @@ public class ServiceManager : IServiceManager
     IRepresentativeService IServiceManager._RepresentativeService => _RepresentativeService.Value;
     public IRepresentativeAttendanceService RepresentativeAttendanceService => _RepresentativeAttendanceService.Value;
 
-    public IWarehouseInventoryReportService warehouseInventoryReportService
-          => _warehouseInventoryReportService.Value;
 
     public IFinancialReportsService financialReports => _financialReports.Value;
     public ISystemAccountGuard systemAccountGuard => _systemGuard.Value;
 
-    public IStoreTransactionValidator storeTransactionValidator => _StoreTransactionValidator.Value;
     public IPlumberContract plumberService => _PlumberService.Value;
     public IPermissionCatalogService PermissionCatalogService => _PermissionCatalogService.Value;
 }

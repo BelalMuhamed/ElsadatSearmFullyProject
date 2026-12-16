@@ -1,6 +1,5 @@
 ﻿using AlSadatSeram.Services.contract;
 using Application.DTOs;
-using Application.DTOs.ProductsDtos;
 using Application.Helper;
 using Application.Services.contract;
 using Domain.Common;
@@ -415,7 +414,7 @@ namespace Infrastructure.Services
                     foreach (var item in invoice.PurchaseInvoiceItems)
                     {
                         var stock = await unitOfWork.GetRepository<Stock, int>()
-                            .FindAsync(s => s.ProductId == item.ProductId && s.StoreId == dto.settledStoreId);
+                            .FindAsync(s => s.ProductId == item.ProductId && s.WarehouseId == dto.settledStoreId);
 
                         var unitCost = item.TotalNetAmount / item.Quantity;
 
@@ -424,7 +423,7 @@ namespace Infrastructure.Services
                             await unitOfWork.GetRepository<Stock, int>().AddWithoutSaveAsync(new Stock
                             {
                                 ProductId =(int)item.ProductId,
-                                StoreId = (int)dto.settledStoreId,
+                                WarehouseId = (int)dto.settledStoreId,
                                 Quantity = item.Quantity,
                                 AvgCost = unitCost
                             });
@@ -512,7 +511,7 @@ namespace Infrastructure.Services
                     {
                         var stock = await unitOfWork.GetRepository<Stock, int>()
                             .FindAsync(s => s.ProductId == item.ProductId
-                                         && s.StoreId == invoice.SetteledStoreId);
+                                         && s.WarehouseId == invoice.SetteledStoreId);
 
                         if (stock == null || stock.Quantity < item.Quantity)
                             return Result<string>.Failure(
@@ -525,7 +524,7 @@ namespace Infrastructure.Services
                     {
                         var stock = await unitOfWork.GetRepository<Stock, int>()
                             .FindAsync(s => s.ProductId == item.ProductId
-                                         && s.StoreId == invoice.SetteledStoreId);
+                                         && s.WarehouseId == invoice.SetteledStoreId);
 
                         var totalStockCost = stock.Quantity * stock.AvgCost;
                         var invoiceItemTotalCost = item.TotalNetAmount;
@@ -616,7 +615,7 @@ namespace Infrastructure.Services
         public async Task<ApiResponse<List<PurchaseInvoiceDtos>>> GetAllPurchaseInvoicies(PurchaseInvoiceFilters req)
         {
             IQueryable<PurchaseInvoice> query = unitOfWork.GetRepository<PurchaseInvoice, int>().GetQueryable()
-                .Include(p => p.supplier).Include(p => p.Store);
+                .Include(p => p.supplier).Include(p => p.Warehouse);
 
             if (req.invoiceNumber != null)
             {
@@ -667,7 +666,7 @@ namespace Infrastructure.Services
                         taxPrecentage = p.TaxPrecentage,
                         taxValue = p.TaxValue,
                         settledStoreId = p.SetteledStoreId,
-                        settledStoreName = p.Store.StoreName,
+                        settledStoreName = p.Warehouse.NameAr,
                         updatedAt   =p.UpdateAt,
                         updatedBy=p.UpdateBy
                     }).OrderByDescending(x=>x.createdAt).ToListAsync();
@@ -694,7 +693,7 @@ namespace Infrastructure.Services
                         taxPrecentage = p.TaxPrecentage,
                         taxValue = p.TaxValue,
                         settledStoreId = p.SetteledStoreId,
-                        settledStoreName = p.Store.StoreName
+                        settledStoreName = p.Warehouse.NameAr
                     })
                     .ToListAsync();
 
@@ -718,7 +717,7 @@ namespace Infrastructure.Services
             var invoice = await unitOfWork.GetRepository<PurchaseInvoice, int>()
                 .GetQueryable()
                 .Include(p => p.supplier)
-                .Include(p => p.Store)
+                .Include(p => p.Warehouse)
                 .Include(p => p.PurchaseInvoiceItems).ThenInclude(i=>i.Product)
                 .FirstOrDefaultAsync(p => p.Id == id);
 
@@ -745,11 +744,11 @@ namespace Infrastructure.Services
                 settledStatus = invoice.SettledStatus != null? (int?)invoice.SettledStatus: null,
                 deleteStatus = invoice.DeleteStatus != null? (int?)invoice.DeleteStatus: null,
                 settledStoreId = invoice.SetteledStoreId,
-                settledStoreName = invoice.Store?.StoreName,
+                settledStoreName = invoice.Warehouse?.NameAr,
                 items = invoice.PurchaseInvoiceItems.Select(i => new PurchaseInvoiceItemsDtos
                 {
                     productId = i.Product.Id,
-                   productName = i.Product.Name+ "|"+ i.Product.productCode,
+                   productName = i.Product.NameAr + "|" + i.Product.Code,
                     quantity = i.Quantity,
                     buyingPricePerUnit = i.BuyingPricePerUnit,
                     precentageRival = i.PrecentageRival,

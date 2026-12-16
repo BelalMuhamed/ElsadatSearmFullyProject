@@ -1,6 +1,5 @@
 ﻿using Application.CommonPagination;
 using Application.DTOs;
-using Application.DTOs.ProductsDtos;
 using Application.Services.contract;
 using Domain.Common;
 using Microsoft.AspNetCore.Authorization;

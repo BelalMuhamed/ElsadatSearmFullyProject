@@ -11,14 +11,15 @@ namespace Domain.Entities
     public class Stock
     {
 
-        [ForeignKey(nameof(Store))]
-        public int StoreId { get; set; }
-        public Store Store { get; set; }
+        [ForeignKey(nameof(Warehouse))]
+        public int WarehouseId { get; set; }
+        public Warehouse Warehouse { get; set; }
 
         [ForeignKey(nameof(Product))]
         public int ProductId { get; set; }
         public Products Product { get; set; }
 
+        [Column(TypeName = "decimal(18,3)")]
         public decimal Quantity { get; set; }
 
         [Column(TypeName = "money")]

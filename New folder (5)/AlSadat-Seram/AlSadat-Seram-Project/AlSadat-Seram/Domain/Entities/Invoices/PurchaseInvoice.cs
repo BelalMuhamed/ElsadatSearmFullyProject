@@ -32,9 +32,9 @@ namespace Domain.Entities.Invoices
         public decimal? TaxPrecentage { get; set; }
         public decimal? TaxValue { get; set; } //ضريبة
 
-        [ForeignKey(nameof(Store))]
+        [ForeignKey(nameof(Warehouse))]
         public int? SetteledStoreId { get; set; }
-        public Store? Store { get; set; }
+        public Warehouse? Warehouse { get; set; }
 
         //------------- ICollection From PurchaseInvoiceItems ------------------------------
         public virtual ICollection<PurchaseInvoiceItems> PurchaseInvoiceItems { get; set; } = [];
