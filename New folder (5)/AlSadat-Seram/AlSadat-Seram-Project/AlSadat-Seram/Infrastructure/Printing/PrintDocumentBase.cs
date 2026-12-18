@@ -27,6 +27,10 @@ public abstract class PrintDocumentBase : IDocument
     private const float TitleSize = 13;
     private const float RuleThickness = 1;
     private const float SectionGap = 8;
+    private const float FormCellPadding = 4;
+    private const float FormFieldPadding = 2;
+    private const float FormRule = 0.5f;
+    private const float SignatureLineSpace = 30;
     private const string CurrentPagePlaceholder = "{0}";
     private const string TotalPagesPlaceholder = "{1}";
     private const string Separator = " · ";
@@ -165,6 +169,31 @@ public abstract class PrintDocumentBase : IDocument
         if (!string.IsNullOrWhiteSpace(company.Phone))
             parts.Add(Context.Ltr(company.Phone));
         return string.Join(Separator, parts);
+    }
+
+    /// <summary>«من مخزن: **القاهرة**» on a form.</summary>
+    protected static void FormField(IContainer container, string label, string value)
+        => container.PaddingVertical(FormFieldPadding).Text(text =>
+        {
+            text.Span($"{label}: ");
+            text.Span(value).Bold();
+        });
+
+    /// <summary>A signature line under its label.</summary>
+    protected static void FormSignature(IContainer container, string label)
+        => container.Column(column =>
+        {
+            column.Item().PaddingBottom(SignatureLineSpace).Text(label).Bold();
+            column.Item().LineHorizontal(FormRule);
+        });
+
+    /// <summary>A ruled cell of a form's table; quantities sit at the end side of their column (left in Arabic), header included.</summary>
+    protected void FormCell(IContainer cell, string text, bool bold = false, bool atEnd = false)
+    {
+        var padded = cell.BorderBottom(FormRule).BorderColor(Colors.Grey.Lighten2).Padding(FormCellPadding);
+        var span = (atEnd ? Context.IsArabic ? padded.AlignLeft() : padded.AlignRight() : padded).Text(text);
+        if (bold)
+            span.Bold();
     }
 
     private string PageNumber(int? number) => Context.Digits(number?.ToString(CultureInfo.InvariantCulture));

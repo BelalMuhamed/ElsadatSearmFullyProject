@@ -9,6 +9,11 @@ namespace Application.Common.Import;
 /// <param name="Args">The values for the key's placeholders.</param>
 public sealed record ImportError(string? Column, string MessageKey, IReadOnlyList<object> Args);
 
+/// <summary>A remark on a valid row.</summary>
+/// <param name="MessageKey">The text's key in LocalizationResources.</param>
+/// <param name="Args">The values for its placeholders.</param>
+public sealed record ImportNote(string MessageKey, IReadOnlyList<object> Args);
+
 /// <summary>
 /// One data row of an uploaded file while a module reads it (FE-S4, D60): the cell texts by column
 /// key and the errors found so far. The number helpers accept Arabic or Latin digits and thousands
@@ -115,6 +120,14 @@ public sealed class ImportRowContext
     /// <param name="args">The values for the key's placeholders.</param>
     public void AddError(string? column, string messageKey, params object[] args)
         => _errors.Add(new ImportError(column, messageKey, args));
+
+    /// <summary>What saving this valid row will do, shown in the review («هيتغير من 58 لـ 60»); null = nothing special.</summary>
+    public ImportNote? Note { get; private set; }
+
+    /// <summary>Sets <see cref="Note"/>; the row stays valid.</summary>
+    /// <param name="messageKey">A key in LocalizationResources.</param>
+    /// <param name="args">The values for the key's placeholders.</param>
+    public void SetNote(string messageKey, params object[] args) => Note = new ImportNote(messageKey, args);
 
     /// <summary>True when the column already has an error.</summary>
     /// <param name="column">The column key.</param>

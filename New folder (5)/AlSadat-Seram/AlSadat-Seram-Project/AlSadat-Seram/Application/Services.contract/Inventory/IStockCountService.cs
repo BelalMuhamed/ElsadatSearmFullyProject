@@ -34,6 +34,21 @@ public interface IStockCountService
     /// </summary>
     Task<Result<StockCountDto>> AddLineAsync(int id, AddStockCountLineRequest request, CancellationToken cancellationToken = default);
 
+    /// <summary>
+    /// Writes imported rows on the sheet: overwrites what was counted and adds a line for a product without one.
+    /// Runs inside the caller's transaction (the import engine's) and notifies like
+    /// <see cref="SaveLinesAsync"/>. The rows were checked before, so a failure means the count
+    /// closed since. Returns how many lines were written.
+    /// </summary>
+    Task<Result<int>> ApplyImportAsync(int id, IReadOnlyList<StockCountImportRow> rows, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Approves a fully counted count in one transaction: a <c>CountDifference</c> movement per difference, one net
+    /// entry between inventory and count differences, and the warehouse works again. 409
+    /// <c>StockCount.NotInProgress</c> or <c>StockCount.NotFullyCounted</c>.
+    /// </summary>
+    Task<Result<ApprovedStockCountDto>> ApproveAsync(int id, CancellationToken cancellationToken = default);
+
     /// <summary>Cancels a running count with a reason; the warehouse works again and nothing moves.</summary>
     Task<Result<CreatedDocumentDto>> CancelAsync(int id, CancelStockCountRequest request, CancellationToken cancellationToken = default);
 }

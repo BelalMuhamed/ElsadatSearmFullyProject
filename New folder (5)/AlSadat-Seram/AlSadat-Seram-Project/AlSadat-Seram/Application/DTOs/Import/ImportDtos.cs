@@ -17,7 +17,8 @@ public sealed record ImportCellErrorDto(string? Column, string Message);
 /// <param name="Row">The row number in Excel, so the user finds it in the file.</param>
 /// <param name="Values">The cell text by column key; null for an empty cell.</param>
 /// <param name="Errors">Empty when the row is valid.</param>
-public sealed record ImportRowDto(int Row, IReadOnlyDictionary<string, string?> Values, IReadOnlyList<ImportCellErrorDto> Errors);
+/// <param name="Note">What a valid row will change, e.g. «هيتغير من 58 لـ 60»; null when there is nothing to say.</param>
+public sealed record ImportRowDto(int Row, IReadOnlyDictionary<string, string?> Values, IReadOnlyList<ImportCellErrorDto> Errors, string? Note = null);
 
 /// <summary>The review of an uploaded file (screen 74, step 2): every row, valid or not.</summary>
 /// <param name="FileName">The uploaded file's name, cleaned.</param>

@@ -71,6 +71,8 @@ public sealed class OpeningStockImportDefinition(
     {
         var code = row.Text(CodeColumn, Products.CodeMaxLength);
         var quantity = row.Decimal(QuantityColumn, MinQuantity, MaxValue);
+        if (quantity is { } value && !Quantities.HasValidScale(value))
+            row.AddError(QuantityColumn, ImportErrorCodes.TooManyDecimals);
         var unitCost = row.Decimal(UnitCostColumn, 0, MaxValue);
 
         return row.IsValid && code is not null && quantity is not null && unitCost is not null

@@ -27,8 +27,6 @@ public sealed class StockLedger(
     ILocalizationService localization,
     TimeProvider timeProvider) : IStockLedger
 {
-    private const string QuantityFormat = "0.###";
-
     /// <inheritdoc />
     public async Task<Result<IReadOnlyList<StockMovementResult>>> ApplyAsync(
         StockMovementBatch batch, CancellationToken cancellationToken = default)
@@ -153,7 +151,7 @@ public sealed class StockLedger(
 
             if (line.Quantity < 0 && balance + line.Quantity < 0)
                 return Failure("Stock.InsufficientQuantity",
-                    products[line.ProductId].Name(language), warehouse.Name(language), FormatQuantity(balance));
+                    products[line.ProductId].Name(language), warehouse.Name(language), Quantities.Format(balance));
 
             balances[key] = balance + line.Quantity;
         }
@@ -191,7 +189,7 @@ public sealed class StockLedger(
             var message = new NotificationMessage(
                 NotificationType.StockLow,
                 "Notification.StockLow",
-                [NotificationArg.Of(product.NameAr), NotificationArg.Of(warehouse.NameAr), NotificationArg.Of(FormatQuantity(left))],
+                [NotificationArg.Of(product.NameAr), NotificationArg.Of(warehouse.NameAr), NotificationArg.Of(Quantities.Format(left))],
                 NotificationLinks.Product,
                 product.Id.ToString(CultureInfo.InvariantCulture));
 
@@ -201,8 +199,6 @@ public sealed class StockLedger(
                 await notifications.PublishToPermissionAsync(message, InventoryPermissions.WarehousesUpdate, cancellationToken: cancellationToken);
         }
     }
-
-    private static string FormatQuantity(decimal quantity) => quantity.ToString(QuantityFormat, CultureInfo.InvariantCulture);
 
     private static Result<IReadOnlyList<StockMovementResult>> Failure(string key, params object[] args)
         => Result<IReadOnlyList<StockMovementResult>>.FailureKey(key, HttpStatusCode.Conflict, args);

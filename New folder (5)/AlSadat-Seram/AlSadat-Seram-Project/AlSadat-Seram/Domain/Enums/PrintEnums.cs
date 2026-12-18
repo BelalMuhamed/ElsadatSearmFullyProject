@@ -29,5 +29,8 @@ public enum PrintTemplate : byte
     StockCard = 4,
 
     /// <summary>إذن تحويل: a transfer between warehouses with two signatures (M4 §1.8).</summary>
-    StockTransfer = 5
+    StockTransfer = 5,
+
+    /// <summary>ورقة العدّ: a count's products with empty boxes, without the book quantity (M4 §1.9).</summary>
+    StockCountSheet = 6
 }

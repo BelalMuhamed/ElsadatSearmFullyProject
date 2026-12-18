@@ -15,6 +15,9 @@ public static class Quantities
     /// <summary>True for a document line's quantity: above zero, within <see cref="Max"/>, three decimals at most.</summary>
     public static bool IsValidLine(decimal? quantity) => quantity is > 0 and <= Max && HasValidScale(quantity.Value);
 
+    /// <summary>The quantity inside a message: up to three decimals, Latin digits.</summary>
+    public static string Format(decimal quantity) => quantity.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture);
+
     /// <summary>True for a counted quantity: zero or more, within <see cref="Max"/>, three decimals at most.</summary>
     public static bool IsValidCount(decimal quantity) => quantity is >= 0 and <= Max && HasValidScale(quantity);
 }

@@ -1,8 +1,10 @@
 using Application.Common;
 using Application.CommonPagination;
+using Application.DTOs.FinanceDtos.Posting;
 using Application.DTOs.Inventory;
 using Application.DTOs.Notifications;
 using Application.Services.contract.CurrentUserService;
+using Application.Services.contract.Finance;
 using Application.Services.contract.Inventory;
 using Application.Services.contract.LocalizationService;
 using Application.Services.contract.Notifications;
@@ -26,6 +28,8 @@ namespace Infrastructure.Services.Inventory;
 public sealed class StockCountService(
     AppDbContext context,
     IDocumentNumberService numbers,
+    IStockLedger ledger,
+    IJournalPostingService journal,
     INotificationPublisher notifications,
     ICurrentUserService currentUser,
     ILocalizationService localization,
@@ -35,6 +39,9 @@ public sealed class StockCountService(
     private const string NotInProgress = "StockCount.NotInProgress";
     private const string NotFullyCounted = "StockCount.NotFullyCounted";
     private const string Saved = "StockCount.Saved";
+
+    /// <summary>The entry's statement; data, written in the company's language like other system entries.</summary>
+    private const string EntryDescriptionFormat = "فروقات جرد {0} · {1}";
 
     /// <inheritdoc />
     public async Task<Result<PagedResult<StockCountListItemDto>>> ListAsync(StockCountListQuery query, CancellationToken cancellationToken = default)
@@ -274,6 +281,76 @@ public sealed class StockCountService(
     }
 
     /// <inheritdoc />
+    public async Task<Result<int>> ApplyImportAsync(int id, IReadOnlyList<StockCountImportRow> rows, CancellationToken cancellationToken = default)
+    {
+        var open = await OpenAsync(id, cancellationToken);
+        if (!open.IsSuccess)
+            return Result<int>.FailureFrom(open);
+
+        var codes = rows.Select(r => r.Code).ToList();
+        var productIds = await context.Products.Where(p => codes.Contains(p.Code)).ToDictionaryAsync(p => p.Code, p => p.Id, cancellationToken);
+        var lines = await context.StockCountLines.Where(l => l.StockCountId == id).ToDictionaryAsync(l => l.ProductId, cancellationToken);
+        var costs = await LastPurchaseCostsAsync([.. productIds.Values.Where(p => !lines.ContainsKey(p))], cancellationToken);
+        foreach (var row in rows)
+        {
+            var productId = productIds[row.Code];
+            if (!lines.TryGetValue(productId, out var line))
+            {
+                line = new StockCountLine { StockCountId = id, ProductId = productId, UnitCost = costs.GetValueOrDefault(productId) };
+                context.StockCountLines.Add(line);
+            }
+
+            line.CountedQuantity = row.CountedQuantity;
+            line.Note = row.Note ?? line.Note;
+        }
+
+        await context.SaveChangesAsync(cancellationToken);
+        await NotifyWhenReadyAsync(open.Data!, cancellationToken);
+        return Result<int>.Success(rows.Count);
+    }
+
+    /// <inheritdoc />
+    public async Task<Result<ApprovedStockCountDto>> ApproveAsync(int id, CancellationToken cancellationToken = default)
+    {
+        await using var transaction = await context.Database.BeginTransactionAsync(cancellationToken);
+        var open = await OpenToCloseAsync(id, cancellationToken);
+        if (!open.IsSuccess)
+            return Result<ApprovedStockCountDto>.FailureFrom(open);
+
+        var count = open.Data!;
+        var lines = await context.StockCountLines.AsNoTracking().Where(l => l.StockCountId == id).OrderBy(l => l.ProductId).ToListAsync(cancellationToken);
+        if (ApproveRefusal(count.Status, lines.Count(l => l.CountedQuantity is null)) is { } refusal)
+            return Result<ApprovedStockCountDto>.FailureKey(refusal.Key, HttpStatusCode.Conflict, refusal.Args);
+
+        var moves = lines
+            .Select(l => new StockMovementLine(l.ProductId, count.WarehouseId, StockMovementType.CountDifference,
+                l.CountedQuantity!.Value - l.BookQuantity, l.UnitCost))
+            .Where(m => m.Quantity != 0)
+            .ToList();
+        if (moves.Count > 0)
+        {
+            // The warehouse was frozen since the start, so the book can't have moved: a refusal is a defect and rolls back (D24).
+            var moved = await ledger.ApplyAsync(new StockMovementBatch(DocumentType.StockCount, count.Id, count.Number, moves), cancellationToken);
+            if (!moved.IsSuccess)
+                throw new InvalidOperationException($"The count's differences were refused: {moved.MessageKey}.");
+        }
+
+        var net = StockCountRules.Totals(lines.Select(l => new StockCountFigures(l.BookQuantity, l.CountedQuantity, l.UnitCost))).NetValue;
+        var entryNumber = net == 0 ? null : await PostDifferencesAsync(count, net, cancellationToken);
+
+        count.Status = StockCountStatus.Approved;
+        count.ApprovedAt = UtcNow();
+        count.ApprovedBy = currentUser.UserId;
+        count.Warehouse.Status = WarehouseStatus.Active;
+        await context.SaveChangesAsync(cancellationToken);
+        await transaction.CommitAsync(cancellationToken);
+
+        var result = Result<ApprovedStockCountDto>.SuccessKey("StockCount.Approved", new ApprovedStockCountDto(entryNumber));
+        result.MessageArgs = [count.Number];
+        return result;
+    }
+
+    /// <inheritdoc />
     public async Task<Result<CreatedDocumentDto>> CancelAsync(int id, CancelStockCountRequest request, CancellationToken cancellationToken = default)
     {
         await using var transaction = await context.Database.BeginTransactionAsync(cancellationToken);
@@ -290,6 +367,27 @@ public sealed class StockCountService(
         await context.SaveChangesAsync(cancellationToken);
         await transaction.CommitAsync(cancellationToken);
         return Document("StockCount.Cancelled", count, HttpStatusCode.OK);
+    }
+
+    /// <summary>One entry for the net: a loss debits «فروقات الجرد» and credits inventory, a gain the other way round.</summary>
+    private async Task<string> PostDifferencesAsync(StockCount count, decimal net, CancellationToken cancellationToken)
+    {
+        var amount = Math.Abs(net);
+        var (debit, credit) = net < 0
+            ? (SystemAccountCode.StockCountDifferences, SystemAccountCode.Inventory)
+            : (SystemAccountCode.Inventory, SystemAccountCode.StockCountDifferences);
+        var draft = new JournalDraft(
+            CompanyClock.Now(timeProvider).Date,
+            string.Format(CultureInfo.InvariantCulture, EntryDescriptionFormat, count.Number, count.Warehouse.NameAr),
+            JournalSourceType.StockCount,
+            count.Id,
+            [JournalDraftLine.DebitTo(debit, amount), JournalDraftLine.CreditTo(credit, amount)]);
+        var posted = await journal.PostAsync(draft, cancellationToken);
+        if (!posted.IsSuccess)
+            throw new InvalidOperationException($"The count's entry was refused: {posted.MessageKey}.");
+
+        count.JournalEntryId = posted.Data!.Id;
+        return posted.Data.EntryNumber;
     }
 
     /// <summary>The running count, locked until the transaction ends: for changing its lines.</summary>

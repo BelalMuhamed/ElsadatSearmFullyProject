@@ -32,7 +32,6 @@ public sealed class StockTransferService(
     private const string NotFound = "Transfer.NotFound";
     private const string Created = "Transfer.Created";
     private const string InsufficientQuantity = "Stock.InsufficientQuantity";
-    private const string QuantityFormat = "0.###";
 
     /// <inheritdoc />
     public async Task<Result<PagedResult<StockTransferListItemDto>>> ListAsync(StockTransferListQuery query, CancellationToken cancellationToken = default)
@@ -242,7 +241,7 @@ public sealed class StockTransferService(
             return Result<CreatedDocumentDto>.FailureKey("Product.Inactive", HttpStatusCode.Conflict, Name(inactive.Id));
 
         var warehouseName = LocalizedNames.Pick(from.NameAr, from.NameEn, language);
-        object[] Shortage(int id) => [Name(id), warehouseName, products[id].Available.ToString(QuantityFormat, CultureInfo.InvariantCulture)];
+        object[] Shortage(int id) => [Name(id), warehouseName, Quantities.Format(products[id].Available)];
         bool IsShort(StockTransferDraftLine line) => line.Quantity > products[line.ProductId].Available;
 
         var errors = LineErrors(draft.Lines, l => IsShort(l) ? localization.Resolve(InsufficientQuantity, Shortage(l.ProductId)) : null);
@@ -281,7 +280,7 @@ public sealed class StockTransferService(
                 NotificationArg.Of(transfer.Number),
                 NotificationArg.Of(from.NameAr),
                 NotificationArg.Of(transfer.Lines.Count.ToString(CultureInfo.InvariantCulture)),
-                NotificationArg.Of(transfer.Lines.Sum(l => l.Quantity).ToString(QuantityFormat, CultureInfo.InvariantCulture))
+                NotificationArg.Of(Quantities.Format(transfer.Lines.Sum(l => l.Quantity)))
             ],
             NotificationLinks.StockTransfer,
             transfer.Id.ToString(CultureInfo.InvariantCulture)), [keeperId], cancellationToken);

@@ -39,6 +39,9 @@ public static class ImportErrorCodes
     /// <summary>The same value as an earlier row of the file; arg 0 = that row.</summary>
     public const string DuplicateInFile = "Import.DuplicateInFile";
 
+    /// <summary>A quantity with more than three decimals (D124).</summary>
+    public const string TooManyDecimals = "Import.TooManyDecimals";
+
     /// <summary>The header of the extra column in the errors file («الأخطاء»).</summary>
     public const string ErrorsHeader = "Import.ErrorsHeader";
 }

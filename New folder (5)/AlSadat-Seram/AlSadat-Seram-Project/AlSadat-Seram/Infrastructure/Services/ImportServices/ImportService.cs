@@ -160,7 +160,8 @@ public sealed class ImportService(
     }
 
     private ImportRowDto ToDto(ImportRowContext row)
-        => new(row.Row, row.Values, [.. row.Errors.Select(e => new ImportCellErrorDto(e.Column, localization.Resolve(e.MessageKey, [.. e.Args])))]);
+        => new(row.Row, row.Values, [.. row.Errors.Select(e => new ImportCellErrorDto(e.Column, localization.Resolve(e.MessageKey, [.. e.Args])))],
+            row.IsValid && row.Note is { } note ? localization.Resolve(note.MessageKey, [.. note.Args]) : null);
 
     private List<ImportColumnDto> Columns<TRow>(IImportDefinition<TRow> definition) where TRow : class
         => [.. definition.Fields.Select(f => new ImportColumnDto(f.Key, localization.Resolve(f.HeaderKey), f.Required))];

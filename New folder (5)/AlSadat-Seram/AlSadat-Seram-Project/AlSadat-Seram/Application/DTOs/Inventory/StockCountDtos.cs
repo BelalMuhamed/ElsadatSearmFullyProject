@@ -1,4 +1,5 @@
 using Application.CommonPagination;
+using Application.DTOs.Export;
 using Domain.Entities;
 using Domain.Enums;
 using System.ComponentModel.DataAnnotations;
@@ -132,3 +133,39 @@ public sealed class CancelStockCountRequest
     [MaxLength(StockCount.CancelReasonMaxLength, ErrorMessage = "Common.TooLong")]
     public string Reason { get; set; } = string.Empty;
 }
+
+/// <summary>The approved count.</summary>
+/// <param name="JournalEntryNumber">The adjustment entry; null when the differences have no net value.</param>
+public sealed record ApprovedStockCountDto(string? JournalEntryNumber);
+
+/// <summary>The count sheet, or its differences report, as Excel or PDF.</summary>
+public sealed class StockCountExportQuery
+{
+    public bool DifferencesOnly { get; set; }
+
+    public ExportFormat Format { get; set; } = ExportFormat.Excel;
+
+    /// <summary>Column keys separated by commas (<see cref="StockCountColumns"/>); empty = all.</summary>
+    public string? Columns { get; set; }
+}
+
+/// <summary>The columns of the count export; code, counted and note are the import's too.</summary>
+public static class StockCountColumns
+{
+    public const string Code = "code";
+    public const string Name = "name";
+    public const string Book = "book";
+    public const string Counted = "counted";
+    public const string Difference = "difference";
+    public const string DifferenceValue = "differenceValue";
+    public const string Note = "note";
+
+    /// <summary>Every column, in the screen's order.</summary>
+    public static IReadOnlyList<string> All { get; } = [Code, Name, Book, Counted, Difference, DifferenceValue, Note];
+}
+
+/// <summary>One imported count row.</summary>
+/// <param name="Code">The product code as stored (trimmed, upper-case).</param>
+/// <param name="CountedQuantity">What was found, zero or more.</param>
+/// <param name="Note">Null = keep the note already on the line.</param>
+public sealed record StockCountImportRow(string Code, decimal CountedQuantity, string? Note);

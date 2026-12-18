@@ -20,4 +20,18 @@ public class QuantitiesTests
 
     [Fact]
     public void A_missing_quantity_is_not_valid() => Assert.False(Quantities.IsValidLine(null));
+
+    [Theory]
+    [InlineData("0", true)]
+    [InlineData("12.125", true)]
+    [InlineData("-1", false)]
+    [InlineData("1.2345", false)]
+    public void A_counted_quantity_may_be_zero(string quantity, bool valid)
+        => Assert.Equal(valid, Quantities.IsValidCount(decimal.Parse(quantity, System.Globalization.CultureInfo.InvariantCulture)));
+
+    [Theory]
+    [InlineData("60.000", "60")]
+    [InlineData("12.500", "12.5")]
+    public void Messages_drop_trailing_zeros(string quantity, string text)
+        => Assert.Equal(text, Quantities.Format(decimal.Parse(quantity, System.Globalization.CultureInfo.InvariantCulture)));
 }
