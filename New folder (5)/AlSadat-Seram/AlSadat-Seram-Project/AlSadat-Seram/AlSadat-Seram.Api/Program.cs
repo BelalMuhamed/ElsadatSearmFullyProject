@@ -1,4 +1,4 @@
-﻿using AlSadat_Seram.Api.Controllers;
+using AlSadat_Seram.Api.Controllers;
 using AlSadat_Seram.Api.Hubs;
 using Microsoft.AspNetCore.SignalR;
 using AlSadat_Seram.Api.Middlewares;
@@ -80,12 +80,14 @@ internal class Program
         builder.Services.AddScoped<UserAccessInvalidationInterceptor>();
         builder.Services.AddSingleton<NotificationPushQueue>();
         builder.Services.AddSingleton<PostedJournalGuardInterceptor>();
-        // Order matters: the posted-entry guard rejects the save first (D36), then the audit columns
+        builder.Services.AddSingleton<StockMovementGuardInterceptor>();
+        // Order matters: the posted-entry and stock-movement guards reject the save first (D36), then the audit columns
         // are stamped before the change log diffs the entity.
         builder.Services.AddDbContext<AppDbContext>((serviceProvider, options) =>
           options.UseSqlServer(builder.Configuration.GetConnectionString("con"))
                  .AddInterceptors(
                      serviceProvider.GetRequiredService<PostedJournalGuardInterceptor>(),
+                     serviceProvider.GetRequiredService<StockMovementGuardInterceptor>(),
                      serviceProvider.GetRequiredService<AuditFieldsInterceptor>(),
                      serviceProvider.GetRequiredService<AuditEntriesInterceptor>(),
                      serviceProvider.GetRequiredService<NotificationPushInterceptor>(),

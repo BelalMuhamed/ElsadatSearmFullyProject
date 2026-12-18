@@ -7,7 +7,7 @@ namespace Application.DTOs
         public int storeId { get; set; }
         public bool? isStoreDeleted { get; set; }
         public decimal? avaliableQuantity { get; set; }
-        public int? withdrawnQuantity { get; set; }
+        public decimal? withdrawnQuantity { get; set; }
     }
 
     public class ProductStockDto

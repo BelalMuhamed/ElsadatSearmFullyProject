@@ -44,5 +44,8 @@ public enum JournalSourceType : byte
     StockCount = 12,
 
     /// <summary>Gifts purchase or hand-out.</summary>
-    Gifts = 13
+    Gifts = 13,
+
+    /// <summary>Opening-stock import of one warehouse (D125); <c>SourceId</c> is the warehouse id (D132).</summary>
+    OpeningStock = 14
 }

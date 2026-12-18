@@ -36,7 +36,7 @@ namespace Application.DTOs.SalesInvoices
     {
         public int? id { get; set; }
         public decimal sellingPrice { get; set; }
-        public int quantity { get; set; }
+        public decimal quantity { get; set; }
         public int productID { get; set; }
         public string? productName { get; set; }
         public decimal? precentageRival { get; set; }
@@ -96,7 +96,7 @@ namespace Application.DTOs.SalesInvoices
     {
         public int? id { get; set; }
         public decimal sellingPrice { get; set; }
-        public int quantity { get; set; }
+        public decimal quantity { get; set; }
         public int productID { get; set; }
         public string? productName { get; set; }
         public decimal? precentageRival { get; set; }

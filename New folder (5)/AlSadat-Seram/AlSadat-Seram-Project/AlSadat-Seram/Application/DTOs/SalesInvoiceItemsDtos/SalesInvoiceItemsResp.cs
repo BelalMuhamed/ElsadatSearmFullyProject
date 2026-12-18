@@ -4,7 +4,7 @@
     {
         public int? id { get; set; }
         public decimal sellingPrice { get; set; }
-        public int quantity { get; set; }
+        public decimal quantity { get; set; }
         public int pointEarned { get; set; }
 
         public int? productId { get; set; }

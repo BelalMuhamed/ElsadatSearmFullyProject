@@ -10,6 +10,7 @@ namespace Domain.Entities.Invoices
 {
     public class PurchaseInvoiceItems : BaseEntity
     {
+        [Column(TypeName = "decimal(18,3)")]
         public decimal Quantity { get; set; }
         [Column(TypeName = "money")]
         public decimal BuyingPricePerUnit { get; set; }

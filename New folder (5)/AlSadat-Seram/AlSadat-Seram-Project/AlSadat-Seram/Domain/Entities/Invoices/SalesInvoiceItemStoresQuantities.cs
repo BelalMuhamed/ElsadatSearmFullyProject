@@ -16,7 +16,8 @@ namespace Domain.Entities.Invoices
         [ForeignKey(nameof(SalesInvoice))]
         public int InvoiceId { get; set; }
         public SalesInvoices SalesInvoice { get; set; }
-        public int Quantity { get; set; }
+        [Column(TypeName = "decimal(18,3)")]
+        public decimal Quantity { get; set; }
         [ForeignKey(nameof(Product))]
         public int ProductId { get; set; }
         public Products Product { get; set; }

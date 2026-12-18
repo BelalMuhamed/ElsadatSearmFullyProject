@@ -1,4 +1,4 @@
-﻿using Domain.Common;
+using Domain.Common;
 using Domain.Entities;
 using Domain.Entities.Approvals;
 using Domain.Entities.Notifications;
@@ -79,6 +79,7 @@ namespace Infrastructure.Data
         public DbSet<Copoun> CopounGeneralSetting { get; set; }
         public DbSet<Billdiscounts> BillDiscounts { get; set; }
         public DbSet<Stock> Stocks { get; set; }
+        public DbSet<StockMovement> StockMovements { get; set; }
         public DbSet<Warehouse> Warehouses { get; set; }
         public DbSet<ProductCategory> ProductCategories { get; set; }
         public DbSet<StoresTransaction> StoresTransaction { get; set; }
@@ -477,6 +478,24 @@ namespace Infrastructure.Data
                 warehouse.HasIndex(w => w.IsDefault).IsUnique().HasFilter("[IsDefault] = 1");
                 warehouse.Property(w => w.Status).HasDefaultValue(WarehouseStatus.Active);
                 warehouse.HasOne(w => w.Keeper).WithMany().HasForeignKey(w => w.KeeperUserId).OnDelete(DeleteBehavior.NoAction);
+            });
+
+            builder.Entity<StockMovement>(movement =>
+            {
+                movement.ToTable("StockMovements");
+                movement.Property(m => m.Quantity).HasColumnType("decimal(18,3)");
+                movement.Property(m => m.BalanceAfter).HasColumnType("decimal(18,3)");
+                movement.Property(m => m.UnitCost).HasColumnType("money");
+                movement.Property(m => m.AvgCostAfter).HasColumnType("money");
+                movement.Property(m => m.SourceNumber).HasMaxLength(StockMovement.SourceNumberMaxLength).IsRequired();
+                movement.Property(m => m.CreatedByUserId).HasMaxLength(450);
+                movement.Property(m => m.CreatedByName).HasMaxLength(StockMovement.CreatedByNameMaxLength);
+                movement.HasOne(m => m.Product).WithMany().HasForeignKey(m => m.ProductId).OnDelete(DeleteBehavior.NoAction);
+                movement.HasOne(m => m.Warehouse).WithMany().HasForeignKey(m => m.WarehouseId).OnDelete(DeleteBehavior.NoAction);
+                movement.HasOne(m => m.CounterpartWarehouse).WithMany().HasForeignKey(m => m.CounterpartWarehouseId).OnDelete(DeleteBehavior.NoAction);
+                // The stock card pages a (product, warehouse) by id; a document finds its movements by source.
+                movement.HasIndex(m => new { m.ProductId, m.WarehouseId, m.Id });
+                movement.HasIndex(m => new { m.SourceType, m.SourceId });
             });
         }
 

@@ -1,4 +1,4 @@
-﻿using AlSadatSeram.Services.contract;
+using AlSadatSeram.Services.contract;
 using AlSadatSeram.Services.contract.SalesInvoiceItemsDD.Dtos;
 using Application.DTOs;
 using Application.DTOs.SalesInvoices;
@@ -280,7 +280,7 @@ namespace Infrastructure.Services.SalesInvoiceService
                         return Result<string>.Failure($"لا يمكن اضافة منتج غير مسجل: {itemDto.productName}", HttpStatusCode.BadRequest);
                     }
 
-                    var TotalPointsForItem = PointsPerItemUnit * itemDto.quantity;
+                    var TotalPointsForItem = (int)Math.Floor(PointsPerItemUnit * itemDto.quantity);
                     AddedInvoice.TotalPoints += TotalPointsForItem;
 
                     var AddedItem = new SalesInvoiceItems()
@@ -406,7 +406,7 @@ namespace Infrastructure.Services.SalesInvoiceService
                 #region Update Stock
                 foreach (var pro in req.withdrwanItemsQuantities)
                 {
-                    var withdrawnquantityPerProduct = 0;
+                    var withdrawnquantityPerProduct = 0m;
                     var targetInvoiceItem = invoice.SalesInvoiceItems.FirstOrDefault(p => p.ProductID == pro.productId);
                     var expQuantityPerPRo = targetInvoiceItem.Quantity;
                     if (pro.stocks.Count <= 0 || pro.stocks == null)
@@ -418,7 +418,7 @@ namespace Infrastructure.Services.SalesInvoiceService
                         if (stock.withdrawnQuantity > stock.avaliableQuantity)
                             return Result<string>.Failure($"أقصي كمية يمكن سحبها ل{pro.productName}هي {stock.avaliableQuantity}", HttpStatusCode.BadRequest);
 
-                        withdrawnquantityPerProduct += (int)stock.withdrawnQuantity;
+                        withdrawnquantityPerProduct += stock.withdrawnQuantity.Value;
                        
                         var targetStock = await unitOfWork.GetRepository<Stock, int>().FindAsync(s => s.WarehouseId == stock.storeId && s.ProductId == pro.productId);
                         if (targetStock == null)
@@ -430,7 +430,7 @@ namespace Infrastructure.Services.SalesInvoiceService
                         {
                             InvoiceId = (int)req.invoiceId,
                             ProductId = pro.productId,
-                            Quantity = (int)stock.withdrawnQuantity,
+                            Quantity = stock.withdrawnQuantity.Value,
                             StoreID = stock.storeId
                         };
                         await unitOfWork.GetRepository<SalesInvoiceItemStoresQuantities, int>().AddWithoutSaveAsync(SavedWithdrwanItem);
@@ -667,7 +667,7 @@ namespace Infrastructure.Services.SalesInvoiceService
                         return Result<string>.Failure("لا يمكن اضافة منتج غير مسجل", HttpStatusCode.BadRequest);
                     }
 
-                    invoice.TotalPoints += pointsPerUnit * item.quantity;
+                    invoice.TotalPoints += (int)Math.Floor(pointsPerUnit * item.quantity);
 
                     var newItem = new SalesInvoiceItems()
                     {

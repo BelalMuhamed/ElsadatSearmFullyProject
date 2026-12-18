@@ -10,7 +10,8 @@ namespace Domain.Entities
 {
     public class PreviewItems : BaseEntity
     {
-        public int Quantity { get; set; }
+        [Column(TypeName = "decimal(18,3)")]
+        public decimal Quantity { get; set; }
         //----------- Obj From Products and ForeignKey ProductsId ---------------------------------
         [ForeignKey(nameof(Product))]
         public int? ProductId { get; set; }
