@@ -42,7 +42,7 @@ public sealed record ProductListItemDto(
 /// <param name="Status">Its level against the product's minimum (<c>Out</c>, <c>Critical</c>, <c>Near</c>, <c>Safe</c>).</param>
 /// <param name="AvgCost">Average unit cost; null without <c>Inventory.Stock.ViewCost</c>.</param>
 /// <param name="Value">Quantity × average cost; null without <c>Inventory.Stock.ViewCost</c>.</param>
-/// <param name="OutSince">The day the last movement emptied it; null until stock movements exist (M4-S3).</param>
+/// <param name="OutSince">The company day the last movement emptied it; null while it holds stock.</param>
 public sealed record ProductWarehouseDto(
     int WarehouseId, string Name, decimal Quantity, string Status, decimal? AvgCost, decimal? Value, DateOnly? OutSince);
 

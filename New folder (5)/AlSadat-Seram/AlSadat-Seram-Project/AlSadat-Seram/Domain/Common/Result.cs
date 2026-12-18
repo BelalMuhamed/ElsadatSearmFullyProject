@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Net;
 using System.Text.Json.Serialization;
 
@@ -77,6 +77,17 @@ namespace Domain.Common
         /// <summary>Localized failure whose text has placeholders, e.g. «الملف ناقصه أعمدة: {0}».</summary>
         public static Result<T> FailureKey(string messageKey, HttpStatusCode statusCode, params object[] args)
             => new() { IsSuccess = false, MessageKey = messageKey, MessageArgs = args, StatusCode = statusCode };
+
+        /// <summary>Carries another result's failure (key, arguments, status, errors) over to this type.</summary>
+        public static Result<T> FailureFrom<TOther>(Result<TOther> failure) => new()
+        {
+            IsSuccess = false,
+            Message = failure.Message,
+            MessageKey = failure.MessageKey,
+            MessageArgs = failure.MessageArgs,
+            StatusCode = failure.StatusCode,
+            Errors = failure.Errors
+        };
 
         public static Result<T> ValidationFailure(IDictionary<string, string[]> errors, string? messageKey = ErrorCodes.ValidationFailed)
             => new()

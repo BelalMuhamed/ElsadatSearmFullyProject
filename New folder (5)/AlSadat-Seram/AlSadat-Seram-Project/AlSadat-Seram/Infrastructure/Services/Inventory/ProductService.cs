@@ -12,6 +12,7 @@ using Application.Services.contract.LocalizationService;
 using Domain.Common;
 using Domain.Entities;
 using Infrastructure.Data;
+using Infrastructure.Printing;
 using Microsoft.EntityFrameworkCore;
 using System.Net;
 
@@ -82,6 +83,17 @@ public sealed class ProductService(
             })
             .ToListAsync(cancellationToken);
 
+        // «نفد من …»: when an empty warehouse's balance last hit zero.
+        var emptyWarehouseIds = stocks.Where(s => s.Quantity <= 0).Select(s => s.WarehouseId).ToList();
+        var outSince = emptyWarehouseIds.Count == 0
+            ? []
+            : await context.StockMovements
+                .AsNoTracking()
+                .Where(m => m.ProductId == id && emptyWarehouseIds.Contains(m.WarehouseId) && m.BalanceAfter <= 0)
+                .GroupBy(m => m.WarehouseId)
+                .Select(g => new { WarehouseId = g.Key, At = g.Max(m => m.OccurredAt) })
+                .ToDictionaryAsync(o => o.WarehouseId, o => DateOnly.FromDateTime(CompanyClock.ToLocal(o.At)), cancellationToken);
+
         var showCost = currentUser.HasPermission(InventoryPermissions.StockViewCost);
         var warehouses = stocks
             .Select(s => new ProductWarehouseDto(
@@ -91,7 +103,7 @@ public sealed class ProductService(
                 StockLevels.Of(s.Quantity, product.MinStockPerWarehouse).ToString(),
                 showCost ? s.AvgCost : null,
                 showCost ? s.Quantity * s.AvgCost : null,
-                OutSince: null))
+                outSince.TryGetValue(s.WarehouseId, out var since) ? since : null))
             .ToList();
 
         return Result<ProductDetailsDto>.Success(new ProductDetailsDto(
@@ -340,12 +352,12 @@ public sealed class ProductService(
     }
 
     /// <summary>
-    /// True once the product is on a stock line or an invoice: its code is printed somewhere. Becomes
-    /// «has a stock movement» when <c>StockMovements</c> arrive (M4-S3).
+    /// True once the product has a stock movement or is on an invoice, even a draft (D133): its code
+    /// is printed somewhere.
     /// </summary>
     private Task<bool> HasMovedAsync(int id, CancellationToken cancellationToken)
         => context.Products.AnyAsync(p => p.Id == id
-            && (context.Stocks.Any(s => s.ProductId == id) || p.PurchaseInvoiceItems.Any() || p.SalesInvoiceItems.Any()), cancellationToken);
+            && (context.StockMovements.Any(m => m.ProductId == id) || p.PurchaseInvoiceItems.Any() || p.SalesInvoiceItems.Any()), cancellationToken);
 
     /// <summary>The newest image (the list is newest first), or null.</summary>
     private async Task<AttachmentDto?> CurrentImageAsync(int id, CancellationToken cancellationToken)

@@ -1,7 +1,9 @@
 using AlSadatSeram.Services.contract;
 using AlSadatSeram.Services.contract.SalesInvoiceItemsDD.Dtos;
 using Application.DTOs;
+using Application.DTOs.Inventory;
 using Application.DTOs.SalesInvoices;
+using Application.Services.contract.Inventory;
 using Application.Helper;
 using Application.Services.contract.CurrentUserService;
 using Application.Services.contract.SalesInvoiceService;
@@ -31,11 +33,13 @@ namespace Infrastructure.Services.SalesInvoiceService
     {
         private readonly IUnitOfWork unitOfWork;
         private readonly ICurrentUserService currentUserService;
+        private readonly IStockLedger stockLedger;
 
-        public salesInvoiceService(IUnitOfWork unitOfWork, ICurrentUserService _currentUserService)
+        public salesInvoiceService(IUnitOfWork unitOfWork, ICurrentUserService _currentUserService, IStockLedger stockLedger)
         {
             this.unitOfWork = unitOfWork;
             currentUserService = _currentUserService;
+            this.stockLedger = stockLedger;
         }
 
         //public async Task<Result<string>> AddNewSalesInvoice(SalesInvoicesResponse dto)
@@ -404,6 +408,7 @@ namespace Infrastructure.Services.SalesInvoiceService
               .FindAsync(a => a.AccountCode == "5.2");
                 if (CostOfGoodsSoldAccount == null) return Result<string>.Failure(" لا يمكن اثبات القيد بدون وحجود حساب 5.2 تكلفة البضاعة المباعة في شجرة الحسابات ",HttpStatusCode.BadRequest);
                 #region Update Stock
+                var saleLines = new List<StockMovementLine>();
                 foreach (var pro in req.withdrwanItemsQuantities)
                 {
                     var withdrawnquantityPerProduct = 0m;
@@ -415,17 +420,10 @@ namespace Infrastructure.Services.SalesInvoiceService
                     {
                         if (stock.withdrawnQuantity == 0 || stock.withdrawnQuantity == null)
                             continue;
-                        if (stock.withdrawnQuantity > stock.avaliableQuantity)
-                            return Result<string>.Failure($"أقصي كمية يمكن سحبها ل{pro.productName}هي {stock.avaliableQuantity}", HttpStatusCode.BadRequest);
 
                         withdrawnquantityPerProduct += stock.withdrawnQuantity.Value;
-                       
-                        var targetStock = await unitOfWork.GetRepository<Stock, int>().FindAsync(s => s.WarehouseId == stock.storeId && s.ProductId == pro.productId);
-                        if (targetStock == null)
-                            return Result<string>.Failure($"{pro.productName}عفوا لا يوجد مخزون من المنتج " + $"{stock.storeName} داخل المخزن ", HttpStatusCode.BadRequest);
-                        TotalCostAmount += ((decimal)targetStock.AvgCost * (decimal)stock.withdrawnQuantity);
-                        targetStock.Quantity -= (decimal)stock.withdrawnQuantity;
-                        unitOfWork.GetRepository<Stock, int>().UpdateWithoutSaveAsync(targetStock);
+                        // D126: the ledger checks the real balance; the client's «available» isn't trusted.
+                        saleLines.Add(new StockMovementLine(pro.productId, stock.storeId, StockMovementType.Sale, -stock.withdrawnQuantity.Value));
                         var SavedWithdrwanItem = new SalesInvoiceItemStoresQuantities()
                         {
                             InvoiceId = (int)req.invoiceId,
@@ -439,6 +437,16 @@ namespace Infrastructure.Services.SalesInvoiceService
                     if (withdrawnquantityPerProduct != expQuantityPerPRo)
                         return Result<string>.Failure($"{pro.productName}" + $"{withdrawnquantityPerProduct} الكمية المنقولة " + "لا تساوي " + $"{expQuantityPerPRo} الكمية المطلوبة ", HttpStatusCode.BadRequest);
                 }
+
+                var moved = await stockLedger.ApplyAsync(new StockMovementBatch(
+                    DocumentType.SalesInvoice, invoice.Id, invoice.InvoiceNumber, saleLines));
+                if (!moved.IsSuccess)
+                {
+                    await unitOfWork.RollbackAsync();
+                    return Result<string>.FailureFrom(moved);
+                }
+                // Cost of goods sold = what each line left at (the average cost, M4 §1.7).
+                TotalCostAmount = moved.Data!.Zip(saleLines, (result, line) => result.UnitCost * -line.Quantity).Sum();
                 #endregion
 
                 #region WithdrawPoints
@@ -1268,17 +1276,30 @@ namespace Infrastructure.Services.SalesInvoiceService
                     .Where(x => x.InvoiceId == id)
                     .ToListAsync();
 
-                foreach (var item in withdrawnItems)
+                // D126: the goods come back through the ledger at the cost they left at (M4 §1.7).
+                var saleCosts = await unitOfWork
+                    .GetRepository<StockMovement, long>()
+                    .GetQueryable()
+                    .Where(m => m.SourceType == DocumentType.SalesInvoice && m.SourceId == id && m.Type == StockMovementType.Sale)
+                    .GroupBy(m => new { m.ProductId, m.WarehouseId })
+                    .Select(g => new { g.Key.ProductId, g.Key.WarehouseId, UnitCost = g.Max(m => m.UnitCost) })
+                    .ToDictionaryAsync(c => (c.ProductId, c.WarehouseId), c => c.UnitCost);
+
+                if (withdrawnItems.Count > 0)
                 {
-                    var stock = await unitOfWork
-                        .GetRepository<Stock, int>()
-                        .FindAsync(s => s.WarehouseId == item.StoreID && s.ProductId == item.ProductId);
-
-                    if (stock == null)
-                        return Result<string>.Failure("المخزون غير موجود", HttpStatusCode.BadRequest);
-
-                    stock.Quantity += item.Quantity;
-                    unitOfWork.GetRepository<Stock, int>().UpdateWithoutSaveAsync(stock);
+                    var returnLines = withdrawnItems
+                        .Select(item => new StockMovementLine(item.ProductId, item.StoreID, StockMovementType.Cancellation, item.Quantity,
+                            saleCosts.TryGetValue((item.ProductId, item.StoreID), out var cost)
+                                ? cost
+                                : throw new InvalidOperationException($"Sales invoice {id} has no sale movement for product {item.ProductId} in warehouse {item.StoreID}.")))
+                        .ToList();
+                    var moved = await stockLedger.ApplyAsync(new StockMovementBatch(
+                        DocumentType.SalesInvoice, invoice.Id, invoice.InvoiceNumber, returnLines));
+                    if (!moved.IsSuccess)
+                    {
+                        await unitOfWork.RollbackAsync();
+                        return Result<string>.FailureFrom(moved);
+                    }
                 }
 
                 #endregion

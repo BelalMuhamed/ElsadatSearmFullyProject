@@ -1,7 +1,9 @@
-﻿using AlSadatSeram.Services.contract;
+using AlSadatSeram.Services.contract;
 using Application.DTOs;
 using Application.Helper;
+using Application.DTOs.Inventory;
 using Application.Services.contract;
+using Application.Services.contract.Inventory;
 using Domain.Common;
 using Domain.Entities;
 using Domain.Entities.Finance;
@@ -24,12 +26,15 @@ namespace Infrastructure.Services
     {
         private readonly IUnitOfWork unitOfWork;
         private readonly Application.Services.contract.CurrentUserService.ICurrentUserService _currentUserService;
+        private readonly IStockLedger stockLedger;
         public PurchaseInvoiceService(
             IUnitOfWork unitOfWork,
-            Application.Services.contract.CurrentUserService.ICurrentUserService currentUserService)
+            Application.Services.contract.CurrentUserService.ICurrentUserService currentUserService,
+            IStockLedger stockLedger)
         {
             this.unitOfWork = unitOfWork;
             _currentUserService = currentUserService;
+            this.stockLedger = stockLedger;
         }
         //public async Task<Result<string>> AddNewPurchaseInvoice(PurchaseInvoiceDtos dto)
         //{
@@ -411,29 +416,17 @@ namespace Infrastructure.Services
                     invoice.SetteledStoreId = dto.settledStoreId;
                     invoice.SettledStatus = Domain.Enums.PurchaseInvoivceStoresStatus.Settled;
 
-                    foreach (var item in invoice.PurchaseInvoiceItems)
+                    // D126: the stock moves only through the ledger, at each line's net unit cost.
+                    var moved = await stockLedger.ApplyAsync(new StockMovementBatch(
+                        DocumentType.PurchaseInvoice, invoice.Id, invoice.InvoiceNumber,
+                        invoice.PurchaseInvoiceItems
+                            .Select(item => new StockMovementLine((int)item.ProductId, dto.settledStoreId.Value,
+                                StockMovementType.Purchase, item.Quantity, item.TotalNetAmount / item.Quantity))
+                            .ToList()));
+                    if (!moved.IsSuccess)
                     {
-                        var stock = await unitOfWork.GetRepository<Stock, int>()
-                            .FindAsync(s => s.ProductId == item.ProductId && s.WarehouseId == dto.settledStoreId);
-
-                        var unitCost = item.TotalNetAmount / item.Quantity;
-
-                        if (stock == null)
-                        {
-                            await unitOfWork.GetRepository<Stock, int>().AddWithoutSaveAsync(new Stock
-                            {
-                                ProductId =(int)item.ProductId,
-                                WarehouseId = (int)dto.settledStoreId,
-                                Quantity = item.Quantity,
-                                AvgCost = unitCost
-                            });
-                        }
-                        else
-                        {
-                            var newQty = stock.Quantity + item.Quantity;
-                            stock.AvgCost = ((stock.Quantity * stock.AvgCost) + (item.Quantity * unitCost)) / newQty;
-                            stock.Quantity = newQty;
-                        }
+                        await unitOfWork.RollbackAsync();
+                        return Result<string>.FailureFrom(moved);
                     }
                 }
                 #endregion
@@ -507,41 +500,17 @@ namespace Infrastructure.Services
                     if (invoice.SetteledStoreId == null)
                         return Result<string>.Failure("المخزن غير محدد", HttpStatusCode.BadRequest);
 
-                    foreach (var item in invoice.PurchaseInvoiceItems)
+                    // D126: the goods leave through the ledger at the current average cost (M4 §1.7).
+                    var moved = await stockLedger.ApplyAsync(new StockMovementBatch(
+                        DocumentType.PurchaseInvoice, invoice.Id, invoice.InvoiceNumber,
+                        invoice.PurchaseInvoiceItems
+                            .Select(item => new StockMovementLine((int)item.ProductId, invoice.SetteledStoreId.Value,
+                                StockMovementType.Cancellation, -item.Quantity))
+                            .ToList()));
+                    if (!moved.IsSuccess)
                     {
-                        var stock = await unitOfWork.GetRepository<Stock, int>()
-                            .FindAsync(s => s.ProductId == item.ProductId
-                                         && s.WarehouseId == invoice.SetteledStoreId);
-
-                        if (stock == null || stock.Quantity < item.Quantity)
-                            return Result<string>.Failure(
-                                $"لا يمكن حذف الفاتورة لعدم توفر الكمية الكافية للصنف {item.ProductId}",
-                                HttpStatusCode.BadRequest);
-                    }
-
-                    
-                    foreach (var item in invoice.PurchaseInvoiceItems)
-                    {
-                        var stock = await unitOfWork.GetRepository<Stock, int>()
-                            .FindAsync(s => s.ProductId == item.ProductId
-                                         && s.WarehouseId == invoice.SetteledStoreId);
-
-                        var totalStockCost = stock.Quantity * stock.AvgCost;
-                        var invoiceItemTotalCost = item.TotalNetAmount;
-
-                        var newQty = stock.Quantity - item.Quantity;
-
-                        if (newQty == 0)
-                        {
-                            stock.Quantity = 0;
-                            stock.AvgCost = 0;
-                        }
-                        else
-                        {
-                            var newTotalCost = totalStockCost - invoiceItemTotalCost;
-                            stock.Quantity = newQty;
-                            stock.AvgCost = newTotalCost / newQty;
-                        }
+                        await unitOfWork.RollbackAsync();
+                        return Result<string>.FailureFrom(moved);
                     }
                 }
 
