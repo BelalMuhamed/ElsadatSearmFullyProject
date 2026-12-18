@@ -118,6 +118,7 @@ internal class Program
         builder.Services.AddScoped<IWarehouseService, WarehouseService>();
         builder.Services.AddScoped<IStockLedger, StockLedger>();
         builder.Services.AddScoped<IOpeningStockService, OpeningStockService>();
+        builder.Services.AddScoped<IStockTransferService, StockTransferService>();
         builder.Services.AddScoped<IStockCardService, StockCardService>();
         builder.Services.AddScoped<IInventoryLookupService, InventoryLookupService>();
         builder.Services.AddScoped<ILookupService, LookupService>();

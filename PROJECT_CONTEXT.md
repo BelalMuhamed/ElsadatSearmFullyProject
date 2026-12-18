@@ -3,8 +3,9 @@ _Last updated: 2026-12-18 (M4-S3 closed, next M4-S4) · Read this first in any n
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
 - **Step:** M4-S4 (backend: transfers, counts, matrix, warehouse deactivation; contract `Docs/docs/contracts/M4.md` §1.4, §1.8, §1.9, §2.3, §2.4, §2.6, §2.7). Plan approved by Belal 2026-12-18; parts in the README's M4-S4 section.
-- **Done in this step:** nothing yet.
-- **In progress / next part:** part 1 — transfers: `StockTransfer`/`StockTransferLine`, migration `M4StockTransfers` (drops `StoresTransaction`/`transactionProducts`), `StockTransferService`, `StockTransfersController`.
+- **Done in this step:**
+  - [x] Part 1 transfers: `StockTransfer(Line)`, migration `M4StockTransfers` (old tables dropped), `StockTransferService` (`CreateAsync`, and `TransferAsync` inside a caller's transaction), `StockTransfersController`, `WarehouseRefusals`, `Quantities`, `NotificationType.StockTransferReceived`.
+- **In progress / next part:** part 2 — transfer slip A4: `GET /api/stock-transfers/{id}/print`, `StockTransferDocument` (no cost, two signatures), `PrintTemplate.StockTransfer`.
 - **Uncommitted changes:** none, except Belal's `Frontend/sadat-erp/angular.json` (`analytics: false`) — never commit it.
 - **Decisions taken in this step:** D134 a, D135 a, D136 b, D137 a (2026-12-18).
 - **Gotcha:** an API on 5036 locks the Debug `bin`: build/test with `--artifacts-path <scratchpad>/artifacts`; `dotnet test` on the `.slnx` does not build `AlSadat-Seram.Api`, so run `dotnet build` too. Migrations with `--configuration Release`. `dotnet run` without a launch profile is Production → old DB; use `--launch-profile http`. Frontend: `npx ng serve --port 4400 --host 127.0.0.1`. Dev DB = `SadatSearmErp` on `.\SQLEXPRESS` (Windows login; `sqlcmd -I` for writes, filtered indexes); 0 products and 0 warehouses. `Category.*` message keys belong to permission categories — product categories use `ProductCategory.*`. A DB check without a harness: a temporary xunit test on the dev DB inside a rolled-back transaction (fake `ICurrentUserService`/`ILocalizationService`), deleted after.

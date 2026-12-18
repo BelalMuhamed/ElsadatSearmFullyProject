@@ -32,7 +32,10 @@ public enum NotificationType : byte
     Offer = 8,
 
     /// <summary>An inspection changed state, e.g. accepted with points waiting (M12).</summary>
-    Inspection = 9
+    Inspection = 9,
+
+    /// <summary>A transfer arrived in a warehouse the recipient keeps (M4).</summary>
+    StockTransferReceived = 10
 }
 
 /// <summary>The tabs of «كل الإشعارات» (screen 66).</summary>
@@ -64,7 +67,7 @@ public static class NotificationTypes
     public static NotificationCategory CategoryOf(NotificationType type) => type switch
     {
         NotificationType.ApprovalRequested or NotificationType.ApprovalDecided => NotificationCategory.Approvals,
-        NotificationType.StockLow => NotificationCategory.Stock,
+        NotificationType.StockLow or NotificationType.StockTransferReceived => NotificationCategory.Stock,
         NotificationType.InvoiceConfirmed => NotificationCategory.Invoices,
         NotificationType.Message => NotificationCategory.Messages,
         NotificationType.ExportReady => NotificationCategory.Exports,

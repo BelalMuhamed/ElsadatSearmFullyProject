@@ -11,4 +11,7 @@ public static class NotificationLinks
 
     /// <summary>A product's file and stock card (M4); <c>LinkId</c> is the product id.</summary>
     public const string Product = "Product";
+
+    /// <summary>A transfer between warehouses (M4); <c>LinkId</c> is its id.</summary>
+    public const string StockTransfer = "StockTransfer";
 }

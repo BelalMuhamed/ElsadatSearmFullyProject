@@ -2677,6 +2677,79 @@ namespace Infrastructure.Migrations
                     b.ToTable("StockMovements", (string)null);
                 });
 
+            modelBuilder.Entity("Domain.Entities.StockTransfer", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int>("FromWarehouseId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Note")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("Number")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<byte>("Reason")
+                        .HasColumnType("tinyint");
+
+                    b.Property<int>("ToWarehouseId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FromWarehouseId");
+
+                    b.HasIndex("Number")
+                        .IsUnique();
+
+                    b.HasIndex("ToWarehouseId");
+
+                    b.ToTable("StockTransfers", (string)null);
+                });
+
+            modelBuilder.Entity("Domain.Entities.StockTransferLine", b =>
+                {
+                    b.Property<int>("StockTransferId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("Quantity")
+                        .HasColumnType("decimal(18,3)");
+
+                    b.Property<decimal>("UnitCost")
+                        .HasColumnType("money");
+
+                    b.HasKey("StockTransferId", "ProductId");
+
+                    b.HasIndex("ProductId");
+
+                    b.ToTable("StockTransferLines", (string)null);
+                });
+
             modelBuilder.Entity("Domain.Entities.Supplier", b =>
                 {
                     b.Property<int>("Id")
@@ -2796,57 +2869,6 @@ namespace Infrastructure.Migrations
                     b.HasIndex("RepresentativeID");
 
                     b.ToTable("RepresentativeCashTransactions");
-                });
-
-            modelBuilder.Entity("Domain.Entities.Transactions.StoresTransaction", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<int?>("DestenationId")
-                        .HasColumnType("int");
-
-                    b.Property<string>("MakeTransactionUser")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<int?>("SourceId")
-                        .HasColumnType("int");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("DestenationId");
-
-                    b.HasIndex("SourceId");
-
-                    b.ToTable("StoresTransaction");
-                });
-
-            modelBuilder.Entity("Domain.Entities.Transactions.TransactionProducts", b =>
-                {
-                    b.Property<int>("ProductId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("TransactionId")
-                        .HasColumnType("int");
-
-                    b.Property<decimal>("CostPerUnit")
-                        .HasColumnType("money");
-
-                    b.Property<decimal>("Quantity")
-                        .HasColumnType("decimal(18,2)");
-
-                    b.HasKey("ProductId", "TransactionId");
-
-                    b.HasIndex("TransactionId");
-
-                    b.ToTable("transactionProducts");
                 });
 
             modelBuilder.Entity("Domain.Entities.Users.ApplicationUser", b =>
@@ -4063,6 +4085,44 @@ namespace Infrastructure.Migrations
                     b.Navigation("Warehouse");
                 });
 
+            modelBuilder.Entity("Domain.Entities.StockTransfer", b =>
+                {
+                    b.HasOne("Domain.Entities.Warehouse", "FromWarehouse")
+                        .WithMany()
+                        .HasForeignKey("FromWarehouseId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("Domain.Entities.Warehouse", "ToWarehouse")
+                        .WithMany()
+                        .HasForeignKey("ToWarehouseId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("FromWarehouse");
+
+                    b.Navigation("ToWarehouse");
+                });
+
+            modelBuilder.Entity("Domain.Entities.StockTransferLine", b =>
+                {
+                    b.HasOne("Domain.Entities.Products", "Product")
+                        .WithMany()
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("Domain.Entities.StockTransfer", "StockTransfer")
+                        .WithMany("Lines")
+                        .HasForeignKey("StockTransferId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("Product");
+
+                    b.Navigation("StockTransfer");
+                });
+
             modelBuilder.Entity("Domain.Entities.Supplier", b =>
                 {
                     b.HasOne("Domain.Entities.Finance.ChartOfAccounts", null)
@@ -4120,40 +4180,6 @@ namespace Infrastructure.Migrations
                     b.Navigation("Preview");
 
                     b.Navigation("Representative");
-                });
-
-            modelBuilder.Entity("Domain.Entities.Transactions.StoresTransaction", b =>
-                {
-                    b.HasOne("Domain.Entities.Warehouse", "Destenation")
-                        .WithMany()
-                        .HasForeignKey("DestenationId");
-
-                    b.HasOne("Domain.Entities.Warehouse", "Source")
-                        .WithMany()
-                        .HasForeignKey("SourceId");
-
-                    b.Navigation("Destenation");
-
-                    b.Navigation("Source");
-                });
-
-            modelBuilder.Entity("Domain.Entities.Transactions.TransactionProducts", b =>
-                {
-                    b.HasOne("Domain.Entities.Products", "Product")
-                        .WithMany()
-                        .HasForeignKey("ProductId")
-                        .OnDelete(DeleteBehavior.ClientCascade)
-                        .IsRequired();
-
-                    b.HasOne("Domain.Entities.Transactions.StoresTransaction", "Transaction")
-                        .WithMany()
-                        .HasForeignKey("TransactionId")
-                        .OnDelete(DeleteBehavior.ClientCascade)
-                        .IsRequired();
-
-                    b.Navigation("Product");
-
-                    b.Navigation("Transaction");
                 });
 
             modelBuilder.Entity("Domain.Entities.Users.ApplicationUser", b =>
@@ -4369,6 +4395,11 @@ namespace Infrastructure.Migrations
                     b.Navigation("PurchaseInvoiceItems");
 
                     b.Navigation("SalesInvoiceItems");
+                });
+
+            modelBuilder.Entity("Domain.Entities.StockTransfer", b =>
+                {
+                    b.Navigation("Lines");
                 });
 
             modelBuilder.Entity("Domain.Entities.Users.ApplicationUser", b =>

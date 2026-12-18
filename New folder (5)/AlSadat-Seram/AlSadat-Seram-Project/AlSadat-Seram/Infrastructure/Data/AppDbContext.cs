@@ -82,8 +82,7 @@ namespace Infrastructure.Data
         public DbSet<StockMovement> StockMovements { get; set; }
         public DbSet<Warehouse> Warehouses { get; set; }
         public DbSet<ProductCategory> ProductCategories { get; set; }
-        public DbSet<StoresTransaction> StoresTransaction { get; set; }
-        public DbSet<TransactionProducts> transactionProducts { get; set; }
+        public DbSet<StockTransfer> StockTransfers { get; set; }
         public DbSet<JournalEntries> journalEntries { get; set; }
         public DbSet<JournalEntryDetails> journalEntriesDetails { get; set; }
         public DbSet<Supplier> Suppliers { get; set; }
@@ -177,9 +176,6 @@ namespace Infrastructure.Data
            
             builder.Entity<Stock>()
                 .HasKey(x => new { x.WarehouseId, x.ProductId });
-
-            builder.Entity<TransactionProducts>()
-                .HasKey(s => new { s.ProductId,s.TransactionId });
 
             builder.Entity<Distributor_Merchant_Agent>().HasNoKey();
 
@@ -496,6 +492,29 @@ namespace Infrastructure.Data
                 // The stock card pages a (product, warehouse) by id; a document finds its movements by source.
                 movement.HasIndex(m => new { m.ProductId, m.WarehouseId, m.Id });
                 movement.HasIndex(m => new { m.SourceType, m.SourceId });
+            });
+
+            // Transfers (contract M4 §1.8): one line per product.
+            builder.Entity<StockTransfer>(transfer =>
+            {
+                transfer.ToTable("StockTransfers");
+                transfer.Property(t => t.Number).HasMaxLength(StockTransfer.NumberMaxLength).IsRequired();
+                transfer.HasIndex(t => t.Number).IsUnique();
+                transfer.Property(t => t.Note).HasMaxLength(StockTransfer.NoteMaxLength);
+                transfer.Property(t => t.CreatedBy).HasMaxLength(450);
+                transfer.Property(t => t.UpdatedBy).HasMaxLength(450);
+                transfer.HasOne(t => t.FromWarehouse).WithMany().HasForeignKey(t => t.FromWarehouseId).OnDelete(DeleteBehavior.NoAction);
+                transfer.HasOne(t => t.ToWarehouse).WithMany().HasForeignKey(t => t.ToWarehouseId).OnDelete(DeleteBehavior.NoAction);
+            });
+
+            builder.Entity<StockTransferLine>(line =>
+            {
+                line.ToTable("StockTransferLines");
+                line.HasKey(l => new { l.StockTransferId, l.ProductId });
+                line.Property(l => l.Quantity).HasColumnType("decimal(18,3)");
+                line.Property(l => l.UnitCost).HasColumnType("money");
+                line.HasOne(l => l.StockTransfer).WithMany(t => t.Lines).HasForeignKey(l => l.StockTransferId).OnDelete(DeleteBehavior.NoAction);
+                line.HasOne(l => l.Product).WithMany().HasForeignKey(l => l.ProductId).OnDelete(DeleteBehavior.NoAction);
             });
         }
 
