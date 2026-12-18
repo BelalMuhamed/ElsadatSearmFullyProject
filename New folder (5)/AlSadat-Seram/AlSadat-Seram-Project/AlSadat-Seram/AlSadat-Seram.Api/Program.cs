@@ -114,6 +114,7 @@ internal class Program
         builder.Services.AddScoped<IProductService, ProductService>();
         builder.Services.AddScoped<ProductImportDefinition>();
         builder.Services.AddScoped<IWarehouseService, WarehouseService>();
+        builder.Services.AddScoped<IInventoryLookupService, InventoryLookupService>();
         builder.Services.AddScoped<ILookupService, LookupService>();
         builder.Services.AddScoped<IChangeLogService, ChangeLogService>();
         builder.Services.Configure<FileStorageOptions>(builder.Configuration.GetSection(FileStorageOptions.SectionName));

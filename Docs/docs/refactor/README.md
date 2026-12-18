@@ -1644,3 +1644,10 @@ SELECT name FROM sys.tables WHERE name LIKE 'AspNet%Role%';   -- فاضي
   - الأمين: مستخدم شغال، ومش ممسوح، ومش عميل ولا سبّاك (`Warehouse.InvalidKeeper`). الأمين بيتشيك بس لو اتغيّر، فأمين اتوقف بعد ما اتعيّن ميمنعش تعديل اسم المخزن.
 - **مش هنا:** `canDeactivate` و`deactivateBlockedReason` و`runningCountId` في القايمة بييجوا مع الإيقاف والجرد في M4-S4 (D129). والرصيد الافتتاحي في M4-S3. واختيار الأمين (`lookups/users?purpose=keeper`) في الجزء 5.
 - الـ build نجح والـ tests عدّت (337/337).
+
+**الجزء 5 — قوايم الاختيار وسجل التغييرات (اتعمل 2026-12-18):**
+- `LookupsController` (`[Authorize]` بس، لحد 50، و`includeId`): `GET /api/lookups/products?purpose=Sale|Purchase|Transfer|Any&search=&warehouseId=&includeId=`، و`GET /api/lookups/product-categories?includeId=`، و`GET /api/lookups/warehouses?purpose=Movement|Any&includeId=` (فيها `isMine` = أنا أمينه)، و`GET /api/lookups/users?purpose=Keeper&search=&includeId=` (فيها اسم الفئة).
+- `Infrastructure/Services/Inventory/InventoryLookupService.cs` + `IInventoryLookupService` + `Application/DTOs/Inventory/InventoryLookupDtos.cs`. التحويل من غير `warehouseId` بيرجع 400 `Common.Required`. قايمة المنتجات بترجع دايمًا نفس الأعمدة (`sellingPrice` و`pointsPerUnit` و`isActive`، و`available` بس لو فيه مخزن).
+- سجل التغييرات (§2.9): مكانش فيه حاجة تتعمل. `NameEn` و`IsActive` و`Status` بياخدوا الاسم العام (`Audit.Field.NameEn`، …)، وقيم `Audit.Value.WarehouseStatus.*` موجودة من الجزء 1.
+- **اتجرّب على SQL Server:** test مؤقت (اتمسح) شغّل كل الاستعلامات الجديدة على قاعدة بيانات التطوير قراءة بس: قايمة المنتجات وتفاصيله، وقايمة المخازن، وقوايم الاختيار الأربعة بكل الأغراض. كلهم اتترجموا SQL واشتغلوا من غير أخطاء.
+- الـ build نجح والـ tests عدّت (337/337).

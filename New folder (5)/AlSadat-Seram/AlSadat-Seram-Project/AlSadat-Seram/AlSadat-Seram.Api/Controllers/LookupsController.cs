@@ -1,6 +1,8 @@
 using Application.DTOs.FinanceDtos;
+using Application.DTOs.Inventory;
 using Application.Services.contract.CurrentUserService;
 using Application.Services.contract.Finance;
+using Application.Services.contract.Inventory;
 using Application.Services.contract.LocalizationService;
 using Application.Services.contract.Settings;
 using Microsoft.AspNetCore.Authorization;
@@ -16,6 +18,7 @@ namespace AlSadat_Seram.Api.Controllers;
 public sealed class LookupsController(
     ILookupService lookups,
     IAccountService accounts,
+    IInventoryLookupService inventory,
     ILocalizationService localization,
     ICurrentUserService currentUser) : BaseApiController(localization, currentUser)
 {
@@ -38,4 +41,25 @@ public sealed class LookupsController(
     [HttpGet("accounts")]
     public async Task<IActionResult> Accounts([FromQuery] AccountLookupQuery query, CancellationToken cancellationToken)
         => HandleResult(await accounts.LookupAsync(query, cancellationToken));
+
+    /// <summary>Products for a form (contract M4 §2.8): <c>purpose</c> = Sale, Purchase, Transfer or Any.</summary>
+    [HttpGet("products")]
+    public async Task<IActionResult> Products([FromQuery] ProductLookupQuery query, CancellationToken cancellationToken)
+        => HandleResult(await inventory.ProductsAsync(query, cancellationToken));
+
+    /// <summary>Active product categories.</summary>
+    [HttpGet("product-categories")]
+    public async Task<IActionResult> ProductCategories([FromQuery] int? includeId, CancellationToken cancellationToken)
+        => HandleResult(await inventory.ProductCategoriesAsync(includeId, cancellationToken));
+
+    /// <summary>Warehouses, the default first: <c>purpose</c> = Movement (active only) or Any.</summary>
+    [HttpGet("warehouses")]
+    public async Task<IActionResult> Warehouses([FromQuery] WarehouseLookupPurpose purpose, [FromQuery] int? includeId,
+        CancellationToken cancellationToken)
+        => HandleResult(await inventory.WarehousesAsync(purpose == 0 ? WarehouseLookupPurpose.Movement : purpose, includeId, cancellationToken));
+
+    /// <summary>Users for a role (contract M4 §2.8): <c>purpose</c> = Keeper.</summary>
+    [HttpGet("users")]
+    public async Task<IActionResult> Users([FromQuery] UserLookupQuery query, CancellationToken cancellationToken)
+        => HandleResult(await inventory.UsersAsync(query, cancellationToken));
 }
