@@ -29,7 +29,10 @@ public enum ApprovalType : byte
     PermissionRequest = 7,
 
     /// <summary>A forgotten password (M1).</summary>
-    PasswordReset = 8
+    PasswordReset = 8,
+
+    /// <summary>Goods asked out of a warehouse someone else keeps (M4, D146).</summary>
+    StockTransfer = 9
 }
 
 /// <summary>The tabs of the approvals center (screen 9); bulk approve works inside one type.</summary>
@@ -48,7 +51,10 @@ public enum ApprovalGroup : byte
     LeavesAndLoans = 4,
 
     /// <summary>صلاحيات وكلمات مرور.</summary>
-    Access = 5
+    Access = 5,
+
+    /// <summary>تحويل بضاعة.</summary>
+    StockTransfers = 6
 }
 
 /// <summary>Where a request stands. Only <see cref="Pending"/> can change.</summary>
@@ -78,6 +84,7 @@ public static class ApprovalTypes
         ApprovalType.TreasuryConfirmation => ApprovalGroup.TreasuryConfirmations,
         ApprovalType.Leave or ApprovalType.Loan => ApprovalGroup.LeavesAndLoans,
         ApprovalType.PermissionRequest or ApprovalType.PasswordReset => ApprovalGroup.Access,
+        ApprovalType.StockTransfer => ApprovalGroup.StockTransfers,
         _ => throw new ArgumentOutOfRangeException(nameof(type), type, "Unknown approval type.")
     };
 }

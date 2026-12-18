@@ -128,7 +128,7 @@ public sealed class ApprovalService : IApprovalService
     public async Task<Result<PagedResult<ApprovalItemDto>>> ListAsync(ApprovalListQuery query, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(query);
-        var types = AllowedTypes()
+        var types = _handlers.Keys
             .Where(t => query.Type is null || t == query.Type)
             .Where(t => query.Group is null || ApprovalTypes.GroupOf(t) == query.Group)
             .ToList();
@@ -136,8 +136,8 @@ public sealed class ApprovalService : IApprovalService
             return Result<PagedResult<ApprovalItemDto>>.Success(new PagedResult<ApprovalItemDto>([], 0, query.Page, query.PageSize));
 
         var ordered = query.View == ApprovalListView.Decided
-            ? DecidedOf(types).OrderByDescending(r => r.DecidedAt).ThenByDescending(r => r.Id)
-            : PendingFor(types).OrderBy(r => r.CreatedAt).ThenBy(r => r.Id);
+            ? Decided().Where(r => types.Contains(r.Type)).OrderByDescending(r => r.DecidedAt).ThenByDescending(r => r.Id)
+            : Pending().Where(r => types.Contains(r.Type)).OrderBy(r => r.CreatedAt).ThenBy(r => r.Id);
         var page = await ordered
             .Select(r => new ListRow(
                 new RequestRow(
@@ -174,12 +174,17 @@ public sealed class ApprovalService : IApprovalService
     /// <inheritdoc />
     public async Task<Result<ApprovalSummaryDto>> GetSummaryAsync(CancellationToken cancellationToken = default)
     {
-        var types = AllowedTypes();
+        // A type is listed when its permission is held, or once the user has had a request of it to decide.
+        var held = AllowedTypes();
+        var others = OtherDecidable() is null
+            ? []
+            : await Visible().Where(r => !held.Contains(r.Type)).Select(r => r.Type).Distinct().ToListAsync(cancellationToken);
+        var types = held.Concat(others).ToList();
         if (types.Count == 0)
             return Result<ApprovalSummaryDto>.Success(new ApprovalSummaryDto(0, 0, []));
 
         var overdueBefore = _clock.GetUtcNow().UtcDateTime - ApprovalRules.OverdueAfter;
-        var counts = await PendingFor(types)
+        var counts = await Pending()
             .GroupBy(r => r.Type)
             .Select(g => new { Type = g.Key, Count = g.Count(), Overdue = g.Count(r => r.CreatedAt < overdueBefore) })
             .ToListAsync(cancellationToken);
@@ -214,7 +219,7 @@ public sealed class ApprovalService : IApprovalService
             })
             .SingleOrDefaultAsync(cancellationToken);
 
-        if (row is null || (row.Request.RequestedBy != userId && !AllowedTypes().Contains(row.Request.Type)))
+        if (row is null || (row.Request.RequestedBy != userId && !await IsVisibleAsync(id, cancellationToken)))
             return Result<ApprovalDetailsDto>.FailureKey(ApprovalErrorCodes.NotFound, HttpStatusCode.NotFound);
 
         var r = row.Request;
@@ -229,6 +234,10 @@ public sealed class ApprovalService : IApprovalService
     /// <inheritdoc />
     public Task<Result<ApprovalDecisionDto>> ApproveAsync(int id, CancellationToken cancellationToken = default)
         => DecideAsync(id, expectedType: null, ApprovalStatus.Approved, decisionReason: null, cancellationToken);
+
+    /// <inheritdoc />
+    public Task<Result<ApprovalDecisionDto>> ApproveWithAsync(int id, ApprovalType type, object input, CancellationToken cancellationToken = default)
+        => DecideAsync(id, type, ApprovalStatus.Approved, decisionReason: null, cancellationToken, input);
 
     /// <inheritdoc />
     public async Task<Result<ApprovalDecisionDto>> RejectAsync(int id, string reason, CancellationToken cancellationToken = default)
@@ -249,7 +258,8 @@ public sealed class ApprovalService : IApprovalService
         ApprovalType type, IReadOnlyList<int> ids, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(ids);
-        if (!AllowedTypes().Contains(type))
+        // Without the type's permission each request is checked on its own below.
+        if (!AllowedTypes().Contains(type) && !await Visible().AnyAsync(r => r.Type == type, cancellationToken))
             return Result<IReadOnlyList<BulkApproveItemResult>>.FailureKey(ApprovalErrorCodes.NotAllowed, HttpStatusCode.Forbidden);
 
         var results = new List<BulkApproveItemResult>();
@@ -269,12 +279,11 @@ public sealed class ApprovalService : IApprovalService
     public async Task<IReadOnlySet<int>> DecidableAsync(IReadOnlyCollection<int> ids, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(ids);
-        var types = AllowedTypes();
-        if (ids.Count == 0 || types.Count == 0)
+        if (ids.Count == 0)
             return new HashSet<int>();
 
         var wanted = ids.Distinct().ToList();
-        var decidable = await PendingFor(types)
+        var decidable = await Pending()
             .Where(r => wanted.Contains(r.Id))
             .Select(r => r.Id)
             .ToListAsync(cancellationToken);
@@ -286,17 +295,18 @@ public sealed class ApprovalService : IApprovalService
     /// first, so a second decider fails on its <c>RowVersion</c> before any handler work runs twice.
     /// </summary>
     private async Task<Result<ApprovalDecisionDto>> DecideAsync(
-        int id, ApprovalType? expectedType, ApprovalStatus outcome, string? decisionReason, CancellationToken cancellationToken)
+        int id, ApprovalType? expectedType, ApprovalStatus outcome, string? decisionReason, CancellationToken cancellationToken,
+        object? input = null)
     {
         var userId = _currentUser.RequireUserId();
         var request = await _context.ApprovalRequests.SingleOrDefaultAsync(r => r.Id == id, cancellationToken);
 
-        var refusal = Refusal(request, userId, expectedType, outcome);
+        var refusal = Refusal(request, userId, expectedType, outcome, await IsVisibleAsync(id, cancellationToken));
         if (refusal is not null)
             return refusal;
 
         var handler = _handlers[request!.Type];
-        var subject = SubjectOf(request);
+        var subject = SubjectOf(request) with { Input = input };
 
         await using var transaction = await _context.Database.BeginTransactionAsync(cancellationToken);
         try
@@ -346,24 +356,23 @@ public sealed class ApprovalService : IApprovalService
     }
 
     /// <summary>Why the current user can't take this decision now, or null when they can.</summary>
-    private Result<ApprovalDecisionDto>? Refusal(ApprovalRequest? request, string userId, ApprovalType? expectedType, ApprovalStatus outcome)
+    private Result<ApprovalDecisionDto>? Refusal(ApprovalRequest? request, string userId, ApprovalType? expectedType, ApprovalStatus outcome, bool canSee)
     {
         if (request is null)
             return Result<ApprovalDecisionDto>.FailureKey(ApprovalErrorCodes.NotFound, HttpStatusCode.NotFound);
 
-        var canSeeType = AllowedTypes().Contains(request.Type);
         var isRequester = string.Equals(request.CreatedBy, userId, StringComparison.Ordinal);
 
         if (outcome == ApprovalStatus.Withdrawn)
         {
             if (!isRequester)
-                return canSeeType
+                return canSee
                     ? Result<ApprovalDecisionDto>.FailureKey(ApprovalErrorCodes.NotRequester, HttpStatusCode.Forbidden)
                     : Result<ApprovalDecisionDto>.FailureKey(ApprovalErrorCodes.NotFound, HttpStatusCode.NotFound);
         }
         else
         {
-            if (!canSeeType)
+            if (!canSee)
                 return Result<ApprovalDecisionDto>.FailureKey(ApprovalErrorCodes.NotFound, HttpStatusCode.NotFound);
             if (expectedType is { } type && request.Type != type)
                 return Result<ApprovalDecisionDto>.FailureKey(ApprovalErrorCodes.TypeMismatch);
@@ -391,8 +400,15 @@ public sealed class ApprovalService : IApprovalService
             request.Id.ToString(System.Globalization.CultureInfo.InvariantCulture),
             request.Id);
 
-        await _notifications.PublishToPermissionAsync(
-            message, handler.DecidePermission, request.CreatedBy is { } requesterId ? [requesterId] : null, cancellationToken);
+        var others = (await handler.OtherDecidersAsync(SubjectOf(request), cancellationToken))
+            .Where(id => id != request.CreatedBy)
+            .ToList();
+        if (others.Count > 0)
+            await _notifications.PublishAsync(message, others, cancellationToken);
+
+        // Each decider once, whichever way they decide it.
+        List<string> except = request.CreatedBy is { } requesterId ? [requesterId, .. others] : others;
+        await _notifications.PublishToPermissionAsync(message, handler.DecidePermission, except, cancellationToken);
     }
 
     /// <summary>The requester hears the decision, with the rejection reason; withdrawing or deciding your own request sends nothing.</summary>
@@ -441,12 +457,33 @@ public sealed class ApprovalService : IApprovalService
             .ToList();
     }
 
-    /// <summary>Pending requests of these types the current user may decide: never their own (D40).</summary>
-    private IQueryable<ApprovalRequest> PendingFor(List<ApprovalType> types)
+    /// <summary>The requests the current user decides without the type's permission (D146), or null when no type has such a rule.</summary>
+    private IQueryable<int>? OtherDecidable()
     {
-        var query = _context.ApprovalRequests
-            .AsNoTracking()
-            .Where(r => r.Status == ApprovalStatus.Pending && types.Contains(r.Type));
+        var userId = _currentUser.RequireUserId();
+        return _handlers.Values
+            .Select(h => h.DecidableWithoutPermission(userId))
+            .OfType<IQueryable<int>>()
+            .Aggregate((IQueryable<int>?)null, (all, ids) => all is null ? ids : all.Concat(ids));
+    }
+
+    /// <summary>The requests the current user decides, in any state: every one of the types they hold, and those of <see cref="OtherDecidable"/>.</summary>
+    private IQueryable<ApprovalRequest> Visible()
+    {
+        var types = AllowedTypes();
+        var requests = _context.ApprovalRequests.AsNoTracking();
+        return OtherDecidable() is { } others
+            ? requests.Where(r => types.Contains(r.Type) || others.Contains(r.Id))
+            : requests.Where(r => types.Contains(r.Type));
+    }
+
+    private Task<bool> IsVisibleAsync(int id, CancellationToken cancellationToken)
+        => Visible().AnyAsync(r => r.Id == id, cancellationToken);
+
+    /// <summary>The requests waiting for the current user: never their own (D40).</summary>
+    private IQueryable<ApprovalRequest> Pending()
+    {
+        var query = Visible().Where(r => r.Status == ApprovalStatus.Pending);
 
         if (_currentUser.IsSuperAdmin)
             return query;
@@ -455,11 +492,9 @@ public sealed class ApprovalService : IApprovalService
         return query.Where(r => r.CreatedBy == null || r.CreatedBy != userId);
     }
 
-    /// <summary>The requests of these types that got an answer (D95); one its requester took back isn't one.</summary>
-    private IQueryable<ApprovalRequest> DecidedOf(List<ApprovalType> types) =>
-        _context.ApprovalRequests
-            .AsNoTracking()
-            .Where(r => (r.Status == ApprovalStatus.Approved || r.Status == ApprovalStatus.Rejected) && types.Contains(r.Type));
+    /// <summary>The requests that got an answer (D95); one its requester took back isn't one.</summary>
+    private IQueryable<ApprovalRequest> Decided() =>
+        Visible().Where(r => r.Status == ApprovalStatus.Approved || r.Status == ApprovalStatus.Rejected);
 
     /// <summary>Asks each type's handler for its cards, one call per type (D39).</summary>
     private async Task<Dictionary<int, ApprovalCard>> DescribeAsync(IReadOnlyList<RequestRow> rows, CancellationToken cancellationToken)
@@ -483,7 +518,7 @@ public sealed class ApprovalService : IApprovalService
     }
 
     private string? MessageOf<T>(Result<T> result)
-        => result.MessageKey is { } key ? _localization.Resolve(key) : result.Message;
+        => result.MessageKey is { } key ? _localization.Resolve(key, result.MessageArgs ?? []) : result.Message;
 
     private static ApprovalSubject SubjectOf(ApprovalRequest request)
         => new(request.Id, request.SubjectId, request.Payload, request.Reason, request.CreatedBy);
@@ -493,6 +528,7 @@ public sealed class ApprovalService : IApprovalService
         IsSuccess = false,
         Message = failure.Message,
         MessageKey = failure.MessageKey,
+        MessageArgs = failure.MessageArgs,
         StatusCode = failure.StatusCode,
         Errors = failure.Errors
     };

@@ -1,3 +1,4 @@
+using Application.CommonPagination;
 using Application.DTOs.Inventory;
 using Application.Services.contract.CurrentUserService;
 using Application.Services.contract.Inventory;
@@ -12,6 +13,7 @@ namespace AlSadat_Seram.Api.Controllers;
 [Route("api/stock-transfers")]
 public sealed class StockTransfersController(
     IStockTransferService transfers,
+    IStockTransferRequestService requests,
     ILocalizationService localization,
     ICurrentUserService currentUser) : BaseApiController(localization, currentUser)
 {
@@ -38,4 +40,31 @@ public sealed class StockTransfersController(
     [Authorize(Policy = InventoryPermissions.TransfersCreate)]
     public async Task<IActionResult> Create([FromBody] CreateStockTransferRequest body, CancellationToken cancellationToken)
         => HandleResult(await transfers.CreateAsync(body, cancellationToken));
+
+    /// <summary>The current user's own requests for goods out of other keepers' warehouses (D146).</summary>
+    [HttpGet("requests")]
+    [Authorize(Policy = InventoryPermissions.TransfersCreate)]
+    public async Task<IActionResult> MyRequests([FromQuery] PageRequest query, CancellationToken cancellationToken)
+        => HandleResult(await requests.ListMineAsync(query, cancellationToken));
+
+    /// <summary>One request. Any signed-in user: the service answers only its requester and its deciders.</summary>
+    [HttpGet("requests/{id:int}")]
+    [Authorize]
+    public async Task<IActionResult> GetRequest(int id, CancellationToken cancellationToken)
+        => HandleResult(await requests.GetAsync(id, cancellationToken));
+
+    /// <summary>Asks for goods out of a warehouse the user doesn't keep → 201 with the request's id.</summary>
+    [HttpPost("requests")]
+    [Authorize(Policy = InventoryPermissions.TransfersCreate)]
+    public async Task<IActionResult> Ask([FromBody] CreateStockTransferRequestRequest body, CancellationToken cancellationToken)
+        => HandleResult(await requests.CreateAsync(body, cancellationToken));
+
+    /// <summary>
+    /// Approves a request with the quantities let go (D148) → <c>{ id, number }</c> of the transfer. Any
+    /// signed-in user: the source's keeper needs no permission for it, the service checks.
+    /// </summary>
+    [HttpPost("requests/{id:int}/approve")]
+    [Authorize]
+    public async Task<IActionResult> ApproveRequest(int id, [FromBody] ApproveStockTransferRequestRequest body, CancellationToken cancellationToken)
+        => HandleResult(await requests.ApproveAsync(id, body, cancellationToken));
 }

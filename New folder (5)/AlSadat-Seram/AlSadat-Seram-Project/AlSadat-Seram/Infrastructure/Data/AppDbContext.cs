@@ -83,6 +83,7 @@ namespace Infrastructure.Data
         public DbSet<Warehouse> Warehouses { get; set; }
         public DbSet<ProductCategory> ProductCategories { get; set; }
         public DbSet<StockTransfer> StockTransfers { get; set; }
+        public DbSet<StockTransferRequest> StockTransferRequests { get; set; }
         public DbSet<StockCount> StockCounts { get; set; }
         public DbSet<StockCountLine> StockCountLines { get; set; }
         public DbSet<JournalEntries> journalEntries { get; set; }
@@ -516,6 +517,28 @@ namespace Infrastructure.Data
                 line.Property(l => l.Quantity).HasColumnType("decimal(18,3)");
                 line.Property(l => l.UnitCost).HasColumnType("money");
                 line.HasOne(l => l.StockTransfer).WithMany(t => t.Lines).HasForeignKey(l => l.StockTransferId).OnDelete(DeleteBehavior.NoAction);
+                line.HasOne(l => l.Product).WithMany().HasForeignKey(l => l.ProductId).OnDelete(DeleteBehavior.NoAction);
+            });
+
+            // Goods asked out of someone else's warehouse (D146); the state is on the ApprovalRequest.
+            builder.Entity<StockTransferRequest>(request =>
+            {
+                request.ToTable("StockTransferRequests");
+                request.Property(r => r.CreatedBy).HasMaxLength(450);
+                request.Property(r => r.UpdatedBy).HasMaxLength(450);
+                request.HasIndex(r => r.CreatedBy);
+                request.HasOne(r => r.FromWarehouse).WithMany().HasForeignKey(r => r.FromWarehouseId).OnDelete(DeleteBehavior.NoAction);
+                request.HasOne(r => r.ToWarehouse).WithMany().HasForeignKey(r => r.ToWarehouseId).OnDelete(DeleteBehavior.NoAction);
+                request.HasOne(r => r.StockTransfer).WithMany().HasForeignKey(r => r.StockTransferId).OnDelete(DeleteBehavior.NoAction);
+            });
+
+            builder.Entity<StockTransferRequestLine>(line =>
+            {
+                line.ToTable("StockTransferRequestLines");
+                line.HasKey(l => new { l.StockTransferRequestId, l.ProductId });
+                line.Property(l => l.Quantity).HasColumnType("decimal(18,3)");
+                line.Property(l => l.ApprovedQuantity).HasColumnType("decimal(18,3)");
+                line.HasOne(l => l.StockTransferRequest).WithMany(r => r.Lines).HasForeignKey(l => l.StockTransferRequestId).OnDelete(DeleteBehavior.NoAction);
                 line.HasOne(l => l.Product).WithMany().HasForeignKey(l => l.ProductId).OnDelete(DeleteBehavior.NoAction);
             });
 

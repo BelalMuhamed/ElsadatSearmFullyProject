@@ -119,6 +119,7 @@ internal class Program
         builder.Services.AddScoped<IStockLedger, StockLedger>();
         builder.Services.AddScoped<IOpeningStockService, OpeningStockService>();
         builder.Services.AddScoped<IStockTransferService, StockTransferService>();
+        builder.Services.AddScoped<IStockTransferRequestService, StockTransferRequestService>();
         builder.Services.AddScoped<IStockMatrixService, StockMatrixService>();
         builder.Services.AddScoped<IStockCountService, StockCountService>();
         builder.Services.AddScoped<IStockCountFileService, StockCountFileService>();
@@ -321,6 +322,7 @@ internal class Program
         builder.Services.AddScoped<IPermissionRequestService, PermissionRequestService>();
         builder.Services.AddScoped<IApprovalHandler, PermissionRequestHandler>();
         builder.Services.AddScoped<IApprovalHandler, PasswordResetHandler>();
+        builder.Services.AddScoped<IApprovalHandler, StockTransferRequestHandler>();
         builder.Services.AddScoped<IPasswordResetService, PasswordResetService>();
         builder.Services.AddScoped<IMeService, MeService>();
         builder.Services.AddScoped<IBadgeService, BadgeService>();

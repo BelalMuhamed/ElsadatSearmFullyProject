@@ -20,7 +20,8 @@ public sealed record ApprovalSubmission(ApprovalType Type, int? SubjectId, strin
 /// <param name="Payload">The type's JSON, if any.</param>
 /// <param name="Reason">The requester's reason.</param>
 /// <param name="RequestedBy"><c>ApplicationUser.Id</c> of the requester; null when the system asked.</param>
-public sealed record ApprovalSubject(int Id, int? SubjectId, string? Payload, string Reason, string? RequestedBy);
+/// <param name="Input">What the approver changed while approving, from the type's own endpoint; null from the approvals center.</param>
+public sealed record ApprovalSubject(int Id, int? SubjectId, string? Payload, string Reason, string? RequestedBy, object? Input = null);
 
 /// <summary>
 /// One row of the approvals center, built by the type's handler when the list is read (D39), so

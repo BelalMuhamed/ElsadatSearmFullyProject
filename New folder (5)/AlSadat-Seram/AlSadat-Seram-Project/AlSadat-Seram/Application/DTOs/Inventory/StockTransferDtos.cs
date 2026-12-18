@@ -87,6 +87,80 @@ public sealed class CreateStockTransferLineRequest
     public decimal? Quantity { get; set; }
 }
 
+/// <summary>«ابعت الطلب» (D146): goods asked out of a warehouse the user doesn't keep.</summary>
+public sealed class CreateStockTransferRequestRequest
+{
+    [Required(ErrorMessage = "Common.Required")]
+    public int? FromWarehouseId { get; set; }
+
+    [Required(ErrorMessage = "Common.Required")]
+    public int? ToWarehouseId { get; set; }
+
+    /// <summary>Why; the approver reads it and the transfer keeps it as its note.</summary>
+    [Required(ErrorMessage = "Common.Required")]
+    [MaxLength(StockTransfer.NoteMaxLength, ErrorMessage = "Common.TooLong")]
+    public string? Reason { get; set; }
+
+    /// <summary>At least one; a product appears once.</summary>
+    public List<CreateStockTransferLineRequest> Lines { get; set; } = [];
+}
+
+/// <summary>Approving a request with the quantities the approver lets go (D148).</summary>
+public sealed class ApproveStockTransferRequestRequest
+{
+    /// <summary>Every product of the request, each from zero (not sent) to what was asked for.</summary>
+    public List<CreateStockTransferLineRequest> Lines { get; set; } = [];
+}
+
+/// <summary>A row of «طلباتي», newest first.</summary>
+/// <param name="Id">The request's id.</param>
+/// <param name="ApprovalId">Its id in the approvals center, for withdrawing it.</param>
+/// <param name="RequestedAt">UTC.</param>
+/// <param name="ApprovedQuantity">What was let go; null unless approved.</param>
+/// <param name="TransferId">The transfer the approval made.</param>
+public sealed record StockTransferRequestListItemDto(
+    int Id,
+    int ApprovalId,
+    DateTime RequestedAt,
+    string FromName,
+    string ToName,
+    int ItemCount,
+    decimal TotalQuantity,
+    decimal? ApprovedQuantity,
+    ApprovalStatus Status,
+    string? DecidedByName,
+    DateTime? DecidedAt,
+    string? DecisionReason,
+    int? TransferId,
+    string? TransferNumber);
+
+/// <summary>One product of a request.</summary>
+/// <param name="Available">What the source holds now.</param>
+/// <param name="ApprovedQuantity">What was let go; null unless approved.</param>
+public sealed record StockTransferRequestLineDto(
+    int ProductId, string Code, string Name, decimal Quantity, decimal Available, decimal? ApprovedQuantity);
+
+/// <summary>A request with its lines, for its requester and whoever decides it.</summary>
+/// <param name="CanDecide">It waits, and the current user may approve or reject it.</param>
+/// <param name="BlockedReason">Why no quantity of it can be approved now (a running count, an inactive warehouse).</param>
+public sealed record StockTransferRequestDto(
+    int Id,
+    int ApprovalId,
+    DateTime RequestedAt,
+    string? RequestedByName,
+    string FromName,
+    string ToName,
+    string Reason,
+    ApprovalStatus Status,
+    string? DecidedByName,
+    DateTime? DecidedAt,
+    string? DecisionReason,
+    int? TransferId,
+    string? TransferNumber,
+    bool CanDecide,
+    string? BlockedReason,
+    IReadOnlyList<StockTransferRequestLineDto> Lines);
+
 /// <summary>A document just created: its id and printed number.</summary>
 public sealed record CreatedDocumentDto(int Id, string Number);
 

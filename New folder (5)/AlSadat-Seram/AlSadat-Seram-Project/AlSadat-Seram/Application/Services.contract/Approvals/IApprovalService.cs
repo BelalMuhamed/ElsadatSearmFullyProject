@@ -34,6 +34,12 @@ public interface IApprovalService
     /// <summary>Approves a pending request: the handler's work and the status change in one transaction.</summary>
     Task<Result<ApprovalDecisionDto>> ApproveAsync(int id, CancellationToken cancellationToken = default);
 
+    /// <summary>
+    /// Approves with what the approver changed, for a type whose own endpoint lets them (D148): the
+    /// handler gets it as <see cref="ApprovalSubject.Input"/>, already checked by that endpoint.
+    /// </summary>
+    Task<Result<ApprovalDecisionDto>> ApproveWithAsync(int id, ApprovalType type, object input, CancellationToken cancellationToken = default);
+
     /// <summary>Rejects a pending request with a required reason that reaches the requester.</summary>
     Task<Result<ApprovalDecisionDto>> RejectAsync(int id, string reason, CancellationToken cancellationToken = default);
 

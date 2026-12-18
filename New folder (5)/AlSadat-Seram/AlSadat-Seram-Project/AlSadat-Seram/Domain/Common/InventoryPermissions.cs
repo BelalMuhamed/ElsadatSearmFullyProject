@@ -50,8 +50,11 @@ public static class InventoryPermissions
     /// <summary>The transfers list and a transfer.</summary>
     public const string TransfersView = "Inventory.Transfers.View";
 
-    /// <summary>Make a transfer between two warehouses.</summary>
+    /// <summary>Make a transfer out of a warehouse the user keeps, or ask for one out of another (D146).</summary>
     public const string TransfersCreate = "Inventory.Transfers.Create";
+
+    /// <summary>Transfer out of any warehouse at once, and decide the requests of every warehouse (D146).</summary>
+    public const string TransfersApprove = "Inventory.Transfers.Approve";
 
     /// <summary>The stock counts list and a count.</summary>
     public const string StockCountsView = "Inventory.StockCounts.View";
@@ -110,6 +113,7 @@ public static class InventoryPermissions
             [
                 new(PermissionAction.View, SeedCategories: KeeperAndAccountant),
                 new(PermissionAction.Create, SeedCategories: Keeper),
+                new(PermissionAction.Approve, IsSensitive: true),
             ]),
             new(StockCountsScreen, "الجرد", "Stock counts", 50,
             [

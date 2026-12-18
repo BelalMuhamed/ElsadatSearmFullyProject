@@ -117,8 +117,16 @@ public sealed class StockTransferService(
     {
         if (request.Lines is not { Count: > 0 })
             return Result<CreatedDocumentDto>.FailureKey("Transfer.NoLines");
-        if (LineErrors(request.Lines, l => Quantities.IsValidLine(l.Quantity) ? null : "Common.InvalidValue") is { } errors)
+        if (QuantityErrors(request.Lines) is { } errors)
             return Result<CreatedDocumentDto>.ValidationFailure(errors);
+
+        var keeperId = await context.Warehouses
+            .Where(w => w.Id == request.FromWarehouseId)
+            .Select(w => w.KeeperUserId)
+            .FirstOrDefaultAsync(cancellationToken);
+        if (!TransferApprovalRules.CanTransferAtOnce(
+                keeperId, currentUser.RequireUserId(), currentUser.HasPermission(InventoryPermissions.TransfersApprove)))
+            return Result<CreatedDocumentDto>.FailureKey("Transfer.NeedsApproval", HttpStatusCode.Forbidden);
 
         var draft = new StockTransferDraft(
             request.FromWarehouseId!.Value,
@@ -135,22 +143,22 @@ public sealed class StockTransferService(
     }
 
     /// <inheritdoc />
+    public async Task<Result<bool>> CheckAsync(StockTransferDraft draft, CancellationToken cancellationToken = default)
+    {
+        var check = await CheckedAsync(draft, cancellationToken);
+        return check.IsSuccess ? Result<bool>.Success(true) : Result<bool>.FailureFrom(check);
+    }
+
+    /// <inheritdoc />
     public async Task<Result<CreatedDocumentDto>> TransferAsync(StockTransferDraft draft, CancellationToken cancellationToken = default)
     {
         if (context.Database.CurrentTransaction is null)
             throw new InvalidOperationException("IStockTransferService.TransferAsync runs inside the caller's transaction (M4 §1.8).");
 
-        if (draft.FromWarehouseId == draft.ToWarehouseId)
-            return Result<CreatedDocumentDto>.FailureKey("Transfer.SameWarehouse");
-        if (draft.Lines.Count == 0)
-            return Result<CreatedDocumentDto>.FailureKey("Transfer.NoLines");
-
-        var warehouses = await WarehousesAsync(draft, cancellationToken);
-        if (!warehouses.IsSuccess)
-            return Result<CreatedDocumentDto>.FailureFrom(warehouses);
-        var (from, to) = warehouses.Data!;
-        if (await ProductsRefusalAsync(draft, from, cancellationToken) is { } refusal)
-            return refusal;
+        var check = await CheckedAsync(draft, cancellationToken);
+        if (!check.IsSuccess)
+            return Result<CreatedDocumentDto>.FailureFrom(check);
+        var (from, to) = check.Data!;
 
         var transfer = new StockTransfer
         {
@@ -190,6 +198,20 @@ public sealed class StockTransferService(
     private static StockMovementBatch Batch(StockTransfer transfer, IReadOnlyList<StockMovementLine> lines)
         => new(DocumentType.StoreTransfer, transfer.Id, transfer.Number, lines, AlertLowStock: transfer.Reason != TransferReason.WarehouseClosing);
 
+    /// <summary>The draft's warehouses when it passes every rule.</summary>
+    private async Task<Result<WarehousePair>> CheckedAsync(StockTransferDraft draft, CancellationToken cancellationToken)
+    {
+        if (draft.FromWarehouseId == draft.ToWarehouseId)
+            return Result<WarehousePair>.FailureKey("Transfer.SameWarehouse");
+        if (draft.Lines.Count == 0)
+            return Result<WarehousePair>.FailureKey("Transfer.NoLines");
+
+        var warehouses = await WarehousesAsync(draft, cancellationToken);
+        if (!warehouses.IsSuccess)
+            return warehouses;
+        return await ProductsRefusalAsync(draft, warehouses.Data!.From, cancellationToken) ?? warehouses;
+    }
+
     /// <summary>The source and the destination, both active.</summary>
     private async Task<Result<WarehousePair>> WarehousesAsync(StockTransferDraft draft, CancellationToken cancellationToken)
     {
@@ -213,7 +235,7 @@ public sealed class StockTransferService(
     }
 
     /// <summary>A repeated, unknown or inactive product, or lines above what the source holds (one error per line).</summary>
-    private async Task<Result<CreatedDocumentDto>?> ProductsRefusalAsync(StockTransferDraft draft, WarehouseRow from, CancellationToken cancellationToken)
+    private async Task<Result<WarehousePair>?> ProductsRefusalAsync(StockTransferDraft draft, WarehouseRow from, CancellationToken cancellationToken)
     {
         var ids = draft.Lines.Select(l => l.ProductId).Distinct().ToList();
         var products = await context.Products
@@ -229,16 +251,16 @@ public sealed class StockTransferService(
             })
             .ToDictionaryAsync(p => p.Id, cancellationToken);
         if (products.Count != ids.Count)
-            return Result<CreatedDocumentDto>.FailureKey("Product.NotFound", HttpStatusCode.NotFound);
+            return Result<WarehousePair>.FailureKey("Product.NotFound", HttpStatusCode.NotFound);
 
         var language = localization.CurrentLanguage;
         string Name(int id) => LocalizedNames.Pick(products[id].NameAr, products[id].NameEn, language);
 
         if (draft.Lines.GroupBy(l => l.ProductId).FirstOrDefault(g => g.Count() > 1) is { } repeated)
-            return Result<CreatedDocumentDto>.FailureKey("Transfer.DuplicateProduct", HttpStatusCode.BadRequest, Name(repeated.Key));
+            return Result<WarehousePair>.FailureKey("Transfer.DuplicateProduct", HttpStatusCode.BadRequest, Name(repeated.Key));
         // Closing a warehouse empties it, inactive products included.
         if (draft.Reason == TransferReason.Normal && products.Values.FirstOrDefault(p => !p.IsActive) is { } inactive)
-            return Result<CreatedDocumentDto>.FailureKey("Product.Inactive", HttpStatusCode.Conflict, Name(inactive.Id));
+            return Result<WarehousePair>.FailureKey("Product.Inactive", HttpStatusCode.Conflict, Name(inactive.Id));
 
         var warehouseName = LocalizedNames.Pick(from.NameAr, from.NameEn, language);
         object[] Shortage(int id) => [Name(id), warehouseName, Quantities.Format(products[id].Available)];
@@ -248,11 +270,15 @@ public sealed class StockTransferService(
         if (errors is null)
             return null;
 
-        var failure = Result<CreatedDocumentDto>.FailureKey(
+        var failure = Result<WarehousePair>.FailureKey(
             InsufficientQuantity, HttpStatusCode.Conflict, Shortage(draft.Lines.First(IsShort).ProductId));
         failure.Errors = errors;
         return failure;
     }
+
+    /// <summary>The lines whose quantity isn't one, or null.</summary>
+    internal static Dictionary<string, string[]>? QuantityErrors(IReadOnlyList<CreateStockTransferLineRequest> lines)
+        => LineErrors(lines, l => Quantities.IsValidLine(l.Quantity) ? null : "Common.InvalidValue");
 
     /// <summary><c>lines[i].quantity</c> errors, or null when every line passes.</summary>
     private static Dictionary<string, string[]>? LineErrors<T>(IReadOnlyList<T> lines, Func<T, string?> errorOf)

@@ -17,6 +17,17 @@ public interface IApprovalHandler
     string DecidePermission { get; }
 
     /// <summary>
+    /// The ids of the <c>ApprovalRequests</c> of this type, in any state, that this user may see and
+    /// decide without <see cref="DecidePermission"/> (D146: the keeper of the warehouse the goods
+    /// leave). Read live, so it follows the record. Null, the default: the permission alone decides.
+    /// </summary>
+    IQueryable<int>? DecidableWithoutPermission(string userId) => null;
+
+    /// <summary>The users <see cref="DecidableWithoutPermission"/> lets decide this request: they are notified too.</summary>
+    Task<IReadOnlyList<string>> OtherDecidersAsync(ApprovalSubject request, CancellationToken cancellationToken)
+        => Task.FromResult<IReadOnlyList<string>>([]);
+
+    /// <summary>
     /// Checks a new request before it is saved (the subject exists and can be asked about).
     /// A failure is returned to the requester as is.
     /// </summary>

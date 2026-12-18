@@ -7,7 +7,9 @@ namespace Application.Services.contract.Inventory;
 
 /// <summary>
 /// Transfers between two warehouses (contract M4 §1.8, §2.6): confirmed at once, never edited or
-/// cancelled, no journal entry.
+/// cancelled, no journal entry. Only the source's keeper or a holder of
+/// <c>Inventory.Transfers.Approve</c> moves goods at once; anyone else asks (D146,
+/// <see cref="IStockTransferRequestService"/>).
 /// </summary>
 public interface IStockTransferService
 {
@@ -20,8 +22,11 @@ public interface IStockTransferService
     /// <summary>The transfer slip on A4, without cost, or <c>Transfer.NotFound</c>.</summary>
     Task<Result<FileDownload>> PrintAsync(int id, CancellationToken cancellationToken = default);
 
-    /// <summary>Confirms a transfer in its own transaction → 201 with its id and number.</summary>
+    /// <summary>Confirms a transfer in its own transaction → 201 with its id and number, or 403 <c>Transfer.NeedsApproval</c>.</summary>
     Task<Result<CreatedDocumentDto>> CreateAsync(CreateStockTransferRequest request, CancellationToken cancellationToken = default);
+
+    /// <summary>Everything <see cref="TransferAsync"/> refuses, checked now without moving anything.</summary>
+    Task<Result<bool>> CheckAsync(StockTransferDraft draft, CancellationToken cancellationToken = default);
 
     /// <summary>
     /// Confirms a transfer inside the caller's transaction: takes the <c>TR-</c> number, moves the stock
