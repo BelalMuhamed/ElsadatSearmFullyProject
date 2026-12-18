@@ -2,11 +2,11 @@
 _Last updated: 2026-12-18 (M4-S2 closed, next M4-S3) · Read this first in any new session · Update it with `/handoff` at the end of every session._
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
-- **Step:** M4-S3 (backend: `StockMovements` append-only + `IStockLedger`, opening stock import D125/D131, product card screen 32; contract `Docs/docs/contracts/M4.md` §1.5–§1.7, §1.10, §2.5, §1.12). Not started: begin with `/start` → explain business + changes and wait for Belal's OK.
-- **Done in this step:** nothing yet.
-- **In progress / next part:** explanation for M4-S3. Things carried from M4-S2: `ProductService.HasMovedAsync` (code lock = any `Stock` row or invoice line) becomes «has a stock movement»; `ProductWarehouseDto.OutSince` is null until movements exist; the old purchase/sales services move `Stock` only through `IStockLedger` (D126); opening stock import refuses an unknown product (D131).
-- **Uncommitted changes:** none, except Belal's `Frontend/sadat-erp/angular.json` (`analytics: false`) — never commit it. Build 0 errors, 337/337 tests (2026-12-18, Belal confirmed).
-- **Decisions taken in this step:** none yet.
+- **Step:** M4-S3 (backend: `StockMovements` append-only + `IStockLedger`, opening stock import D125/D131, product card screen 32; contract `Docs/docs/contracts/M4.md` §1.5–§1.7, §1.10, §2.5, §1.12). Belal approved the plan 2026-12-18 (5 parts).
+- **Done in this step:** plan + D132/D133 recorded (tracker, CLAUDE.md, contract §1.3/§1.10, README «مخطط»).
+- **In progress / next part:** part 1 — `Domain/Entities/StockMovement.cs` + `Domain/Enums/StockMovementType.cs` (contract §1.6), `StockMovementGuardInterceptor` (like `PostedJournalGuardInterceptor`), `JournalSourceType.OpeningStock = 14`, D124 `int`→`decimal(18,3)` in `SalesInvoiceItems`, `SalesInvoiceItemStoresQuantities`, `PreviewItems` + DTOs (`SalesInvoiceItemsResp`, `ProductStockDtos`, `SalesInvoicesResponse`) + `(int)` casts in `salesInvoiceService.cs`; migration `M4StockMovements`. Then part 2 `IStockLedger`, part 3 old purchase/sales services on the ledger (4 places: purchase add ~l.408, `DeletePurchaseInvoice` ~l.503, sales `ConfirmInvoice` ~l.406, `ReverseInvoice` ~l.1263) + `ProductService.OutSince`/`HasMovedAsync` (D133), part 4 opening stock import (factory definition per warehouse, 4 endpoints on `WarehousesController`, D132), part 5 `api/stock/card` (+print/export).
+- **Uncommitted changes:** docs only (decisions); Belal's `Frontend/sadat-erp/angular.json` (`analytics: false`) — never commit it. Build 0 errors at start.
+- **Decisions taken in this step:** D132 a (opening-stock entry `SourceId` = warehouse id), D133 a (code locks after a movement or any invoice line) — 2026-12-18.
 - **Gotcha:** an API on 5036 locks the Debug `bin`: build/test with `--artifacts-path <scratchpad>/artifacts`; `dotnet test` on the `.slnx` does not build `AlSadat-Seram.Api`, so run `dotnet build` too. Migrations with `--configuration Release`. `dotnet run` without a launch profile is Production → old DB; use `--launch-profile http`. Frontend: `npx ng serve --port 4400 --host 127.0.0.1`. Dev DB = `SadatSearmErp` on `.\SQLEXPRESS` (Windows login; `sqlcmd -I` for writes, filtered indexes); 0 products and 0 warehouses. `Category.*` message keys belong to permission categories — product categories use `ProductCategory.*`.
 - **Open questions:** Hosting: Huawei Cloud Egypt instead of Azure — not decided, revisit at the deploy session. `TaxCard` = "14" stays on purpose (D102). Draft vs confirm numbering for invoices — decide in M6/M7. The design writes account codes without dots (`1101`); we keep D9 (dotted).
 
@@ -201,6 +201,8 @@ Plan: `Docs/docs/refactor/PLAN.md` (online original: https://claude.ai/artifact/
 | 2026-12-16 | **D129** (M4-S2) Warehouse deactivate/activate/preview built in M4-S4 with transfers | the deactivation moves stock by a transfer; written once | empty-warehouse-only version now |
 | 2026-12-16 | **D130** (M4-S2) Delete the 5 old inventory controllers + 6 services + DTOs in M4-S2 | the renames break them and no screen uses them | patch the 3 stock/transfer ones until M4-S3/S4 |
 | 2026-12-18 | **D131** (M4-S2) An import never creates what it refers to: unknown/inactive category in the products import = row error; opening stock refuses an unknown product | categories are added on purpose from their tab, a typo can't make a second «خلاطات» | the import creates a missing category (D128 point 3) |
+| 2026-12-18 | **D132** (M4-S3) Opening-stock journal entry `SourceId` = warehouse id | the entry opens the warehouse it came from | allow a null `SourceId` for opening stock |
+| 2026-12-18 | **D133** (M4-S3) Product code locks after the first stock movement or the first invoice line (draft too) | printed drafts never show an old code | lock after a movement only |
 
 ## Pending decisions (decide when their module comes)
 D6 BackgroundService jobs · D11 wallet+ledger · D12 HR questions · D13 loyalty cash expense account · D14 warranty duration · D15 purchases before sales.
