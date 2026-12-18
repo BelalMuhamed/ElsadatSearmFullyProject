@@ -1,15 +1,15 @@
 # Sadat Searm ERP — Project Context
-_Last updated: 2026-12-18 (M4-S5 closed, next M4-S6) · Read this first in any new session · Update it with `/handoff` at the end of every session._
+_Last updated: 2026-12-19 (M4-S6 closed, next M4-S7) · Read this first in any new session · Update it with `/handoff` at the end of every session._
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
-- **Step:** M4-S6 (frontend: stock matrix screen 30, warehouses screen 35), in progress since 2026-12-18. Plan: README › M4-S6.
-- **Done in this step:** all 6 parts, `0b6be6b` (pushed): `features/warehouses/`, `features/stock/`, shared `pageOf`/`pinned`/`doneNote`/`whole`. Frontend 352/352, lint clean, both languages build; backend unchanged.
-- **In progress / next part:** waiting for Belal's browser test (scenarios in `claude-reply/index.html`); then close the session. Servers started by Claude on 5036 and 4400.
+- **Step:** M4-S7 (frontend: transfer between warehouses, screen 33 tablet), not started. M4-S6 is closed.
+- **Done in this step:** nothing yet.
+- **In progress / next part:** explain M4-S7 (business, current state, changes, decisions) and wait for Belal's OK. The backend is ready: `api/stock-transfers` (list, details, add, print), `api/lookups/products?purpose=Transfer`, `api/lookups/warehouses?purpose=Movement`. Then show what waits for it: «تحويل بين مخزنين» on the matrix, «حوّل لمخزن تاني» on the product file, the transfer link on the stock card.
 - **Demo data on the dev DB (D139):** products `NL-200` (min 20) and `SF-110` (min 10), warehouses مخزن السادات and مخزن القاهرة, opening stock `JE-0002`, transfer `TR-0001`, plus what Belal added while testing.
 - **Uncommitted changes:** none, except Belal's `Frontend/sadat-erp/angular.json` (`analytics: false`) — never commit it.
-- **Decisions taken in this step:** D140 a, D141 a, D142 a (2026-12-18).
+- **Decisions taken in this step:** none yet.
 - **Gotcha:** an API on 5036 locks the Debug `bin`: build/test with `--artifacts-path <scratchpad>/artifacts`; `dotnet test` on the `.slnx` does not build `AlSadat-Seram.Api`, so run `dotnet build` too. Migrations with `--configuration Release`. `dotnet run` without a launch profile is Production → old DB; use `--launch-profile http`. Frontend: `npx ng serve --port 4400 --host 127.0.0.1`. Dev DB = `SadatSearmErp` on `.\SQLEXPRESS` (Windows login; `sqlcmd -I` for writes, filtered indexes). `Category.*` message keys belong to permission categories — product categories use `ProductCategory.*`. A DB check without a harness: a temporary xunit test on the dev DB inside a rolled-back transaction (fake `ICurrentUserService`/`ILocalizationService`), deleted after.
-- **Open questions:** D142 not done: adding demo data needs the seed password (user secrets) for `stockManager`; Belal has not allowed that yet. Hosting: Huawei Cloud Egypt instead of Azure — not decided, revisit at the deploy session. `TaxCard` = "14" stays on purpose (D102). Draft vs confirm numbering for invoices — decide in M6/M7. The design writes account codes without dots (`1101`); we keep D9 (dotted).
+- **Open questions:** Hosting: Huawei Cloud Egypt instead of Azure — not decided, revisit at the deploy session. `TaxCard` = "14" stays on purpose (D102). Draft vs confirm numbering for invoices — decide in M6/M7. The design writes account codes without dots (`1101`); we keep D9 (dotted).
 
 ## Overview
 ERP for Sadat Searm (sanitary-ware / plumbing products manufacturer & distributor): sales/purchase invoices, stock & warehouses,
@@ -212,7 +212,7 @@ Plan: `Docs/docs/refactor/PLAN.md` (online original: https://claude.ai/artifact/
 | 2026-12-18 | **D139** (M4-S5) Claude creates test data (2 warehouses, opening stock, a transfer) through the API on the dev DB | the stock card can be tested before screen 35 exists | build screen 35 now; test in M4-S6 |
 | 2026-12-18 | **D140** (M4-S6) Opening stock and deactivate sit in the warehouse card's «⋯» | rare and sensitive; same as products and accounts | a visible red button |
 | 2026-12-18 | **D141** (M4-S6) The stock matrix gets a search box | hundreds of products; the API supports it | as the design, filters only |
-| 2026-12-18 | **D142** (M4-S6) Claude adds test data for the matrix through the API on the dev DB | every colour and hint can be seen | Belal adds it on the screens |
+| 2026-12-18 | **D142** (M4-S6) Claude adds test data for the matrix through the API on the dev DB — not carried out: it needs the seed password, which Belal was not asked about; the screens were tested without it | every colour and hint can be seen | Belal adds it on the screens |
 
 ## Pending decisions (decide when their module comes)
 D6 BackgroundService jobs · D11 wallet+ledger · D12 HR questions · D13 loyalty cash expense account · D14 warranty duration · D15 purchases before sales.
@@ -259,7 +259,8 @@ Order: F0 → F1 → F2+F3 → F4+F5+F6 → F7+F8 → (F9 in M1; F10–F15 wired
 - [x] **M4-S3 — backend: stock movements + `IStockLedger`, opening stock, product card** (2026-12-18) — D132–D133; tested later through the M4 screens
 - [x] **M4-S4 — backend: transfers, stock counts, stock matrix, warehouse deactivate** (2026-12-18) — D134–D137; tested later through the M4 screens
 - [x] **M4-S5 — frontend: products + categories (screen 31), product file + stock card (screen 32)** (2026-12-18) — D138–D139; Belal tested in the browser
-- [ ] **M4-S6 — frontend: stock matrix (30) + warehouses (35)** — next
+- [x] **M4-S6 — frontend: stock matrix (30) + warehouses (35)** (2026-12-19) — D140–D142; Belal tested in the browser
+- [ ] **M4-S7 — frontend: transfer between warehouses (33)** — next
 
 ## Modules / features status
 | Module | Backend | Frontend | Notes |
@@ -357,3 +358,4 @@ Order: F0 → F1 → F2+F3 → F4+F5+F6 → F7+F8 → (F9 in M1; F10–F15 wired
 - 2026-12-18 — M4-S3 closed: `StockMovement` + guard interceptor + migration `M4StockMovements`, quantities `decimal(18,3)` (D124); `IStockLedger`/`StockLedger` (weighted average, out at average, D127 freeze, low-stock alert); old purchase/sales services on the ledger (D126), `OutSince`, code lock D133; opening stock import (`OpeningStockService`, `OpeningStockImportDefinition`, 4 endpoints, D132); `StockController` card + `StockCardDocument` print + export. Each part checked on the dev DB by a temporary rolled-back test. Build 0 errors, 350/350. Commits `c8fb8a0`…`b922879`. Left: M4-S4.
 - 2026-12-18 — M4-S4 (backend, 6 parts): transfers + slip, warehouse deactivation (C13), stock counts + approval + sheet/export/import, stock matrix; D134–D137; migrations `M4StockTransfers`, `M4StockCounts`. Build 0 errors, 380/380, 105 checks on a throwaway DB. Closed with Belal's OK; next: the two NuGet security updates, then M4-S5.
 - 2026-12-18 — M4-S5 closed: Microsoft packages 10.0.16 (3 CVEs); screens 31 and 32 in `features/products/`, shared `shared/products/`, `shared/export/open-pdf.ts`, `shared/text/numbers.ts`; image endpoint outside the rate limit; D138–D139. Backend 0 errors, 380/380; frontend 339/339. Belal tested in the browser. Commits `0713c03`, `61b69d6`, `1e088f5`. Left: M4-S6.
+- 2026-12-19 — M4-S6 closed: screens 35 (`features/warehouses/`: cards, add/edit, deactivate, opening stock) and 30 (`features/stock/`: matrix, filters, export); shared `pageOf` in `createListQuery`, `pinned` column, `doneNote`, `whole` export; D140–D142 (D142 not carried out). Backend 0 errors, 380/380; frontend 352/352. Belal tested in the browser. Commits `0b6be6b`, `4aa4cfe`. Next: M4-S7.
