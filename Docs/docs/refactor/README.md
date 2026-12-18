@@ -1709,4 +1709,32 @@ SELECT name FROM sys.tables WHERE name LIKE 'AspNet%Role%';   -- فاضي
 
 **القرارات (2026-12-18):** D134 أ: الست أجزاء في الجلسة دي · D135 أ: قفل صف المخزن بين الحركات وبدء الجرد · D136 ب: إشعار «مستني الاعتماد» مرة واحدة للجرد · D137 أ: مسح جداول التحويل القديمة وعمل جداول جديدة.
 
-**الأجزاء (مخطط):** 1 التحويلات · 2 إذن التحويل A4 · 3 إيقاف وتشغيل المخزن · 4 الجرد: البدء والعدّ والإلغاء · 5 اعتماد الجرد وورقة العدّ والتصدير والاستيراد · 6 المصفوفة وتصديرها.
+**الجزء 1 — التحويلات (`88e6a15`):**
+- `StockTransfer`/`StockTransferLine`، migration `M4StockTransfers` (بتمسح `StoresTransaction` و`transactionProducts`)، `IStockTransferService`/`StockTransferService`، `StockTransfersController` (قايمة، تفاصيل، إضافة).
+- الخروج والدخول بنفس التكلفة في batch واحد، والنقص بيرجع لكل سطر بالمتاح، والرقم `TR-` مبيضيعش لو اترفض. إشعار `StockTransferReceived` لأمين المخزن المستقبل. مفيش قيد ولا إلغاء.
+
+**الجزء 2 — إذن التحويل (`8c0d411`):** `StockTransferDocument` A4 بخانتين توقيع ومن غير تكلفة، `GET /api/stock-transfers/{id}/print`.
+
+**الجزء 3 — إيقاف المخزن وتشغيله (`0ea79ca`)، بيقفل C13:**
+- `WarehousesController`: `GET {id}/deactivate-preview`، `POST {id}/deactivate`، `POST {id}/activate`. الإيقاف = تحويل واحد بكل الرصيد (حتى المنتج الموقوف) بتكلفته، وبعده `Inactive` من غير أمين. المخزن الفاضي مش محتاج بديل.
+- `WarehouseLocks` (D135): الـ ledger بياخد shared lock على صف المخزن، والجرد والإيقاف exclusive.
+- حالة المخزن بطّلت تتسجل كحقل في سجل التغييرات: الإيقاف والتشغيل أحداث.
+
+**الجزء 4 — الجرد (`cc7466a`):**
+- `StockCount`/`StockCountLine`، migration `M4StockCounts` (جرد شغال واحد لكل مخزن بـ unique index)، `StockCountRules`، `IStockCountService`/`StockCountService`، `StockCountsController`: قايمة، تفاصيل، بدء، حفظ السطور، إضافة منتج، إلغاء بسبب.
+- رقم الجرد الشغال بقى في كل رسالة `Warehouse.Counting`، و`runningCountId` في قايمة المخازن. إشعار `StockCountReady` مرة واحدة للجرد (D136).
+
+**الجزء 5 — الاعتماد والملفات (`7a9d3e6`):**
+- `POST {id}/approve`: حركة `CountDifference` لكل فرق + قيد واحد بالصافي بين «فروقات الجرد» (42) و«المخزون» (21)، والمخزن يرجع شغال. صافي = صفر ← مفيش قيد.
+- `IStockCountFileService`: `GET {id}/sheet` (ورقة عدّ عمياء)، `GET {id}/export` (الجرد أو الفروقات)، و`import/template`، `import/preview`، `import`، `import/errors`.
+- محرك الاستيراد: `ImportRowDto.Note` للصف السليم («هيتغير من 58 لـ 60»)، و`Import.TooManyDecimals` (هنا وفي الرصيد الافتتاحي).
+
+**الجزء 6 — المصفوفة (`95bb376`):** `GET /api/stock/matrix` و`/export`، `StockMatrixService` + `StockMatrixRules`. فلتر المنتجات مشترك مع قايمة المنتجات (`ProductQueries.Matching`)، ومعادلة المتوسط `StockMovementCalculator.AverageCostAfter`.
+
+**اتجرّب على SQL Server:** برنامج مؤقت بره الـ repo شغّل الخدمات الحقيقية على قاعدة مؤقتة (اتمسحت): 105 فحص من غير فشل، ومنهم التزامن: الجرد والإيقاف بيستنوا الحركة الشغالة، وبدئين مع بعض واحد بس بينجح، واعتمادين مع بعض واحد بس بينجح. والـ API نفسه اشتغل على قاعدة مؤقتة والـ endpoints الجديدة ردّت 401 من غير دخول. **متجربش:** الـ endpoints بالـ HTTP بمستخدم داخل (الصلاحيات الفعلية)، فده من الشاشات. الـ build من غير errors والـ tests 380/380.
+
+**قاعدة التطوير:** الـ migrations التلاتة بتوع M4 (`M4StockMovements` لو مش متطبقة، و`M4StockTransfers` و`M4StockCounts`) بيتطبقوا لوحدهم أول ما الـ API يشتغل.
+
+**التجربة:** الجلسة باك بس؛ السيناريوهات من الشاشات 30 و33 و34 و35 في فرونت M4.
+
+**للفرونت:** أنواع الإشعارات 10 و11 ولينكاتها (`StockTransfer`، `StockCount`) مش في `me.models.ts`/`profile-preferences.ts`؛ ومصدر القيد `OpeningStock` لسه مش معروف هناك؛ و`note` في صف الاستيراد محتاج يظهر في شاشة المراجعة.
