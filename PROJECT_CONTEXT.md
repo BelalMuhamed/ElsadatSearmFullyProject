@@ -1,20 +1,14 @@
 # Sadat Searm ERP — Project Context
-_Last updated: 2026-12-18 (M4-S4 finished, waiting for Belal's OK to close; next M4-S5) · Read this first in any new session · Update it with `/handoff` at the end of every session._
+_Last updated: 2026-12-18 (M4-S4 closed, next M4-S5) · Read this first in any new session · Update it with `/handoff` at the end of every session._
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
-- **Step:** M4-S4 (backend: transfers, counts, matrix, warehouse deactivation; contract `Docs/docs/contracts/M4.md` §1.4, §1.8, §1.9, §2.3, §2.4, §2.6, §2.7). Plan approved by Belal 2026-12-18; parts in the README's M4-S4 section.
-- **Done in this step:**
-  - [x] Part 1 transfers: `StockTransfer(Line)`, migration `M4StockTransfers` (old tables dropped), `StockTransferService` (`CreateAsync`, and `TransferAsync` inside a caller's transaction), `StockTransfersController`, `WarehouseRefusals`, `Quantities`, `NotificationType.StockTransferReceived`.
-  - [x] Part 2 transfer slip: `StockTransferDocument`, `GET /api/stock-transfers/{id}/print`, `PrintTemplate.StockTransfer`.
-  - [x] Part 3 warehouse deactivate/preview/activate in `WarehouseService` (one closing transfer at cost, C13), `WarehouseLocks` (D135) in `StockLedger`; `Warehouse.Status` is no longer diffed in the change log (events instead).
-  - [x] Part 4 stock counts: `StockCount(Line)`, migration `M4StockCounts`, `StockCountRules`, `StockCountService` (list, get, start, save lines, add line, cancel), running count's number in every `Warehouse.Counting` refusal, `runningCountId`, D136 notification.
-  - [x] Part 5 count approval (movements + one net entry), blind A4 sheet, export/differences report, Excel import with «هيتغير من…» notes (`ImportRowDto.Note`), `StockCountFileService`; shared print form parts in `PrintDocumentBase`.
-  - [x] Part 6 stock matrix + export (`StockMatrixService`, `StockMatrixRules`), `ProductQueries.Matching` shared with the products list, `StockMovementCalculator.AverageCostAfter`.
-- **In progress / next part:** nothing left in M4-S4; when Belal confirms, set it «خلص» in the tracker and README. Then M4-S5 (frontend of M4): notes for it are at the end of the README's M4-S4 section.
+- **Step:** M4-S5 (frontend of M4: products, categories, product file), not started. M4-S4 is closed.
+- **Done in this step:** nothing yet.
+- **In progress / next part:** (1) first, approved by Belal 2026-12-18 (1a): update `Microsoft.Bcl.Cryptography` (10.0.2, NU1903 high) and `Microsoft.AspNetCore.Identity.EntityFrameworkCore` (10.0.15, NU1902 moderate) to patched 10.0.x versions, build + tests, own commit; if it needs a new major version, stop and ask. (2) Then explain M4-S5 and wait for his OK. Frontend notes: end of the README's M4-S4 section.
 - **Uncommitted changes:** none, except Belal's `Frontend/sadat-erp/angular.json` (`analytics: false`) — never commit it.
-- **Decisions taken in this step:** D134 a, D135 a, D136 b, D137 a (2026-12-18).
+- **Decisions taken in this step:** none yet.
 - **Gotcha:** an API on 5036 locks the Debug `bin`: build/test with `--artifacts-path <scratchpad>/artifacts`; `dotnet test` on the `.slnx` does not build `AlSadat-Seram.Api`, so run `dotnet build` too. Migrations with `--configuration Release`. `dotnet run` without a launch profile is Production → old DB; use `--launch-profile http`. Frontend: `npx ng serve --port 4400 --host 127.0.0.1`. Dev DB = `SadatSearmErp` on `.\SQLEXPRESS` (Windows login; `sqlcmd -I` for writes, filtered indexes); 0 products and 0 warehouses. `Category.*` message keys belong to permission categories — product categories use `ProductCategory.*`. A DB check without a harness: a temporary xunit test on the dev DB inside a rolled-back transaction (fake `ICurrentUserService`/`ILocalizationService`), deleted after.
-- **Open questions:** NuGet warnings: NU1903 (high) `Microsoft.Bcl.Cryptography` 10.0.2 and NU1902 (moderate) `Microsoft.AspNetCore.Identity.EntityFrameworkCore` 10.0.15 — not updated, ask Belal for a small update. Hosting: Huawei Cloud Egypt instead of Azure — not decided, revisit at the deploy session. `TaxCard` = "14" stays on purpose (D102). Draft vs confirm numbering for invoices — decide in M6/M7. The design writes account codes without dots (`1101`); we keep D9 (dotted).
+- **Open questions:** Hosting: Huawei Cloud Egypt instead of Azure — not decided, revisit at the deploy session. `TaxCard` = "14" stays on purpose (D102). Draft vs confirm numbering for invoices — decide in M6/M7. The design writes account codes without dots (`1101`); we keep D9 (dotted).
 
 ## Overview
 ERP for Sadat Searm (sanitary-ware / plumbing products manufacturer & distributor): sales/purchase invoices, stock & warehouses,
@@ -257,7 +251,7 @@ Order: F0 → F1 → F2+F3 → F4+F5+F6 → F7+F8 → (F9 in M1; F10–F15 wired
 - [x] **M4-S1 — M4 spec + contract (`Docs/docs/contracts/M4.md`)** (2026-12-15) — D123–D128
 - [x] **M4-S2 — backend: product categories, products (image, export, import), warehouses, inventory lookups** (2026-12-18) — D129–D131; tested later through the M4 screens
 - [x] **M4-S3 — backend: stock movements + `IStockLedger`, opening stock, product card** (2026-12-18) — D132–D133; tested later through the M4 screens
-- [ ] **M4-S4 — backend: transfers, stock counts, stock matrix, warehouse deactivate** — all 6 parts done 2026-12-18 (D134–D137), waiting for Belal's OK
+- [x] **M4-S4 — backend: transfers, stock counts, stock matrix, warehouse deactivate** (2026-12-18) — D134–D137; tested later through the M4 screens
 
 ## Modules / features status
 | Module | Backend | Frontend | Notes |
@@ -352,4 +346,4 @@ Order: F0 → F1 → F2+F3 → F4+F5+F6 → F7+F8 → (F9 in M1; F10–F15 wired
 - 2026-12-15 — M4-S1 closed: contract `Docs/docs/contracts/M4.md` approved (categories, products, warehouses, `StockMovements` + `IStockLedger`, transfers `TR-`, counts `CNT-` with adjustment entry, opening-stock import, `Inventory.*` permissions, endpoints, messages, 14 review points). Decisions D123–D128. Left: M4-S2.
 - 2026-12-18 — M4-S2 closed: `api/product-categories`, `api/products` (`ProductsController`, `ProductService`, `ProductImportDefinition` — D131, `ProductCodes`, `StockLevels`, `ExportColumnKind.Quantity`), `api/warehouses` (`WarehousesController`, `WarehouseService`, default moved in one transaction), inventory lookups (`InventoryLookupService`, 4 endpoints in `LookupsController`); old inventory code deleted (D130). New queries checked once on the dev DB. Build 0 errors, 337/337. Commits `f871578`…`615848f`. Left: M4-S3.
 - 2026-12-18 — M4-S3 closed: `StockMovement` + guard interceptor + migration `M4StockMovements`, quantities `decimal(18,3)` (D124); `IStockLedger`/`StockLedger` (weighted average, out at average, D127 freeze, low-stock alert); old purchase/sales services on the ledger (D126), `OutSince`, code lock D133; opening stock import (`OpeningStockService`, `OpeningStockImportDefinition`, 4 endpoints, D132); `StockController` card + `StockCardDocument` print + export. Each part checked on the dev DB by a temporary rolled-back test. Build 0 errors, 350/350. Commits `c8fb8a0`…`b922879`. Left: M4-S4.
-- 2026-12-18 — M4-S4 (backend, 6 parts): transfers + slip, warehouse deactivation (C13), stock counts + approval + sheet/export/import, stock matrix; D134–D137; migrations `M4StockTransfers`, `M4StockCounts`. Build 0 errors, 380/380, 105 checks on a throwaway DB. Left: Belal's OK, then M4-S5.
+- 2026-12-18 — M4-S4 (backend, 6 parts): transfers + slip, warehouse deactivation (C13), stock counts + approval + sheet/export/import, stock matrix; D134–D137; migrations `M4StockTransfers`, `M4StockCounts`. Build 0 errors, 380/380, 105 checks on a throwaway DB. Closed with Belal's OK; next: the two NuGet security updates, then M4-S5.
