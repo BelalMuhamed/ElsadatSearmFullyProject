@@ -19,6 +19,17 @@ public class InventoryRulesTests
         => Assert.Equal(expected, StockLevels.Of((decimal?)quantity, (decimal)minimum));
 
     [Theory]
+    [InlineData(24.0, 6.0, 20.0, true)]    // safe → critical
+    [InlineData(21.0, 0.0, 20.0, true)]    // near → out
+    [InlineData(16.0, 10.0, 20.0, false)]  // already below: no second alert
+    [InlineData(6.0, 0.0, 20.0, false)]    // critical → out is the same drop
+    [InlineData(30.0, 22.0, 20.0, false)]  // still near
+    [InlineData(5.0, 0.0, 0.0, true)]      // no minimum: running out alerts
+    [InlineData(5.0, 2.0, 0.0, false)]
+    public void The_low_stock_alert_goes_out_once_per_drop(double before, double after, double minimum, bool alerts)
+        => Assert.Equal(alerts, StockLevels.DroppedBelowMinimum((decimal)before, (decimal)after, (decimal)minimum));
+
+    [Theory]
     [InlineData(" nl-200 ", "NL-200")]
     [InlineData("Ab9", "AB9")]
     public void A_code_is_stored_trimmed_and_upper_case(string code, string expected)

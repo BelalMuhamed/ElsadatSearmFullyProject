@@ -8,4 +8,7 @@ public static class NotificationLinks
 {
     /// <summary>An approval request (F7); <c>LinkId</c> is its id.</summary>
     public const string ApprovalRequest = "ApprovalRequest";
+
+    /// <summary>A product's file and stock card (M4); <c>LinkId</c> is the product id.</summary>
+    public const string Product = "Product";
 }

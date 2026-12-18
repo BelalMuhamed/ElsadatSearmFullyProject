@@ -38,4 +38,15 @@ public static class StockLevels
             return StockLevel.Critical;
         return value <= minimum * NearFactor ? StockLevel.Near : StockLevel.Safe;
     }
+
+    /// <summary>
+    /// True when a balance drops from above the minimum (near or safe) to below it or to zero:
+    /// the moment the low-stock alert goes out, once per drop (M4 §1.7, F8).
+    /// </summary>
+    /// <param name="before">The balance before the movement.</param>
+    /// <param name="after">The balance after it.</param>
+    /// <param name="minimum">The product's minimum per warehouse (0 = none: only running out alerts).</param>
+    public static bool DroppedBelowMinimum(decimal before, decimal after, decimal minimum)
+        => Of(before, minimum) is StockLevel.Near or StockLevel.Safe
+           && Of(after, minimum) is StockLevel.Critical or StockLevel.Out;
 }

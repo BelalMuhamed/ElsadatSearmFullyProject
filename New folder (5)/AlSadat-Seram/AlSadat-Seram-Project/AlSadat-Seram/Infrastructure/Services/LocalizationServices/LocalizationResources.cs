@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 
 namespace Infrastructure.Services.LocalizationServices
 {
@@ -426,6 +426,9 @@ namespace Infrastructure.Services.LocalizationServices
             ["Warehouse.DefaultRequired"] = ("لازم يفضل فيه مخزن افتراضي. خلّي مخزن تاني افتراضي الأول", "There must be a default warehouse. Make another warehouse the default first"),
             ["Warehouse.Inactive"] = ("مخزن «{0}» موقوف", "Warehouse \"{0}\" is inactive"),
             ["Warehouse.Saved"] = ("اتحفظ المخزن", "Warehouse saved"),
+            ["Warehouse.Counting"] = ("مخزن «{0}» عليه جرد شغال ({1})، ومفيش حركة عليه لحد ما يتعتمد أو يتلغي", "Warehouse \"{0}\" is being counted ({1}); no movement until the count is approved or cancelled"),
+            ["Stock.InsufficientQuantity"] = ("«{0}»: المتاح في {1} {2} بس", "\"{0}\": only {2} available in {1}"),
+            ["Notification.StockLow"] = ("{0} نزل تحت الحد في {1}: فاضل {2}", "{0} fell below the minimum in {1}: {2} left"),
             ["Warehouse.Status.Active"] = ("شغال", "Active"),
             ["Warehouse.Status.Counting"] = ("جرد شغال", "Counting"),
             ["Warehouse.Status.Inactive"] = ("موقوف", "Inactive"),
