@@ -1634,3 +1634,13 @@ SELECT name FROM sys.tables WHERE name LIKE 'AspNet%Role%';   -- فاضي
 - مفاتيح جديدة في `LocalizationResources`: `Common.NotNegative`، و`Product.ImageTooLarge`، و`Product.Status.*`، و`Products.Title`، و`Products.Column.*`، و`Products.Import.*`.
 - Tests: `InventoryRulesTests` و`ProductImportDefinitionTests`. الـ build نجح والـ tests كلها عدّت (337/337).
 - **التجربة:** الجلسة دي باك بس، فالتجربة هتبقى من شاشة 31 لما جلسة الفرونت بتاعة M4 تخلص.
+
+**الجزء 4 — `api/warehouses` (اتعمل 2026-12-18):**
+- `AlSadat-Seram.Api/Controllers/WarehousesController.cs` (جديد): `GET /api/warehouses?includeInactive=` (`…Warehouses.View`)، و`POST` (`…Create`)، و`PUT /{id}` (`…Update`).
+- `Infrastructure/Services/Inventory/WarehouseService.cs` + `IWarehouseService` + `Application/DTOs/Inventory/WarehouseDtos.cs`:
+  - القايمة: الافتراضي الأول وبعده بالاسم. `productCount` = الأصناف اللي رصيدها أكبر من صفر. `totalValue` بيبقى `null` لمن مالوش `ViewCost`.
+  - أول مخزن بيتعمل بيبقى افتراضي لوحده. لما مخزن يبقى افتراضي، الافتراضي القديم بيتحفظ «مش افتراضي» الأول، في نفس الـ transaction، فالـ filtered unique index عمره ما بيشوف اتنين افتراضي. والـ `RowVersion` بيمنع اتنين يغيّروا الافتراضي في نفس اللحظة (409).
+  - إنك تشيل الافتراضي ← `Warehouse.DefaultRequired`. مخزن موقوف تخليه افتراضي ← `Warehouse.Inactive`.
+  - الأمين: مستخدم شغال، ومش ممسوح، ومش عميل ولا سبّاك (`Warehouse.InvalidKeeper`). الأمين بيتشيك بس لو اتغيّر، فأمين اتوقف بعد ما اتعيّن ميمنعش تعديل اسم المخزن.
+- **مش هنا:** `canDeactivate` و`deactivateBlockedReason` و`runningCountId` في القايمة بييجوا مع الإيقاف والجرد في M4-S4 (D129). والرصيد الافتتاحي في M4-S3. واختيار الأمين (`lookups/users?purpose=keeper`) في الجزء 5.
+- الـ build نجح والـ tests عدّت (337/337).
