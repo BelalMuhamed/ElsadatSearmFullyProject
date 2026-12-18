@@ -40,6 +40,8 @@ public sealed class StockLedger(
         var warehouseIds = batch.Lines.Select(l => l.WarehouseId).Distinct().ToList();
         var productIds = batch.Lines.Select(l => l.ProductId).Distinct().ToList();
 
+        // Before reading the status: a count can't start, nor the warehouse close, until this commits (D135).
+        await WarehouseLocks.SharedAsync(context, warehouseIds, cancellationToken);
         var warehouses = await context.Warehouses
             .AsNoTracking()
             .Where(w => warehouseIds.Contains(w.Id))
@@ -98,7 +100,7 @@ public sealed class StockLedger(
                 // Out always leaves at the current average, which doesn't change (M4 §1.7).
                 unitCost = stock!.AvgCost;
                 stock.Quantity = before + line.Quantity;
-                if (StockLevels.DroppedBelowMinimum(before, stock.Quantity, products[line.ProductId].MinStock))
+                if (batch.AlertLowStock && StockLevels.DroppedBelowMinimum(before, stock.Quantity, products[line.ProductId].MinStock))
                     dropped.Add((products[line.ProductId], warehouses[line.WarehouseId]));
             }
 
@@ -139,12 +141,11 @@ public sealed class StockLedger(
         foreach (var line in lines)
         {
             var warehouse = warehouses[line.WarehouseId];
-            if (warehouse.Status == WarehouseStatus.Inactive)
-                return Failure("Warehouse.Inactive", warehouse.Name(language));
             // D127: a running count freezes the warehouse; only the count's own approval moves it.
-            // M4-S4 adds the running count's number as the second argument.
-            if (warehouse.Status == WarehouseStatus.Counting && line.Type != StockMovementType.CountDifference)
-                return Failure("Warehouse.Counting", warehouse.Name(language), string.Empty);
+            // Part 4 of M4-S4 adds the running count's number.
+            var isCountApproval = warehouse.Status == WarehouseStatus.Counting && line.Type == StockMovementType.CountDifference;
+            if (!isCountApproval && WarehouseRefusals.Of(warehouse.Status, warehouse.Name(language), countNumber: null) is { } refusal)
+                return Failure(refusal.Key, refusal.Args);
 
             var key = (line.WarehouseId, line.ProductId);
             if (!balances.TryGetValue(key, out var balance))

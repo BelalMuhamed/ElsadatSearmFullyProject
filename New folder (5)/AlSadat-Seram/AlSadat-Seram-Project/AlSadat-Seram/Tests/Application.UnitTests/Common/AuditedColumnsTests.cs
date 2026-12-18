@@ -74,7 +74,7 @@ public class AuditedColumnsTests
             new[]
             {
                 nameof(Warehouse.IsDefault), nameof(Warehouse.KeeperUserId), nameof(Warehouse.NameAr),
-                nameof(Warehouse.NameEn), nameof(Warehouse.Status)
+                nameof(Warehouse.NameEn)
             },
             columns.Order(StringComparer.Ordinal));
     }

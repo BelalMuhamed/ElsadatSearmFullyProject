@@ -23,6 +23,8 @@ public sealed record WarehouseKeeperDto(string Id, string Name);
 /// <param name="Keeper">The keeper; null = none.</param>
 /// <param name="ProductCount">Products with a quantity above zero.</param>
 /// <param name="TotalValue">Stock value at cost; null without <c>Inventory.Stock.ViewCost</c>.</param>
+/// <param name="CanDeactivate">Active and not the default.</param>
+/// <param name="DeactivateBlockedReason">Why not, translated; null when it can.</param>
 public sealed record WarehouseDto(
     int Id,
     string Name,
@@ -32,7 +34,32 @@ public sealed record WarehouseDto(
     string Status,
     WarehouseKeeperDto? Keeper,
     int ProductCount,
-    decimal? TotalValue);
+    decimal? TotalValue,
+    bool CanDeactivate,
+    string? DeactivateBlockedReason);
+
+/// <summary>What deactivating a warehouse would move, and where to (contract M4 §2.3).</summary>
+/// <param name="ItemCount">Products with a quantity above zero.</param>
+/// <param name="TotalQuantity">Their total quantity.</param>
+/// <param name="TotalValue">Their value at cost; null without <c>Inventory.Stock.ViewCost</c>.</param>
+/// <param name="KeeperName">The keeper who is taken off; null = none.</param>
+/// <param name="Targets">The active warehouses that can receive it, the default first.</param>
+public sealed record DeactivateWarehousePreviewDto(
+    int ItemCount,
+    decimal TotalQuantity,
+    decimal? TotalValue,
+    string? KeeperName,
+    IReadOnlyList<LookupDto> Targets);
+
+/// <summary>Deactivates a warehouse; the target is required when it holds stock.</summary>
+public sealed class DeactivateWarehouseRequest
+{
+    /// <summary>The active warehouse that receives everything.</summary>
+    public int? TargetWarehouseId { get; set; }
+}
+
+/// <summary>The transfer that emptied the warehouse; both null when it was empty.</summary>
+public sealed record DeactivatedWarehouseDto(int? TransferId, string? TransferNumber);
 
 /// <summary>Add or edit a warehouse (contract M4 §2.3). The status never changes here.</summary>
 public sealed class SaveWarehouseRequest : ReferenceNameRequest

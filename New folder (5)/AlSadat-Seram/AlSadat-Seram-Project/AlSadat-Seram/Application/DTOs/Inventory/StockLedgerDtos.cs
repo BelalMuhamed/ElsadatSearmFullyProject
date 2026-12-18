@@ -22,11 +22,13 @@ public sealed record StockMovementLine(
 /// <param name="SourceId">The document's id; null for the opening balance.</param>
 /// <param name="SourceNumber">The document's printed number (<c>JE-…</c> for the opening balance).</param>
 /// <param name="Lines">At least one line; two lines on the same (warehouse, product) apply one after the other.</param>
+/// <param name="AlertLowStock">False when emptying a warehouse that closes: running out there is the point.</param>
 public sealed record StockMovementBatch(
     DocumentType? SourceType,
     int? SourceId,
     string SourceNumber,
-    IReadOnlyList<StockMovementLine> Lines);
+    IReadOnlyList<StockMovementLine> Lines,
+    bool AlertLowStock = true);
 
 /// <summary>What one line did, in the batch's order.</summary>
 /// <param name="ProductId">The product.</param>

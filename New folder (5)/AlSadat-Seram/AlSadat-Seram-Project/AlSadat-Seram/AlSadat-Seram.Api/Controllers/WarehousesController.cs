@@ -10,7 +10,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace AlSadat_Seram.Api.Controllers;
 
-/// <summary>Warehouses, screen 35 (contract M4 §2.3), with their opening-stock import (§1.10). Deactivate and activate come with transfers (D129, M4-S4).</summary>
+/// <summary>Warehouses, screen 35 (contract M4 §2.3), with their opening-stock import (§1.10).</summary>
 [Route("api/warehouses")]
 public sealed class WarehousesController(
     IWarehouseService warehouses,
@@ -35,6 +35,24 @@ public sealed class WarehousesController(
     [Authorize(Policy = InventoryPermissions.WarehousesUpdate)]
     public async Task<IActionResult> Update(int id, [FromBody] SaveWarehouseRequest body, CancellationToken cancellationToken)
         => HandleResult(await warehouses.UpdateAsync(id, body, cancellationToken));
+
+    /// <summary>What deactivating would move and where it can go.</summary>
+    [HttpGet("{id:int}/deactivate-preview")]
+    [Authorize(Policy = InventoryPermissions.WarehousesDeactivate)]
+    public async Task<IActionResult> DeactivatePreview(int id, CancellationToken cancellationToken)
+        => HandleResult(await warehouses.DeactivatePreviewAsync(id, cancellationToken));
+
+    /// <summary>Moves its stock to the target in one transfer and deactivates it → <c>{ transferId, transferNumber }</c>.</summary>
+    [HttpPost("{id:int}/deactivate")]
+    [Authorize(Policy = InventoryPermissions.WarehousesDeactivate)]
+    public async Task<IActionResult> Deactivate(int id, [FromBody] DeactivateWarehouseRequest body, CancellationToken cancellationToken)
+        => HandleResult(await warehouses.DeactivateAsync(id, body, cancellationToken));
+
+    /// <summary>Makes an inactive warehouse active again, empty.</summary>
+    [HttpPost("{id:int}/activate")]
+    [Authorize(Policy = InventoryPermissions.WarehousesDeactivate)]
+    public async Task<IActionResult> Activate(int id, CancellationToken cancellationToken)
+        => HandleResult(await warehouses.ActivateAsync(id, cancellationToken));
 
     /// <summary>The empty opening-stock sheet (code, quantity, unit cost).</summary>
     [HttpGet("{id:int}/opening-stock/template")]

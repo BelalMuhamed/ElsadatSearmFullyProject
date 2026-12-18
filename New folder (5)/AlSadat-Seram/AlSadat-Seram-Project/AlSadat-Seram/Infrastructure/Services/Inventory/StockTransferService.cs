@@ -189,7 +189,7 @@ public sealed class StockTransferService(
     }
 
     private static StockMovementBatch Batch(StockTransfer transfer, IReadOnlyList<StockMovementLine> lines)
-        => new(DocumentType.StoreTransfer, transfer.Id, transfer.Number, lines);
+        => new(DocumentType.StoreTransfer, transfer.Id, transfer.Number, lines, AlertLowStock: transfer.Reason != TransferReason.WarehouseClosing);
 
     /// <summary>The source and the destination, both active.</summary>
     private async Task<Result<WarehousePair>> WarehousesAsync(StockTransferDraft draft, CancellationToken cancellationToken)

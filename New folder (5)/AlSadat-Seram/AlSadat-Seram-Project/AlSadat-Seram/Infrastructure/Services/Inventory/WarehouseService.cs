@@ -1,6 +1,9 @@
 using Application.Common;
+using Application.DTOs.Audit;
 using Application.DTOs.Authorization;
 using Application.DTOs.Inventory;
+using Application.DTOs.Settings;
+using Application.Services.contract.AuditTrail;
 using Application.Services.contract.CurrentUserService;
 using Application.Services.contract.Inventory;
 using Application.Services.contract.LocalizationService;
@@ -9,6 +12,7 @@ using Domain.Entities;
 using Domain.Enums;
 using Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
+using System.Globalization;
 using System.Net;
 
 namespace Infrastructure.Services.Inventory;
@@ -16,6 +20,8 @@ namespace Infrastructure.Services.Inventory;
 /// <inheritdoc cref="IWarehouseService" />
 public sealed class WarehouseService(
     AppDbContext context,
+    IStockTransferService transfers,
+    IAuditTrail auditTrail,
     ICurrentUserService currentUser,
     ILocalizationService localization) : IWarehouseService
 {
@@ -52,16 +58,20 @@ public sealed class WarehouseService(
 
         var showCost = currentUser.HasPermission(InventoryPermissions.StockViewCost);
         IReadOnlyList<WarehouseDto> list = rows
-            .Select(w => new WarehouseDto(
-                w.Id,
-                LocalizedNames.Pick(w.NameAr, w.NameEn, language),
-                w.NameAr,
-                w.NameEn,
-                w.IsDefault,
-                w.Status.ToString(),
-                w.KeeperUserId is null ? null : new WarehouseKeeperDto(w.KeeperUserId, w.KeeperName ?? string.Empty),
-                w.ProductCount,
-                showCost ? w.TotalValue : null))
+            .Select(w => (Row: w, Name: LocalizedNames.Pick(w.NameAr, w.NameEn, language)))
+            .Select(x => (x.Row, x.Name, Blocked: DeactivateRefusal(x.Row.Status, x.Row.IsDefault, x.Name, countNumber: null)))
+            .Select(x => new WarehouseDto(
+                x.Row.Id,
+                x.Name,
+                x.Row.NameAr,
+                x.Row.NameEn,
+                x.Row.IsDefault,
+                x.Row.Status.ToString(),
+                x.Row.KeeperUserId is null ? null : new WarehouseKeeperDto(x.Row.KeeperUserId, x.Row.KeeperName ?? string.Empty),
+                x.Row.ProductCount,
+                showCost ? x.Row.TotalValue : null,
+                x.Blocked is null,
+                x.Blocked is { } blocked ? localization.Resolve(blocked.Key, blocked.Args) : null))
             .ToList();
         return Result<IReadOnlyList<WarehouseDto>>.Success(list, HttpStatusCode.OK);
     }
@@ -123,6 +133,118 @@ public sealed class WarehouseService(
         await transaction.CommitAsync(cancellationToken);
         return Result<CreatedIdDto>.SuccessKey(Saved, new CreatedIdDto(id));
     }
+
+    /// <inheritdoc />
+    public async Task<Result<DeactivateWarehousePreviewDto>> DeactivatePreviewAsync(int id, CancellationToken cancellationToken = default)
+    {
+        var language = localization.CurrentLanguage;
+        var warehouse = await context.Warehouses
+            .AsNoTracking()
+            .Where(w => w.Id == id)
+            .Select(w => new { w.NameAr, w.NameEn, w.Status, w.IsDefault, KeeperName = w.Keeper == null ? null : w.Keeper.FullName })
+            .FirstOrDefaultAsync(cancellationToken);
+        if (warehouse is null)
+            return Result<DeactivateWarehousePreviewDto>.FailureKey(NotFound, HttpStatusCode.NotFound);
+        if (DeactivateRefusal(warehouse.Status, warehouse.IsDefault, LocalizedNames.Pick(warehouse.NameAr, warehouse.NameEn, language), countNumber: null) is { } refusal)
+            return Result<DeactivateWarehousePreviewDto>.FailureKey(refusal.Key, HttpStatusCode.Conflict, refusal.Args);
+
+        var held = await context.Stocks
+            .AsNoTracking()
+            .Where(s => s.WarehouseId == id && s.Quantity > 0)
+            .GroupBy(_ => 1)
+            .Select(g => new { Count = g.Count(), Quantity = g.Sum(s => s.Quantity), Value = g.Sum(s => s.Quantity * s.AvgCost) })
+            .FirstOrDefaultAsync(cancellationToken);
+        var targets = await context.Warehouses
+            .AsNoTracking()
+            .Where(w => w.Status == WarehouseStatus.Active && w.Id != id)
+            .OrderByDescending(w => w.IsDefault)
+            .ThenBy(LocalizedNames.Selector<Warehouse>(language))
+            .Select(w => new { w.Id, w.NameAr, w.NameEn })
+            .ToListAsync(cancellationToken);
+
+        return Result<DeactivateWarehousePreviewDto>.Success(new DeactivateWarehousePreviewDto(
+            held?.Count ?? 0,
+            held?.Quantity ?? 0,
+            currentUser.HasPermission(InventoryPermissions.StockViewCost) ? held?.Value ?? 0 : null,
+            warehouse.KeeperName,
+            [.. targets.Select(w => new LookupDto(w.Id, LocalizedNames.Pick(w.NameAr, w.NameEn, language)))]));
+    }
+
+    /// <inheritdoc />
+    public async Task<Result<DeactivatedWarehouseDto>> DeactivateAsync(int id, DeactivateWarehouseRequest request, CancellationToken cancellationToken = default)
+    {
+        await using var transaction = await context.Database.BeginTransactionAsync(cancellationToken);
+        // Waits for the running movements of both warehouses, so nothing is left behind (D135).
+        await WarehouseLocks.ExclusiveAsync(context, request.TargetWarehouseId is { } lockId ? [id, lockId] : [id], cancellationToken);
+
+        var warehouse = await context.Warehouses.FirstOrDefaultAsync(w => w.Id == id, cancellationToken);
+        if (warehouse is null)
+            return Result<DeactivatedWarehouseDto>.FailureKey(NotFound, HttpStatusCode.NotFound);
+        var name = LocalizedNames.Pick(warehouse.NameAr, warehouse.NameEn, localization.CurrentLanguage);
+        if (DeactivateRefusal(warehouse.Status, warehouse.IsDefault, name, countNumber: null) is { } refusal)
+            return Result<DeactivatedWarehouseDto>.FailureKey(refusal.Key, HttpStatusCode.Conflict, refusal.Args);
+
+        var lines = await context.Stocks
+            .AsNoTracking()
+            .Where(s => s.WarehouseId == id && s.Quantity > 0)
+            .OrderBy(s => s.ProductId)
+            .Select(s => new StockTransferDraftLine(s.ProductId, s.Quantity))
+            .ToListAsync(cancellationToken);
+
+        CreatedDocumentDto? transfer = null;
+        if (lines.Count > 0)
+        {
+            if (request.TargetWarehouseId is not { } targetId)
+                return Result<DeactivatedWarehouseDto>.FailureKey("Warehouse.TargetRequired", HttpStatusCode.Conflict);
+            var targetStatus = await context.Warehouses.Where(w => w.Id == targetId).Select(w => (WarehouseStatus?)w.Status).FirstOrDefaultAsync(cancellationToken);
+            if (targetId != id && targetStatus is not null and not WarehouseStatus.Active)
+                return Result<DeactivatedWarehouseDto>.FailureKey("Warehouse.TargetInactive", HttpStatusCode.Conflict);
+
+            var moved = await transfers.TransferAsync(
+                new StockTransferDraft(id, targetId, TransferReason.WarehouseClosing, Note: null, lines), cancellationToken);
+            if (!moved.IsSuccess)
+                return Result<DeactivatedWarehouseDto>.FailureFrom(moved);
+            transfer = moved.Data;
+        }
+
+        warehouse.Status = WarehouseStatus.Inactive;
+        warehouse.KeeperUserId = null;
+        RecordEvent("Audit.WarehouseDeactivated", warehouse, transfer?.Number);
+        await context.SaveChangesAsync(cancellationToken);
+        await transaction.CommitAsync(cancellationToken);
+
+        var result = Result<DeactivatedWarehouseDto>.SuccessKey(
+            transfer is null ? "Warehouse.DeactivatedEmpty" : "Warehouse.Deactivated",
+            new DeactivatedWarehouseDto(transfer?.Id, transfer?.Number));
+        if (transfer is not null)
+            result.MessageArgs = [transfer.Number];
+        return result;
+    }
+
+    /// <inheritdoc />
+    public async Task<Result<CreatedIdDto>> ActivateAsync(int id, CancellationToken cancellationToken = default)
+    {
+        var warehouse = await context.Warehouses.FirstOrDefaultAsync(w => w.Id == id, cancellationToken);
+        if (warehouse is null)
+            return Result<CreatedIdDto>.FailureKey(NotFound, HttpStatusCode.NotFound);
+
+        if (warehouse.Status == WarehouseStatus.Inactive)
+        {
+            warehouse.Status = WarehouseStatus.Active;
+            RecordEvent("Audit.WarehouseActivated", warehouse, note: null);
+            await context.SaveChangesAsync(cancellationToken);
+        }
+
+        return Result<CreatedIdDto>.SuccessKey("Warehouse.Activated", new CreatedIdDto(id));
+    }
+
+    /// <summary>Why the warehouse can't be deactivated, whatever it holds; null when it can.</summary>
+    private static WarehouseRefusal? DeactivateRefusal(WarehouseStatus status, bool isDefault, string name, string? countNumber)
+        => WarehouseRefusals.Of(status, name, countNumber) ?? (isDefault ? new WarehouseRefusal("Warehouse.IsDefault", []) : null);
+
+    private void RecordEvent(string eventKey, Warehouse warehouse, string? note)
+        => auditTrail.Record(new AuditEvent(
+            AuditAreas.Inventory, eventKey, nameof(Warehouse), warehouse.Id.ToString(CultureInfo.InvariantCulture), warehouse.NameAr, note));
 
     /// <summary>
     /// Saves the old default as not default before the new one is set, so the filtered unique index never
