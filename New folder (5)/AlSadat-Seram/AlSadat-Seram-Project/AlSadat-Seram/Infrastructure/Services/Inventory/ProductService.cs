@@ -279,18 +279,8 @@ public sealed class ProductService(
     /// <summary>The list's filters, shared with the export.</summary>
     private IQueryable<Products> Filtered(string? search, int? categoryId, bool? isActive)
     {
-        var products = context.Products.AsNoTracking();
-        if (search?.Trim() is { Length: > 0 } term)
-        {
-            var codeStart = ProductCodes.Normalize(term);
-            products = products.Where(p => p.NameAr.Contains(term) || (p.NameEn != null && p.NameEn.Contains(term))
-                                           || p.Code.StartsWith(codeStart));
-        }
-        if (categoryId is { } category)
-            products = products.Where(p => p.CategoryId == category);
-        if (isActive is { } active)
-            products = products.Where(p => p.IsActive == active);
-        return products;
+        var products = context.Products.AsNoTracking().Matching(search, categoryId);
+        return isActive is { } active ? products.Where(p => p.IsActive == active) : products;
     }
 
     /// <summary>The list rows, by the shown name, projected in SQL.</summary>

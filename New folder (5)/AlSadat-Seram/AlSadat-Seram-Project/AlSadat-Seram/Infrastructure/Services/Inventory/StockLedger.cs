@@ -91,7 +91,7 @@ public sealed class StockLedger(
                     stocks[(line.WarehouseId, line.ProductId)] = stock;
                 }
 
-                stock.AvgCost = StockMovementCalculator.ComputeNewDestinationAvgCost(before, stock.AvgCost, line.Quantity, unitCost);
+                stock.AvgCost = StockMovementCalculator.AverageCostAfter(before, stock.AvgCost, line.Quantity, unitCost);
                 stock.Quantity = before + line.Quantity;
             }
             else
