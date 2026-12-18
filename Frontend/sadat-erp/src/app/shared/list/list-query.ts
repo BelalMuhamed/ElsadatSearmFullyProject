@@ -7,11 +7,13 @@ import { resourceError } from '../../core/api/resource-error';
 import { DEFAULT_PAGE_SIZE, PAGE_SIZES } from '../ui/table/table.models';
 
 /** What a list screen tells `createListQuery`. */
-export interface ListQueryOptions {
+export interface ListQueryOptions<T = unknown, R = unknown> {
   /** The API path of the paged list, e.g. `sales/invoices`. */
   readonly path: string;
   /** The query keys this list filters by, e.g. `['search', 'status', 'customerId']`. */
   readonly filters: readonly string[];
+  /** Where the page sits in the answer, when it isn't the answer itself (the stock matrix's `rows`). */
+  readonly pageOf?: (result: R) => PagedResult<T>;
 }
 
 /**
@@ -45,7 +47,7 @@ export interface ListQuery<T> {
 }
 
 /** A `ListQuery` whose endpoint answers more than the page (`R`: the users list's tab counts). */
-export interface ListQueryOf<T, R extends PagedResult<T>> extends ListQuery<T> {
+export interface ListQueryOf<T, R> extends ListQuery<T> {
   /** The whole last answer; null before the first one and after a failure. */
   readonly result: Signal<R | null>;
 }
@@ -58,7 +60,9 @@ export interface ListQueryOf<T, R extends PagedResult<T>> extends ListQuery<T> {
  * protected readonly list = createListQuery<InvoiceRow>({ path: 'sales/invoices', filters: ['search', 'status'] });
  * ```
  */
-export function createListQuery<T, R extends PagedResult<T> = PagedResult<T>>(options: ListQueryOptions): ListQueryOf<T, R> {
+export function createListQuery<T, R extends PagedResult<T> = PagedResult<T>>(options: ListQueryOptions): ListQueryOf<T, R>;
+export function createListQuery<T, R>(options: ListQueryOptions<T, R> & Required<Pick<ListQueryOptions<T, R>, 'pageOf'>>): ListQueryOf<T, R>;
+export function createListQuery<T, R>(options: ListQueryOptions<T, R>): ListQueryOf<T, R> {
   const router = inject(Router);
   const route = inject(ActivatedRoute);
   const api = inject(ApiClient);
@@ -96,13 +100,20 @@ export function createListQuery<T, R extends PagedResult<T> = PagedResult<T>>(op
     computation: (value, previous) => (resource.error() ? null : (value ?? previous?.value ?? null)),
   });
 
+  // Only the overload without `pageOf` gets here without it, and there the answer is the page.
+  const pageOf = options.pageOf ?? ((result: R) => result as unknown as PagedResult<T>);
+  const shown = computed(() => {
+    const result = last();
+    return result ? pageOf(result) : null;
+  });
+
   const navigate = (params: Params) =>
     router.navigate([], { relativeTo: route, queryParams: params, queryParamsHandling: 'merge', replaceUrl: true });
 
   return {
     result: last.asReadonly(),
-    items: computed(() => last()?.items ?? []),
-    total: computed(() => last()?.totalCount ?? null),
+    items: computed(() => shown()?.items ?? []),
+    total: computed(() => shown()?.totalCount ?? null),
     page,
     pageSize,
     loading: resource.isLoading,

@@ -81,7 +81,7 @@ const SKELETON_ROWS = 5;
               </th>
             }
             @for (column of columns(); track column.key) {
-              <th scope="col" [class.num]="numeric(column)" [style.inline-size]="column.width">
+              <th scope="col" [class.num]="numeric(column)" [class.pin]="column.pinned" [style.inline-size]="column.width">
                 @if (column.hideHeader) {
                   <span class="sr-only">{{ column.header }}</span>
                 } @else {
@@ -132,7 +132,7 @@ const SKELETON_ROWS = 5;
                   </td>
                 }
                 @for (column of columns(); track column.key) {
-                  <td [class]="column.cellClass?.(row) ?? ''" [class.num]="numeric(column)" [class.keep]="column.kind === 'date' || column.kind === 'code'">
+                  <td [class]="column.cellClass?.(row) ?? ''" [class.num]="numeric(column)" [class.keep]="column.kind === 'date' || column.kind === 'code'" [class.pin]="column.pinned">
                     @if (templates().get(column.key) ?? templates().get('*'); as cell) {
                       <ng-container *ngTemplateOutlet="cell; context: { $implicit: row, index: index, key: column.key }" />
                     } @else if (column.kind === 'code') {

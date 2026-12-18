@@ -74,11 +74,11 @@ export const navGroups: readonly NavGroup[] = [
     label: $localize`:@@nav.stores:المخازن`,
     icon: 'M3 7.5 12 3l9 4.5v9L12 21l-9-4.5zM3 7.5 12 12l9-4.5M12 12v9',
     items: [
-      { path: 'stock', label: $localize`:@@nav.stores.stock:المخزون` },
+      { path: 'stock', label: $localize`:@@nav.stores.stock:المخزون`, permission: 'Inventory.Stock.View' },
       { path: 'products', label: $localize`:@@nav.stores.products:المنتجات`, permission: 'Inventory.Products.View' },
       { path: 'transfers', label: $localize`:@@nav.stores.transfers:التحويلات` },
       { path: 'count', label: $localize`:@@nav.stores.count:الجرد` },
-      { path: 'warehouses', label: $localize`:@@nav.stores.warehouses:المخازن` },
+      { path: 'warehouses', label: $localize`:@@nav.stores.warehouses:المخازن`, permission: 'Inventory.Warehouses.View' },
     ],
   },
   {

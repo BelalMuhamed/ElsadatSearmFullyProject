@@ -28,6 +28,8 @@ export interface TableColumn<T> {
   readonly dateStyle?: SrDateStyle;
   /** A fixed width, e.g. `120px` (the rest share what is left). */
   readonly width?: string;
+  /** Stays in view while the table scrolls sideways (the first column only). */
+  readonly pinned?: boolean;
   /** The header is read by screen readers only (the actions column). */
   readonly hideHeader?: boolean;
   /** False keeps the column out of the export dialog (actions, check boxes). */

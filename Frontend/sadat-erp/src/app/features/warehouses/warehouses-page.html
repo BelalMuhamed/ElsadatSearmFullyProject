@@ -1,0 +1,91 @@
+<sr-page-header [crumbs]="crumbs" [heading]="title" [sub]="summary()">
+  @if (canCreate()) {
+    <button srButton variant="primary" type="button" (click)="edit()" i18n="@@warehouses.new">+ مخزن جديد</button>
+  }
+</sr-page-header>
+
+<sr-filter-bar i18n-label="@@warehouses.filters" label="فلاتر المخازن">
+  <sr-filter-toggle i18n-label="@@warehouses.withInactive" label="الموقوفة كمان" [on]="withInactive()" (onChange)="showInactive($event)" />
+</sr-filter-bar>
+
+@if (error(); as failure) {
+  <sr-state kind="error" i18n-heading="@@warehouses.loadFailed" heading="مقدرناش نجيب المخازن" [error]="failure" (retry)="reload()" />
+} @else if (warehouses(); as list) {
+  @if (list.length) {
+    <ul class="cards">
+      @for (warehouse of list; track warehouse.id) {
+        <li class="card" [class.off]="warehouse.status === 'Inactive'">
+          <div class="top">
+            <div class="names">
+              <h2>{{ warehouse.name }}</h2>
+              @if (otherName(warehouse); as other) {
+                <bdi class="other">{{ other }}</bdi>
+              }
+            </div>
+            <div class="chips">
+              @if (warehouse.isDefault) {
+                <sr-chip tone="gold" i18n="@@warehouses.default">افتراضي</sr-chip>
+              }
+              @if (warehouse.status === 'Counting') {
+                <sr-chip tone="warn" i18n="@@warehouses.counting">جرد شغال</sr-chip>
+              } @else if (warehouse.status === 'Inactive') {
+                <sr-chip i18n="@@users.suspendedStatus">موقوف</sr-chip>
+              } @else if (!warehouse.isDefault) {
+                <sr-chip tone="ok" i18n="@@warehouses.active">شغال</sr-chip>
+              }
+            </div>
+          </div>
+          <dl>
+            <div>
+              <dt i18n="@@warehouses.keeper">أمين المخزن</dt>
+              <dd>
+                @if (warehouse.keeper) {
+                  {{ warehouse.keeper.name }}
+                } @else {
+                  <span class="none" i18n="@@warehouses.noKeeper">من غير أمين</span>
+                }
+              </dd>
+            </div>
+            <div>
+              @if (warehouse.totalValue !== null) {
+                <dt i18n="@@warehouses.itemsValue">أصناف · قيمة</dt>
+                <dd i18n="@@warehouses.itemsValueText">{{ warehouse.productCount | srNumber }} · {{ warehouse.totalValue | srMoney }} ج.م</dd>
+              } @else {
+                <dt i18n="@@warehouses.items">أصناف</dt>
+                <dd>{{ warehouse.productCount | srNumber }}</dd>
+              }
+            </div>
+          </dl>
+          <div class="actions">
+            @if (canUpdate()) {
+              <button srButton size="sm" type="button" (click)="edit(warehouse)" i18n="@@regions.edit">تعديل</button>
+            }
+            @if (canSeeStock() && warehouse.status !== 'Inactive') {
+              <a srButton variant="ghost" size="sm" routerLink="/stores/stock" [queryParams]="{ warehouseId: warehouse.id }" i18n="@@warehouses.stock">المخزون ←</a>
+            }
+            @if (actions(warehouse); as items) {
+              @if (items.length) {
+                <sr-menu-button
+                  class="more"
+                  compact
+                  i18n-label="@@warehouses.more"
+                  label="إجراءات على {{ warehouse.name }}"
+                  [items]="items"
+                  (picked)="run($event, warehouse)"
+                />
+              }
+            }
+          </div>
+        </li>
+      }
+    </ul>
+  } @else {
+    <sr-state kind="empty" i18n-heading="@@warehouses.empty" heading="مفيش مخازن لسه" i18n-message="@@warehouses.emptyHint" message="أول مخزن تضيفه بيبقى هو الافتراضي." />
+  }
+} @else {
+  <div class="cards">
+    <sr-skeleton height="190px" />
+    <sr-skeleton height="190px" />
+    <sr-skeleton height="190px" />
+  </div>
+}

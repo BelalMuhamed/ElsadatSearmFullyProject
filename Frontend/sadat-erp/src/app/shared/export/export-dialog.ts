@@ -51,6 +51,8 @@ export interface ExportRequest {
   readonly selection: readonly RowKey[];
   /** The file is always the whole list (a tree without pages, screen 39): no «what to export» choice. */
   readonly whole?: boolean;
+  /** The server decides the columns (the stock matrix: one per warehouse), so there is no column choice. */
+  readonly fixedColumns?: boolean;
   readonly choice?: ExportChoice;
 }
 
@@ -113,17 +115,19 @@ export interface ExportRequest {
         </fieldset>
       }
 
-      <fieldset class="group">
-        <legend class="label"><ng-container i18n="@@export.columns">الأعمدة</ng-container></legend>
-        <div class="columns">
-          @for (column of columns; track column.key) {
-            <label class="choice">
-              <input type="checkbox" class="sr-check" [checked]="picked().has(column.key)" (change)="toggleColumn(column.key)" />
-              <span>{{ column.header }}</span>
-            </label>
-          }
-        </div>
-      </fieldset>
+      @if (!data.fixedColumns) {
+        <fieldset class="group">
+          <legend class="label"><ng-container i18n="@@export.columns">الأعمدة</ng-container></legend>
+          <div class="columns">
+            @for (column of columns; track column.key) {
+              <label class="choice">
+                <input type="checkbox" class="sr-check" [checked]="picked().has(column.key)" (change)="toggleColumn(column.key)" />
+                <span>{{ column.header }}</span>
+              </label>
+            }
+          </div>
+        </fieldset>
+      }
 
       <div class="file">
         <span><ng-container i18n="@@export.fileName">اسم الملف:</ng-container> <bdi class="mono">{{ fileName() }}</bdi></span>
@@ -240,7 +244,7 @@ export class ExportDialog {
     if (this.rows() === 0) {
       return $localize`:@@export.nothing:مفيش صفوف تتصدّر.`;
     }
-    if (this.picked().size === 0) {
+    if (!this.data.fixedColumns && this.picked().size === 0) {
       return $localize`:@@export.noColumns:اختار عمود واحد على الأقل.`;
     }
     return '';
@@ -281,7 +285,9 @@ export class ExportDialog {
       ...(this.data.choice ? { [this.data.choice.key]: this.choiceValue() } : {}),
       format: this.format(),
       // In the table's order, not the order they were ticked.
-      columns: this.columns.filter((column) => this.picked().has(column.key)).map((column) => column.key).join(','),
+      columns: this.data.fixedColumns
+        ? null
+        : this.columns.filter((column) => this.picked().has(column.key)).map((column) => column.key).join(','),
       ids: scope === 'selected' ? this.data.selection.join(',') : null,
       page: scope === 'page' ? this.data.page : null,
       pageSize: scope === 'page' ? this.data.pageSize : null,

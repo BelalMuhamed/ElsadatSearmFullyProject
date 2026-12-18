@@ -10374,5 +10374,748 @@
         <target><ph id="0" equiv="count" disp="n"/> products</target>
       </segment>
     </unit>
+    <unit id="route.openingStock">
+      <notes>
+        <note category="location">src/app/app.routes.ts:121</note>
+        <note category="location">src/app/features/warehouses/opening-stock-page.ts:63</note>
+      </notes>
+      <segment>
+        <source>رصيد افتتاحي</source>
+        <target>Opening stock</target>
+      </segment>
+    </unit>
+    <unit id="stock.filters">
+      <notes>
+        <note category="location">src/app/features/stock/stock-matrix-page.html:7,9</note>
+      </notes>
+      <segment>
+        <source>فلاتر المخزون</source>
+        <target>Stock filters</target>
+      </segment>
+    </unit>
+    <unit id="stock.warehouse">
+      <notes>
+        <note category="location">src/app/features/stock/stock-matrix-page.html:27</note>
+      </notes>
+      <segment>
+        <source>المخزن</source>
+        <target>Warehouse</target>
+      </segment>
+    </unit>
+    <unit id="stock.belowMin">
+      <notes>
+        <note category="location">src/app/features/stock/stock-matrix-page.html:34,35</note>
+      </notes>
+      <segment>
+        <source>تحت الحد الأدنى بس</source>
+        <target>Below minimum only</target>
+      </segment>
+    </unit>
+    <unit id="stock.loadFailed">
+      <notes>
+        <note category="location">src/app/features/stock/stock-matrix-page.html:50,51</note>
+      </notes>
+      <segment>
+        <source>مقدرناش نجيب المخزون</source>
+        <target>We couldn't load the stock</target>
+      </segment>
+    </unit>
+    <unit id="stock.emptyHint">
+      <notes>
+        <note category="location">src/app/features/stock/stock-matrix-page.html:54,56</note>
+      </notes>
+      <segment>
+        <source>غيّر البحث أو الفلاتر.</source>
+        <target>Change the search or the filters.</target>
+      </segment>
+    </unit>
+    <unit id="stock.legend">
+      <notes>
+        <note category="location">src/app/features/stock/stock-matrix-page.html:106,107</note>
+      </notes>
+      <segment>
+        <source>معنى الألوان</source>
+        <target>What the colours mean</target>
+      </segment>
+    </unit>
+    <unit id="stock.help">
+      <notes>
+        <note category="location">src/app/features/stock/stock-matrix-page.html:111,113</note>
+      </notes>
+      <segment>
+        <source>الإجمالي بيتقاس على مجموع الحد الأدنى في المخازن اللي المنتج متخزّن فيها. السطر الأزرق معناه إن الكمية كفاية بس متوزعة غلط. «—» يعني المنتج مش متخزّن في المخزن ده.</source>
+        <target>The total is measured against the sum of the minimums in the warehouses that stock the product. A blue line means there is enough, but in the wrong places. “—” means the warehouse doesn't stock the product.</target>
+      </segment>
+    </unit>
+    <unit id="stock.title">
+      <notes>
+        <note category="location">src/app/features/stock/stock-matrix-page.ts:73</note>
+      </notes>
+      <segment>
+        <source>المخزون في كل المخازن</source>
+        <target>Stock in all warehouses</target>
+      </segment>
+    </unit>
+    <unit id="stock.sub">
+      <notes>
+        <note category="location">src/app/features/stock/stock-matrix-page.ts:83</note>
+      </notes>
+      <segment>
+        <source>اللون محسوب على الحد الأدنى لكل منتج في كل مخزن</source>
+        <target>Colours follow each product's minimum in each warehouse</target>
+      </segment>
+    </unit>
+    <unit id="stock.updated">
+      <notes>
+        <note category="location">src/app/features/stock/stock-matrix-page.ts:85</note>
+      </notes>
+      <segment>
+        <source>آخر تحديث <ph id="0" equiv="time" disp="time"/></source>
+        <target>Last updated <ph id="0" equiv="time" disp="time"/></target>
+      </segment>
+    </unit>
+    <unit id="stock.attention.zero">
+      <notes>
+        <note category="location">src/app/features/stock/stock-matrix-page.ts:96</note>
+      </notes>
+      <segment>
+        <source>مفيش خانات محتاجة نظرة</source>
+        <target>no cells need a look</target>
+      </segment>
+    </unit>
+    <unit id="stock.attention.one">
+      <notes>
+        <note category="location">src/app/features/stock/stock-matrix-page.ts:97</note>
+      </notes>
+      <segment>
+        <source>خانة واحدة محتاجة نظرة</source>
+        <target>1 cell needs a look</target>
+      </segment>
+    </unit>
+    <unit id="stock.attention.two">
+      <notes>
+        <note category="location">src/app/features/stock/stock-matrix-page.ts:98</note>
+      </notes>
+      <segment>
+        <source>خانتين محتاجين نظرة</source>
+        <target>2 cells need a look</target>
+      </segment>
+    </unit>
+    <unit id="stock.attention.few">
+      <notes>
+        <note category="location">src/app/features/stock/stock-matrix-page.ts:99</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="count" disp="n"/> خانات محتاجة نظرة</source>
+        <target><ph id="0" equiv="count" disp="n"/> cells need a look</target>
+      </segment>
+    </unit>
+    <unit id="stock.attention.other">
+      <notes>
+        <note category="location">src/app/features/stock/stock-matrix-page.ts:100</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="count" disp="n"/> خانة محتاجة نظرة</source>
+        <target><ph id="0" equiv="count" disp="n"/> cells need a look</target>
+      </segment>
+    </unit>
+    <unit id="stock.total">
+      <notes>
+        <note category="location">src/app/features/stock/stock-matrix-page.ts:127</note>
+      </notes>
+      <segment>
+        <source>الإجمالي · على مجموع الحدود</source>
+        <target>Total · against the sum of minimums</target>
+      </segment>
+    </unit>
+    <unit id="stock.critical">
+      <notes>
+        <note category="location">src/app/features/stock/stock-matrix-page.ts:136</note>
+      </notes>
+      <segment>
+        <source>حرج · تحت الحد</source>
+        <target>Critical · below minimum</target>
+      </segment>
+    </unit>
+    <unit id="stock.notStocked">
+      <notes>
+        <note category="location">src/app/features/stock/stock-matrix-page.ts:138</note>
+      </notes>
+      <segment>
+        <source>مش متخزّن هنا</source>
+        <target>Not stocked here</target>
+      </segment>
+    </unit>
+    <unit id="stock.minimum">
+      <notes>
+        <note category="location">src/app/features/stock/stock-matrix-page.ts:147</note>
+      </notes>
+      <segment>
+        <source>الحد الأدنى <ph id="0" equiv="minimum" disp="formatNumber(this.language.intlLocale(), row.minStockPerWarehouse, 3)"/></source>
+        <target>Minimum <ph id="0" equiv="minimum" disp="formatNumber(this.language.intlLocale(), row.minStockPerWarehouse, 3)"/></target>
+      </segment>
+    </unit>
+    <unit id="stock.noMinimum">
+      <notes>
+        <note category="location">src/app/features/stock/stock-matrix-page.ts:148</note>
+      </notes>
+      <segment>
+        <source>من غير حد أدنى</source>
+        <target>No minimum</target>
+      </segment>
+    </unit>
+    <unit id="stock.nowhere">
+      <notes>
+        <note category="location">src/app/features/stock/stock-matrix-page.ts:155</note>
+      </notes>
+      <segment>
+        <source>مش متخزّن في أي مخزن</source>
+        <target>Not stocked in any warehouse</target>
+      </segment>
+    </unit>
+    <unit id="stock.totalMinimum">
+      <notes>
+        <note category="location">src/app/features/stock/stock-matrix-page.ts:159</note>
+      </notes>
+      <segment>
+        <source>الحد <ph id="0" equiv="minimum" disp="formatNumber(locale, total.minTotal, 3)"/></source>
+        <target>Minimum <ph id="0" equiv="minimum" disp="formatNumber(locale, total.minTotal, 3)"/></target>
+      </segment>
+    </unit>
+    <unit id="stock.needsPurchase">
+      <notes>
+        <note category="location">src/app/features/stock/stock-matrix-page.ts:162</note>
+      </notes>
+      <segment>
+        <source>محتاج شراء</source>
+        <target>Needs purchasing</target>
+      </segment>
+    </unit>
+    <unit id="stock.needsTransfer">
+      <notes>
+        <note category="location">src/app/features/stock/stock-matrix-page.ts:165</note>
+      </notes>
+      <segment>
+        <source>محتاج تحويل لـ: <ph id="0" equiv="warehouses" disp="places"/></source>
+        <target>Needs a transfer to: <ph id="0" equiv="warehouses" disp="places"/></target>
+      </segment>
+    </unit>
+    <unit id="deactivate.moved">
+      <notes>
+        <note category="location">src/app/features/warehouses/deactivate-modal.ts:39,40</note>
+      </notes>
+      <segment>
+        <source>الرصيد كله اتنقل لـ «<ph id="0" equiv="INTERPOLATION" disp="{{ targetName() }}"/>» في التحويل <pc id="1" equivStart="START_TAG_BDI" equivEnd="CLOSE_TAG_BDI" type="other" dispStart="&lt;bdi class=&quot;mono&quot;&gt;" dispEnd="&lt;/bdi&gt;"><ph id="2" equiv="INTERPOLATION_1" disp="{{ result.transferNumber }}"/></pc>.</source>
+        <target>All the stock moved to “<ph id="0" equiv="INTERPOLATION" disp="{{ targetName() }}"/>” in transfer <pc id="1" equivStart="START_TAG_BDI" equivEnd="CLOSE_TAG_BDI" type="other" dispStart="&lt;bdi class=&quot;mono&quot;&gt;" dispEnd="&lt;/bdi&gt;"><ph id="2" equiv="INTERPOLATION_1" disp="{{ result.transferNumber }}"/></pc>.</target>
+      </segment>
+    </unit>
+    <unit id="deactivate.doneEmpty">
+      <notes>
+        <note category="location">src/app/features/warehouses/deactivate-modal.ts:41,43</note>
+      </notes>
+      <segment>
+        <source>المخزن كان فاضي، فمفيش تحويل اتعمل.</source>
+        <target>The warehouse was empty, so no transfer was made.</target>
+      </segment>
+    </unit>
+    <unit id="deactivate.target">
+      <notes>
+        <note category="location">src/app/features/warehouses/deactivate-modal.ts:50,52</note>
+      </notes>
+      <segment>
+        <source>انقل الرصيد لـ</source>
+        <target>Move the stock to</target>
+      </segment>
+    </unit>
+    <unit id="deactivate.targetHint">
+      <notes>
+        <note category="location">src/app/features/warehouses/deactivate-modal.ts:53,55</note>
+      </notes>
+      <segment>
+        <source>هيتعمل تحويل واحد بكل الأصناف بتكلفتها، وتقدر تطبع إذنه.</source>
+        <target>One transfer is made with every item at its cost, and you can print its slip.</target>
+      </segment>
+    </unit>
+    <unit id="deactivate.noTarget">
+      <notes>
+        <note category="location">src/app/features/warehouses/deactivate-modal.ts:62,65</note>
+      </notes>
+      <segment>
+        <source>مفيش مخزن تاني شغال ينفع يستقبل الرصيد. ضيف مخزن أو شغّل واحد موقوف الأول.</source>
+        <target>There is no other active warehouse to receive the stock. Add one, or activate an inactive one first.</target>
+      </segment>
+    </unit>
+    <unit id="deactivate.keeper">
+      <notes>
+        <note category="location">src/app/features/warehouses/deactivate-modal.ts:66,67</note>
+      </notes>
+      <segment>
+        <source>المخزن هيبقى من غير أمين: <ph id="0" equiv="INTERPOLATION" disp="{{ held.keeperName }}"/>. فئة صلاحياته هتفضل زي ما هي، ولو محتاج تغيّرها غيّرها من صفحة المستخدمين.</source>
+        <target>The warehouse will have no keeper: <ph id="0" equiv="INTERPOLATION" disp="{{ held.keeperName }}"/>. Their permission category stays as it is; to change it, use the users page.</target>
+      </segment>
+    </unit>
+    <unit id="deactivate.print">
+      <notes>
+        <note category="location">src/app/features/warehouses/deactivate-modal.ts:75,77</note>
+      </notes>
+      <segment>
+        <source>اطبع الإذن</source>
+        <target>Print the slip</target>
+      </segment>
+    </unit>
+    <unit id="warehouses.deactivate">
+      <notes>
+        <note category="location">src/app/features/warehouses/deactivate-modal.ts:82,83</note>
+        <note category="location">src/app/features/warehouses/warehouses-page.ts:103</note>
+      </notes>
+      <segment>
+        <source>أوقف المخزن</source>
+        <target>Deactivate the warehouse</target>
+      </segment>
+    </unit>
+    <unit id="deactivate.confirm">
+      <notes>
+        <note category="location">src/app/features/warehouses/deactivate-modal.ts:84,87</note>
+      </notes>
+      <segment>
+        <source>انقل الرصيد وأوقف المخزن</source>
+        <target>Move the stock and deactivate</target>
+      </segment>
+    </unit>
+    <unit id="deactivate.doneTitle">
+      <notes>
+        <note category="location">src/app/features/warehouses/deactivate-modal.ts:114</note>
+      </notes>
+      <segment>
+        <source>«<ph id="0" equiv="name" disp="this.warehouse.name"/>» اتوقف</source>
+        <target>“<ph id="0" equiv="name" disp="this.warehouse.name"/>” is inactive</target>
+      </segment>
+    </unit>
+    <unit id="deactivate.title">
+      <notes>
+        <note category="location">src/app/features/warehouses/deactivate-modal.ts:115</note>
+      </notes>
+      <segment>
+        <source>توقف «<ph id="0" equiv="name" disp="this.warehouse.name"/>»؟</source>
+        <target>Deactivate “<ph id="0" equiv="name" disp="this.warehouse.name"/>”?</target>
+      </segment>
+    </unit>
+    <unit id="deactivate.empty">
+      <notes>
+        <note category="location">src/app/features/warehouses/deactivate-modal.ts:125</note>
+      </notes>
+      <segment>
+        <source>المخزن فاضي، فمفيش رصيد يتنقل. مش هيظهر في أي حركة جديدة لحد ما تشغّله تاني.</source>
+        <target>The warehouse is empty, so there is no stock to move. It won't appear in new movements until you activate it again.</target>
+      </segment>
+    </unit>
+    <unit id="deactivate.held">
+      <notes>
+        <note category="location">src/app/features/warehouses/deactivate-modal.ts:130</note>
+      </notes>
+      <segment>
+        <source>فيه <ph id="0" equiv="quantity" disp="quantity"/> قطعة. مينفعش المخزن يتقفل وفيه بضاعة، فلازم تختار مخزن تتنقل له.</source>
+        <target>It holds <ph id="0" equiv="quantity" disp="quantity"/> units. A warehouse can't close with goods in it, so choose one to receive them.</target>
+      </segment>
+    </unit>
+    <unit id="deactivate.heldValue">
+      <notes>
+        <note category="location">src/app/features/warehouses/deactivate-modal.ts:131</note>
+      </notes>
+      <segment>
+        <source>فيه <ph id="0" equiv="quantity" disp="quantity"/> قطعة بقيمة <ph id="1" equiv="value" disp="formatMoney(locale, held.totalValue)"/> ج.م. مينفعش المخزن يتقفل وفيه بضاعة، فلازم تختار مخزن تتنقل له.</source>
+        <target>It holds <ph id="0" equiv="quantity" disp="quantity"/> units worth EGP <ph id="1" equiv="value" disp="formatMoney(locale, held.totalValue)"/>. A warehouse can't close with goods in it, so choose one to receive them.</target>
+      </segment>
+    </unit>
+    <unit id="openingStock.sub">
+      <notes>
+        <note category="location">src/app/features/warehouses/opening-stock-page.ts:19,20</note>
+      </notes>
+      <segment>
+        <source>الملف فيه كود المنتج والكمية وتكلفة الوحدة.</source>
+        <target>The file has the product code, the quantity and the unit cost.</target>
+      </segment>
+    </unit>
+    <unit id="warehouses.loadFailed">
+      <notes>
+        <note category="location">src/app/features/warehouses/opening-stock-page.ts:21</note>
+        <note category="location">src/app/features/warehouses/warehouses-page.html:12</note>
+      </notes>
+      <segment>
+        <source>مقدرناش نجيب المخازن</source>
+        <target>We couldn't load the warehouses</target>
+      </segment>
+    </unit>
+    <unit id="openingStock.note">
+      <notes>
+        <note category="location">src/app/features/warehouses/opening-stock-page.ts:26,27</note>
+      </notes>
+      <segment>
+        <source>المنتج لازم يكون متضاف وشغال، ومعليهوش أي حركة في المخزن ده. الرصيد الافتتاحي مبيتمسحش بعد ما يتضاف، فراجع الكميات والتكلفة الأول.</source>
+        <target>The product must exist, be active, and have no movement in this warehouse. Opening stock can't be deleted once added, so check the quantities and costs first.</target>
+      </segment>
+    </unit>
+    <unit id="openingStock.back">
+      <notes>
+        <note category="location">src/app/features/warehouses/opening-stock-page.ts:30,32</note>
+        <note category="location">src/app/features/warehouses/opening-stock-page.ts:35,38</note>
+      </notes>
+      <segment>
+        <source>كل المخازن</source>
+        <target>All warehouses</target>
+      </segment>
+    </unit>
+    <unit id="openingStock.notFound">
+      <notes>
+        <note category="location">src/app/features/warehouses/opening-stock-page.ts:34,35</note>
+      </notes>
+      <segment>
+        <source>المخزن ده مش موجود</source>
+        <target>This warehouse doesn't exist</target>
+      </segment>
+    </unit>
+    <unit id="openingStock.title">
+      <notes>
+        <note category="location">src/app/features/warehouses/opening-stock-page.ts:66</note>
+      </notes>
+      <segment>
+        <source>رصيد افتتاحي لـ «<ph id="0" equiv="name" disp="name"/>»</source>
+        <target>Opening stock for “<ph id="0" equiv="name" disp="name"/>”</target>
+      </segment>
+    </unit>
+    <unit id="openingStock.counting">
+      <notes>
+        <note category="location">src/app/features/warehouses/opening-stock-page.ts:73</note>
+      </notes>
+      <segment>
+        <source>المخزن عليه جرد شغال، فمفيش رصيد يتضاف لحد ما يخلص</source>
+        <target>A count is running in this warehouse, so no stock can be added until it ends</target>
+      </segment>
+    </unit>
+    <unit id="openingStock.inactive">
+      <notes>
+        <note category="location">src/app/features/warehouses/opening-stock-page.ts:74</note>
+      </notes>
+      <segment>
+        <source>المخزن موقوف. شغّله الأول من شاشة المخازن</source>
+        <target>The warehouse is inactive. Activate it first from the warehouses page</target>
+      </segment>
+    </unit>
+    <unit id="openingStock.entry">
+      <notes>
+        <note category="location">src/app/features/warehouses/opening-stock-page.ts:86</note>
+      </notes>
+      <segment>
+        <source>القيد <ph id="0" equiv="number" disp="journalEntryNumber"/> اتسجل: مدين المخزون ودائن أرصدة افتتاحية.</source>
+        <target>Entry <ph id="0" equiv="number" disp="journalEntryNumber"/> was posted: debit Inventory, credit Opening balances.</target>
+      </segment>
+    </unit>
+    <unit id="openingStock.noEntry">
+      <notes>
+        <note category="location">src/app/features/warehouses/opening-stock-page.ts:87</note>
+      </notes>
+      <segment>
+        <source>كل التكاليف صفر، فمفيش قيد اتسجل.</source>
+        <target>Every cost is zero, so no entry was posted.</target>
+      </segment>
+    </unit>
+    <unit id="warehouses.keeper">
+      <notes>
+        <note category="location">src/app/features/warehouses/warehouse-modal.ts:50,51</note>
+        <note category="location">src/app/features/warehouses/warehouses-page.html:40,42</note>
+      </notes>
+      <segment>
+        <source>أمين المخزن</source>
+        <target>Keeper</target>
+      </segment>
+    </unit>
+    <unit id="warehouses.keeperHint">
+      <notes>
+        <note category="location">src/app/features/warehouses/warehouse-modal.ts:52,53</note>
+      </notes>
+      <segment>
+        <source>بيوصله تنبيه لما صنف ينزل تحت الحد الأدنى، أو لما ييجي له تحويل.</source>
+        <target>They are alerted when a product drops below its minimum or a transfer arrives.</target>
+      </segment>
+    </unit>
+    <unit id="warehouses.makeDefault">
+      <notes>
+        <note category="location">src/app/features/warehouses/warehouse-modal.ts:58,59</note>
+      </notes>
+      <segment>
+        <source>المخزن الافتراضي</source>
+        <target>Default warehouse</target>
+      </segment>
+    </unit>
+    <unit id="warehouses.edit">
+      <notes>
+        <note category="location">src/app/features/warehouses/warehouse-modal.ts:91</note>
+      </notes>
+      <segment>
+        <source>تعديل المخزن</source>
+        <target>Edit warehouse</target>
+      </segment>
+    </unit>
+    <unit id="warehouses.newTitle">
+      <notes>
+        <note category="location">src/app/features/warehouses/warehouse-modal.ts:91</note>
+      </notes>
+      <segment>
+        <source>مخزن جديد</source>
+        <target>New warehouse</target>
+      </segment>
+    </unit>
+    <unit id="warehouses.defaultHint">
+      <notes>
+        <note category="location">src/app/features/warehouses/warehouse-modal.ts:95</note>
+      </notes>
+      <segment>
+        <source>لو فعّلته، هيتشال من المخزن الافتراضي الحالي.</source>
+        <target>Turning this on takes it from the current default warehouse.</target>
+      </segment>
+    </unit>
+    <unit id="warehouses.defaultLocked">
+      <notes>
+        <note category="location">src/app/features/warehouses/warehouse-modal.ts:98</note>
+      </notes>
+      <segment>
+        <source>عشان تغيّره، خلّي مخزن تاني افتراضي.</source>
+        <target>To change it, make another warehouse the default.</target>
+      </segment>
+    </unit>
+    <unit id="warehouses.defaultInactive">
+      <notes>
+        <note category="location">src/app/features/warehouses/warehouse-modal.ts:100</note>
+      </notes>
+      <segment>
+        <source>المخزن موقوف. شغّله الأول.</source>
+        <target>The warehouse is inactive. Activate it first.</target>
+      </segment>
+    </unit>
+    <unit id="warehouses.new">
+      <notes>
+        <note category="location">src/app/features/warehouses/warehouses-page.html:3,5</note>
+      </notes>
+      <segment>
+        <source>+ مخزن جديد</source>
+        <target>+ New warehouse</target>
+      </segment>
+    </unit>
+    <unit id="warehouses.filters">
+      <notes>
+        <note category="location">src/app/features/warehouses/warehouses-page.html:7,8</note>
+      </notes>
+      <segment>
+        <source>فلاتر المخازن</source>
+        <target>Warehouse filters</target>
+      </segment>
+    </unit>
+    <unit id="warehouses.withInactive">
+      <notes>
+        <note category="location">src/app/features/warehouses/warehouses-page.html:8</note>
+      </notes>
+      <segment>
+        <source>الموقوفة كمان</source>
+        <target>Inactive too</target>
+      </segment>
+    </unit>
+    <unit id="warehouses.default">
+      <notes>
+        <note category="location">src/app/features/warehouses/warehouses-page.html:27,29</note>
+      </notes>
+      <segment>
+        <source>افتراضي</source>
+        <target>Default</target>
+      </segment>
+    </unit>
+    <unit id="warehouses.counting">
+      <notes>
+        <note category="location">src/app/features/warehouses/warehouses-page.html:30,31</note>
+      </notes>
+      <segment>
+        <source>جرد شغال</source>
+        <target>Count running</target>
+      </segment>
+    </unit>
+    <unit id="warehouses.active">
+      <notes>
+        <note category="location">src/app/features/warehouses/warehouses-page.html:34,36</note>
+      </notes>
+      <segment>
+        <source>شغال</source>
+        <target>Active</target>
+      </segment>
+    </unit>
+    <unit id="warehouses.noKeeper">
+      <notes>
+        <note category="location">src/app/features/warehouses/warehouses-page.html:45,47</note>
+      </notes>
+      <segment>
+        <source>من غير أمين</source>
+        <target>No keeper</target>
+      </segment>
+    </unit>
+    <unit id="warehouses.itemsValue">
+      <notes>
+        <note category="location">src/app/features/warehouses/warehouses-page.html:51,52</note>
+      </notes>
+      <segment>
+        <source>أصناف · قيمة</source>
+        <target>Products · value</target>
+      </segment>
+    </unit>
+    <unit id="warehouses.itemsValueText">
+      <notes>
+        <note category="location">src/app/features/warehouses/warehouses-page.html:52,53</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="INTERPOLATION" disp="{{ warehouse.productCount | srNumber }}"/> · <ph id="1" equiv="INTERPOLATION_1" disp="{{ warehouse.totalValue | srMoney }}"/> ج.م</source>
+        <target><ph id="0" equiv="INTERPOLATION" disp="{{ warehouse.productCount | srNumber }}"/> · EGP <ph id="1" equiv="INTERPOLATION_1" disp="{{ warehouse.totalValue | srMoney }}"/></target>
+      </segment>
+    </unit>
+    <unit id="warehouses.items">
+      <notes>
+        <note category="location">src/app/features/warehouses/warehouses-page.html:54,55</note>
+      </notes>
+      <segment>
+        <source>أصناف</source>
+        <target>Products</target>
+      </segment>
+    </unit>
+    <unit id="warehouses.stock">
+      <notes>
+        <note category="location">src/app/features/warehouses/warehouses-page.html:64,66</note>
+      </notes>
+      <segment>
+        <source>المخزون ←</source>
+        <target>Stock →</target>
+      </segment>
+    </unit>
+    <unit id="warehouses.more">
+      <notes>
+        <note category="location">src/app/features/warehouses/warehouses-page.html:72,73</note>
+      </notes>
+      <segment>
+        <source>إجراءات على <ph id="0" equiv="INTERPOLATION" disp="{{ warehouse.name }}"/></source>
+        <target>Actions on <ph id="0" equiv="INTERPOLATION" disp="{{ warehouse.name }}"/></target>
+      </segment>
+    </unit>
+    <unit id="warehouses.empty">
+      <notes>
+        <note category="location">src/app/features/warehouses/warehouses-page.html:83</note>
+      </notes>
+      <segment>
+        <source>مفيش مخازن لسه</source>
+        <target>No warehouses yet</target>
+      </segment>
+    </unit>
+    <unit id="warehouses.emptyHint">
+      <notes>
+        <note category="location">src/app/features/warehouses/warehouses-page.html:83,86</note>
+      </notes>
+      <segment>
+        <source>أول مخزن تضيفه بيبقى هو الافتراضي.</source>
+        <target>The first warehouse you add becomes the default.</target>
+      </segment>
+    </unit>
+    <unit id="warehouses.summary">
+      <notes>
+        <note category="location">src/app/features/warehouses/warehouses-page.ts:74</note>
+      </notes>
+      <segment>
+        <source>في الخدمة: <ph id="0" equiv="warehouses" disp="countWarehouses(this.language.intlLocale(), working)"/> · الاسم باللغتين</source>
+        <target>In service: <ph id="0" equiv="warehouses" disp="countWarehouses(this.language.intlLocale(), working)"/> · names in both languages</target>
+      </segment>
+    </unit>
+    <unit id="warehouses.activate">
+      <notes>
+        <note category="location">src/app/features/warehouses/warehouses-page.ts:89</note>
+      </notes>
+      <segment>
+        <source>شغّله تاني</source>
+        <target>Activate</target>
+      </segment>
+    </unit>
+    <unit id="warehouses.opening">
+      <notes>
+        <note category="location">src/app/features/warehouses/warehouses-page.ts:96</note>
+      </notes>
+      <segment>
+        <source>استيراد رصيد افتتاحي</source>
+        <target>Import opening stock</target>
+      </segment>
+    </unit>
+    <unit id="warehouses.openingCounting">
+      <notes>
+        <note category="location">src/app/features/warehouses/warehouses-page.ts:97</note>
+      </notes>
+      <segment>
+        <source>عليه جرد شغال. استنى لما يخلص.</source>
+        <target>A count is running. Wait until it ends.</target>
+      </segment>
+    </unit>
+    <unit id="warehouses.saved">
+      <notes>
+        <note category="location">src/app/features/warehouses/warehouses-page.ts:118</note>
+      </notes>
+      <segment>
+        <source>المخزن اتحفظ.</source>
+        <target>The warehouse was saved.</target>
+      </segment>
+    </unit>
+    <unit id="warehouses.activated">
+      <notes>
+        <note category="location">src/app/features/warehouses/warehouses-page.ts:154</note>
+      </notes>
+      <segment>
+        <source>«<ph id="0" equiv="name" disp="warehouse.name"/>» اشتغل تاني. هو فاضي ومن غير أمين.</source>
+        <target>“<ph id="0" equiv="name" disp="warehouse.name"/>” is active again. It is empty and has no keeper.</target>
+      </segment>
+    </unit>
+    <unit id="count.warehouses.zero">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:84</note>
+      </notes>
+      <segment>
+        <source>مفيش مخازن</source>
+        <target>no warehouses</target>
+      </segment>
+    </unit>
+    <unit id="count.warehouses.one">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:85</note>
+      </notes>
+      <segment>
+        <source>مخزن واحد</source>
+        <target>1 warehouse</target>
+      </segment>
+    </unit>
+    <unit id="count.warehouses.two">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:86</note>
+      </notes>
+      <segment>
+        <source>مخزنين</source>
+        <target>2 warehouses</target>
+      </segment>
+    </unit>
+    <unit id="count.warehouses.few">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:87</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="count" disp="n"/> مخازن</source>
+        <target><ph id="0" equiv="count" disp="n"/> warehouses</target>
+      </segment>
+    </unit>
+    <unit id="count.warehouses.other">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:88</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="count" disp="n"/> مخزن</source>
+        <target><ph id="0" equiv="count" disp="n"/> warehouses</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

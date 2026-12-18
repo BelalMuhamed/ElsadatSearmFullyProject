@@ -30,6 +30,9 @@ const screens: Readonly<Record<string, Route['loadComponent']>> = {
   'accounts/journal/:id': () => import('./features/journal/entry-page').then((m) => m.EntryPage),
   'accounts/statement/:id': () => import('./features/accounts/statement-page').then((m) => m.StatementPage),
   'accounts/chart': () => import('./features/accounts/chart-page').then((m) => m.ChartPage),
+  'stores/stock': () => import('./features/stock/stock-matrix-page').then((m) => m.StockMatrixPage),
+  'stores/warehouses': () => import('./features/warehouses/warehouses-page').then((m) => m.WarehousesPage),
+  'stores/warehouses/:id/opening-stock': () => import('./features/warehouses/opening-stock-page').then((m) => m.OpeningStockPage),
   'stores/products': () => import('./features/products/products-page').then((m) => m.ProductsPage),
   'stores/products/import': () => import('./features/products/products-import-page').then((m) => m.ProductsImportPage),
   'stores/products/:id': () => import('./features/products/product-file-page').then((m) => m.ProductFilePage),
@@ -115,6 +118,7 @@ export const routes: Routes = [
       page('accounts/statement/:id', $localize`:@@route.accountStatement:كشف حساب`, AccountingPermissions.accountsView),
       page('stores/products/import', $localize`:@@route.productsImport:استيراد منتجات`, InventoryPermissions.productsImport),
       page('stores/products/:id', $localize`:@@route.productFile:ملف المنتج`, InventoryPermissions.productsView),
+      page('stores/warehouses/:id/opening-stock', $localize`:@@route.openingStock:رصيد افتتاحي`, InventoryPermissions.warehousesUpdate),
       page('approvals', $localize`:@@route.approvals:مركز الموافقات`),
       page('notifications', $localize`:@@route.notifications:الإشعارات`),
       {

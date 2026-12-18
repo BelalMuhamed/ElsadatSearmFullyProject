@@ -68,6 +68,14 @@ export const InventoryPermissions = {
   /** Without it the server sends every cost as null. */
   stockViewCost: 'Inventory.Stock.ViewCost',
   stockExport: 'Inventory.Stock.Export',
+  /** The transfers and their printed slip. */
+  transfersView: 'Inventory.Transfers.View',
+  warehousesView: 'Inventory.Warehouses.View',
+  warehousesCreate: 'Inventory.Warehouses.Create',
+  /** Names, keeper, default, and the opening stock. */
+  warehousesUpdate: 'Inventory.Warehouses.Update',
+  /** Deactivating and activating. */
+  warehousesDeactivate: 'Inventory.Warehouses.Deactivate',
 } as const;
 
 /** HR codes the screens built so far ask about (`Domain/Common/DepartmentPermissions.cs`, D100). */

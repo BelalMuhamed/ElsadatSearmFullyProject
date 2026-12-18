@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, booleanAttribute, inject, input } from '@angular/core';
 import { ListQuery } from '../list/list-query';
 import { Button, ModalService } from '../ui';
 import { RowKey, TableColumn } from '../ui/table/table.models';
@@ -41,7 +41,9 @@ export class ExportButton {
   /** The module's export endpoint. */
   readonly path = input.required<string>();
   readonly fileNamePrefix = input.required<string>();
-  readonly columns = input.required<readonly TableColumn<never>[]>();
+  readonly columns = input<readonly TableColumn<never>[]>([]);
+  /** The file is every row of the filters with the server's own columns: only the file type is asked. */
+  readonly whole = input(false, { transform: booleanAttribute });
   readonly list = input.required<ListQuery<unknown>>();
   readonly selection = input<readonly RowKey[]>([]);
   /** One more choice the export takes (`ExportChoice`). */
@@ -62,6 +64,8 @@ export class ExportButton {
       pageCount: list.items().length,
       total: list.total() ?? 0,
       selection: this.selection(),
+      whole: this.whole(),
+      fixedColumns: this.whole(),
       choice: this.choice(),
     };
     this.modal.open<boolean, ExportRequest>(ExportDialog, { data: request });

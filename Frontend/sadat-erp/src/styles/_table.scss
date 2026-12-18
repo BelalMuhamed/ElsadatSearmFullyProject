@@ -68,6 +68,18 @@
     white-space: nowrap;
   }
 
+  // The first column while the rest scrolls sideways (the stock matrix).
+  .pin {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 1;
+    background: var(--sr-tbl-head-bg);
+  }
+
+  th.pin {
+    z-index: 2;
+  }
+
   .pick {
     inline-size: 1%;
     padding-inline-end: 0;

@@ -1,0 +1,108 @@
+// Screen 35 — the warehouses (Warehouses.dc.html).
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-inline-size: 0;
+  padding: 18px;
+  border: 1px solid var(--sr-surface-border);
+  border-radius: var(--sr-radius-card);
+  background: var(--sr-surface);
+  box-shadow: var(--sr-surface-shadow);
+
+  // Dashed, not faded: its text stays readable.
+  &.off {
+    border-style: dashed;
+    border-color: var(--sr-line-strong);
+    box-shadow: none;
+  }
+}
+
+.top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.names {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+
+  h2 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+  }
+}
+
+.other {
+  color: var(--sr-text-muted);
+  font-size: 12px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+dl {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+
+  div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding-block: 10px;
+    border-block-start: 1px solid var(--sr-line);
+  }
+
+  dt {
+    color: var(--sr-text-dim);
+  }
+
+  dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+}
+
+.none {
+  color: var(--sr-text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-block-start: auto;
+}
+
+.more {
+  margin-inline-start: auto;
+}

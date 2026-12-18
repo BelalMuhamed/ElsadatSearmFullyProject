@@ -61,6 +61,9 @@ export interface ImportSource {
         @if (result(); as done) {
           <div class="done">
             <sr-note [tone]="done.added ? 'ok' : 'warn'" role="status">{{ addedText() }}</sr-note>
+            @if (done.added && doneNote(); as note) {
+              <sr-note>{{ note }}</sr-note>
+            }
             @if (done.skipped.length) {
               <sr-note tone="warn">{{ skippedText() }}</sr-note>
             }
@@ -111,6 +114,8 @@ export class ImportFlow {
   readonly source = input.required<ImportSource>();
   /** «١٢ مدينة»: the module's rows counted in words. */
   readonly count = input.required<(locale: string, count: number) => string>();
+  /** What else adding the rows did («القيد JE-0003 اتسجل»); '' = nothing to say. */
+  readonly doneNote = input('');
   /** «خلصت» after the rows were added. */
   readonly finished = output<void>();
 

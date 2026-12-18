@@ -2,12 +2,12 @@
 _Last updated: 2026-12-18 (M4-S5 closed, next M4-S6) · Read this first in any new session · Update it with `/handoff` at the end of every session._
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
-- **Step:** M4-S6 (frontend: stock matrix screen 30, warehouses screen 35), not started. M4-S5 is closed.
-- **Done in this step:** nothing yet.
-- **In progress / next part:** explain M4-S6 (business, current state, changes, decisions) and wait for Belal's OK. The backend is ready: `api/stock/matrix`, `api/warehouses` + deactivate/preview, opening stock. Reuse `shared/products/product-thumb`, `features/products/` and `ImportFlow`; a matrix cell can open `/stores/products/{id}?warehouse={warehouseId}`.
+- **Step:** M4-S6 (frontend: stock matrix screen 30, warehouses screen 35), in progress since 2026-12-18. Plan: README › M4-S6.
+- **Done in this step:** plan and decisions recorded.
+- **In progress / next part:** part 1 — permission codes, nav, routes, change-log opener, `rows` in `createListQuery`; then warehouses (`features/warehouses/`), then the matrix (`features/stock/`).
 - **Demo data on the dev DB (D139):** products `NL-200` (min 20) and `SF-110` (min 10), warehouses مخزن السادات and مخزن القاهرة, opening stock `JE-0002`, transfer `TR-0001`, plus what Belal added while testing.
 - **Uncommitted changes:** none, except Belal's `Frontend/sadat-erp/angular.json` (`analytics: false`) — never commit it.
-- **Decisions taken in this step:** none yet.
+- **Decisions taken in this step:** D140 a, D141 a, D142 a (2026-12-18).
 - **Gotcha:** an API on 5036 locks the Debug `bin`: build/test with `--artifacts-path <scratchpad>/artifacts`; `dotnet test` on the `.slnx` does not build `AlSadat-Seram.Api`, so run `dotnet build` too. Migrations with `--configuration Release`. `dotnet run` without a launch profile is Production → old DB; use `--launch-profile http`. Frontend: `npx ng serve --port 4400 --host 127.0.0.1`. Dev DB = `SadatSearmErp` on `.\SQLEXPRESS` (Windows login; `sqlcmd -I` for writes, filtered indexes). `Category.*` message keys belong to permission categories — product categories use `ProductCategory.*`. A DB check without a harness: a temporary xunit test on the dev DB inside a rolled-back transaction (fake `ICurrentUserService`/`ILocalizationService`), deleted after.
 - **Open questions:** Hosting: Huawei Cloud Egypt instead of Azure — not decided, revisit at the deploy session. `TaxCard` = "14" stays on purpose (D102). Draft vs confirm numbering for invoices — decide in M6/M7. The design writes account codes without dots (`1101`); we keep D9 (dotted).
 
@@ -210,6 +210,9 @@ Plan: `Docs/docs/refactor/PLAN.md` (online original: https://claude.ai/artifact/
 | 2026-12-18 | **D137** (M4-S4) Drop the old transfer tables, create `StockTransfers`/`StockTransferLines` | no data (D0), clean schema | rename tables and columns |
 | 2026-12-18 | **D138** (M4-S5) Product images show in the list, shrunk to 800px in the browser before upload; `GET /api/products/{id}/image` is outside the 100/min limit, still signed-in only | as designed, small requests | image on the product file only; signed links |
 | 2026-12-18 | **D139** (M4-S5) Claude creates test data (2 warehouses, opening stock, a transfer) through the API on the dev DB | the stock card can be tested before screen 35 exists | build screen 35 now; test in M4-S6 |
+| 2026-12-18 | **D140** (M4-S6) Opening stock and deactivate sit in the warehouse card's «⋯» | rare and sensitive; same as products and accounts | a visible red button |
+| 2026-12-18 | **D141** (M4-S6) The stock matrix gets a search box | hundreds of products; the API supports it | as the design, filters only |
+| 2026-12-18 | **D142** (M4-S6) Claude adds test data for the matrix through the API on the dev DB | every colour and hint can be seen | Belal adds it on the screens |
 
 ## Pending decisions (decide when their module comes)
 D6 BackgroundService jobs · D11 wallet+ledger · D12 HR questions · D13 loyalty cash expense account · D14 warranty duration · D15 purchases before sales.

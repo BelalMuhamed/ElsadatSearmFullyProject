@@ -1,0 +1,113 @@
+<sr-page-header [crumbs]="crumbs" [heading]="title" [sub]="sub()">
+  @if (canExport()) {
+    <sr-export-button [title]="exportTitle" path="stock/matrix/export" fileNamePrefix="stock-matrix" whole [list]="list" />
+  }
+</sr-page-header>
+
+<sr-filter-bar i18n-label="@@stock.filters" label="فلاتر المخزون">
+  <sr-search
+    i18n-label="@@products.search"
+    label="اسم المنتج أو الكود"
+    [value]="list.filter('search')"
+    (searched)="list.setFilter('search', $event)"
+  />
+  @if (categoryOptions().length) {
+    <sr-filter-select
+      i18n-label="@@product.category"
+      label="التصنيف"
+      [options]="categoryOptions()"
+      [value]="list.filter('categoryId') || null"
+      (valueChange)="list.setFilter('categoryId', $event)"
+    />
+  }
+  @if (warehouseOptions().length) {
+    <sr-filter-select
+      i18n-label="@@stock.warehouse"
+      label="المخزن"
+      [options]="warehouseOptions()"
+      [value]="list.filter('warehouseId') || null"
+      (valueChange)="list.setFilter('warehouseId', $event)"
+    />
+  }
+  <sr-filter-toggle
+    i18n-label="@@stock.belowMin"
+    label="تحت الحد الأدنى بس"
+    [on]="list.filter('belowMin') === 'true'"
+    (onChange)="list.setFilter('belowMin', $event ? 'true' : null)"
+  />
+  <span class="summary" aria-live="polite">{{ summary() }}</span>
+</sr-filter-bar>
+
+<sr-table
+  [caption]="title"
+  [columns]="columns()"
+  [rows]="list.items()"
+  [rowKey]="rowKey"
+  [loading]="list.loading()"
+  [error]="list.error()"
+  (retry)="list.reload()"
+  i18n-errorHeading="@@stock.loadFailed"
+  errorHeading="مقدرناش نجيب المخزون"
+  i18n-emptyHeading="@@products.empty"
+  emptyHeading="مفيش منتجات"
+  i18n-emptyMessage="@@stock.emptyHint"
+  emptyMessage="غيّر البحث أو الفلاتر."
+  [page]="list.page()"
+  [pageSize]="list.pageSize()"
+  [total]="list.total()"
+  (pageChange)="list.setPage($event)"
+  (pageSizeChange)="list.setPageSize($event)"
+  [minWidth]="minWidth()"
+>
+  <ng-template srCell="name" [srCellOf]="list.items()" let-row>
+    <span class="product">
+      @if (canOpen()) {
+        <a [routerLink]="['/stores/products', row.productId]">{{ row.name }}</a>
+      } @else {
+        <span>{{ row.name }}</span>
+      }
+      <span class="min"><bdi class="mono">{{ row.code }}</bdi> · {{ minimumText(row) }}</span>
+    </span>
+  </ng-template>
+
+  <ng-template srCell="*" [srCellOf]="list.items()" let-row let-key="key">
+    @if (cellOf(row, key); as cell) {
+      <ng-template #inside>
+        @if (cell.quantity === null) {
+          <b aria-hidden="true">—</b>
+        } @else {
+          <b>{{ cell.quantity | srNumber: 3 }}</b>
+        }
+        <!-- Safe is the plain case: only the colour on screen, the word for screen readers. -->
+        <span [class.sr-only]="cell.status === 'Safe'">{{ statusNames[cell.status] }}</span>
+      </ng-template>
+      @if (canOpen() && cell.quantity !== null) {
+        <a [class]="'cell ' + cell.status" [routerLink]="['/stores/products', row.productId]" [queryParams]="{ warehouse: cell.warehouseId }">
+          <ng-container [ngTemplateOutlet]="inside" />
+        </a>
+      } @else {
+        <span [class]="'cell ' + cell.status"><ng-container [ngTemplateOutlet]="inside" /></span>
+      }
+    }
+  </ng-template>
+
+  <ng-template srCell="total" [srCellOf]="list.items()" let-row>
+    <span [class]="'cell total ' + row.total.status" [class.move]="row.total.hint === 'Misdistributed'">
+      @if (row.total.quantity === null) {
+        <b aria-hidden="true">—</b>
+      } @else {
+        <b>{{ row.total.quantity | srNumber: 3 }}</b>
+      }
+      <span>{{ totalText(row) }}</span>
+    </span>
+  </ng-template>
+
+  <div srTableNote class="note">
+    <ul class="legend" i18n-aria-label="@@stock.legend" aria-label="معنى الألوان">
+      @for (status of legend; track status) {
+        <li><i [class]="'swatch ' + status" aria-hidden="true"></i>{{ statusNames[status] }}</li>
+      }
+    </ul>
+    <p i18n="@@stock.help">الإجمالي بيتقاس على مجموع الحد الأدنى في المخازن اللي المنتج متخزّن فيها. السطر الأزرق معناه إن الكمية كفاية بس متوزعة غلط. «—» يعني المنتج مش متخزّن في المخزن ده.</p>
+  </div>
+</sr-table>
