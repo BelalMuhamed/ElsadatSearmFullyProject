@@ -1654,22 +1654,47 @@ SELECT name FROM sys.tables WHERE name LIKE 'AspNet%Role%';   -- فاضي
 
 **القفل (2026-12-18):** الـ commits: `f871578` (الجزء 1)، و`7a3b7ba` (2)، و`12822b9` (3 + D131)، و`531007e` (4)، و`615848f` (5). بلال أكد إن الـ build والـ tests عدّوا. **التجربة:** من الشاشات 31 و32 و35 في جلسة فرونت M4 (M4-S5)، لأن الجلسة دي باك بس.
 
-### M4-S3 — دفتر حركة المخزون والرصيد الافتتاحي وكارت الصنف (باك) · جاري · 2026-12-18
+### M4-S3 — دفتر حركة المخزون والرصيد الافتتاحي وكارت الصنف (باك) · الكود خلص، مستني تأكيد بلال · 2026-12-18
 
 **الهدف:** العقد `Docs/docs/contracts/M4.md` §1.5–§1.7، §1.10، §1.12، §2.3 (الافتتاحي)، §2.5: جدول حركات append-only، و`IStockLedger` اللي هو المكان الوحيد اللي بيغيّر `Stock`، والرصيد الافتتاحي بالاستيراد، وكارت الصنف.
 
-**الـ business:** أمين المخزن بيرفع شيت الرصيد الافتتاحي لكل مخزن («`NL-200` · 24 قطعة · تكلفة 400») ← حركات + قيد واحد مدين «المخزون» دائن «أرصدة افتتاحية». المحاسب بيأكد `INV-1015` ← 8 قطع بتطلع بمتوسط التكلفة وسطر بيتكتب في الكارت. الرصيد لو نزل تحت الحد، الأمين بيوصله إشعار. أي حد معاه `Inventory.Stock.View` بيشوف كارت الصنف ويطبعه ويصدّره.
+**الـ business:** أمين المخزن بيرفع شيت الرصيد الافتتاحي لكل مخزن («`NL-200` · 24 قطعة · تكلفة 400») ← حركات + قيد واحد مدين «المخزون» دائن «أرصدة افتتاحية». المحاسب بيأكد فاتورة ← القطع بتطلع بمتوسط التكلفة وسطر بيتكتب في الكارت. الرصيد لو نزل تحت الحد، الأمين بيوصله إشعار. أي حد معاه `Inventory.Stock.View` بيشوف كارت الصنف ويطبعه ويصدّره.
 
-**الوضع الحالي:** مفيش جدول حركات؛ الرصيد بيتعدّل بإيد الخدمات القديمة في 4 أماكن (`PurchaseInvoiceService`: الإضافة والمسح؛ `salesInvoiceService`: التأكيد والعكس). الكمية `int` في `SalesInvoiceItems` و`SalesInvoiceItemStoresQuantities` و`PreviewItems`.
+**القرارات (2026-12-18):** D132 أ: قيد الرصيد الافتتاحي `SourceId` = رقم المخزن · D133 أ: كود المنتج بيتقفل بعد أول حركة أو أول سطر فاتورة، حتى المسودة.
 
-**التعديلات المخططة (5 أجزاء):**
-1. `StockMovement` + `StockMovementType` + `StockMovementGuardInterceptor`، `JournalSourceType.OpeningStock = 14`، `int` ← `decimal(18,3)` (D124)، migration `M4StockMovements`.
-2. `IStockLedger` + `StockLedger` (المتوسط المرجّح، الرفض، إشعار الحد الأدنى) + tests.
-3. الأماكن الأربعة القديمة على الـ ledger (D126)، و`OutSince` وقفل الكود (D133).
-4. الرصيد الافتتاحي: `OpeningStockImportDefinition` لكل مخزن + 4 endpoints على `WarehousesController` (D125، D131، D132).
-5. `api/stock/card` (+ الطباعة والتصدير).
+**الجزء 1 — الجدول (`c8fb8a0`):**
+- `Domain/Entities/StockMovement.cs` + `Domain/Enums/StockMovementType.cs` (التسع أنواع)، indexes (`ProductId`, `WarehouseId`, `Id`) و(`SourceType`, `SourceId`).
+- `Infrastructure/Data/Interceptors/StockMovementGuardInterceptor.cs`: أي تعديل أو مسح لحركة بيرمي exception (500 ورجوع الـ transaction). متسجل في `Program.cs`.
+- `JournalSourceType.OpeningStock = 14` (+ `Journal.Source.OpeningStock`).
+- D124: الكمية `decimal(18,3)` في `SalesInvoiceItems` و`SalesInvoiceItemStoresQuantities` و`PreviewItems` و`PurchaseInvoiceItems` و3 DTOs. النقاط = floor(نقاط القطعة × الكمية).
+- Migration `M4StockMovements`. Tests: `StockMovementGuardTests`.
 
-**مش هنا:** التحويل والجرد والمصفوفة وإيقاف المخزن (M4-S4).
+**الجزء 2 — `IStockLedger` (`de26590`):**
+- `Application/Services.contract/Inventory/IStockLedger.cs` + `Application/DTOs/Inventory/StockLedgerDtos.cs` + `Infrastructure/Services/Inventory/StockLedger.cs`.
+- بيشيك كل السطور الأول على أرصدة متراكمة، فالـ batch المرفوض مبيغيّرش حاجة. بعدين: الوارد بتكلفته والمتوسط المرجّح، والصادر بالمتوسط الحالي. بيحفظ جوه transaction المتصل (من غير transaction ← exception).
+- بيرفض: `Warehouse.Inactive`، `Warehouse.Counting` (ما عدا `CountDifference`؛ رقم الجرد في الرسالة بييجي في M4-S4)، `Stock.InsufficientQuantity`.
+- إشعار `StockLow` مرة لكل نزول (`StockLevels.DroppedBelowMinimum`: من «قرّب/سليم» لـ «حرج/نفد») للأمين، ولو مفيش أمين لأصحاب `Inventory.Warehouses.Update`؛ بيفتح المنتج (`NotificationLinks.Product`).
 
-**القرارات (2026-12-18):** D132 أ: قيد الرصيد الافتتاحي `SourceId` = رقم المخزن، فبيفتح المخزن · D133 أ: كود المنتج بيتقفل بعد أول حركة أو أول سطر فاتورة، حتى المسودة.
+**الجزء 3 — الخدمات القديمة (`c524436`):**
+- `PurchaseInvoiceService` (الإضافة المتسكّنة ← `Purchase` بتكلفة السطر الصافية؛ المسح ← `Cancellation` بالمتوسط) و`salesInvoiceService` (التأكيد ← `Sale`، وتكلفة البضاعة المباعة من اللي رجع من الـ ledger؛ العكس ← `Cancellation` بتكلفة حركات البيع الأصلية). الـ ledger بييجي من `ServiceManager`. تأكيد البيع بطّل يصدّق «المتاح» اللي جاي من الفرونت.
+- `Result<T>.FailureFrom` بينقل الفشل من نوع لنوع.
+- `ProductService`: `OutSince` = يوم آخر حركة صفّرت الرصيد؛ قفل الكود = حركة أو سطر فاتورة (D133).
+- **تنبيه:** الأماكن القديمة دي لسه بتقع عند كتابة القيد بتاعها (D112) لحد M6/M7؛ اللي اتغيّر هنا هو حركة المخزون بس.
 
+**الجزء 4 — الرصيد الافتتاحي (`fdcc181`):**
+- `IOpeningStockService`/`OpeningStockService` + `OpeningStockImportDefinition` (بيتعمل لكل مخزن). السطر الغلط: المنتج مش موجود (`Product.NotFound`) أو موقوف (`Product.Inactive`) أو عليه حركة في المخزن (`OpeningStock.HasMovements`) أو متكرر في الملف.
+- التأكيد: القيد الأول (`JE-`، مدين 21 دائن 36، `SourceId` = المخزن) وبعده الحركات برقمه. لو كل التكاليف صفر: مفيش قيد و`SourceNumber` = «—».
+- `WarehousesController`: `GET {id}/opening-stock/template`، `POST {id}/opening-stock/preview`، `POST {id}/opening-stock` (← `{ added, skipped, journalEntryNumber }`)، `POST {id}/opening-stock/errors`، كلهم بـ `Inventory.Warehouses.Update`. المخزن الموقوف أو اللي عليه جرد ← 409.
+- Tests: `OpeningStockImportDefinitionTests`.
+
+**الجزء 5 — كارت الصنف (`b922879`):**
+- `AlSadat-Seram.Api/Controllers/StockController.cs` + `IStockCardService`/`StockCardService` + `Infrastructure/Printing/StockCardDocument.cs`.
+- `GET /api/stock/card` (`…Stock.View`): من غير فترة = الشهر الحالي؛ `openingBalance`/`closingBalance` من `BalanceAfter`؛ السطور بالـ `Id`؛ `document.kind` (`StockTransfer` للتحويل، `JournalEntry` للافتتاحي)؛ `unitCost` = `null` من غير `ViewCost`.
+- `GET /api/stock/card/print` (A4، لحد 5000، من غير تكلفة) و`GET /api/stock/card/export` (`…Stock.Export`، عمود التكلفة بيتشال من غير `ViewCost`).
+- `PrintTemplate.StockCard = 4`، `DocumentType.StockCard = 11`، `PrintContext.FormatQuantity`، ومفاتيح `StockCard.*` و`StockMovement.Type.*`.
+
+**اتجرّب على SQL Server:** test مؤقت لكل جزء (اتمسح بعد ما عدّى) شغّل الكود الحقيقي على قاعدة التطوير جوه transaction ورجّعها: المتوسط المرجّح والصادر بالمتوسط، والرفض من غير ما يتغيّر حاجة، والمخزن الموقوف، والـ guard، والإشعار، والاستيراد الافتتاحي كله لحد القيد، والكارت والطباعة والتصدير. الـ build من غير errors والـ tests 350/350.
+
+**التجربة:** الجلسة باك بس، فالتجربة من الشاشات 32 و35 في جلسة فرونت M4.
+
+**للفرونت (M4-S5):** `journal.models.ts` و`journal-list-page.ts` لسه مش عارفين مصدر `OpeningStock`.
