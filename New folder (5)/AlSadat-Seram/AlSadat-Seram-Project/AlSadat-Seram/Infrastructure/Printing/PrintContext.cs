@@ -60,4 +60,9 @@ public sealed record PrintContext(
         => IsArabic
             ? ArabicDigits.FormatNumber(value)
             : value.ToString(decimal.Truncate(value) == value ? "#,0" : "#,0.00", CultureInfo.InvariantCulture);
+
+    /// <summary>A grouped quantity, up to three decimals and none when whole (١٢ / 12.5), in the print language's digits.</summary>
+    /// <param name="value">The quantity.</param>
+    public string FormatQuantity(decimal value)
+        => IsArabic ? ArabicDigits.FormatQuantity(value) : value.ToString(ArabicDigits.QuantityFormat, CultureInfo.InvariantCulture);
 }

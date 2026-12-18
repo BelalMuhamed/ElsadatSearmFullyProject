@@ -1,4 +1,4 @@
-﻿namespace Domain.Enums;
+namespace Domain.Enums;
 
 /// <summary>Paper sizes a document can be printed on (F12, screen 19). Stored as <c>tinyint</c>: never renumber.</summary>
 public enum PaperSize : byte
@@ -23,5 +23,8 @@ public enum PrintTemplate : byte
     WarehouseIssueNote = 2,
 
     /// <summary>Account statement (كشف حساب), A4 — contract M3 §2.2.</summary>
-    AccountStatement = 3
+    AccountStatement = 3,
+
+    /// <summary>كارت الصنف: one product's movements in one warehouse (M4 §2.5).</summary>
+    StockCard = 4
 }

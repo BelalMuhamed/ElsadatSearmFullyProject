@@ -171,9 +171,17 @@ public static class ArabicDigits
     /// <param name="value">The number.</param>
     /// <returns>The formatted number in Arabic-Indic digits.</returns>
     public static string FormatNumber(decimal value)
-    {
-        var format = decimal.Truncate(value) == value ? "#,0" : "#,0.00";
-        var western = value.ToString(format, CultureInfo.InvariantCulture);
-        return Convert(western.Replace(',', ArabicThousandsSeparator).Replace('.', ArabicDecimalSeparator));
-    }
+        => Arabic(value.ToString(decimal.Truncate(value) == value ? "#,0" : "#,0.00", CultureInfo.InvariantCulture));
+
+    /// <summary>A quantity in Arabic digits with up to three decimals, the fraction only when there is one (D124): ١٢ / ١٢٫٥.</summary>
+    /// <param name="value">The quantity.</param>
+    public static string FormatQuantity(decimal value)
+        => Arabic(value.ToString(QuantityFormat, CultureInfo.InvariantCulture));
+
+    /// <summary>Western grouping and decimal marks to Arabic ones, digits included.</summary>
+    private static string Arabic(string western)
+        => Convert(western.Replace(',', ArabicThousandsSeparator).Replace('.', ArabicDecimalSeparator));
+
+    /// <summary>Grouped, up to three decimals, none when whole.</summary>
+    public const string QuantityFormat = "#,0.###";
 }
