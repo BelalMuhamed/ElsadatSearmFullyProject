@@ -52,14 +52,18 @@ public sealed class WarehouseService(
                 KeeperName = w.Keeper == null ? null : w.Keeper.FullName,
                 ProductCount = context.Stocks.Count(s => s.WarehouseId == w.Id && s.Quantity > 0),
                 TotalValue = context.Stocks.Where(s => s.WarehouseId == w.Id && s.Quantity > 0)
-                    .Sum(s => (decimal?)(s.Quantity * s.AvgCost)) ?? 0
+                    .Sum(s => (decimal?)(s.Quantity * s.AvgCost)) ?? 0,
+                RunningCount = context.StockCounts
+                    .Where(c => c.WarehouseId == w.Id && c.Status == StockCountStatus.InProgress)
+                    .Select(c => new { c.Id, c.Number })
+                    .FirstOrDefault()
             })
             .ToListAsync(cancellationToken);
 
         var showCost = currentUser.HasPermission(InventoryPermissions.StockViewCost);
         IReadOnlyList<WarehouseDto> list = rows
             .Select(w => (Row: w, Name: LocalizedNames.Pick(w.NameAr, w.NameEn, language)))
-            .Select(x => (x.Row, x.Name, Blocked: DeactivateRefusal(x.Row.Status, x.Row.IsDefault, x.Name, countNumber: null)))
+            .Select(x => (x.Row, x.Name, Blocked: DeactivateRefusal(x.Row.Status, x.Row.IsDefault, x.Name, x.Row.RunningCount?.Number)))
             .Select(x => new WarehouseDto(
                 x.Row.Id,
                 x.Name,
@@ -70,6 +74,7 @@ public sealed class WarehouseService(
                 x.Row.KeeperUserId is null ? null : new WarehouseKeeperDto(x.Row.KeeperUserId, x.Row.KeeperName ?? string.Empty),
                 x.Row.ProductCount,
                 showCost ? x.Row.TotalValue : null,
+                x.Row.RunningCount?.Id,
                 x.Blocked is null,
                 x.Blocked is { } blocked ? localization.Resolve(blocked.Key, blocked.Args) : null))
             .ToList();
@@ -141,11 +146,19 @@ public sealed class WarehouseService(
         var warehouse = await context.Warehouses
             .AsNoTracking()
             .Where(w => w.Id == id)
-            .Select(w => new { w.NameAr, w.NameEn, w.Status, w.IsDefault, KeeperName = w.Keeper == null ? null : w.Keeper.FullName })
+            .Select(w => new
+            {
+                w.NameAr,
+                w.NameEn,
+                w.Status,
+                w.IsDefault,
+                KeeperName = w.Keeper == null ? null : w.Keeper.FullName,
+                CountNumber = context.StockCounts.Where(c => c.WarehouseId == w.Id && c.Status == StockCountStatus.InProgress).Select(c => c.Number).FirstOrDefault()
+            })
             .FirstOrDefaultAsync(cancellationToken);
         if (warehouse is null)
             return Result<DeactivateWarehousePreviewDto>.FailureKey(NotFound, HttpStatusCode.NotFound);
-        if (DeactivateRefusal(warehouse.Status, warehouse.IsDefault, LocalizedNames.Pick(warehouse.NameAr, warehouse.NameEn, language), countNumber: null) is { } refusal)
+        if (DeactivateRefusal(warehouse.Status, warehouse.IsDefault, LocalizedNames.Pick(warehouse.NameAr, warehouse.NameEn, language), warehouse.CountNumber) is { } refusal)
             return Result<DeactivateWarehousePreviewDto>.FailureKey(refusal.Key, HttpStatusCode.Conflict, refusal.Args);
 
         var held = await context.Stocks
@@ -181,7 +194,8 @@ public sealed class WarehouseService(
         if (warehouse is null)
             return Result<DeactivatedWarehouseDto>.FailureKey(NotFound, HttpStatusCode.NotFound);
         var name = LocalizedNames.Pick(warehouse.NameAr, warehouse.NameEn, localization.CurrentLanguage);
-        if (DeactivateRefusal(warehouse.Status, warehouse.IsDefault, name, countNumber: null) is { } refusal)
+        var countNumber = await context.StockCounts.RunningNumberAsync(id, cancellationToken);
+        if (DeactivateRefusal(warehouse.Status, warehouse.IsDefault, name, countNumber) is { } refusal)
             return Result<DeactivatedWarehouseDto>.FailureKey(refusal.Key, HttpStatusCode.Conflict, refusal.Args);
 
         var lines = await context.Stocks
@@ -239,8 +253,8 @@ public sealed class WarehouseService(
     }
 
     /// <summary>Why the warehouse can't be deactivated, whatever it holds; null when it can.</summary>
-    private static WarehouseRefusal? DeactivateRefusal(WarehouseStatus status, bool isDefault, string name, string? countNumber)
-        => WarehouseRefusals.Of(status, name, countNumber) ?? (isDefault ? new WarehouseRefusal("Warehouse.IsDefault", []) : null);
+    private static Refusal? DeactivateRefusal(WarehouseStatus status, bool isDefault, string name, string? countNumber)
+        => WarehouseRefusals.Of(status, name, countNumber) ?? (isDefault ? new Refusal("Warehouse.IsDefault", []) : null);
 
     private void RecordEvent(string eventKey, Warehouse warehouse, string? note)
         => auditTrail.Record(new AuditEvent(

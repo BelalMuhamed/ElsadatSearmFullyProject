@@ -26,6 +26,7 @@ public class NotificationTypesTests
     [Theory]
     [InlineData(NotificationType.StockLow)]
     [InlineData(NotificationType.StockTransferReceived)]
+    [InlineData(NotificationType.StockCountReady)]
     [InlineData(NotificationType.InvoiceConfirmed)]
     [InlineData(NotificationType.ExportReady)]
     [InlineData(NotificationType.Message)]

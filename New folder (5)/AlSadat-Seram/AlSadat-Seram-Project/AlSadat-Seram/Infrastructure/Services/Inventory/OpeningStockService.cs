@@ -7,7 +7,6 @@ using Application.Services.contract.Import;
 using Application.Services.contract.Inventory;
 using Application.Services.contract.LocalizationService;
 using Domain.Common;
-using Domain.Enums;
 using Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 using System.Net;
@@ -74,14 +73,9 @@ public sealed class OpeningStockService(
             return Result<OpeningStockImportDefinition>.FailureKey("Warehouse.NotFound", HttpStatusCode.NotFound);
 
         var name = LocalizedNames.Pick(warehouse.NameAr, warehouse.NameEn, localization.CurrentLanguage);
-        switch (warehouse.Status)
-        {
-            case WarehouseStatus.Inactive:
-                return Result<OpeningStockImportDefinition>.FailureKey("Warehouse.Inactive", HttpStatusCode.Conflict, name);
-            case WarehouseStatus.Counting:
-                // M4-S4 adds the running count's number.
-                return Result<OpeningStockImportDefinition>.FailureKey("Warehouse.Counting", HttpStatusCode.Conflict, name, string.Empty);
-        }
+        var countNumber = await context.StockCounts.RunningNumberAsync(warehouseId, cancellationToken);
+        if (WarehouseRefusals.Of(warehouse.Status, name, countNumber) is { } refusal)
+            return Result<OpeningStockImportDefinition>.FailureKey(refusal.Key, HttpStatusCode.Conflict, refusal.Args);
 
         return Result<OpeningStockImportDefinition>.Success(
             new OpeningStockImportDefinition(context, ledger, journal, timeProvider, warehouseId, warehouse.NameAr));

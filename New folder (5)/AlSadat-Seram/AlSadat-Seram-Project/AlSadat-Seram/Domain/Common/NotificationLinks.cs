@@ -14,4 +14,7 @@ public static class NotificationLinks
 
     /// <summary>A transfer between warehouses (M4); <c>LinkId</c> is its id.</summary>
     public const string StockTransfer = "StockTransfer";
+
+    /// <summary>A stock count (M4, D136); <c>LinkId</c> is its id.</summary>
+    public const string StockCount = "StockCount";
 }

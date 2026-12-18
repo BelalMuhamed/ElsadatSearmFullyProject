@@ -197,7 +197,8 @@ public sealed class StockTransferService(
         var rows = await context.Warehouses
             .AsNoTracking()
             .Where(w => w.Id == draft.FromWarehouseId || w.Id == draft.ToWarehouseId)
-            .Select(w => new WarehouseRow(w.Id, w.NameAr, w.NameEn, w.Status, w.KeeperUserId))
+            .Select(w => new WarehouseRow(w.Id, w.NameAr, w.NameEn, w.Status, w.KeeperUserId,
+                context.StockCounts.Where(c => c.WarehouseId == w.Id && c.Status == StockCountStatus.InProgress).Select(c => c.Number).FirstOrDefault()))
             .ToDictionaryAsync(w => w.Id, cancellationToken);
         if (!rows.TryGetValue(draft.FromWarehouseId, out var from) || !rows.TryGetValue(draft.ToWarehouseId, out var to))
             return Result<WarehousePair>.FailureKey("Warehouse.NotFound", HttpStatusCode.NotFound);
@@ -205,8 +206,7 @@ public sealed class StockTransferService(
         foreach (var warehouse in new[] { from, to })
         {
             var name = LocalizedNames.Pick(warehouse.NameAr, warehouse.NameEn, localization.CurrentLanguage);
-            // Part 4 of M4-S4 adds the running count's number.
-            if (WarehouseRefusals.Of(warehouse.Status, name, countNumber: null) is { } refusal)
+            if (WarehouseRefusals.Of(warehouse.Status, name, warehouse.CountNumber) is { } refusal)
                 return Result<WarehousePair>.FailureKey(refusal.Key, HttpStatusCode.Conflict, refusal.Args);
         }
 
@@ -311,7 +311,7 @@ public sealed class StockTransferService(
         return transfers;
     }
 
-    private sealed record WarehouseRow(int Id, string NameAr, string? NameEn, WarehouseStatus Status, string? KeeperUserId);
+    private sealed record WarehouseRow(int Id, string NameAr, string? NameEn, WarehouseStatus Status, string? KeeperUserId, string? CountNumber);
 
     private sealed record WarehousePair(WarehouseRow From, WarehouseRow To);
 }

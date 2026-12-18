@@ -23,6 +23,7 @@ public sealed record WarehouseKeeperDto(string Id, string Name);
 /// <param name="Keeper">The keeper; null = none.</param>
 /// <param name="ProductCount">Products with a quantity above zero.</param>
 /// <param name="TotalValue">Stock value at cost; null without <c>Inventory.Stock.ViewCost</c>.</param>
+/// <param name="RunningCountId">The count that freezes it; null = none.</param>
 /// <param name="CanDeactivate">Active and not the default.</param>
 /// <param name="DeactivateBlockedReason">Why not, translated; null when it can.</param>
 public sealed record WarehouseDto(
@@ -35,6 +36,7 @@ public sealed record WarehouseDto(
     WarehouseKeeperDto? Keeper,
     int ProductCount,
     decimal? TotalValue,
+    int? RunningCountId,
     bool CanDeactivate,
     string? DeactivateBlockedReason);
 

@@ -83,6 +83,8 @@ namespace Infrastructure.Data
         public DbSet<Warehouse> Warehouses { get; set; }
         public DbSet<ProductCategory> ProductCategories { get; set; }
         public DbSet<StockTransfer> StockTransfers { get; set; }
+        public DbSet<StockCount> StockCounts { get; set; }
+        public DbSet<StockCountLine> StockCountLines { get; set; }
         public DbSet<JournalEntries> journalEntries { get; set; }
         public DbSet<JournalEntryDetails> journalEntriesDetails { get; set; }
         public DbSet<Supplier> Suppliers { get; set; }
@@ -514,6 +516,35 @@ namespace Infrastructure.Data
                 line.Property(l => l.Quantity).HasColumnType("decimal(18,3)");
                 line.Property(l => l.UnitCost).HasColumnType("money");
                 line.HasOne(l => l.StockTransfer).WithMany(t => t.Lines).HasForeignKey(l => l.StockTransferId).OnDelete(DeleteBehavior.NoAction);
+                line.HasOne(l => l.Product).WithMany().HasForeignKey(l => l.ProductId).OnDelete(DeleteBehavior.NoAction);
+            });
+
+            // Stock counts (contract M4 §1.9): one running count per warehouse, one line per product.
+            builder.Entity<StockCount>(count =>
+            {
+                count.ToTable("StockCounts");
+                count.Property(c => c.Number).HasMaxLength(StockCount.NumberMaxLength).IsRequired();
+                count.HasIndex(c => c.Number).IsUnique();
+                count.HasIndex(c => c.WarehouseId).IsUnique().HasFilter("[Status] = 1").HasDatabaseName("IX_StockCounts_WarehouseId_Running");
+                count.Property(c => c.StartedBy).HasMaxLength(450);
+                count.Property(c => c.ApprovedBy).HasMaxLength(450);
+                count.Property(c => c.CancelledBy).HasMaxLength(450);
+                count.Property(c => c.CancelReason).HasMaxLength(StockCount.CancelReasonMaxLength);
+                count.Property(c => c.CreatedBy).HasMaxLength(450);
+                count.Property(c => c.UpdatedBy).HasMaxLength(450);
+                count.HasOne(c => c.Warehouse).WithMany().HasForeignKey(c => c.WarehouseId).OnDelete(DeleteBehavior.NoAction);
+                count.HasOne(c => c.JournalEntry).WithMany().HasForeignKey(c => c.JournalEntryId).OnDelete(DeleteBehavior.NoAction);
+            });
+
+            builder.Entity<StockCountLine>(line =>
+            {
+                line.ToTable("StockCountLines");
+                line.HasKey(l => new { l.StockCountId, l.ProductId });
+                line.Property(l => l.BookQuantity).HasColumnType("decimal(18,3)");
+                line.Property(l => l.CountedQuantity).HasColumnType("decimal(18,3)");
+                line.Property(l => l.UnitCost).HasColumnType("money");
+                line.Property(l => l.Note).HasMaxLength(StockCountLine.NoteMaxLength);
+                line.HasOne(l => l.StockCount).WithMany(c => c.Lines).HasForeignKey(l => l.StockCountId).OnDelete(DeleteBehavior.NoAction);
                 line.HasOne(l => l.Product).WithMany().HasForeignKey(l => l.ProductId).OnDelete(DeleteBehavior.NoAction);
             });
         }

@@ -45,7 +45,8 @@ public sealed class StockLedger(
         var warehouses = await context.Warehouses
             .AsNoTracking()
             .Where(w => warehouseIds.Contains(w.Id))
-            .Select(w => new WarehouseInfo(w.Id, w.NameAr, w.NameEn, w.Status, w.KeeperUserId))
+            .Select(w => new WarehouseInfo(w.Id, w.NameAr, w.NameEn, w.Status, w.KeeperUserId,
+                context.StockCounts.Where(c => c.WarehouseId == w.Id && c.Status == StockCountStatus.InProgress).Select(c => c.Number).FirstOrDefault()))
             .ToDictionaryAsync(w => w.Id, cancellationToken);
         if (warehouses.Count != warehouseIds.Count)
             return Result<IReadOnlyList<StockMovementResult>>.FailureKey("Warehouse.NotFound", HttpStatusCode.NotFound);
@@ -142,9 +143,8 @@ public sealed class StockLedger(
         {
             var warehouse = warehouses[line.WarehouseId];
             // D127: a running count freezes the warehouse; only the count's own approval moves it.
-            // Part 4 of M4-S4 adds the running count's number.
             var isCountApproval = warehouse.Status == WarehouseStatus.Counting && line.Type == StockMovementType.CountDifference;
-            if (!isCountApproval && WarehouseRefusals.Of(warehouse.Status, warehouse.Name(language), countNumber: null) is { } refusal)
+            if (!isCountApproval && WarehouseRefusals.Of(warehouse.Status, warehouse.Name(language), warehouse.CountNumber) is { } refusal)
                 return Failure(refusal.Key, refusal.Args);
 
             var key = (line.WarehouseId, line.ProductId);
@@ -207,7 +207,7 @@ public sealed class StockLedger(
     private static Result<IReadOnlyList<StockMovementResult>> Failure(string key, params object[] args)
         => Result<IReadOnlyList<StockMovementResult>>.FailureKey(key, HttpStatusCode.Conflict, args);
 
-    private sealed record WarehouseInfo(int Id, string NameAr, string? NameEn, WarehouseStatus Status, string? KeeperUserId)
+    private sealed record WarehouseInfo(int Id, string NameAr, string? NameEn, WarehouseStatus Status, string? KeeperUserId, string? CountNumber)
     {
         public string Name(string? language) => LocalizedNames.Pick(NameAr, NameEn, language);
     }
