@@ -9341,5 +9341,1038 @@
         <target>Parent account · pick one under it</target>
       </segment>
     </unit>
+    <unit id="route.productsImport">
+      <notes>
+        <note category="location">src/app/app.routes.ts:116</note>
+      </notes>
+      <segment>
+        <source>استيراد منتجات</source>
+        <target>Import products</target>
+      </segment>
+    </unit>
+    <unit id="route.productFile">
+      <notes>
+        <note category="location">src/app/app.routes.ts:117</note>
+        <note category="location">src/app/features/products/product-file-page.ts:67</note>
+      </notes>
+      <segment>
+        <source>ملف المنتج</source>
+        <target>Product file</target>
+      </segment>
+    </unit>
+    <unit id="journal.source.openingStock">
+      <notes>
+        <note category="location">src/app/features/journal/journal-list-page.ts:51</note>
+      </notes>
+      <segment>
+        <source>رصيد افتتاحي</source>
+        <target>Opening stock</target>
+      </segment>
+    </unit>
+    <unit id="preferences.transfer">
+      <notes>
+        <note category="location">src/app/features/me/profile-preferences.ts:84</note>
+      </notes>
+      <segment>
+        <source>تحويل وصل مخزنك</source>
+        <target>Transfer to your warehouse</target>
+      </segment>
+    </unit>
+    <unit id="preferences.transferHint">
+      <notes>
+        <note category="location">src/app/features/me/profile-preferences.ts:85</note>
+      </notes>
+      <segment>
+        <source>بضاعة اتحوّلت لمخزن إنت أمينه</source>
+        <target>Goods were transferred to a warehouse you keep</target>
+      </segment>
+    </unit>
+    <unit id="preferences.count">
+      <notes>
+        <note category="location">src/app/features/me/profile-preferences.ts:89</note>
+      </notes>
+      <segment>
+        <source>جرد مستني الاعتماد</source>
+        <target>Stock count awaiting approval</target>
+      </segment>
+    </unit>
+    <unit id="preferences.countHint">
+      <notes>
+        <note category="location">src/app/features/me/profile-preferences.ts:90</note>
+      </notes>
+      <segment>
+        <source>كل أصناف الجرد اتعدّت</source>
+        <target>Every item of the count is counted</target>
+      </segment>
+    </unit>
+    <unit id="products.stopTitle">
+      <notes>
+        <note category="location">src/app/features/products/product-actions.ts:36</note>
+      </notes>
+      <segment>
+        <source>توقف المنتج «<ph id="0" equiv="name" disp="name"/>»؟</source>
+        <target>Deactivate the product "<ph id="0" equiv="name" disp="name"/>"?</target>
+      </segment>
+    </unit>
+    <unit id="products.stopText">
+      <notes>
+        <note category="location">src/app/features/products/product-actions.ts:37</note>
+      </notes>
+      <segment>
+        <source>مش هيظهر في فاتورة أو تحويل جديد. رصيده وحركته يفضلوا زي ما هم، وتقدر ترجّعه في أي وقت.</source>
+        <target>It won't show in new invoices or transfers. Its stock and movements stay as they are, and you can bring it back any time.</target>
+      </segment>
+    </unit>
+    <unit id="products.restarted">
+      <notes>
+        <note category="location">src/app/features/products/product-actions.ts:49</note>
+      </notes>
+      <segment>
+        <source>المنتج «<ph id="0" equiv="name" disp="name"/>» رجع.</source>
+        <target>Product "<ph id="0" equiv="name" disp="name"/>" is active again.</target>
+      </segment>
+    </unit>
+    <unit id="products.stopped">
+      <notes>
+        <note category="location">src/app/features/products/product-actions.ts:49</note>
+      </notes>
+      <segment>
+        <source>المنتج «<ph id="0" equiv="name" disp="name"/>» اتوقف.</source>
+        <target>Product "<ph id="0" equiv="name" disp="name"/>" was deactivated.</target>
+      </segment>
+    </unit>
+    <unit id="productCategories.loadFailed">
+      <notes>
+        <note category="location">src/app/features/products/product-categories.html:2</note>
+      </notes>
+      <segment>
+        <source>مقدرناش نجيب التصنيفات</source>
+        <target>We couldn't load the categories</target>
+      </segment>
+    </unit>
+    <unit id="productCategories.none">
+      <notes>
+        <note category="location">src/app/features/products/product-categories.html:12,15</note>
+      </notes>
+      <segment>
+        <source>مفيش تصنيفات لسه</source>
+        <target>No categories yet</target>
+      </segment>
+    </unit>
+    <unit id="productCategories.heading">
+      <notes>
+        <note category="location">src/app/features/products/product-categories.html:16,18</note>
+      </notes>
+      <segment>
+        <source>كل التصنيفات</source>
+        <target>All categories</target>
+      </segment>
+    </unit>
+    <unit id="productCategories.add">
+      <notes>
+        <note category="location">src/app/features/products/product-categories.html:19,23</note>
+      </notes>
+      <segment>
+        <source>+ تصنيف</source>
+        <target>+ Category</target>
+      </segment>
+    </unit>
+    <unit id="productCategories.nameAr">
+      <notes>
+        <note category="location">src/app/features/products/product-categories.html:30,32</note>
+      </notes>
+      <segment>
+        <source>اسم التصنيف بالعربي</source>
+        <target>Category name in Arabic</target>
+      </segment>
+    </unit>
+    <unit id="productCategories.nameEn">
+      <notes>
+        <note category="location">src/app/features/products/product-categories.html:60,62</note>
+      </notes>
+      <segment>
+        <source>اسم التصنيف بالإنجليزي</source>
+        <target>Category name in English</target>
+      </segment>
+    </unit>
+    <unit id="productCategories.more">
+      <notes>
+        <note category="location">src/app/features/products/product-categories.html:93,94</note>
+      </notes>
+      <segment>
+        <source>إجراءات تانية على تصنيف <ph id="0" equiv="INTERPOLATION" disp="{{ row.name }}"/></source>
+        <target>More actions for category <ph id="0" equiv="INTERPOLATION" disp="{{ row.name }}"/></target>
+      </segment>
+    </unit>
+    <unit id="productCategories.note">
+      <notes>
+        <note category="location">src/app/features/products/product-categories.html:102,105</note>
+      </notes>
+      <segment>
+        <source>التصنيف اللي عليه منتجات مينفعش يتمسح، ممكن يتوقف بس · الموقوف مبيظهرش لما تضيف منتج جديد</source>
+        <target>A category with products can't be deleted, only deactivated · A deactivated one isn't offered for new products</target>
+      </segment>
+    </unit>
+    <unit id="productCategories.title">
+      <notes>
+        <note category="location">src/app/features/products/product-categories.ts:57</note>
+        <note category="location">src/app/features/products/products-page.ts:105</note>
+      </notes>
+      <segment>
+        <source>التصنيفات</source>
+        <target>Categories</target>
+      </segment>
+    </unit>
+    <unit id="productCategories.saveFirst">
+      <notes>
+        <note category="location">src/app/features/products/product-categories.ts:75</note>
+      </notes>
+      <segment>
+        <source>احفظ التصنيف اللي بتعدّله الأول</source>
+        <target>Save the category you are editing first</target>
+      </segment>
+    </unit>
+    <unit id="productCategories.inUse">
+      <notes>
+        <note category="location">src/app/features/products/product-categories.ts:100</note>
+      </notes>
+      <segment>
+        <source>عليه منتجات. وقّفه بدل ما تمسحه.</source>
+        <target>It has products. Deactivate it instead of deleting it.</target>
+      </segment>
+    </unit>
+    <unit id="productCategories.saved">
+      <notes>
+        <note category="location">src/app/features/products/product-categories.ts:160</note>
+      </notes>
+      <segment>
+        <source>التصنيف اتحفظ.</source>
+        <target>Category saved.</target>
+      </segment>
+    </unit>
+    <unit id="productCategories.deleteTitle">
+      <notes>
+        <note category="location">src/app/features/products/product-categories.ts:181</note>
+      </notes>
+      <segment>
+        <source>تمسح تصنيف «<ph id="0" equiv="name" disp="name"/>»؟</source>
+        <target>Delete the category "<ph id="0" equiv="name" disp="name"/>"?</target>
+      </segment>
+    </unit>
+    <unit id="productCategories.deleteText">
+      <notes>
+        <note category="location">src/app/features/products/product-categories.ts:182</note>
+      </notes>
+      <segment>
+        <source>مش هينفع ترجّعه.</source>
+        <target>You can't bring it back.</target>
+      </segment>
+    </unit>
+    <unit id="productCategories.deleted">
+      <notes>
+        <note category="location">src/app/features/products/product-categories.ts:187</note>
+      </notes>
+      <segment>
+        <source>تصنيف «<ph id="0" equiv="name" disp="name"/>» اتمسح.</source>
+        <target>Category "<ph id="0" equiv="name" disp="name"/>" was deleted.</target>
+      </segment>
+    </unit>
+    <unit id="productCategories.stopTitle">
+      <notes>
+        <note category="location">src/app/features/products/product-categories.ts:195</note>
+      </notes>
+      <segment>
+        <source>توقف تصنيف «<ph id="0" equiv="name" disp="name"/>»؟</source>
+        <target>Deactivate the category "<ph id="0" equiv="name" disp="name"/>"?</target>
+      </segment>
+    </unit>
+    <unit id="productCategories.stopText">
+      <notes>
+        <note category="location">src/app/features/products/product-categories.ts:196</note>
+      </notes>
+      <segment>
+        <source>مش هيظهر لما تضيف منتج جديد. المنتجات اللي عليه تفضل زي ما هي، وتقدر ترجّعه في أي وقت.</source>
+        <target>It won't be offered for new products. The products in it stay as they are, and you can bring it back any time.</target>
+      </segment>
+    </unit>
+    <unit id="productCategories.stopped">
+      <notes>
+        <note category="location">src/app/features/products/product-categories.ts:203</note>
+      </notes>
+      <segment>
+        <source>تصنيف «<ph id="0" equiv="name" disp="name"/>» اتوقف.</source>
+        <target>Category "<ph id="0" equiv="name" disp="name"/>" was deactivated.</target>
+      </segment>
+    </unit>
+    <unit id="productCategories.restarted">
+      <notes>
+        <note category="location">src/app/features/products/product-categories.ts:203</note>
+      </notes>
+      <segment>
+        <source>تصنيف «<ph id="0" equiv="name" disp="name"/>» رجع.</source>
+        <target>Category "<ph id="0" equiv="name" disp="name"/>" is active again.</target>
+      </segment>
+    </unit>
+    <unit id="product.noCategories">
+      <notes>
+        <note category="location">src/app/features/products/product-drawer.html:10,13</note>
+      </notes>
+      <segment>
+        <source>مفيش تصنيفات شغالة. ضيف تصنيف من تاب «التصنيفات» الأول.</source>
+        <target>There are no active categories. Add one on the Categories tab first.</target>
+      </segment>
+    </unit>
+    <unit id="product.pickImage">
+      <notes>
+        <note category="location">src/app/features/products/product-drawer.html:21,22</note>
+      </notes>
+      <segment>
+        <source>اختار صورة المنتج</source>
+        <target>Choose the product's image</target>
+      </segment>
+    </unit>
+    <unit id="product.image">
+      <notes>
+        <note category="location">src/app/features/products/product-drawer.html:28,29</note>
+      </notes>
+      <segment>
+        <source>صورة</source>
+        <target>Image</target>
+      </segment>
+    </unit>
+    <unit id="product.optional">
+      <notes>
+        <note category="location">src/app/features/products/product-drawer.html:29,31</note>
+      </notes>
+      <segment>
+        <source>اختياري</source>
+        <target>Optional</target>
+      </segment>
+    </unit>
+    <unit id="product.removeImage">
+      <notes>
+        <note category="location">src/app/features/products/product-drawer.html:33,36</note>
+      </notes>
+      <segment>
+        <source>شيل الصورة</source>
+        <target>Remove image</target>
+      </segment>
+    </unit>
+    <unit id="product.nameEnHint">
+      <notes>
+        <note category="location">src/app/features/products/product-drawer.html:44,45</note>
+      </notes>
+      <segment>
+        <source>لو فاضي، الواجهة الإنجليزي هتعرض الاسم العربي</source>
+        <target>If empty, the English interface shows the Arabic name</target>
+      </segment>
+    </unit>
+    <unit id="product.code">
+      <notes>
+        <note category="location">src/app/features/products/product-drawer.html:53</note>
+        <note category="location">src/app/features/products/products-page.ts:123</note>
+      </notes>
+      <segment>
+        <source>الكود</source>
+        <target>Code</target>
+      </segment>
+    </unit>
+    <unit id="product.category">
+      <notes>
+        <note category="location">src/app/features/products/product-drawer.html:56</note>
+        <note category="location">src/app/features/products/products-page.html:34</note>
+        <note category="location">src/app/features/products/products-page.ts:124</note>
+      </notes>
+      <segment>
+        <source>التصنيف</source>
+        <target>Category</target>
+      </segment>
+    </unit>
+    <unit id="product.pickCategory">
+      <notes>
+        <note category="location">src/app/features/products/product-drawer.html:58,59</note>
+      </notes>
+      <segment>
+        <source>اختار</source>
+        <target>Choose</target>
+      </segment>
+    </unit>
+    <unit id="product.price">
+      <notes>
+        <note category="location">src/app/features/products/product-drawer.html:64</note>
+        <note category="location">src/app/features/products/products-page.ts:125</note>
+      </notes>
+      <segment>
+        <source>سعر البيع</source>
+        <target>Selling price</target>
+      </segment>
+    </unit>
+    <unit id="product.points">
+      <notes>
+        <note category="location">src/app/features/products/product-drawer.html:67</note>
+      </notes>
+      <segment>
+        <source>النقاط للقطعة</source>
+        <target>Points per unit</target>
+      </segment>
+    </unit>
+    <unit id="product.minimum">
+      <notes>
+        <note category="location">src/app/features/products/product-drawer.html:73,74</note>
+      </notes>
+      <segment>
+        <source>الحد الأدنى للمخزون (لكل مخزن)</source>
+        <target>Minimum stock (per warehouse)</target>
+      </segment>
+    </unit>
+    <unit id="product.minimumHint">
+      <notes>
+        <note category="location">src/app/features/products/product-drawer.html:75,76</note>
+      </notes>
+      <segment>
+        <source>تحته الخانة بتحمر في مصفوفة المخزون ويوصل إشعار</source>
+        <target>Below it the cell turns red in the stock matrix and an alert is sent</target>
+      </segment>
+    </unit>
+    <unit id="product.preview">
+      <notes>
+        <note category="location">src/app/features/products/product-drawer.html:83,84</note>
+      </notes>
+      <segment>
+        <source>هيظهر كده في الفاتورة والمعاينة والموبايل</source>
+        <target>This is how it looks on invoices, inspections and mobile</target>
+      </segment>
+    </unit>
+    <unit id="product.priceValue">
+      <notes>
+        <note category="location">src/app/features/products/product-drawer.html:95,96</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="INTERPOLATION" disp="{{ preview().price | srMoney }}"/> ج.م</source>
+        <target>EGP <ph id="0" equiv="INTERPOLATION" disp="{{ preview().price | srMoney }}"/></target>
+      </segment>
+    </unit>
+    <unit id="product.pointsValue">
+      <notes>
+        <note category="location">src/app/features/products/product-drawer.html:98,99</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="INTERPOLATION" disp="{{ preview().points | srNumber }}"/> نقطة</source>
+        <target><ph id="0" equiv="INTERPOLATION" disp="{{ preview().points | srNumber }}"/> points</target>
+      </segment>
+    </unit>
+    <unit id="product.save">
+      <notes>
+        <note category="location">src/app/features/products/product-drawer.html:106,107</note>
+      </notes>
+      <segment>
+        <source>احفظ المنتج</source>
+        <target>Save product</target>
+      </segment>
+    </unit>
+    <unit id="product.saveAndAdd">
+      <notes>
+        <note category="location">src/app/features/products/product-drawer.html:108,110</note>
+      </notes>
+      <segment>
+        <source>احفظ وضيف تاني</source>
+        <target>Save and add another</target>
+      </segment>
+    </unit>
+    <unit id="product.editTitle">
+      <notes>
+        <note category="location">src/app/features/products/product-drawer.ts:56</note>
+      </notes>
+      <segment>
+        <source>تعديل المنتج</source>
+        <target>Edit product</target>
+      </segment>
+    </unit>
+    <unit id="product.newTitle">
+      <notes>
+        <note category="location">src/app/features/products/product-drawer.ts:56</note>
+      </notes>
+      <segment>
+        <source>منتج جديد</source>
+        <target>New product</target>
+      </segment>
+    </unit>
+    <unit id="product.codeLocked">
+      <notes>
+        <note category="location">src/app/features/products/product-drawer.ts:58</note>
+      </notes>
+      <segment>
+        <source>الكود اتقفل: المنتج عليه حركة أو فاتورة، والكود مطبوع عليها.</source>
+        <target>The code is locked: the product has movements or invoices with it printed on them.</target>
+      </segment>
+    </unit>
+    <unit id="product.leaveTitle">
+      <notes>
+        <note category="location">src/app/features/products/product-drawer.ts:133</note>
+      </notes>
+      <segment>
+        <source>تقفل من غير ما تحفظ؟</source>
+        <target>Close without saving?</target>
+      </segment>
+    </unit>
+    <unit id="product.leaveText">
+      <notes>
+        <note category="location">src/app/features/products/product-drawer.ts:134</note>
+      </notes>
+      <segment>
+        <source>اللي كتبته في المنتج ده هيروح.</source>
+        <target>What you typed for this product will be lost.</target>
+      </segment>
+    </unit>
+    <unit id="product.leaveConfirm">
+      <notes>
+        <note category="location">src/app/features/products/product-drawer.ts:135</note>
+      </notes>
+      <segment>
+        <source>اقفل من غير حفظ</source>
+        <target>Close without saving</target>
+      </segment>
+    </unit>
+    <unit id="product.imageType">
+      <notes>
+        <note category="location">src/app/features/products/product-drawer.ts:153</note>
+      </notes>
+      <segment>
+        <source>الصورة لازم تبقى PNG أو JPEG أو WEBP.</source>
+        <target>The image must be PNG, JPEG or WEBP.</target>
+      </segment>
+    </unit>
+    <unit id="product.imageUnreadable">
+      <notes>
+        <note category="location">src/app/features/products/product-drawer.ts:162</note>
+      </notes>
+      <segment>
+        <source>مقدرناش نقرا الصورة دي. جرّب صورة تانية.</source>
+        <target>We couldn't read this image. Try another one.</target>
+      </segment>
+    </unit>
+    <unit id="product.imageFailed">
+      <notes>
+        <note category="location">src/app/features/products/product-drawer.ts:189</note>
+      </notes>
+      <segment>
+        <source>المنتج اتحفظ، بس الصورة لأ: <ph id="0" equiv="reason" disp="imageError"/></source>
+        <target>The product was saved, but the image wasn't: <ph id="0" equiv="reason" disp="imageError"/></target>
+      </segment>
+    </unit>
+    <unit id="product.saved">
+      <notes>
+        <note category="location">src/app/features/products/product-drawer.ts:191</note>
+      </notes>
+      <segment>
+        <source>المنتج «<ph id="0" equiv="name" disp="body.nameAr"/>» اتحفظ.</source>
+        <target>Product "<ph id="0" equiv="name" disp="body.nameAr"/>" saved.</target>
+      </segment>
+    </unit>
+    <unit id="productFile.loadFailed">
+      <notes>
+        <note category="location">src/app/features/products/product-file-page.html:4</note>
+      </notes>
+      <segment>
+        <source>مقدرناش نفتح المنتج</source>
+        <target>We couldn't open the product</target>
+      </segment>
+    </unit>
+    <unit id="productFile.back">
+      <notes>
+        <note category="location">src/app/features/products/product-file-page.html:5,7</note>
+      </notes>
+      <segment>
+        <source>كل المنتجات</source>
+        <target>All products</target>
+      </segment>
+    </unit>
+    <unit id="productFile.price">
+      <notes>
+        <note category="location">src/app/features/products/product-file-page.html:22</note>
+      </notes>
+      <segment>
+        <source>سعر البيع <ph id="0" equiv="INTERPOLATION" disp="{{ shown.sellingPrice | srMoney }}"/> ج.م</source>
+        <target>Selling price EGP <ph id="0" equiv="INTERPOLATION" disp="{{ shown.sellingPrice | srMoney }}"/></target>
+      </segment>
+    </unit>
+    <unit id="productFile.points">
+      <notes>
+        <note category="location">src/app/features/products/product-file-page.html:23,25</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="INTERPOLATION" disp="{{ shown.pointsPerUnit | srNumber }}"/> نقطة للقطعة</source>
+        <target><ph id="0" equiv="INTERPOLATION" disp="{{ shown.pointsPerUnit | srNumber }}"/> points per unit</target>
+      </segment>
+    </unit>
+    <unit id="productFile.stop">
+      <notes>
+        <note category="location">src/app/features/products/product-file-page.html:29,31</note>
+      </notes>
+      <segment>
+        <source>وقّف المنتج</source>
+        <target>Deactivate</target>
+      </segment>
+    </unit>
+    <unit id="productFile.restart">
+      <notes>
+        <note category="location">src/app/features/products/product-file-page.html:31,33</note>
+      </notes>
+      <segment>
+        <source>رجّع المنتج</source>
+        <target>Activate</target>
+      </segment>
+    </unit>
+    <unit id="productFile.edit">
+      <notes>
+        <note category="location">src/app/features/products/product-file-page.html:33,36</note>
+      </notes>
+      <segment>
+        <source>عدّل المنتج</source>
+        <target>Edit product</target>
+      </segment>
+    </unit>
+    <unit id="productFile.warehouses">
+      <notes>
+        <note category="location">src/app/features/products/product-file-page.html:39,40</note>
+      </notes>
+      <segment>
+        <source>الرصيد في كل مخزن</source>
+        <target>Stock in each warehouse</target>
+      </segment>
+    </unit>
+    <unit id="productFile.avgCost">
+      <notes>
+        <note category="location">src/app/features/products/product-file-page.html:54,55</note>
+      </notes>
+      <segment>
+        <source>متوسط التكلفة <ph id="0" equiv="INTERPOLATION" disp="{{ item.avgCost | srMoney }}"/> ج.م</source>
+        <target>Average cost EGP <ph id="0" equiv="INTERPOLATION" disp="{{ item.avgCost | srMoney }}"/></target>
+      </segment>
+    </unit>
+    <unit id="productFile.nowhere">
+      <notes>
+        <note category="location">src/app/features/products/product-file-page.html:71,72</note>
+      </notes>
+      <segment>
+        <source>المنتج لسه مدخلش أي مخزن</source>
+        <target>This product hasn't been in any warehouse yet</target>
+      </segment>
+    </unit>
+    <unit id="productFile.nowhereHint">
+      <notes>
+        <note category="location">src/app/features/products/product-file-page.html:73,77</note>
+      </notes>
+      <segment>
+        <source>أول ما ييجي له رصيد افتتاحي أو شراء أو تحويل، رصيده وكارت الصنف هيظهروا هنا.</source>
+        <target>Once it gets opening stock, a purchase or a transfer, its stock and stock card show here.</target>
+      </segment>
+    </unit>
+    <unit id="productFile.notFound">
+      <notes>
+        <note category="location">src/app/features/products/product-file-page.ts:57</note>
+      </notes>
+      <segment>
+        <source>المنتج ده مش موجود.</source>
+        <target>This product doesn't exist.</target>
+      </segment>
+    </unit>
+    <unit id="productFile.outSince">
+      <notes>
+        <note category="location">src/app/features/products/product-file-page.ts:94</note>
+      </notes>
+      <segment>
+        <source>نفد من <ph id="0" equiv="day" disp="day"/></source>
+        <target>Out of stock since <ph id="0" equiv="day" disp="day"/></target>
+      </segment>
+    </unit>
+    <unit id="productFile.out">
+      <notes>
+        <note category="location">src/app/features/products/product-file-page.ts:94</note>
+      </notes>
+      <segment>
+        <source>نفد</source>
+        <target>Out of stock</target>
+      </segment>
+    </unit>
+    <unit id="productFile.critical">
+      <notes>
+        <note category="location">src/app/features/products/product-file-page.ts:97</note>
+      </notes>
+      <segment>
+        <source>حرج</source>
+        <target>Critical</target>
+      </segment>
+    </unit>
+    <unit id="productFile.near">
+      <notes>
+        <note category="location">src/app/features/products/product-file-page.ts:98</note>
+      </notes>
+      <segment>
+        <source>قرّب من الحد</source>
+        <target>Near the minimum</target>
+      </segment>
+    </unit>
+    <unit id="productFile.safe">
+      <notes>
+        <note category="location">src/app/features/products/product-file-page.ts:99</note>
+      </notes>
+      <segment>
+        <source>سليم</source>
+        <target>OK</target>
+      </segment>
+    </unit>
+    <unit id="productFile.statusMinimum">
+      <notes>
+        <note category="location">src/app/features/products/product-file-page.ts:102</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="status" disp="name"/> · الحد <ph id="1" equiv="minimum" disp="formatNumber(locale, minimum, 3)"/></source>
+        <target><ph id="0" equiv="status" disp="name"/> · minimum <ph id="1" equiv="minimum" disp="formatNumber(locale, minimum, 3)"/></target>
+      </segment>
+    </unit>
+    <unit id="product.codeRequired">
+      <notes>
+        <note category="location">src/app/features/products/product-form.ts:66</note>
+      </notes>
+      <segment>
+        <source>اكتب كود المنتج.</source>
+        <target>Enter the product code.</target>
+      </segment>
+    </unit>
+    <unit id="product.codeInvalid">
+      <notes>
+        <note category="location">src/app/features/products/product-form.ts:69</note>
+      </notes>
+      <segment>
+        <source>حروف إنجليزي وأرقام و«-» بس.</source>
+        <target>English letters, digits and "-" only.</target>
+      </segment>
+    </unit>
+    <unit id="product.codeTooLong">
+      <notes>
+        <note category="location">src/app/features/products/product-form.ts:71</note>
+      </notes>
+      <segment>
+        <source>طويل أوي: <ph id="0" equiv="max" disp="ProductLimits.code"/> حرف بالكتير.</source>
+        <target>Too long: <ph id="0" equiv="max" disp="ProductLimits.code"/> characters at most.</target>
+      </segment>
+    </unit>
+    <unit id="product.categoryRequired">
+      <notes>
+        <note category="location">src/app/features/products/product-form.ts:73</note>
+      </notes>
+      <segment>
+        <source>اختار التصنيف.</source>
+        <target>Choose the category.</target>
+      </segment>
+    </unit>
+    <unit id="product.priceInvalid">
+      <notes>
+        <note category="location">src/app/features/products/product-form.ts:76</note>
+      </notes>
+      <segment>
+        <source>اكتب سعر، ورقمين بعد العلامة بالكتير.</source>
+        <target>Enter a price with two decimals at most.</target>
+      </segment>
+    </unit>
+    <unit id="product.pointsInvalid">
+      <notes>
+        <note category="location">src/app/features/products/product-form.ts:79</note>
+      </notes>
+      <segment>
+        <source>اكتب رقم صحيح، أو ٠ لو ملوش نقاط.</source>
+        <target>Enter a whole number, or 0 for no points.</target>
+      </segment>
+    </unit>
+    <unit id="product.minInvalid">
+      <notes>
+        <note category="location">src/app/features/products/product-form.ts:83</note>
+      </notes>
+      <segment>
+        <source>اكتب رقم، و٣ أرقام بعد العلامة بالكتير.</source>
+        <target>Enter a number with three decimals at most.</target>
+      </segment>
+    </unit>
+    <unit id="productsImport.sub">
+      <notes>
+        <note category="location">src/app/features/products/products-import-page.ts:16,17</note>
+      </notes>
+      <segment>
+        <source>المنتجات بتتضاف تحت تصنيفات موجودة. اكتب التصنيف بالعربي أو بالإنجليزي.</source>
+        <target>Products are added under existing categories. Write the category in Arabic or English.</target>
+      </segment>
+    </unit>
+    <unit id="productsImport.note">
+      <notes>
+        <note category="location">src/app/features/products/products-import-page.ts:17,18</note>
+      </notes>
+      <segment>
+        <source>تصنيف مش موجود أو موقوف يبقى الصف غلط: ضيفه من تاب «التصنيفات» الأول. ومنتج كوده أو اسمه موجود قبل كده ميتضافش تاني.</source>
+        <target>An unknown or deactivated category makes the row an error: add it on the Categories tab first. A product whose code or name already exists isn't added again.</target>
+      </segment>
+    </unit>
+    <unit id="productsImport.title">
+      <notes>
+        <note category="location">src/app/features/products/products-import-page.ts:33</note>
+      </notes>
+      <segment>
+        <source>استيراد منتجات من Excel</source>
+        <target>Import products from Excel</target>
+      </segment>
+    </unit>
+    <unit id="products.new">
+      <notes>
+        <note category="location">src/app/features/products/products-page.html:10,13</note>
+      </notes>
+      <segment>
+        <source>+ منتج جديد</source>
+        <target>+ New product</target>
+      </segment>
+    </unit>
+    <unit id="products.filters">
+      <notes>
+        <note category="location">src/app/features/products/products-page.html:23,25</note>
+      </notes>
+      <segment>
+        <source>فلاتر المنتجات</source>
+        <target>Product filters</target>
+      </segment>
+    </unit>
+    <unit id="products.search">
+      <notes>
+        <note category="location">src/app/features/products/products-page.html:26,27</note>
+      </notes>
+      <segment>
+        <source>اسم المنتج أو الكود</source>
+        <target>Product name or code</target>
+      </segment>
+    </unit>
+    <unit id="products.loadFailed">
+      <notes>
+        <note category="location">src/app/features/products/products-page.html:56,57</note>
+      </notes>
+      <segment>
+        <source>مقدرناش نجيب المنتجات</source>
+        <target>We couldn't load the products</target>
+      </segment>
+    </unit>
+    <unit id="products.empty">
+      <notes>
+        <note category="location">src/app/features/products/products-page.html:58,59</note>
+      </notes>
+      <segment>
+        <source>مفيش منتجات</source>
+        <target>No products</target>
+      </segment>
+    </unit>
+    <unit id="products.emptyHint">
+      <notes>
+        <note category="location">src/app/features/products/products-page.html:60,62</note>
+      </notes>
+      <segment>
+        <source>ضيف منتج جديد، أو غيّر البحث والفلاتر.</source>
+        <target>Add a new product, or change the search and filters.</target>
+      </segment>
+    </unit>
+    <unit id="products.more">
+      <notes>
+        <note category="location">src/app/features/products/products-page.html:94</note>
+      </notes>
+      <segment>
+        <source>إجراءات على <ph id="0" equiv="INTERPOLATION" disp="{{ row.name }}"/></source>
+        <target>Actions for <ph id="0" equiv="INTERPOLATION" disp="{{ row.name }}"/></target>
+      </segment>
+    </unit>
+    <unit id="products.name">
+      <notes>
+        <note category="location">src/app/features/products/products-page.ts:122</note>
+      </notes>
+      <segment>
+        <source>المنتج</source>
+        <target>Product</target>
+      </segment>
+    </unit>
+    <unit id="products.points">
+      <notes>
+        <note category="location">src/app/features/products/products-page.ts:126</note>
+      </notes>
+      <segment>
+        <source>النقاط</source>
+        <target>Points</target>
+      </segment>
+    </unit>
+    <unit id="products.quantity">
+      <notes>
+        <note category="location">src/app/features/products/products-page.ts:127</note>
+        <note category="location">src/app/features/products/stock-card-table.ts:109</note>
+      </notes>
+      <segment>
+        <source>الرصيد</source>
+        <target>Stock</target>
+      </segment>
+    </unit>
+    <unit id="products.minimum">
+      <notes>
+        <note category="location">src/app/features/products/products-page.ts:137</note>
+      </notes>
+      <segment>
+        <source>الحد الأدنى</source>
+        <target>Minimum</target>
+      </segment>
+    </unit>
+    <unit id="products.importFile">
+      <notes>
+        <note category="location">src/app/features/products/products-page.ts:142</note>
+      </notes>
+      <segment>
+        <source>ارفع ملف منتجات</source>
+        <target>Upload a products file</target>
+      </segment>
+    </unit>
+    <unit id="stockCard.loadFailed">
+      <notes>
+        <note category="location">src/app/features/products/stock-card-table.html:10,12</note>
+      </notes>
+      <segment>
+        <source>مقدرناش نجيب كارت الصنف</source>
+        <target>We couldn't load the stock card</target>
+      </segment>
+    </unit>
+    <unit id="stockCard.sub">
+      <notes>
+        <note category="location">src/app/features/products/stock-card-table.html:21,23</note>
+      </notes>
+      <segment>
+        <source>كل حركة بالترتيب، والرصيد المتراكم بعدها</source>
+        <target>Every movement in order, with the balance after it</target>
+      </segment>
+    </unit>
+    <unit id="stockCard.print">
+      <notes>
+        <note category="location">src/app/features/products/stock-card-table.html:35,38</note>
+      </notes>
+      <segment>
+        <source>اطبع</source>
+        <target>Print</target>
+      </segment>
+    </unit>
+    <unit id="stockCard.opening">
+      <notes>
+        <note category="location">src/app/features/products/stock-card-table.ts:94</note>
+      </notes>
+      <segment>
+        <source>رصيد أول المدة</source>
+        <target>Opening balance</target>
+      </segment>
+    </unit>
+    <unit id="stockCard.title">
+      <notes>
+        <note category="location">src/app/features/products/stock-card-table.ts:102</note>
+      </notes>
+      <segment>
+        <source>كارت الصنف · <ph id="0" equiv="warehouse" disp="this.warehouseName()"/></source>
+        <target>Stock card · <ph id="0" equiv="warehouse" disp="this.warehouseName()"/></target>
+      </segment>
+    </unit>
+    <unit id="stockCard.movement">
+      <notes>
+        <note category="location">src/app/features/products/stock-card-table.ts:105</note>
+      </notes>
+      <segment>
+        <source>الحركة</source>
+        <target>Movement</target>
+      </segment>
+    </unit>
+    <unit id="stockCard.document">
+      <notes>
+        <note category="location">src/app/features/products/stock-card-table.ts:106</note>
+      </notes>
+      <segment>
+        <source>المستند</source>
+        <target>Document</target>
+      </segment>
+    </unit>
+    <unit id="stockCard.in">
+      <notes>
+        <note category="location">src/app/features/products/stock-card-table.ts:107</note>
+      </notes>
+      <segment>
+        <source>وارد</source>
+        <target>In</target>
+      </segment>
+    </unit>
+    <unit id="stockCard.out">
+      <notes>
+        <note category="location">src/app/features/products/stock-card-table.ts:108</note>
+      </notes>
+      <segment>
+        <source>صادر</source>
+        <target>Out</target>
+      </segment>
+    </unit>
+    <unit id="stockCard.unitCost">
+      <notes>
+        <note category="location">src/app/features/products/stock-card-table.ts:111</note>
+      </notes>
+      <segment>
+        <source>تكلفة الوحدة</source>
+        <target>Unit cost</target>
+      </segment>
+    </unit>
+    <unit id="stockCard.by">
+      <notes>
+        <note category="location">src/app/features/products/stock-card-table.ts:113</note>
+      </notes>
+      <segment>
+        <source>مين</source>
+        <target>By</target>
+      </segment>
+    </unit>
+    <unit id="count.products.zero">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:73</note>
+      </notes>
+      <segment>
+        <source>مفيش منتجات</source>
+        <target>No products</target>
+      </segment>
+    </unit>
+    <unit id="count.products.one">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:74</note>
+      </notes>
+      <segment>
+        <source>منتج واحد</source>
+        <target>1 product</target>
+      </segment>
+    </unit>
+    <unit id="count.products.two">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:75</note>
+      </notes>
+      <segment>
+        <source>منتجين</source>
+        <target>2 products</target>
+      </segment>
+    </unit>
+    <unit id="count.products.few">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:76</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="count" disp="n"/> منتجات</source>
+        <target><ph id="0" equiv="count" disp="n"/> products</target>
+      </segment>
+    </unit>
+    <unit id="count.products.other">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:77</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="count" disp="n"/> منتج</source>
+        <target><ph id="0" equiv="count" disp="n"/> products</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

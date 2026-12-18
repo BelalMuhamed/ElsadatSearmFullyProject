@@ -1,0 +1,104 @@
+@if (loadError(); as failure) {
+  <sr-state kind="error" i18n-heading="@@productCategories.loadFailed" heading="مقدرناش نجيب التصنيفات" [error]="failure" (retry)="categories.reload()" />
+} @else {
+  <sr-table
+    [caption]="title"
+    [columns]="columns"
+    [rows]="rows()"
+    [rowKey]="rowKey"
+    [rowTone]="rowTone"
+    [loading]="categories.isLoading()"
+    i18n-emptyHeading="@@productCategories.none"
+    emptyHeading="مفيش تصنيفات لسه"
+    minWidth="560px"
+  >
+    <div srTableHead class="head">
+      <h2 class="h2" i18n="@@productCategories.heading">كل التصنيفات</h2>
+      <span class="grow"></span>
+      @if (canManage()) {
+        <button srButton size="sm" variant="primary" type="button" [disabledReason]="editing() !== null ? saveFirstText : ''" (click)="startEdit()" i18n="@@productCategories.add">+ تصنيف</button>
+      }
+    </div>
+
+    <ng-template srCell="nameAr" [srCellOf]="rows()" let-row>
+      @if (row.id === editing()) {
+        <input
+          srInput
+          type="text"
+          autocomplete="off"
+          i18n-aria-label="@@productCategories.nameAr"
+          aria-label="اسم التصنيف بالعربي"
+          [value]="typed('nameAr')"
+          [invalid]="!!errorOf(nameForm().nameAr)"
+          (input)="typeIn('nameAr', $event)"
+          (keydown)="keyInRow($event)"
+        />
+        @if (errorOf(nameForm().nameAr); as error) {
+          <span class="cell-error" role="alert">{{ error }}</span>
+        }
+        @if (rowError()) {
+          <span class="cell-error" role="alert">{{ rowError() }}</span>
+        }
+      } @else {
+        <span class="name" [class.off]="!row.isActive">
+          <b>{{ row.nameAr }}</b>
+          @if (!row.isActive) {
+            <sr-chip i18n="@@leaveTypes.stopped">موقوف</sr-chip>
+          }
+        </span>
+      }
+    </ng-template>
+
+    <ng-template srCell="nameEn" [srCellOf]="rows()" let-row>
+      @if (row.id === editing()) {
+        <input
+          srInput
+          type="text"
+          dir="ltr"
+          autocomplete="off"
+          i18n-aria-label="@@productCategories.nameEn"
+          aria-label="اسم التصنيف بالإنجليزي"
+          [value]="typed('nameEn')"
+          [invalid]="!!errorOf(nameForm().nameEn)"
+          (input)="typeIn('nameEn', $event)"
+          (keydown)="keyInRow($event)"
+        />
+        @if (errorOf(nameForm().nameEn); as error) {
+          <span class="cell-error" role="alert">{{ error }}</span>
+        }
+      } @else if (row.nameEn) {
+        <bdi class="en" dir="ltr" [class.off]="!row.isActive">{{ row.nameEn }}</bdi>
+      } @else {
+        <span class="faint">—</span>
+      }
+    </ng-template>
+
+    <ng-template srCell="productCount" [srCellOf]="rows()" let-row>
+      @if (row.id !== editing()) {
+        <span [class.off]="!row.isActive">{{ row.productCount | srNumber }}</span>
+      }
+    </ng-template>
+
+    <ng-template srCell="actions" [srCellOf]="rows()" let-row>
+      <span class="row-actions">
+        @if (row.id === editing()) {
+          <button srButton size="sm" variant="primary" type="button" [loading]="nameForm()().submitting()" (click)="save()" i18n="@@regions.saveRow">حفظ</button>
+          <button srButton size="sm" variant="ghost" type="button" (click)="cancel()" i18n="@@regions.cancelRow">إلغاء</button>
+        } @else if (editing() === null) {
+          @if (canManage()) {
+            <button srButton size="sm" variant="ghost" type="button" (click)="startEdit(row)" i18n="@@regions.edit">تعديل</button>
+            <sr-menu-button
+              compact
+              i18n-label="@@productCategories.more"
+              label="إجراءات تانية على تصنيف {{ row.name }}"
+              [items]="actions(row)"
+              (picked)="run($event, row)"
+            />
+          }
+        }
+      </span>
+    </ng-template>
+
+    <span srTableNote i18n="@@productCategories.note">التصنيف اللي عليه منتجات مينفعش يتمسح، ممكن يتوقف بس · الموقوف مبيظهرش لما تضيف منتج جديد</span>
+  </sr-table>
+}

@@ -1,0 +1,35 @@
+// Screen 31 — the products and their categories (Products.dc.html).
+
+:host,
+section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tabs {
+  padding: 0;
+}
+
+.product {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-inline-size: 0;
+
+  a {
+    color: inherit;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      color: var(--sr-gold);
+      text-decoration: underline;
+    }
+  }
+
+  // A stopped product stays in the list, faded.
+  &.off {
+    opacity: 0.6;
+  }
+}

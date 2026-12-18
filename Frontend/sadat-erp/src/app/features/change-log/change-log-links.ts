@@ -1,5 +1,5 @@
 import { Params } from '@angular/router';
-import { AccountingPermissions, AdminPermissions, HrPermissions } from '../../core/permissions/permission-codes';
+import { AccountingPermissions, AdminPermissions, HrPermissions, InventoryPermissions } from '../../core/permissions/permission-codes';
 import { ChangeLogLink } from './change-log.models';
 
 /** Where «افتح» goes: the route and its query. */
@@ -16,7 +16,7 @@ interface Opener {
 
 /**
  * The page of each audited entity (D78: the server sends `{ kind, id }`). A module adds its own
- * entities here when it builds their screens (products in M4, suppliers in M5, entries in M3-S5);
+ * entities here when it builds their screens (warehouses in M4-S6, suppliers in M5);
  * until then their lines have no «افتح».
  */
 const openers: Readonly<Record<string, Opener>> = {
@@ -30,6 +30,8 @@ const openers: Readonly<Record<string, Opener>> = {
   Department: { permission: HrPermissions.departmentsView, target: () => ({ commands: ['/hr/departments'] }) },
   ChartOfAccounts: { permission: AccountingPermissions.accountsView, target: (id) => ({ commands: ['/accounts/chart'], queryParams: { id } }) },
   JournalEntries: { permission: AccountingPermissions.journalView, target: (id) => ({ commands: ['/accounts/journal', id] }) },
+  Products: { permission: InventoryPermissions.productsView, target: (id) => ({ commands: ['/stores/products', id] }) },
+  ProductCategory: { permission: InventoryPermissions.productsView, target: () => ({ commands: ['/stores/products'], queryParams: { tab: 'categories' } }) },
   ApprovalRequest: { permission: null, target: () => ({ commands: ['/approvals'] }) },
 };
 

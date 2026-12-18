@@ -20,6 +20,7 @@ export type JournalSource =
   | 'EmployeeLoan'
   | 'Custody'
   | 'StockCount'
+  | 'OpeningStock'
   | 'Gifts';
 
 /** Another entry this one points to (its reversal, or the entry it reverses). */

@@ -1,0 +1,128 @@
+// Screen 32 — the product file (ProductCard.dc.html).
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+
+.titles {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-inline-size: 260px;
+  font-size: 13px;
+}
+
+.h1 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.warehouses {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  button {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    inline-size: 100%;
+    block-size: 100%;
+    padding: 14px 16px;
+    border: 1px solid var(--sr-surface-border);
+    border-radius: 16px;
+    background: var(--sr-surface);
+    box-shadow: var(--sr-surface-shadow);
+    color: var(--sr-text);
+    text-align: start;
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      border-color: var(--sr-line-strong);
+    }
+
+    &:disabled {
+      cursor: default;
+    }
+
+    // The open one, edged in its status colour as in the design; the shadow keeps the size.
+    &.on {
+      border-color: currentColor;
+      box-shadow: 0 0 0 1px currentColor;
+    }
+
+    &.on.ok {
+      border-color: var(--sr-ok);
+      box-shadow: 0 0 0 1px var(--sr-ok);
+    }
+
+    &.on.warn {
+      border-color: var(--sr-warn);
+      box-shadow: 0 0 0 1px var(--sr-warn);
+    }
+
+    &.on.bad {
+      border-color: var(--sr-bad);
+      box-shadow: 0 0 0 1px var(--sr-bad);
+    }
+  }
+
+  .name,
+  .status,
+  .cost {
+    font-size: 12px;
+  }
+
+  .name {
+    color: var(--sr-text-dim);
+  }
+
+  .cost {
+    color: var(--sr-text-muted);
+  }
+
+  .quantity {
+    font-size: 22px;
+    line-height: 1.4;
+  }
+
+  .ok .status {
+    color: var(--sr-ok);
+  }
+
+  .warn .status {
+    color: var(--sr-warn);
+  }
+
+  .bad .status {
+    color: var(--sr-bad);
+  }
+}
+
+.nowhere {
+  border: 1px solid var(--sr-surface-border);
+  border-radius: var(--sr-radius-card);
+  background: var(--sr-surface);
+}

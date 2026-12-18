@@ -1,0 +1,99 @@
+<sr-page-header [crumbs]="crumbs" [heading]="title" [sub]="summary()">
+  @if (open() === 'products') {
+    @if (canExport()) {
+      <sr-export-button [title]="title" path="products/export" fileNamePrefix="products" [columns]="exportColumns" [list]="list" [selection]="picked()" />
+    }
+    @if (canImport()) {
+      <sr-menu-button i18n-label="@@regions.import" label="استيراد ▾" [items]="importItems" (picked)="runImport($event)" />
+    }
+    @if (canCreate()) {
+      <button srButton variant="primary" type="button" (click)="add()" i18n="@@products.new">+ منتج جديد</button>
+    }
+  }
+</sr-page-header>
+
+<sr-tabs #tabList class="tabs" [ariaLabel]="title" [tabs]="tabs" [selected]="open()" (selectedChange)="openTab($event)" />
+
+@if (open() === 'categories') {
+  <section role="tabpanel" [id]="tabList.panelId('categories')" [attr.aria-labelledby]="tabList.tabId('categories')">
+    <sr-product-categories (changed)="categoriesChanged()" />
+  </section>
+} @else {
+  <section role="tabpanel" [id]="tabList.panelId('products')" [attr.aria-labelledby]="tabList.tabId('products')">
+    <sr-filter-bar i18n-label="@@products.filters" label="فلاتر المنتجات">
+      <sr-search
+        i18n-label="@@products.search"
+        label="اسم المنتج أو الكود"
+        [value]="list.filter('search')"
+        (searched)="list.setFilter('search', $event)"
+      />
+      @if (categoryOptions().length) {
+        <sr-filter-select
+          i18n-label="@@product.category"
+          label="التصنيف"
+          [options]="categoryOptions()"
+          [value]="list.filter('categoryId') || null"
+          (valueChange)="list.setFilter('categoryId', $event)"
+        />
+      }
+      <sr-filter-select
+        i18n-label="@@users.status"
+        label="الحالة"
+        [options]="statusOptions"
+        [value]="list.filter('isActive') || null"
+        (valueChange)="list.setFilter('isActive', $event)"
+      />
+    </sr-filter-bar>
+
+    <sr-table
+      [caption]="title"
+      [columns]="columns"
+      [rows]="list.items()"
+      [loading]="list.loading()"
+      [error]="list.error()"
+      (retry)="list.reload()"
+      i18n-errorHeading="@@products.loadFailed"
+      errorHeading="مقدرناش نجيب المنتجات"
+      i18n-emptyHeading="@@products.empty"
+      emptyHeading="مفيش منتجات"
+      i18n-emptyMessage="@@products.emptyHint"
+      emptyMessage="ضيف منتج جديد، أو غيّر البحث والفلاتر."
+      [page]="list.page()"
+      [pageSize]="list.pageSize()"
+      [total]="list.total()"
+      (pageChange)="list.setPage($event)"
+      (pageSizeChange)="list.setPageSize($event)"
+      [selectable]="canExport()"
+      [(selection)]="picked"
+      [rowName]="rowName"
+      minWidth="900px"
+    >
+      <ng-template srCell="name" [srCellOf]="list.items()" let-row>
+        <span class="product" [class.off]="!row.isActive">
+          <sr-product-thumb [productId]="row.id" [hasImage]="row.hasImage" />
+          <a [routerLink]="['/stores/products', row.id]">{{ row.name }}</a>
+        </span>
+      </ng-template>
+
+      <ng-template srCell="pointsPerUnit" [srCellOf]="list.items()" let-row>
+        <span class="pts">{{ row.pointsPerUnit | srNumber }}</span>
+      </ng-template>
+
+      <ng-template srCell="totalQuantity" [srCellOf]="list.items()" let-row>{{ row.totalQuantity | srNumber: quantityDecimals }}</ng-template>
+
+      <ng-template srCell="isActive" [srCellOf]="list.items()" let-row>
+        @if (row.isActive) {
+          <sr-chip tone="ok" i18n="@@users.active">نشط</sr-chip>
+        } @else {
+          <sr-chip i18n="@@users.suspendedStatus">موقوف</sr-chip>
+        }
+      </ng-template>
+
+      <ng-template srCell="actions" [srCellOf]="list.items()" let-row>
+        @if (canUpdate()) {
+          <sr-menu-button compact i18n-label="@@products.more" label="إجراءات على {{ row.name }}" [items]="rowActions(row)" (picked)="run($event, row)" />
+        }
+      </ng-template>
+    </sr-table>
+  </section>
+}

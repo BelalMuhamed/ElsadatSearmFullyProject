@@ -1,6 +1,6 @@
 import { ComboboxOption } from '../../shared/ui/combobox/combobox';
 import { IsoDay } from '../../shared/ui/date/days';
-import { latinDigits } from '../../shared/text/fold';
+import { cleanNumber as cleanAmount } from '../../shared/text/numbers';
 import { JournalEntryDetail, JournalLine, JournalLineRequest, ManualType, SaveJournalEntry } from './journal.models';
 
 /** One line as it is typed: the amounts stay text until they are sent. */
@@ -64,11 +64,6 @@ export function toEntryForm(entry: JournalEntryDetail): EntryForm {
       credit: line.credit ? String(line.credit) : '',
     })),
   };
-}
-
-/** The typed amount without grouping, in Latin digits; '' when nothing is typed. */
-function cleanAmount(text: string): string {
-  return latinDigits(text).replace(/[,٬\s]/g, '').replace('٫', '.');
 }
 
 /** True when the text is empty or a valid amount. */

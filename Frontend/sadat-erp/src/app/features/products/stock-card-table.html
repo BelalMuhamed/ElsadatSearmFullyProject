@@ -1,0 +1,73 @@
+<sr-table
+  [caption]="title()"
+  [columns]="columns()"
+  [rows]="rows()"
+  [rowTone]="rowTone"
+  [loading]="loading()"
+  [error]="error()"
+  (retry)="reload()"
+  i18n-errorHeading="@@stockCard.loadFailed"
+  errorHeading="مقدرناش نجيب كارت الصنف"
+  [page]="page()"
+  [pageSize]="pageSize()"
+  [total]="card()?.lines?.totalCount ?? null"
+  (pageChange)="setPage($event)"
+  (pageSizeChange)="setPageSize($event)"
+  minWidth="860px"
+>
+  <div srTableHead class="head">
+    <div class="titles">
+      <h2 class="h2">{{ title() }}</h2>
+      <span i18n="@@stockCard.sub">كل حركة بالترتيب، والرصيد المتراكم بعدها</span>
+    </div>
+    <sr-filter-dates
+      i18n-label="@@statement.period"
+      label="الفترة"
+      [maxDate]="today"
+      [from]="from()"
+      [to]="to()"
+      (fromChange)="setDate('from', $event)"
+      (toChange)="setDate('to', $event)"
+    />
+    @if (canExport()) {
+      <button srButton size="sm" type="button" (click)="export()" i18n="@@export.button">تصدير Excel / PDF</button>
+    }
+    <button srButton size="sm" type="button" [loading]="printing()" (click)="print()" i18n="@@stockCard.print">اطبع</button>
+  </div>
+
+  <ng-template srCell="occurredAt" [srCellOf]="rows()" let-row>
+    <span class="soft">{{ date(row) }}</span>
+  </ng-template>
+
+  <ng-template srCell="type" [srCellOf]="rows()" let-row>
+    <span [class.strong]="isOpening(row)">{{ row.typeLabel }}</span>
+  </ng-template>
+
+  <ng-template srCell="document" [srCellOf]="rows()" let-row>
+    @if (route(row.document); as link) {
+      <a class="mono" [routerLink]="link"><bdi>{{ row.documentNumber }}</bdi></a>
+    } @else {
+      <bdi class="mono" [class.faint]="isOpening(row)">{{ row.documentNumber || '—' }}</bdi>
+    }
+  </ng-template>
+
+  <ng-template srCell="in" [srCellOf]="rows()" let-row>
+    @if (row.in) {
+      <span class="ok">{{ row.in | srNumber: 3 }}</span>
+    } @else {
+      <span class="faint">—</span>
+    }
+  </ng-template>
+
+  <ng-template srCell="out" [srCellOf]="rows()" let-row>
+    @if (row.out) {
+      <span class="bad">{{ row.out | srNumber: 3 }}</span>
+    } @else {
+      <span class="faint">—</span>
+    }
+  </ng-template>
+
+  <ng-template srCell="balance" [srCellOf]="rows()" let-row>
+    <span [class.strong]="isOpening(row)">{{ row.balance | srNumber: 3 }}</span>
+  </ng-template>
+</sr-table>

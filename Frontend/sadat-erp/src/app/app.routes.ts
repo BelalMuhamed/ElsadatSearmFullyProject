@@ -1,7 +1,7 @@
 import { isDevMode } from '@angular/core';
 import { Params, Route, Routes } from '@angular/router';
 import { authGuard, guestGuard, permissionGuard } from './core/auth/auth.guards';
-import { AccountingPermissions, AdminPermissions } from './core/permissions/permission-codes';
+import { AccountingPermissions, AdminPermissions, InventoryPermissions } from './core/permissions/permission-codes';
 import { navGroups } from './layout/nav/nav-items';
 import { unsavedChangesGuard } from './shared/forms/unsaved-changes';
 import { defaultFiltersGuard } from './shared/list/list-query';
@@ -30,6 +30,9 @@ const screens: Readonly<Record<string, Route['loadComponent']>> = {
   'accounts/journal/:id': () => import('./features/journal/entry-page').then((m) => m.EntryPage),
   'accounts/statement/:id': () => import('./features/accounts/statement-page').then((m) => m.StatementPage),
   'accounts/chart': () => import('./features/accounts/chart-page').then((m) => m.ChartPage),
+  'stores/products': () => import('./features/products/products-page').then((m) => m.ProductsPage),
+  'stores/products/import': () => import('./features/products/products-import-page').then((m) => m.ProductsImportPage),
+  'stores/products/:id': () => import('./features/products/product-file-page').then((m) => m.ProductFilePage),
   'admin/change-log': () => import('./features/change-log/change-log-page').then((m) => m.ChangeLogPage),
   approvals: () => import('./features/approvals/approvals-page').then((m) => m.ApprovalsPage),
   'me/profile': () => import('./features/me/profile-page').then((m) => m.ProfilePage),
@@ -44,6 +47,7 @@ const guarded: Readonly<Record<string, Partial<Route>>> = {
   'admin/company': { canDeactivate: [unsavedChangesGuard] },
   'admin/leave-types': { canDeactivate: [unsavedChangesGuard], runGuardsAndResolvers: 'paramsOrQueryParamsChange' },
   'hr/departments': { canDeactivate: [unsavedChangesGuard] },
+  'stores/products': { canDeactivate: [unsavedChangesGuard], runGuardsAndResolvers: 'paramsOrQueryParamsChange' },
   'accounts/journal/new': { canDeactivate: [unsavedChangesGuard] },
   'accounts/journal/:id': { canDeactivate: [unsavedChangesGuard] },
 };
@@ -109,6 +113,8 @@ export const routes: Routes = [
       page('accounts/journal/new', $localize`:@@route.newJournalEntry:قيد يدوي جديد`, AccountingPermissions.journalCreate),
       page('accounts/journal/:id', $localize`:@@route.journalEntry:قيد يومية`, AccountingPermissions.journalView),
       page('accounts/statement/:id', $localize`:@@route.accountStatement:كشف حساب`, AccountingPermissions.accountsView),
+      page('stores/products/import', $localize`:@@route.productsImport:استيراد منتجات`, InventoryPermissions.productsImport),
+      page('stores/products/:id', $localize`:@@route.productFile:ملف المنتج`, InventoryPermissions.productsView),
       page('approvals', $localize`:@@route.approvals:مركز الموافقات`),
       page('notifications', $localize`:@@route.notifications:الإشعارات`),
       {

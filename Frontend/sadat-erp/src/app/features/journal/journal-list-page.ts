@@ -48,6 +48,7 @@ const sources: readonly { readonly value: JournalSource; readonly label: string 
   { value: 'EmployeeLoan', label: $localize`:@@journal.source.loan:قرض موظف` },
   { value: 'Custody', label: $localize`:@@journal.source.custody:عهدة` },
   { value: 'StockCount', label: $localize`:@@journal.source.stockCount:جرد` },
+  { value: 'OpeningStock', label: $localize`:@@journal.source.openingStock:رصيد افتتاحي` },
   { value: 'Gifts', label: $localize`:@@journal.source.gifts:هدايا` },
 ];
 

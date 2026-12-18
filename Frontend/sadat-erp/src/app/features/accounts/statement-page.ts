@@ -2,13 +2,13 @@ import { DOCUMENT } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { rxResource, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Params, Router, RouterLink } from '@angular/router';
-import { firstValueFrom } from 'rxjs';
 import { ApiError } from '../../core/api/api.models';
 import { resourceError } from '../../core/api/resource-error';
 import { AuthService } from '../../core/auth/auth.service';
 import { LanguageService } from '../../core/i18n/language.service';
 import { AccountingPermissions } from '../../core/permissions/permission-codes';
 import { ExportDialog, ExportRequest } from '../../shared/export';
+import { openPdf } from '../../shared/export/open-pdf';
 import { formatMoney } from '../../shared/pipes/format.pipes';
 import {
   Button,
@@ -216,18 +216,10 @@ export class StatementPage {
     if (!id || this.printing()) {
       return;
     }
-    // Opened before the wait, so the browser doesn't block it as a popup.
-    const tab = this.document.defaultView?.open('', '_blank');
     this.printing.set(true);
     try {
-      const file = await firstValueFrom(this.accounts.printStatement(id, this.range()));
-      const url = URL.createObjectURL(file.blob);
-      if (tab) {
-        tab.location.href = url;
-      }
-      setTimeout(() => URL.revokeObjectURL(url), 60_000);
+      await openPdf(this.document, this.accounts.printStatement(id, this.range()));
     } catch (failure: unknown) {
-      tab?.close();
       if (!(failure instanceof ApiError)) {
         throw failure;
       }

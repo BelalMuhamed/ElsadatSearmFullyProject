@@ -67,6 +67,17 @@ export function countCities(locale: string, count: number): string {
   });
 }
 
+/** «١٢ منتج». */
+export function countProducts(locale: string, count: number): string {
+  return counted(locale, count, {
+    zero: $localize`:@@count.products.zero:مفيش منتجات`,
+    one: $localize`:@@count.products.one:منتج واحد`,
+    two: $localize`:@@count.products.two:منتجين`,
+    few: (n) => $localize`:@@count.products.few:${n}:count: منتجات`,
+    other: (n) => $localize`:@@count.products.other:${n}:count: منتج`,
+  });
+}
+
 /** «٣ أيام». */
 export function countDays(locale: string, count: number): string {
   return counted(locale, count, {

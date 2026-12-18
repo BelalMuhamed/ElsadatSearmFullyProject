@@ -8,6 +8,7 @@ using Domain.Common;
 using Infrastructure.Services.Inventory;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using System.ComponentModel.DataAnnotations;
 
 namespace AlSadat_Seram.Api.Controllers;
@@ -64,8 +65,10 @@ public sealed class ProductsController(
         => HandleResult(await products.SetActiveAsync(id, isActive: true, cancellationToken));
 
     /// <summary>The product's image; any signed-in user, since products show in other modules' lists.</summary>
+    /// <remarks>Outside the 100 requests a minute (D138): a list page asks for one small image per row.</remarks>
     [HttpGet("{id:int}/image")]
     [Authorize]
+    [DisableRateLimiting]
     public async Task<IActionResult> Image(int id, CancellationToken cancellationToken)
         => HandleFile(await products.GetImageAsync(id, cancellationToken));
 

@@ -1,0 +1,151 @@
+// Screen 31's side panel (Products.dc.html).
+
+:host {
+  display: block;
+  block-size: 100%;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+  min-block-size: 0;
+}
+
+.top {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.image {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.pick {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  inline-size: 96px;
+  block-size: 96px;
+  border: 1.5px dashed var(--sr-gold-border);
+  border-radius: 16px;
+  background: var(--sr-gold-bg);
+  color: var(--sr-gold);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+  overflow: hidden;
+
+  &:focus-within {
+    outline: 3px solid var(--sr-focus);
+    outline-offset: 2px;
+  }
+
+  &.filled {
+    border: 1px solid var(--sr-control-border);
+  }
+
+  &[aria-busy='true'] {
+    opacity: 0.6;
+  }
+}
+
+img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.plus {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.optional {
+  color: var(--sr-text-muted);
+  font-weight: 500;
+}
+
+.names {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  min-inline-size: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 14px 12px;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.code {
+  text-transform: uppercase;
+}
+
+.preview {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 20px;
+  border: 1px solid var(--sr-surface-border);
+  border-radius: var(--sr-radius-card);
+
+  h3 {
+    margin: 0;
+    color: var(--sr-text-soft);
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+}
+
+.shown {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.thumb {
+  flex: none;
+  inline-size: 36px;
+  block-size: 36px;
+  border: 1px dashed var(--sr-control-border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.lines {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  font-size: 13px;
+
+  .muted {
+    font-size: 12px;
+  }
+}
+
+.main {
+  flex: 1;
+}
+
+@media (max-width: 420px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -43,6 +43,8 @@ export const NotificationType = {
   message: 7,
   offer: 8,
   inspection: 9,
+  stockTransferReceived: 10,
+  stockCountReady: 11,
 } as const;
 export type NotificationType = (typeof NotificationType)[keyof typeof NotificationType];
 

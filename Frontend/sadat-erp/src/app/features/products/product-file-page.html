@@ -1,0 +1,80 @@
+<sr-page-header [crumbs]="crumbs()" />
+
+@if (error(); as failure) {
+  <sr-state kind="error" i18n-heading="@@productFile.loadFailed" heading="مقدرناش نفتح المنتج" [error]="failure" [retryable]="failure.status !== 404" (retry)="reload()">
+    <a srButton routerLink="/stores/products" i18n="@@productFile.back">كل المنتجات</a>
+  </sr-state>
+} @else if (product(); as shown) {
+  <header class="head">
+    <sr-product-thumb large [productId]="shown.id" [hasImage]="shown.hasImage" />
+    <div class="titles">
+      <h1 class="h1">
+        {{ shown.name }}
+        @if (!shown.isActive) {
+          <sr-chip i18n="@@users.suspendedStatus">موقوف</sr-chip>
+        }
+      </h1>
+      @if (otherName(); as other) {
+        <bdi class="dim">{{ other }}</bdi>
+      }
+      <p class="sub">
+        <bdi class="mono">{{ shown.code }}</bdi> · {{ shown.categoryName }} ·
+        <ng-container i18n="@@productFile.price">سعر البيع {{ shown.sellingPrice | srMoney }} ج.م</ng-container> ·
+        <b class="pts" i18n="@@productFile.points">{{ shown.pointsPerUnit | srNumber }} نقطة للقطعة</b>
+      </p>
+    </div>
+    @if (canUpdate()) {
+      <div class="actions">
+        @if (shown.isActive) {
+          <button srButton variant="ghost" type="button" (click)="setActive(false)" i18n="@@productFile.stop">وقّف المنتج</button>
+        } @else {
+          <button srButton type="button" (click)="setActive(true)" i18n="@@productFile.restart">رجّع المنتج</button>
+        }
+        <button srButton type="button" (click)="edit()" i18n="@@productFile.edit">عدّل المنتج</button>
+      </div>
+    }
+  </header>
+
+  @if (shown.warehouses.length) {
+    <ul class="warehouses" i18n-aria-label="@@productFile.warehouses" aria-label="الرصيد في كل مخزن">
+      @for (item of shown.warehouses; track item.warehouseId) {
+        <li>
+          <button
+            type="button"
+            [class]="tone(item)"
+            [class.on]="canSeeCard() && item.warehouseId === warehouse()?.warehouseId"
+            [disabled]="!canSeeCard()"
+            [attr.aria-pressed]="canSeeCard() ? item.warehouseId === warehouse()?.warehouseId : null"
+            (click)="pickWarehouse(item.warehouseId)"
+          >
+            <span class="name">{{ item.name }}</span>
+            <b class="quantity">{{ item.quantity | srNumber: 3 }}</b>
+            <span class="status">{{ statusText(item, shown.minStockPerWarehouse) }}</span>
+            @if (item.avgCost !== null) {
+              <span class="cost" i18n="@@productFile.avgCost">متوسط التكلفة {{ item.avgCost | srMoney }} ج.م</span>
+            }
+          </button>
+        </li>
+      }
+    </ul>
+
+    @if (canSeeCard()) {
+      @if (warehouse(); as open) {
+        <sr-stock-card-table [productId]="shown.id" [productName]="shown.name" [warehouseId]="open.warehouseId" [warehouseName]="open.name" />
+      }
+    }
+  } @else {
+    <sr-state
+      class="nowhere"
+      kind="empty"
+      i18n-heading="@@productFile.nowhere"
+      heading="المنتج لسه مدخلش أي مخزن"
+      i18n-message="@@productFile.nowhereHint"
+      message="أول ما ييجي له رصيد افتتاحي أو شراء أو تحويل، رصيده وكارت الصنف هيظهروا هنا."
+    />
+  }
+} @else {
+  <sr-skeleton height="84px" />
+  <sr-skeleton height="110px" />
+  <sr-skeleton height="320px" />
+}

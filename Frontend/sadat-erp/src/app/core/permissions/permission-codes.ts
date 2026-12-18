@@ -53,6 +53,23 @@ export const AccountingPermissions = {
   journalExport: 'Accounting.JournalEntries.Export',
 } as const;
 
+/** Inventory codes the screens built so far ask about (`Domain/Common/InventoryPermissions.cs`, D123). */
+export const InventoryPermissions = {
+  productsView: 'Inventory.Products.View',
+  productsCreate: 'Inventory.Products.Create',
+  /** Details, price, image, stopping and restarting. */
+  productsUpdate: 'Inventory.Products.Update',
+  productsImport: 'Inventory.Products.Import',
+  productsExport: 'Inventory.Products.Export',
+  /** Adding, renaming, stopping and deleting product categories. */
+  productCategoriesManage: 'Inventory.ProductCategories.Manage',
+  /** The stock matrix and the stock card. */
+  stockView: 'Inventory.Stock.View',
+  /** Without it the server sends every cost as null. */
+  stockViewCost: 'Inventory.Stock.ViewCost',
+  stockExport: 'Inventory.Stock.Export',
+} as const;
+
 /** HR codes the screens built so far ask about (`Domain/Common/DepartmentPermissions.cs`, D100). */
 export const HrPermissions = {
   departmentsView: 'HR.Departments.View',

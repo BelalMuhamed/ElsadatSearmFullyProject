@@ -80,6 +80,16 @@ export class ProfilePreferences {
       hint: $localize`:@@preferences.stockLowHint:أي صنف ينزل تحت الحد الأدنى`,
     },
     {
+      type: NotificationType.stockTransferReceived,
+      label: $localize`:@@preferences.transfer:تحويل وصل مخزنك`,
+      hint: $localize`:@@preferences.transferHint:بضاعة اتحوّلت لمخزن إنت أمينه`,
+    },
+    {
+      type: NotificationType.stockCountReady,
+      label: $localize`:@@preferences.count:جرد مستني الاعتماد`,
+      hint: $localize`:@@preferences.countHint:كل أصناف الجرد اتعدّت`,
+    },
+    {
       type: NotificationType.invoiceConfirmed,
       label: $localize`:@@preferences.invoice:فاتورة اتأكدت`,
       hint: $localize`:@@preferences.invoiceHint:كل فاتورة بيع أو شراء`,

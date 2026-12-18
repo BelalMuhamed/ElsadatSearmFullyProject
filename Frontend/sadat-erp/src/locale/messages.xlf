@@ -3,7 +3,7 @@
   <file id="ngi18n" original="ng.template">
     <unit id="route.login">
       <notes>
-        <note category="location">src/app/app.routes.ts:82</note>
+        <note category="location">src/app/app.routes.ts:86</note>
       </notes>
       <segment>
         <source>تسجيل الدخول</source>
@@ -11,7 +11,7 @@
     </unit>
     <unit id="route.forgotPassword">
       <notes>
-        <note category="location">src/app/app.routes.ts:88</note>
+        <note category="location">src/app/app.routes.ts:92</note>
       </notes>
       <segment>
         <source>نسيت كلمة المرور</source>
@@ -19,7 +19,7 @@
     </unit>
     <unit id="route.changePassword">
       <notes>
-        <note category="location">src/app/app.routes.ts:94</note>
+        <note category="location">src/app/app.routes.ts:98</note>
       </notes>
       <segment>
         <source>تغيير كلمة المرور</source>
@@ -27,7 +27,7 @@
     </unit>
     <unit id="route.userPermissions">
       <notes>
-        <note category="location">src/app/app.routes.ts:106</note>
+        <note category="location">src/app/app.routes.ts:110</note>
       </notes>
       <segment>
         <source>صلاحيات مستخدم</source>
@@ -35,7 +35,7 @@
     </unit>
     <unit id="route.newCategory">
       <notes>
-        <note category="location">src/app/app.routes.ts:107</note>
+        <note category="location">src/app/app.routes.ts:111</note>
         <note category="location">src/app/features/categories/new-category-page.ts:68</note>
       </notes>
       <segment>
@@ -44,7 +44,7 @@
     </unit>
     <unit id="route.regionsImport">
       <notes>
-        <note category="location">src/app/app.routes.ts:108</note>
+        <note category="location">src/app/app.routes.ts:112</note>
       </notes>
       <segment>
         <source>استيراد مدن</source>
@@ -52,7 +52,7 @@
     </unit>
     <unit id="route.newJournalEntry">
       <notes>
-        <note category="location">src/app/app.routes.ts:109</note>
+        <note category="location">src/app/app.routes.ts:113</note>
       </notes>
       <segment>
         <source>قيد يدوي جديد</source>
@@ -60,7 +60,7 @@
     </unit>
     <unit id="route.journalEntry">
       <notes>
-        <note category="location">src/app/app.routes.ts:110</note>
+        <note category="location">src/app/app.routes.ts:114</note>
       </notes>
       <segment>
         <source>قيد يومية</source>
@@ -68,7 +68,7 @@
     </unit>
     <unit id="route.accountStatement">
       <notes>
-        <note category="location">src/app/app.routes.ts:111</note>
+        <note category="location">src/app/app.routes.ts:115</note>
         <note category="location">src/app/features/accounts/statement-page.ts:108</note>
         <note category="location">src/app/features/accounts/statement-page.ts:113</note>
       </notes>
@@ -76,9 +76,26 @@
         <source>كشف حساب</source>
       </segment>
     </unit>
+    <unit id="route.productsImport">
+      <notes>
+        <note category="location">src/app/app.routes.ts:116</note>
+      </notes>
+      <segment>
+        <source>استيراد منتجات</source>
+      </segment>
+    </unit>
+    <unit id="route.productFile">
+      <notes>
+        <note category="location">src/app/app.routes.ts:117</note>
+        <note category="location">src/app/features/products/product-file-page.ts:67</note>
+      </notes>
+      <segment>
+        <source>ملف المنتج</source>
+      </segment>
+    </unit>
     <unit id="route.approvals">
       <notes>
-        <note category="location">src/app/app.routes.ts:112</note>
+        <note category="location">src/app/app.routes.ts:118</note>
         <note category="location">src/app/features/approvals/approvals-page.ts:116</note>
       </notes>
       <segment>
@@ -87,7 +104,7 @@
     </unit>
     <unit id="route.notifications">
       <notes>
-        <note category="location">src/app/app.routes.ts:113</note>
+        <note category="location">src/app/app.routes.ts:119</note>
       </notes>
       <segment>
         <source>الإشعارات</source>
@@ -95,7 +112,7 @@
     </unit>
     <unit id="route.forbidden">
       <notes>
-        <note category="location">src/app/app.routes.ts:116</note>
+        <note category="location">src/app/app.routes.ts:122</note>
       </notes>
       <segment>
         <source>مش معاك صلاحية</source>
@@ -103,7 +120,7 @@
     </unit>
     <unit id="route.notFound">
       <notes>
-        <note category="location">src/app/app.routes.ts:121</note>
+        <note category="location">src/app/app.routes.ts:127</note>
       </notes>
       <segment>
         <source>الصفحة مش موجودة</source>
@@ -257,6 +274,7 @@
       <notes>
         <note category="location">src/app/features/accounts/account-modals.ts:107</note>
         <note category="location">src/app/features/accounts/account-modals.ts:181</note>
+        <note category="location">src/app/features/products/product-drawer.html:37</note>
       </notes>
       <segment>
         <source>الاسم بالعربي</source>
@@ -266,6 +284,8 @@
       <notes>
         <note category="location">src/app/features/accounts/account-modals.ts:112,113</note>
         <note category="location">src/app/features/accounts/account-modals.ts:186,187</note>
+        <note category="location">src/app/features/products/product-drawer.html:42,43</note>
+        <note category="location">src/app/features/products/products-page.ts:135</note>
       </notes>
       <segment>
         <source>الاسم بالإنجليزي</source>
@@ -389,6 +409,7 @@
       <notes>
         <note category="location">src/app/features/accounts/chart-page.html:9,10</note>
         <note category="location">src/app/features/accounts/statement-page.html:4,6</note>
+        <note category="location">src/app/features/products/stock-card-table.html:33,35</note>
         <note category="location">src/app/shared/export/export-button.ts:22,23</note>
       </notes>
       <segment>
@@ -606,7 +627,7 @@
         <note category="location">src/app/features/accounts/chart-page.ts:86</note>
         <note category="location">src/app/features/accounts/statement-page.ts:111</note>
         <note category="location">src/app/features/journal/entry-page.ts:143</note>
-        <note category="location">src/app/features/journal/journal-list-page.ts:73</note>
+        <note category="location">src/app/features/journal/journal-list-page.ts:74</note>
         <note category="location">src/app/layout/nav/nav-items.ts:112</note>
       </notes>
       <segment>
@@ -882,6 +903,7 @@
     <unit id="statement.period">
       <notes>
         <note category="location">src/app/features/accounts/statement-page.html:29,30</note>
+        <note category="location">src/app/features/products/stock-card-table.html:26,27</note>
       </notes>
       <segment>
         <source>الفترة</source>
@@ -978,6 +1000,7 @@
     <unit id="statement.date">
       <notes>
         <note category="location">src/app/features/accounts/statement-page.ts:134</note>
+        <note category="location">src/app/features/products/stock-card-table.ts:104</note>
       </notes>
       <segment>
         <source>التاريخ</source>
@@ -2990,6 +3013,7 @@
       <notes>
         <note category="location">src/app/features/departments/departments-page.html:48,50</note>
         <note category="location">src/app/features/leave-types/leave-types-page.html:52,54</note>
+        <note category="location">src/app/features/products/product-categories.html:46,48</note>
       </notes>
       <segment>
         <source>موقوف</source>
@@ -3007,6 +3031,7 @@
       <notes>
         <note category="location">src/app/features/departments/departments-page.html:87,88</note>
         <note category="location">src/app/features/leave-types/leave-types-page.html:128,129</note>
+        <note category="location">src/app/features/products/product-categories.html:85,86</note>
         <note category="location">src/app/features/regions/regions-page.html:132,133</note>
       </notes>
       <segment>
@@ -3017,6 +3042,8 @@
       <notes>
         <note category="location">src/app/features/departments/departments-page.html:88,89</note>
         <note category="location">src/app/features/leave-types/leave-types-page.html:129,130</note>
+        <note category="location">src/app/features/products/product-categories.html:86,87</note>
+        <note category="location">src/app/features/products/product-drawer.html:110,112</note>
         <note category="location">src/app/features/regions/regions-page.html:133,134</note>
       </notes>
       <segment>
@@ -3027,6 +3054,8 @@
       <notes>
         <note category="location">src/app/features/departments/departments-page.html:91,93</note>
         <note category="location">src/app/features/leave-types/leave-types-page.html:132,134</note>
+        <note category="location">src/app/features/products/product-categories.html:89,90</note>
+        <note category="location">src/app/features/products/products-page.ts:148</note>
         <note category="location">src/app/features/regions/regions-page.html:136,137</note>
       </notes>
       <segment>
@@ -3079,6 +3108,7 @@
       <notes>
         <note category="location">src/app/features/departments/departments-page.ts:88</note>
         <note category="location">src/app/features/leave-types/leave-types-page.ts:162</note>
+        <note category="location">src/app/features/products/product-categories.ts:85</note>
         <note category="location">src/app/features/regions/regions-page.ts:123</note>
       </notes>
       <segment>
@@ -3089,6 +3119,7 @@
       <notes>
         <note category="location">src/app/features/departments/departments-page.ts:89</note>
         <note category="location">src/app/features/leave-types/leave-types-page.ts:163</note>
+        <note category="location">src/app/features/products/product-categories.ts:86</note>
         <note category="location">src/app/features/regions/regions-page.ts:124</note>
       </notes>
       <segment>
@@ -3107,6 +3138,7 @@
       <notes>
         <note category="location">src/app/features/departments/departments-page.ts:91</note>
         <note category="location">src/app/features/leave-types/leave-types-page.ts:166</note>
+        <note category="location">src/app/features/products/product-categories.ts:88</note>
         <note category="location">src/app/features/regions/regions-page.ts:127</note>
       </notes>
       <segment>
@@ -3119,6 +3151,10 @@
         <note category="location">src/app/features/departments/departments-page.ts:207</note>
         <note category="location">src/app/features/leave-types/leave-types-page.ts:174</note>
         <note category="location">src/app/features/leave-types/leave-types-page.ts:286</note>
+        <note category="location">src/app/features/products/product-actions.ts:38</note>
+        <note category="location">src/app/features/products/product-categories.ts:94</note>
+        <note category="location">src/app/features/products/product-categories.ts:197</note>
+        <note category="location">src/app/features/products/products-page.ts:149</note>
         <note category="location">src/app/features/regions/regions-page.ts:159</note>
         <note category="location">src/app/features/regions/regions-page.ts:233</note>
         <note category="location">src/app/features/regions/regions-page.ts:339</note>
@@ -3131,6 +3167,8 @@
       <notes>
         <note category="location">src/app/features/departments/departments-page.ts:100</note>
         <note category="location">src/app/features/leave-types/leave-types-page.ts:175</note>
+        <note category="location">src/app/features/products/product-categories.ts:95</note>
+        <note category="location">src/app/features/products/products-page.ts:149</note>
         <note category="location">src/app/features/regions/regions-page.ts:160</note>
       </notes>
       <segment>
@@ -3144,6 +3182,8 @@
         <note category="location">src/app/features/leave-types/holiday-modal.ts:181</note>
         <note category="location">src/app/features/leave-types/leave-types-page.ts:182</note>
         <note category="location">src/app/features/leave-types/leave-types-page.ts:272</note>
+        <note category="location">src/app/features/products/product-categories.ts:98</note>
+        <note category="location">src/app/features/products/product-categories.ts:183</note>
         <note category="location">src/app/features/regions/regions-page.ts:163</note>
         <note category="location">src/app/features/regions/regions-page.ts:218</note>
         <note category="location">src/app/features/regions/regions-page.ts:325</note>
@@ -3456,7 +3496,7 @@
         <note category="location">src/app/features/journal/entry-page.ts:145</note>
         <note category="location">src/app/features/journal/journal-list-page.html:86,88</note>
         <note category="location">src/app/features/journal/journal-list-page.html:106,107</note>
-        <note category="location">src/app/features/journal/journal-list-page.ts:79</note>
+        <note category="location">src/app/features/journal/journal-list-page.ts:80</note>
       </notes>
       <segment>
         <source>مسودة</source>
@@ -3466,7 +3506,7 @@
       <notes>
         <note category="location">src/app/features/journal/entry-page.html:12,14</note>
         <note category="location">src/app/features/journal/journal-list-page.html:113,116</note>
-        <note category="location">src/app/features/journal/journal-list-page.ts:80</note>
+        <note category="location">src/app/features/journal/journal-list-page.ts:81</note>
       </notes>
       <segment>
         <source>مرحّل</source>
@@ -3501,7 +3541,7 @@
         <note category="location">src/app/features/journal/entry-page.html:37</note>
         <note category="location">src/app/features/journal/entry-page.html:190,191</note>
         <note category="location">src/app/features/journal/journal-list-page.html:14,15</note>
-        <note category="location">src/app/features/journal/journal-list-page.ts:91</note>
+        <note category="location">src/app/features/journal/journal-list-page.ts:92</note>
       </notes>
       <segment>
         <source>التاريخ</source>
@@ -3537,7 +3577,7 @@
       <notes>
         <note category="location">src/app/features/journal/entry-page.html:51</note>
         <note category="location">src/app/features/journal/entry-page.html:202,203</note>
-        <note category="location">src/app/features/journal/journal-list-page.ts:93</note>
+        <note category="location">src/app/features/journal/journal-list-page.ts:94</note>
       </notes>
       <segment>
         <source>البيان</source>
@@ -3666,7 +3706,7 @@
       <notes>
         <note category="location">src/app/features/journal/entry-page.html:143,144</note>
         <note category="location">src/app/features/journal/entry-page.html:232,233</note>
-        <note category="location">src/app/features/journal/journal-list-page.ts:95</note>
+        <note category="location">src/app/features/journal/journal-list-page.ts:96</note>
       </notes>
       <segment>
         <source>الإجمالي</source>
@@ -3732,7 +3772,7 @@
     <unit id="journal.referenceShort">
       <notes>
         <note category="location">src/app/features/journal/entry-page.html:198,199</note>
-        <note category="location">src/app/features/journal/journal-list-page.ts:94</note>
+        <note category="location">src/app/features/journal/journal-list-page.ts:95</note>
       </notes>
       <segment>
         <source>رقم المرجع</source>
@@ -3781,7 +3821,7 @@
     <unit id="journal.type.operating">
       <notes>
         <note category="location">src/app/features/journal/entry-page.ts:68</note>
-        <note category="location">src/app/features/journal/journal-list-page.ts:84</note>
+        <note category="location">src/app/features/journal/journal-list-page.ts:85</note>
       </notes>
       <segment>
         <source>مصروفات تشغيل</source>
@@ -3790,7 +3830,7 @@
     <unit id="journal.type.adjustment">
       <notes>
         <note category="location">src/app/features/journal/entry-page.ts:69</note>
-        <note category="location">src/app/features/journal/journal-list-page.ts:85</note>
+        <note category="location">src/app/features/journal/journal-list-page.ts:86</note>
       </notes>
       <segment>
         <source>تسوية</source>
@@ -3799,7 +3839,7 @@
     <unit id="journal.type.opening">
       <notes>
         <note category="location">src/app/features/journal/entry-page.ts:70</note>
-        <note category="location">src/app/features/journal/journal-list-page.ts:86</note>
+        <note category="location">src/app/features/journal/journal-list-page.ts:87</note>
       </notes>
       <segment>
         <source>قيد افتتاحي</source>
@@ -3848,7 +3888,7 @@
     <unit id="nav.accounts.journal">
       <notes>
         <note category="location">src/app/features/journal/entry-page.ts:144</note>
-        <note category="location">src/app/features/journal/journal-list-page.ts:72</note>
+        <note category="location">src/app/features/journal/journal-list-page.ts:73</note>
         <note category="location">src/app/layout/nav/nav-items.ts:117</note>
       </notes>
       <segment>
@@ -4122,7 +4162,7 @@
     <unit id="journal.col.status">
       <notes>
         <note category="location">src/app/features/journal/journal-list-page.html:23,24</note>
-        <note category="location">src/app/features/journal/journal-list-page.ts:96</note>
+        <note category="location">src/app/features/journal/journal-list-page.ts:97</note>
       </notes>
       <segment>
         <source>الحالة</source>
@@ -4131,7 +4171,7 @@
     <unit id="journal.col.source">
       <notes>
         <note category="location">src/app/features/journal/journal-list-page.html:30,31</note>
-        <note category="location">src/app/features/journal/journal-list-page.ts:92</note>
+        <note category="location">src/app/features/journal/journal-list-page.ts:93</note>
       </notes>
       <segment>
         <source>المصدر</source>
@@ -4289,9 +4329,17 @@
         <source>جرد</source>
       </segment>
     </unit>
-    <unit id="journal.source.gifts">
+    <unit id="journal.source.openingStock">
       <notes>
         <note category="location">src/app/features/journal/journal-list-page.ts:51</note>
+      </notes>
+      <segment>
+        <source>رصيد افتتاحي</source>
+      </segment>
+    </unit>
+    <unit id="journal.source.gifts">
+      <notes>
+        <note category="location">src/app/features/journal/journal-list-page.ts:52</note>
       </notes>
       <segment>
         <source>هدايا</source>
@@ -4299,7 +4347,7 @@
     </unit>
     <unit id="journal.col.number">
       <notes>
-        <note category="location">src/app/features/journal/journal-list-page.ts:90</note>
+        <note category="location">src/app/features/journal/journal-list-page.ts:91</note>
       </notes>
       <segment>
         <source>الرقم</source>
@@ -4307,7 +4355,7 @@
     </unit>
     <unit id="journal.col.createdBy">
       <notes>
-        <note category="location">src/app/features/journal/journal-list-page.ts:97</note>
+        <note category="location">src/app/features/journal/journal-list-page.ts:98</note>
       </notes>
       <segment>
         <source>عمله مين</source>
@@ -4315,7 +4363,7 @@
     </unit>
     <unit id="journal.exportLayout">
       <notes>
-        <note category="location">src/app/features/journal/journal-list-page.ts:103</note>
+        <note category="location">src/app/features/journal/journal-list-page.ts:104</note>
       </notes>
       <segment>
         <source>كل سطر في الملف</source>
@@ -4323,7 +4371,7 @@
     </unit>
     <unit id="journal.layoutEntries">
       <notes>
-        <note category="location">src/app/features/journal/journal-list-page.ts:105</note>
+        <note category="location">src/app/features/journal/journal-list-page.ts:106</note>
       </notes>
       <segment>
         <source>قيد</source>
@@ -4331,7 +4379,7 @@
     </unit>
     <unit id="journal.layoutLines">
       <notes>
-        <note category="location">src/app/features/journal/journal-list-page.ts:106</note>
+        <note category="location">src/app/features/journal/journal-list-page.ts:107</note>
       </notes>
       <segment>
         <source>سطر قيد</source>
@@ -5160,9 +5208,41 @@
         <source>أي صنف ينزل تحت الحد الأدنى</source>
       </segment>
     </unit>
-    <unit id="preferences.invoice">
+    <unit id="preferences.transfer">
       <notes>
         <note category="location">src/app/features/me/profile-preferences.ts:84</note>
+      </notes>
+      <segment>
+        <source>تحويل وصل مخزنك</source>
+      </segment>
+    </unit>
+    <unit id="preferences.transferHint">
+      <notes>
+        <note category="location">src/app/features/me/profile-preferences.ts:85</note>
+      </notes>
+      <segment>
+        <source>بضاعة اتحوّلت لمخزن إنت أمينه</source>
+      </segment>
+    </unit>
+    <unit id="preferences.count">
+      <notes>
+        <note category="location">src/app/features/me/profile-preferences.ts:89</note>
+      </notes>
+      <segment>
+        <source>جرد مستني الاعتماد</source>
+      </segment>
+    </unit>
+    <unit id="preferences.countHint">
+      <notes>
+        <note category="location">src/app/features/me/profile-preferences.ts:90</note>
+      </notes>
+      <segment>
+        <source>كل أصناف الجرد اتعدّت</source>
+      </segment>
+    </unit>
+    <unit id="preferences.invoice">
+      <notes>
+        <note category="location">src/app/features/me/profile-preferences.ts:94</note>
       </notes>
       <segment>
         <source>فاتورة اتأكدت</source>
@@ -5170,7 +5250,7 @@
     </unit>
     <unit id="preferences.invoiceHint">
       <notes>
-        <note category="location">src/app/features/me/profile-preferences.ts:85</note>
+        <note category="location">src/app/features/me/profile-preferences.ts:95</note>
       </notes>
       <segment>
         <source>كل فاتورة بيع أو شراء</source>
@@ -5178,7 +5258,7 @@
     </unit>
     <unit id="preferences.inspection">
       <notes>
-        <note category="location">src/app/features/me/profile-preferences.ts:89</note>
+        <note category="location">src/app/features/me/profile-preferences.ts:99</note>
       </notes>
       <segment>
         <source>المعاينات</source>
@@ -5186,7 +5266,7 @@
     </unit>
     <unit id="preferences.inspectionHint">
       <notes>
-        <note category="location">src/app/features/me/profile-preferences.ts:90</note>
+        <note category="location">src/app/features/me/profile-preferences.ts:100</note>
       </notes>
       <segment>
         <source>معاينة اتقبلت أو اتغيّرت حالتها</source>
@@ -5194,7 +5274,7 @@
     </unit>
     <unit id="preferences.export">
       <notes>
-        <note category="location">src/app/features/me/profile-preferences.ts:94</note>
+        <note category="location">src/app/features/me/profile-preferences.ts:104</note>
       </notes>
       <segment>
         <source>التصدير جاهز</source>
@@ -5202,7 +5282,7 @@
     </unit>
     <unit id="preferences.exportHint">
       <notes>
-        <note category="location">src/app/features/me/profile-preferences.ts:95</note>
+        <note category="location">src/app/features/me/profile-preferences.ts:105</note>
       </notes>
       <segment>
         <source>لما ملف كبير يخلص في الخلفية</source>
@@ -5210,7 +5290,7 @@
     </unit>
     <unit id="preferences.message">
       <notes>
-        <note category="location">src/app/features/me/profile-preferences.ts:99</note>
+        <note category="location">src/app/features/me/profile-preferences.ts:109</note>
       </notes>
       <segment>
         <source>الرسايل الداخلية</source>
@@ -5218,7 +5298,7 @@
     </unit>
     <unit id="preferences.messageHint">
       <notes>
-        <note category="location">src/app/features/me/profile-preferences.ts:100</note>
+        <note category="location">src/app/features/me/profile-preferences.ts:110</note>
       </notes>
       <segment>
         <source>رسالة جديدة من زميل</source>
@@ -5226,7 +5306,7 @@
     </unit>
     <unit id="preferences.offer">
       <notes>
-        <note category="location">src/app/features/me/profile-preferences.ts:104</note>
+        <note category="location">src/app/features/me/profile-preferences.ts:114</note>
       </notes>
       <segment>
         <source>العروض</source>
@@ -5234,7 +5314,7 @@
     </unit>
     <unit id="preferences.offerHint">
       <notes>
-        <note category="location">src/app/features/me/profile-preferences.ts:105</note>
+        <note category="location">src/app/features/me/profile-preferences.ts:115</note>
       </notes>
       <segment>
         <source>عروض جديدة من الإدارة</source>
@@ -5242,7 +5322,7 @@
     </unit>
     <unit id="preferences.approvals">
       <notes>
-        <note category="location">src/app/features/me/profile-preferences.ts:108</note>
+        <note category="location">src/app/features/me/profile-preferences.ts:118</note>
       </notes>
       <segment>
         <source>طلبات الموافقة</source>
@@ -5250,7 +5330,7 @@
     </unit>
     <unit id="preferences.language">
       <notes>
-        <note category="location">src/app/features/me/profile-preferences.ts:109</note>
+        <note category="location">src/app/features/me/profile-preferences.ts:119</note>
       </notes>
       <segment>
         <source>لغة الواجهة</source>
@@ -5258,7 +5338,7 @@
     </unit>
     <unit id="preferences.theme">
       <notes>
-        <note category="location">src/app/features/me/profile-preferences.ts:110</note>
+        <note category="location">src/app/features/me/profile-preferences.ts:120</note>
       </notes>
       <segment>
         <source>الثيم</source>
@@ -5266,7 +5346,7 @@
     </unit>
     <unit id="preferences.paper">
       <notes>
-        <note category="location">src/app/features/me/profile-preferences.ts:111</note>
+        <note category="location">src/app/features/me/profile-preferences.ts:121</note>
       </notes>
       <segment>
         <source>ورق الطباعة الافتراضي</source>
@@ -5274,7 +5354,7 @@
     </unit>
     <unit id="preferences.digits">
       <notes>
-        <note category="location">src/app/features/me/profile-preferences.ts:112</note>
+        <note category="location">src/app/features/me/profile-preferences.ts:122</note>
       </notes>
       <segment>
         <source>الأرقام</source>
@@ -5282,7 +5362,7 @@
     </unit>
     <unit id="preferences.saved">
       <notes>
-        <note category="location">src/app/features/me/profile-preferences.ts:183</note>
+        <note category="location">src/app/features/me/profile-preferences.ts:193</note>
       </notes>
       <segment>
         <source>التفضيلات اتحفظت.</source>
@@ -5294,6 +5374,931 @@
       </notes>
       <segment>
         <source>الشاشة دي لسه بتتبني.</source>
+      </segment>
+    </unit>
+    <unit id="products.stopTitle">
+      <notes>
+        <note category="location">src/app/features/products/product-actions.ts:36</note>
+      </notes>
+      <segment>
+        <source>توقف المنتج «<ph id="0" equiv="name" disp="name"/>»؟</source>
+      </segment>
+    </unit>
+    <unit id="products.stopText">
+      <notes>
+        <note category="location">src/app/features/products/product-actions.ts:37</note>
+      </notes>
+      <segment>
+        <source>مش هيظهر في فاتورة أو تحويل جديد. رصيده وحركته يفضلوا زي ما هم، وتقدر ترجّعه في أي وقت.</source>
+      </segment>
+    </unit>
+    <unit id="products.restarted">
+      <notes>
+        <note category="location">src/app/features/products/product-actions.ts:49</note>
+      </notes>
+      <segment>
+        <source>المنتج «<ph id="0" equiv="name" disp="name"/>» رجع.</source>
+      </segment>
+    </unit>
+    <unit id="products.stopped">
+      <notes>
+        <note category="location">src/app/features/products/product-actions.ts:49</note>
+      </notes>
+      <segment>
+        <source>المنتج «<ph id="0" equiv="name" disp="name"/>» اتوقف.</source>
+      </segment>
+    </unit>
+    <unit id="productCategories.loadFailed">
+      <notes>
+        <note category="location">src/app/features/products/product-categories.html:2</note>
+      </notes>
+      <segment>
+        <source>مقدرناش نجيب التصنيفات</source>
+      </segment>
+    </unit>
+    <unit id="productCategories.none">
+      <notes>
+        <note category="location">src/app/features/products/product-categories.html:12,15</note>
+      </notes>
+      <segment>
+        <source>مفيش تصنيفات لسه</source>
+      </segment>
+    </unit>
+    <unit id="productCategories.heading">
+      <notes>
+        <note category="location">src/app/features/products/product-categories.html:16,18</note>
+      </notes>
+      <segment>
+        <source>كل التصنيفات</source>
+      </segment>
+    </unit>
+    <unit id="productCategories.add">
+      <notes>
+        <note category="location">src/app/features/products/product-categories.html:19,23</note>
+      </notes>
+      <segment>
+        <source>+ تصنيف</source>
+      </segment>
+    </unit>
+    <unit id="productCategories.nameAr">
+      <notes>
+        <note category="location">src/app/features/products/product-categories.html:30,32</note>
+      </notes>
+      <segment>
+        <source>اسم التصنيف بالعربي</source>
+      </segment>
+    </unit>
+    <unit id="productCategories.nameEn">
+      <notes>
+        <note category="location">src/app/features/products/product-categories.html:60,62</note>
+      </notes>
+      <segment>
+        <source>اسم التصنيف بالإنجليزي</source>
+      </segment>
+    </unit>
+    <unit id="productCategories.more">
+      <notes>
+        <note category="location">src/app/features/products/product-categories.html:93,94</note>
+      </notes>
+      <segment>
+        <source>إجراءات تانية على تصنيف <ph id="0" equiv="INTERPOLATION" disp="{{ row.name }}"/></source>
+      </segment>
+    </unit>
+    <unit id="productCategories.note">
+      <notes>
+        <note category="location">src/app/features/products/product-categories.html:102,105</note>
+      </notes>
+      <segment>
+        <source>التصنيف اللي عليه منتجات مينفعش يتمسح، ممكن يتوقف بس · الموقوف مبيظهرش لما تضيف منتج جديد</source>
+      </segment>
+    </unit>
+    <unit id="productCategories.title">
+      <notes>
+        <note category="location">src/app/features/products/product-categories.ts:57</note>
+        <note category="location">src/app/features/products/products-page.ts:105</note>
+      </notes>
+      <segment>
+        <source>التصنيفات</source>
+      </segment>
+    </unit>
+    <unit id="productCategories.saveFirst">
+      <notes>
+        <note category="location">src/app/features/products/product-categories.ts:75</note>
+      </notes>
+      <segment>
+        <source>احفظ التصنيف اللي بتعدّله الأول</source>
+      </segment>
+    </unit>
+    <unit id="nav.stores.products">
+      <notes>
+        <note category="location">src/app/features/products/product-categories.ts:87</note>
+        <note category="location">src/app/features/products/product-file-page.ts:66</note>
+        <note category="location">src/app/features/products/products-import-page.ts:36</note>
+        <note category="location">src/app/features/products/products-page.ts:88</note>
+        <note category="location">src/app/layout/nav/nav-items.ts:78</note>
+      </notes>
+      <segment>
+        <source>المنتجات</source>
+      </segment>
+    </unit>
+    <unit id="productCategories.inUse">
+      <notes>
+        <note category="location">src/app/features/products/product-categories.ts:100</note>
+      </notes>
+      <segment>
+        <source>عليه منتجات. وقّفه بدل ما تمسحه.</source>
+      </segment>
+    </unit>
+    <unit id="productCategories.saved">
+      <notes>
+        <note category="location">src/app/features/products/product-categories.ts:160</note>
+      </notes>
+      <segment>
+        <source>التصنيف اتحفظ.</source>
+      </segment>
+    </unit>
+    <unit id="productCategories.deleteTitle">
+      <notes>
+        <note category="location">src/app/features/products/product-categories.ts:181</note>
+      </notes>
+      <segment>
+        <source>تمسح تصنيف «<ph id="0" equiv="name" disp="name"/>»؟</source>
+      </segment>
+    </unit>
+    <unit id="productCategories.deleteText">
+      <notes>
+        <note category="location">src/app/features/products/product-categories.ts:182</note>
+      </notes>
+      <segment>
+        <source>مش هينفع ترجّعه.</source>
+      </segment>
+    </unit>
+    <unit id="productCategories.deleted">
+      <notes>
+        <note category="location">src/app/features/products/product-categories.ts:187</note>
+      </notes>
+      <segment>
+        <source>تصنيف «<ph id="0" equiv="name" disp="name"/>» اتمسح.</source>
+      </segment>
+    </unit>
+    <unit id="productCategories.stopTitle">
+      <notes>
+        <note category="location">src/app/features/products/product-categories.ts:195</note>
+      </notes>
+      <segment>
+        <source>توقف تصنيف «<ph id="0" equiv="name" disp="name"/>»؟</source>
+      </segment>
+    </unit>
+    <unit id="productCategories.stopText">
+      <notes>
+        <note category="location">src/app/features/products/product-categories.ts:196</note>
+      </notes>
+      <segment>
+        <source>مش هيظهر لما تضيف منتج جديد. المنتجات اللي عليه تفضل زي ما هي، وتقدر ترجّعه في أي وقت.</source>
+      </segment>
+    </unit>
+    <unit id="productCategories.stopped">
+      <notes>
+        <note category="location">src/app/features/products/product-categories.ts:203</note>
+      </notes>
+      <segment>
+        <source>تصنيف «<ph id="0" equiv="name" disp="name"/>» اتوقف.</source>
+      </segment>
+    </unit>
+    <unit id="productCategories.restarted">
+      <notes>
+        <note category="location">src/app/features/products/product-categories.ts:203</note>
+      </notes>
+      <segment>
+        <source>تصنيف «<ph id="0" equiv="name" disp="name"/>» رجع.</source>
+      </segment>
+    </unit>
+    <unit id="product.noCategories">
+      <notes>
+        <note category="location">src/app/features/products/product-drawer.html:10,13</note>
+      </notes>
+      <segment>
+        <source>مفيش تصنيفات شغالة. ضيف تصنيف من تاب «التصنيفات» الأول.</source>
+      </segment>
+    </unit>
+    <unit id="product.pickImage">
+      <notes>
+        <note category="location">src/app/features/products/product-drawer.html:21,22</note>
+      </notes>
+      <segment>
+        <source>اختار صورة المنتج</source>
+      </segment>
+    </unit>
+    <unit id="product.image">
+      <notes>
+        <note category="location">src/app/features/products/product-drawer.html:28,29</note>
+      </notes>
+      <segment>
+        <source>صورة</source>
+      </segment>
+    </unit>
+    <unit id="product.optional">
+      <notes>
+        <note category="location">src/app/features/products/product-drawer.html:29,31</note>
+      </notes>
+      <segment>
+        <source>اختياري</source>
+      </segment>
+    </unit>
+    <unit id="product.removeImage">
+      <notes>
+        <note category="location">src/app/features/products/product-drawer.html:33,36</note>
+      </notes>
+      <segment>
+        <source>شيل الصورة</source>
+      </segment>
+    </unit>
+    <unit id="product.nameEnHint">
+      <notes>
+        <note category="location">src/app/features/products/product-drawer.html:44,45</note>
+      </notes>
+      <segment>
+        <source>لو فاضي، الواجهة الإنجليزي هتعرض الاسم العربي</source>
+      </segment>
+    </unit>
+    <unit id="product.code">
+      <notes>
+        <note category="location">src/app/features/products/product-drawer.html:53</note>
+        <note category="location">src/app/features/products/products-page.ts:123</note>
+      </notes>
+      <segment>
+        <source>الكود</source>
+      </segment>
+    </unit>
+    <unit id="product.category">
+      <notes>
+        <note category="location">src/app/features/products/product-drawer.html:56</note>
+        <note category="location">src/app/features/products/products-page.html:34</note>
+        <note category="location">src/app/features/products/products-page.ts:124</note>
+      </notes>
+      <segment>
+        <source>التصنيف</source>
+      </segment>
+    </unit>
+    <unit id="product.pickCategory">
+      <notes>
+        <note category="location">src/app/features/products/product-drawer.html:58,59</note>
+      </notes>
+      <segment>
+        <source>اختار</source>
+      </segment>
+    </unit>
+    <unit id="product.price">
+      <notes>
+        <note category="location">src/app/features/products/product-drawer.html:64</note>
+        <note category="location">src/app/features/products/products-page.ts:125</note>
+      </notes>
+      <segment>
+        <source>سعر البيع</source>
+      </segment>
+    </unit>
+    <unit id="product.points">
+      <notes>
+        <note category="location">src/app/features/products/product-drawer.html:67</note>
+      </notes>
+      <segment>
+        <source>النقاط للقطعة</source>
+      </segment>
+    </unit>
+    <unit id="product.minimum">
+      <notes>
+        <note category="location">src/app/features/products/product-drawer.html:73,74</note>
+      </notes>
+      <segment>
+        <source>الحد الأدنى للمخزون (لكل مخزن)</source>
+      </segment>
+    </unit>
+    <unit id="product.minimumHint">
+      <notes>
+        <note category="location">src/app/features/products/product-drawer.html:75,76</note>
+      </notes>
+      <segment>
+        <source>تحته الخانة بتحمر في مصفوفة المخزون ويوصل إشعار</source>
+      </segment>
+    </unit>
+    <unit id="product.preview">
+      <notes>
+        <note category="location">src/app/features/products/product-drawer.html:83,84</note>
+      </notes>
+      <segment>
+        <source>هيظهر كده في الفاتورة والمعاينة والموبايل</source>
+      </segment>
+    </unit>
+    <unit id="product.priceValue">
+      <notes>
+        <note category="location">src/app/features/products/product-drawer.html:95,96</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="INTERPOLATION" disp="{{ preview().price | srMoney }}"/> ج.م</source>
+      </segment>
+    </unit>
+    <unit id="product.pointsValue">
+      <notes>
+        <note category="location">src/app/features/products/product-drawer.html:98,99</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="INTERPOLATION" disp="{{ preview().points | srNumber }}"/> نقطة</source>
+      </segment>
+    </unit>
+    <unit id="product.save">
+      <notes>
+        <note category="location">src/app/features/products/product-drawer.html:106,107</note>
+      </notes>
+      <segment>
+        <source>احفظ المنتج</source>
+      </segment>
+    </unit>
+    <unit id="product.saveAndAdd">
+      <notes>
+        <note category="location">src/app/features/products/product-drawer.html:108,110</note>
+      </notes>
+      <segment>
+        <source>احفظ وضيف تاني</source>
+      </segment>
+    </unit>
+    <unit id="product.editTitle">
+      <notes>
+        <note category="location">src/app/features/products/product-drawer.ts:56</note>
+      </notes>
+      <segment>
+        <source>تعديل المنتج</source>
+      </segment>
+    </unit>
+    <unit id="product.newTitle">
+      <notes>
+        <note category="location">src/app/features/products/product-drawer.ts:56</note>
+      </notes>
+      <segment>
+        <source>منتج جديد</source>
+      </segment>
+    </unit>
+    <unit id="product.codeLocked">
+      <notes>
+        <note category="location">src/app/features/products/product-drawer.ts:58</note>
+      </notes>
+      <segment>
+        <source>الكود اتقفل: المنتج عليه حركة أو فاتورة، والكود مطبوع عليها.</source>
+      </segment>
+    </unit>
+    <unit id="product.leaveTitle">
+      <notes>
+        <note category="location">src/app/features/products/product-drawer.ts:133</note>
+      </notes>
+      <segment>
+        <source>تقفل من غير ما تحفظ؟</source>
+      </segment>
+    </unit>
+    <unit id="product.leaveText">
+      <notes>
+        <note category="location">src/app/features/products/product-drawer.ts:134</note>
+      </notes>
+      <segment>
+        <source>اللي كتبته في المنتج ده هيروح.</source>
+      </segment>
+    </unit>
+    <unit id="product.leaveConfirm">
+      <notes>
+        <note category="location">src/app/features/products/product-drawer.ts:135</note>
+      </notes>
+      <segment>
+        <source>اقفل من غير حفظ</source>
+      </segment>
+    </unit>
+    <unit id="unsaved.stay">
+      <notes>
+        <note category="location">src/app/features/products/product-drawer.ts:136</note>
+        <note category="location">src/app/shared/forms/unsaved-changes.ts:23</note>
+      </notes>
+      <segment>
+        <source>كمّل تعديل</source>
+      </segment>
+    </unit>
+    <unit id="product.imageType">
+      <notes>
+        <note category="location">src/app/features/products/product-drawer.ts:153</note>
+      </notes>
+      <segment>
+        <source>الصورة لازم تبقى PNG أو JPEG أو WEBP.</source>
+      </segment>
+    </unit>
+    <unit id="product.imageUnreadable">
+      <notes>
+        <note category="location">src/app/features/products/product-drawer.ts:162</note>
+      </notes>
+      <segment>
+        <source>مقدرناش نقرا الصورة دي. جرّب صورة تانية.</source>
+      </segment>
+    </unit>
+    <unit id="product.imageFailed">
+      <notes>
+        <note category="location">src/app/features/products/product-drawer.ts:189</note>
+      </notes>
+      <segment>
+        <source>المنتج اتحفظ، بس الصورة لأ: <ph id="0" equiv="reason" disp="imageError"/></source>
+      </segment>
+    </unit>
+    <unit id="product.saved">
+      <notes>
+        <note category="location">src/app/features/products/product-drawer.ts:191</note>
+      </notes>
+      <segment>
+        <source>المنتج «<ph id="0" equiv="name" disp="body.nameAr"/>» اتحفظ.</source>
+      </segment>
+    </unit>
+    <unit id="productFile.loadFailed">
+      <notes>
+        <note category="location">src/app/features/products/product-file-page.html:4</note>
+      </notes>
+      <segment>
+        <source>مقدرناش نفتح المنتج</source>
+      </segment>
+    </unit>
+    <unit id="productFile.back">
+      <notes>
+        <note category="location">src/app/features/products/product-file-page.html:5,7</note>
+      </notes>
+      <segment>
+        <source>كل المنتجات</source>
+      </segment>
+    </unit>
+    <unit id="users.suspendedStatus">
+      <notes>
+        <note category="location">src/app/features/products/product-file-page.html:14,17</note>
+        <note category="location">src/app/features/products/products-page.html:88,90</note>
+        <note category="location">src/app/features/products/products-page.ts:116</note>
+        <note category="location">src/app/features/users/users-page.html:89,90</note>
+        <note category="location">src/app/features/users/users-page.ts:124</note>
+      </notes>
+      <segment>
+        <source>موقوف</source>
+      </segment>
+    </unit>
+    <unit id="productFile.price">
+      <notes>
+        <note category="location">src/app/features/products/product-file-page.html:22</note>
+      </notes>
+      <segment>
+        <source>سعر البيع <ph id="0" equiv="INTERPOLATION" disp="{{ shown.sellingPrice | srMoney }}"/> ج.م</source>
+      </segment>
+    </unit>
+    <unit id="productFile.points">
+      <notes>
+        <note category="location">src/app/features/products/product-file-page.html:23,25</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="INTERPOLATION" disp="{{ shown.pointsPerUnit | srNumber }}"/> نقطة للقطعة</source>
+      </segment>
+    </unit>
+    <unit id="productFile.stop">
+      <notes>
+        <note category="location">src/app/features/products/product-file-page.html:29,31</note>
+      </notes>
+      <segment>
+        <source>وقّف المنتج</source>
+      </segment>
+    </unit>
+    <unit id="productFile.restart">
+      <notes>
+        <note category="location">src/app/features/products/product-file-page.html:31,33</note>
+      </notes>
+      <segment>
+        <source>رجّع المنتج</source>
+      </segment>
+    </unit>
+    <unit id="productFile.edit">
+      <notes>
+        <note category="location">src/app/features/products/product-file-page.html:33,36</note>
+      </notes>
+      <segment>
+        <source>عدّل المنتج</source>
+      </segment>
+    </unit>
+    <unit id="productFile.warehouses">
+      <notes>
+        <note category="location">src/app/features/products/product-file-page.html:39,40</note>
+      </notes>
+      <segment>
+        <source>الرصيد في كل مخزن</source>
+      </segment>
+    </unit>
+    <unit id="productFile.avgCost">
+      <notes>
+        <note category="location">src/app/features/products/product-file-page.html:54,55</note>
+      </notes>
+      <segment>
+        <source>متوسط التكلفة <ph id="0" equiv="INTERPOLATION" disp="{{ item.avgCost | srMoney }}"/> ج.م</source>
+      </segment>
+    </unit>
+    <unit id="productFile.nowhere">
+      <notes>
+        <note category="location">src/app/features/products/product-file-page.html:71,72</note>
+      </notes>
+      <segment>
+        <source>المنتج لسه مدخلش أي مخزن</source>
+      </segment>
+    </unit>
+    <unit id="productFile.nowhereHint">
+      <notes>
+        <note category="location">src/app/features/products/product-file-page.html:73,77</note>
+      </notes>
+      <segment>
+        <source>أول ما ييجي له رصيد افتتاحي أو شراء أو تحويل، رصيده وكارت الصنف هيظهروا هنا.</source>
+      </segment>
+    </unit>
+    <unit id="productFile.notFound">
+      <notes>
+        <note category="location">src/app/features/products/product-file-page.ts:57</note>
+      </notes>
+      <segment>
+        <source>المنتج ده مش موجود.</source>
+      </segment>
+    </unit>
+    <unit id="nav.stores">
+      <notes>
+        <note category="location">src/app/features/products/product-file-page.ts:65</note>
+        <note category="location">src/app/features/products/products-import-page.ts:35</note>
+        <note category="location">src/app/features/products/products-page.ts:89</note>
+        <note category="location">src/app/layout/nav/nav-items.ts:74</note>
+      </notes>
+      <segment>
+        <source>المخازن</source>
+      </segment>
+    </unit>
+    <unit id="productFile.outSince">
+      <notes>
+        <note category="location">src/app/features/products/product-file-page.ts:94</note>
+      </notes>
+      <segment>
+        <source>نفد من <ph id="0" equiv="day" disp="day"/></source>
+      </segment>
+    </unit>
+    <unit id="productFile.out">
+      <notes>
+        <note category="location">src/app/features/products/product-file-page.ts:94</note>
+      </notes>
+      <segment>
+        <source>نفد</source>
+      </segment>
+    </unit>
+    <unit id="productFile.critical">
+      <notes>
+        <note category="location">src/app/features/products/product-file-page.ts:97</note>
+      </notes>
+      <segment>
+        <source>حرج</source>
+      </segment>
+    </unit>
+    <unit id="productFile.near">
+      <notes>
+        <note category="location">src/app/features/products/product-file-page.ts:98</note>
+      </notes>
+      <segment>
+        <source>قرّب من الحد</source>
+      </segment>
+    </unit>
+    <unit id="productFile.safe">
+      <notes>
+        <note category="location">src/app/features/products/product-file-page.ts:99</note>
+      </notes>
+      <segment>
+        <source>سليم</source>
+      </segment>
+    </unit>
+    <unit id="productFile.statusMinimum">
+      <notes>
+        <note category="location">src/app/features/products/product-file-page.ts:102</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="status" disp="name"/> · الحد <ph id="1" equiv="minimum" disp="formatNumber(locale, minimum, 3)"/></source>
+      </segment>
+    </unit>
+    <unit id="product.codeRequired">
+      <notes>
+        <note category="location">src/app/features/products/product-form.ts:66</note>
+      </notes>
+      <segment>
+        <source>اكتب كود المنتج.</source>
+      </segment>
+    </unit>
+    <unit id="product.codeInvalid">
+      <notes>
+        <note category="location">src/app/features/products/product-form.ts:69</note>
+      </notes>
+      <segment>
+        <source>حروف إنجليزي وأرقام و«-» بس.</source>
+      </segment>
+    </unit>
+    <unit id="product.codeTooLong">
+      <notes>
+        <note category="location">src/app/features/products/product-form.ts:71</note>
+      </notes>
+      <segment>
+        <source>طويل أوي: <ph id="0" equiv="max" disp="ProductLimits.code"/> حرف بالكتير.</source>
+      </segment>
+    </unit>
+    <unit id="product.categoryRequired">
+      <notes>
+        <note category="location">src/app/features/products/product-form.ts:73</note>
+      </notes>
+      <segment>
+        <source>اختار التصنيف.</source>
+      </segment>
+    </unit>
+    <unit id="product.priceInvalid">
+      <notes>
+        <note category="location">src/app/features/products/product-form.ts:76</note>
+      </notes>
+      <segment>
+        <source>اكتب سعر، ورقمين بعد العلامة بالكتير.</source>
+      </segment>
+    </unit>
+    <unit id="product.pointsInvalid">
+      <notes>
+        <note category="location">src/app/features/products/product-form.ts:79</note>
+      </notes>
+      <segment>
+        <source>اكتب رقم صحيح، أو ٠ لو ملوش نقاط.</source>
+      </segment>
+    </unit>
+    <unit id="product.minInvalid">
+      <notes>
+        <note category="location">src/app/features/products/product-form.ts:83</note>
+      </notes>
+      <segment>
+        <source>اكتب رقم، و٣ أرقام بعد العلامة بالكتير.</source>
+      </segment>
+    </unit>
+    <unit id="productsImport.sub">
+      <notes>
+        <note category="location">src/app/features/products/products-import-page.ts:16,17</note>
+      </notes>
+      <segment>
+        <source>المنتجات بتتضاف تحت تصنيفات موجودة. اكتب التصنيف بالعربي أو بالإنجليزي.</source>
+      </segment>
+    </unit>
+    <unit id="productsImport.note">
+      <notes>
+        <note category="location">src/app/features/products/products-import-page.ts:17,18</note>
+      </notes>
+      <segment>
+        <source>تصنيف مش موجود أو موقوف يبقى الصف غلط: ضيفه من تاب «التصنيفات» الأول. ومنتج كوده أو اسمه موجود قبل كده ميتضافش تاني.</source>
+      </segment>
+    </unit>
+    <unit id="productsImport.title">
+      <notes>
+        <note category="location">src/app/features/products/products-import-page.ts:33</note>
+      </notes>
+      <segment>
+        <source>استيراد منتجات من Excel</source>
+      </segment>
+    </unit>
+    <unit id="regionsImport.crumb">
+      <notes>
+        <note category="location">src/app/features/products/products-import-page.ts:37</note>
+        <note category="location">src/app/features/regions/regions-import-page.ts:37</note>
+      </notes>
+      <segment>
+        <source>استيراد</source>
+      </segment>
+    </unit>
+    <unit id="regions.import">
+      <notes>
+        <note category="location">src/app/features/products/products-page.html:7</note>
+        <note category="location">src/app/features/regions/regions-page.html:3</note>
+      </notes>
+      <segment>
+        <source>استيراد ▾</source>
+      </segment>
+    </unit>
+    <unit id="products.new">
+      <notes>
+        <note category="location">src/app/features/products/products-page.html:10,13</note>
+      </notes>
+      <segment>
+        <source>+ منتج جديد</source>
+      </segment>
+    </unit>
+    <unit id="products.filters">
+      <notes>
+        <note category="location">src/app/features/products/products-page.html:23,25</note>
+      </notes>
+      <segment>
+        <source>فلاتر المنتجات</source>
+      </segment>
+    </unit>
+    <unit id="products.search">
+      <notes>
+        <note category="location">src/app/features/products/products-page.html:26,27</note>
+      </notes>
+      <segment>
+        <source>اسم المنتج أو الكود</source>
+      </segment>
+    </unit>
+    <unit id="users.status">
+      <notes>
+        <note category="location">src/app/features/products/products-page.html:42</note>
+        <note category="location">src/app/features/products/products-page.ts:128</note>
+        <note category="location">src/app/features/users/users-page.html:32</note>
+        <note category="location">src/app/features/users/users-page.ts:131</note>
+      </notes>
+      <segment>
+        <source>الحالة</source>
+      </segment>
+    </unit>
+    <unit id="products.loadFailed">
+      <notes>
+        <note category="location">src/app/features/products/products-page.html:56,57</note>
+      </notes>
+      <segment>
+        <source>مقدرناش نجيب المنتجات</source>
+      </segment>
+    </unit>
+    <unit id="products.empty">
+      <notes>
+        <note category="location">src/app/features/products/products-page.html:58,59</note>
+      </notes>
+      <segment>
+        <source>مفيش منتجات</source>
+      </segment>
+    </unit>
+    <unit id="products.emptyHint">
+      <notes>
+        <note category="location">src/app/features/products/products-page.html:60,62</note>
+      </notes>
+      <segment>
+        <source>ضيف منتج جديد، أو غيّر البحث والفلاتر.</source>
+      </segment>
+    </unit>
+    <unit id="users.active">
+      <notes>
+        <note category="location">src/app/features/products/products-page.html:86,87</note>
+        <note category="location">src/app/features/products/products-page.ts:115</note>
+        <note category="location">src/app/features/users/users-page.html:86,88</note>
+        <note category="location">src/app/features/users/users-page.ts:123</note>
+      </notes>
+      <segment>
+        <source>نشط</source>
+      </segment>
+    </unit>
+    <unit id="products.more">
+      <notes>
+        <note category="location">src/app/features/products/products-page.html:94</note>
+      </notes>
+      <segment>
+        <source>إجراءات على <ph id="0" equiv="INTERPOLATION" disp="{{ row.name }}"/></source>
+      </segment>
+    </unit>
+    <unit id="products.name">
+      <notes>
+        <note category="location">src/app/features/products/products-page.ts:122</note>
+      </notes>
+      <segment>
+        <source>المنتج</source>
+      </segment>
+    </unit>
+    <unit id="products.points">
+      <notes>
+        <note category="location">src/app/features/products/products-page.ts:126</note>
+      </notes>
+      <segment>
+        <source>النقاط</source>
+      </segment>
+    </unit>
+    <unit id="products.quantity">
+      <notes>
+        <note category="location">src/app/features/products/products-page.ts:127</note>
+        <note category="location">src/app/features/products/stock-card-table.ts:109</note>
+      </notes>
+      <segment>
+        <source>الرصيد</source>
+      </segment>
+    </unit>
+    <unit id="users.actions">
+      <notes>
+        <note category="location">src/app/features/products/products-page.ts:129</note>
+        <note category="location">src/app/features/users/users-page.ts:133</note>
+      </notes>
+      <segment>
+        <source>إجراءات</source>
+      </segment>
+    </unit>
+    <unit id="products.minimum">
+      <notes>
+        <note category="location">src/app/features/products/products-page.ts:137</note>
+      </notes>
+      <segment>
+        <source>الحد الأدنى</source>
+      </segment>
+    </unit>
+    <unit id="products.importFile">
+      <notes>
+        <note category="location">src/app/features/products/products-page.ts:142</note>
+      </notes>
+      <segment>
+        <source>ارفع ملف منتجات</source>
+      </segment>
+    </unit>
+    <unit id="import.template">
+      <notes>
+        <note category="location">src/app/features/products/products-page.ts:143</note>
+        <note category="location">src/app/features/regions/regions-page.ts:98</note>
+        <note category="location">src/app/shared/import/import-upload.ts:33,35</note>
+      </notes>
+      <segment>
+        <source>حمّل نموذج الملف</source>
+      </segment>
+    </unit>
+    <unit id="stockCard.loadFailed">
+      <notes>
+        <note category="location">src/app/features/products/stock-card-table.html:10,12</note>
+      </notes>
+      <segment>
+        <source>مقدرناش نجيب كارت الصنف</source>
+      </segment>
+    </unit>
+    <unit id="stockCard.sub">
+      <notes>
+        <note category="location">src/app/features/products/stock-card-table.html:21,23</note>
+      </notes>
+      <segment>
+        <source>كل حركة بالترتيب، والرصيد المتراكم بعدها</source>
+      </segment>
+    </unit>
+    <unit id="stockCard.print">
+      <notes>
+        <note category="location">src/app/features/products/stock-card-table.html:35,38</note>
+      </notes>
+      <segment>
+        <source>اطبع</source>
+      </segment>
+    </unit>
+    <unit id="stockCard.opening">
+      <notes>
+        <note category="location">src/app/features/products/stock-card-table.ts:94</note>
+      </notes>
+      <segment>
+        <source>رصيد أول المدة</source>
+      </segment>
+    </unit>
+    <unit id="stockCard.title">
+      <notes>
+        <note category="location">src/app/features/products/stock-card-table.ts:102</note>
+      </notes>
+      <segment>
+        <source>كارت الصنف · <ph id="0" equiv="warehouse" disp="this.warehouseName()"/></source>
+      </segment>
+    </unit>
+    <unit id="stockCard.movement">
+      <notes>
+        <note category="location">src/app/features/products/stock-card-table.ts:105</note>
+      </notes>
+      <segment>
+        <source>الحركة</source>
+      </segment>
+    </unit>
+    <unit id="stockCard.document">
+      <notes>
+        <note category="location">src/app/features/products/stock-card-table.ts:106</note>
+      </notes>
+      <segment>
+        <source>المستند</source>
+      </segment>
+    </unit>
+    <unit id="stockCard.in">
+      <notes>
+        <note category="location">src/app/features/products/stock-card-table.ts:107</note>
+      </notes>
+      <segment>
+        <source>وارد</source>
+      </segment>
+    </unit>
+    <unit id="stockCard.out">
+      <notes>
+        <note category="location">src/app/features/products/stock-card-table.ts:108</note>
+      </notes>
+      <segment>
+        <source>صادر</source>
+      </segment>
+    </unit>
+    <unit id="stockCard.unitCost">
+      <notes>
+        <note category="location">src/app/features/products/stock-card-table.ts:111</note>
+      </notes>
+      <segment>
+        <source>تكلفة الوحدة</source>
+      </segment>
+    </unit>
+    <unit id="stockCard.by">
+      <notes>
+        <note category="location">src/app/features/products/stock-card-table.ts:113</note>
+      </notes>
+      <segment>
+        <source>مين</source>
       </segment>
     </unit>
     <unit id="regions.nameAr">
@@ -5355,28 +6360,12 @@
         <source>المناطق</source>
       </segment>
     </unit>
-    <unit id="regionsImport.crumb">
-      <notes>
-        <note category="location">src/app/features/regions/regions-import-page.ts:37</note>
-      </notes>
-      <segment>
-        <source>استيراد</source>
-      </segment>
-    </unit>
     <unit id="regions.sub">
       <notes>
         <note category="location">src/app/features/regions/regions-page.html:1,3</note>
       </notes>
       <segment>
         <source>المحافظات وتحتها المدن في صفحة واحدة · كل اسم باللغتين</source>
-      </segment>
-    </unit>
-    <unit id="regions.import">
-      <notes>
-        <note category="location">src/app/features/regions/regions-page.html:3</note>
-      </notes>
-      <segment>
-        <source>استيراد ▾</source>
       </segment>
     </unit>
     <unit id="regions.addGovernorate">
@@ -5500,15 +6489,6 @@
       </notes>
       <segment>
         <source>ارفع ملف مدن</source>
-      </segment>
-    </unit>
-    <unit id="import.template">
-      <notes>
-        <note category="location">src/app/features/regions/regions-page.ts:98</note>
-        <note category="location">src/app/shared/import/import-upload.ts:33,35</note>
-      </notes>
-      <segment>
-        <source>حمّل نموذج الملف</source>
       </segment>
     </unit>
     <unit id="regions.saveFirst">
@@ -6351,15 +7331,6 @@
         <source>الاسم أو الموبايل</source>
       </segment>
     </unit>
-    <unit id="users.status">
-      <notes>
-        <note category="location">src/app/features/users/users-page.html:32</note>
-        <note category="location">src/app/features/users/users-page.ts:131</note>
-      </notes>
-      <segment>
-        <source>الحالة</source>
-      </segment>
-    </unit>
     <unit id="users.loadFailed">
       <notes>
         <note category="location">src/app/features/users/users-page.html:46,47</note>
@@ -6398,24 +7369,6 @@
       </notes>
       <segment>
         <source>+<ph id="0" equiv="INTERPOLATION" disp="{{ row.overrideCount | srNumber }}"/> استثناء</source>
-      </segment>
-    </unit>
-    <unit id="users.active">
-      <notes>
-        <note category="location">src/app/features/users/users-page.html:86,88</note>
-        <note category="location">src/app/features/users/users-page.ts:123</note>
-      </notes>
-      <segment>
-        <source>نشط</source>
-      </segment>
-    </unit>
-    <unit id="users.suspendedStatus">
-      <notes>
-        <note category="location">src/app/features/users/users-page.html:89,90</note>
-        <note category="location">src/app/features/users/users-page.ts:124</note>
-      </notes>
-      <segment>
-        <source>موقوف</source>
       </segment>
     </unit>
     <unit id="users.fromApp">
@@ -6512,14 +7465,6 @@
       </notes>
       <segment>
         <source>آخر دخول</source>
-      </segment>
-    </unit>
-    <unit id="users.actions">
-      <notes>
-        <note category="location">src/app/features/users/users-page.ts:133</note>
-      </notes>
-      <segment>
-        <source>إجراءات</source>
       </segment>
     </unit>
     <unit id="users.login">
@@ -6730,28 +7675,12 @@
         <source>الموردين</source>
       </segment>
     </unit>
-    <unit id="nav.stores">
-      <notes>
-        <note category="location">src/app/layout/nav/nav-items.ts:74</note>
-      </notes>
-      <segment>
-        <source>المخازن</source>
-      </segment>
-    </unit>
     <unit id="nav.stores.stock">
       <notes>
         <note category="location">src/app/layout/nav/nav-items.ts:77</note>
       </notes>
       <segment>
         <source>المخزون</source>
-      </segment>
-    </unit>
-    <unit id="nav.stores.products">
-      <notes>
-        <note category="location">src/app/layout/nav/nav-items.ts:78</note>
-      </notes>
-      <segment>
-        <source>المنتجات</source>
       </segment>
     </unit>
     <unit id="nav.stores.transfers">
@@ -7323,14 +8252,6 @@
       </notes>
       <segment>
         <source>اخرج من غير حفظ</source>
-      </segment>
-    </unit>
-    <unit id="unsaved.stay">
-      <notes>
-        <note category="location">src/app/shared/forms/unsaved-changes.ts:23</note>
-      </notes>
-      <segment>
-        <source>كمّل تعديل</source>
       </segment>
     </unit>
     <unit id="import.errorsFile">
@@ -7981,9 +8902,49 @@
         <source><ph id="0" equiv="count" disp="n"/> مدينة</source>
       </segment>
     </unit>
-    <unit id="count.days.zero">
+    <unit id="count.products.zero">
       <notes>
         <note category="location">src/app/shared/text/counts.ts:73</note>
+      </notes>
+      <segment>
+        <source>مفيش منتجات</source>
+      </segment>
+    </unit>
+    <unit id="count.products.one">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:74</note>
+      </notes>
+      <segment>
+        <source>منتج واحد</source>
+      </segment>
+    </unit>
+    <unit id="count.products.two">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:75</note>
+      </notes>
+      <segment>
+        <source>منتجين</source>
+      </segment>
+    </unit>
+    <unit id="count.products.few">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:76</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="count" disp="n"/> منتجات</source>
+      </segment>
+    </unit>
+    <unit id="count.products.other">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:77</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="count" disp="n"/> منتج</source>
+      </segment>
+    </unit>
+    <unit id="count.days.zero">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:84</note>
       </notes>
       <segment>
         <source>ولا يوم</source>
@@ -7991,7 +8952,7 @@
     </unit>
     <unit id="count.days.one">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:74</note>
+        <note category="location">src/app/shared/text/counts.ts:85</note>
       </notes>
       <segment>
         <source>يوم واحد</source>
@@ -7999,7 +8960,7 @@
     </unit>
     <unit id="count.days.two">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:75</note>
+        <note category="location">src/app/shared/text/counts.ts:86</note>
       </notes>
       <segment>
         <source>يومين</source>
@@ -8007,7 +8968,7 @@
     </unit>
     <unit id="count.days.few">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:76</note>
+        <note category="location">src/app/shared/text/counts.ts:87</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="count" disp="n"/> أيام</source>
@@ -8015,7 +8976,7 @@
     </unit>
     <unit id="count.days.other">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:77</note>
+        <note category="location">src/app/shared/text/counts.ts:88</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="count" disp="n"/> يوم</source>

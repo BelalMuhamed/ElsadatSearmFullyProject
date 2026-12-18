@@ -12,8 +12,8 @@ import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core
       <h2 class="h2" [id]="titleId">{{ heading() }}</h2>
       <ng-content />
     </div>
-    @if (!ref.disableClose) {
-      <button type="button" class="close" i18n-aria-label="@@dialog.close" aria-label="اقفل" (click)="ref.close()">
+    @if (leave() || !ref.disableClose) {
+      <button type="button" class="close" i18n-aria-label="@@dialog.close" aria-label="اقفل" (click)="close()">
         <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
       </button>
     }
@@ -70,9 +70,20 @@ import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core
 })
 export class DialogHeader {
   readonly heading = input.required<string>();
+  /** What × does instead of closing at once: a form with unsaved input asks first (`dismissible: false`). */
+  readonly leave = input<(() => void) | null>(null);
 
   protected readonly ref = inject(DialogRef);
   protected readonly titleId = this.ref.config.ariaLabelledBy ?? '';
+
+  protected close(): void {
+    const leave = this.leave();
+    if (leave) {
+      leave();
+    } else {
+      this.ref.close();
+    }
+  }
 }
 
 /** The scrolling middle of a drawer or modal. */

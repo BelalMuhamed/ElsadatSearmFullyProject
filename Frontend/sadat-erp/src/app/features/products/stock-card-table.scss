@@ -1,0 +1,36 @@
+// «كارت الصنف» (screen 32).
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 20px;
+}
+
+.titles {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-inline-size: 220px;
+  color: var(--sr-text-muted);
+  font-size: 12.5px;
+}
+
+.h2 {
+  color: var(--sr-text);
+  font-size: 15px;
+}
+
+a {
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.strong {
+  font-weight: 700;
+}
