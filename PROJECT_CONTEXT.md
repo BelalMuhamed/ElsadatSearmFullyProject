@@ -2,11 +2,11 @@
 _Last updated: 2026-12-18 (M4-S3 closed, next M4-S4) · Read this first in any new session · Update it with `/handoff` at the end of every session._
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
-- **Step:** M4-S4 (backend: transfers `TR-` + print, stock counts `CNT-` with approval → `CountDifference` movements + adjustment entry, stock matrix `api/stock`, warehouse deactivate/activate/preview (D129); contract `Docs/docs/contracts/M4.md` §1.4, §1.8, §1.9, §2.3, §2.4, §2.6, §2.7). Not started: begin with `/start` → explain business + changes and wait for Belal's OK.
+- **Step:** M4-S4 (backend: transfers, counts, matrix, warehouse deactivation; contract `Docs/docs/contracts/M4.md` §1.4, §1.8, §1.9, §2.3, §2.4, §2.6, §2.7). Plan approved by Belal 2026-12-18; parts in the README's M4-S4 section.
 - **Done in this step:** nothing yet.
-- **In progress / next part:** explanation for M4-S4. Carried from M4-S3: transfers and counts move stock only through `IStockLedger` (`TransferOut`/`TransferIn` with `CounterpartWarehouseId`, in at the out cost; `CountDifference` is the only movement a `Counting` warehouse accepts); fill the running count's number as `Warehouse.Counting`'s second argument (`StockLedger.Refusal`, `OpeningStockService.DefinitionAsync`, today `string.Empty`); drop `StockMovementCalculator`'s transfer-only wording and the old transfer tables (`StoresTransaction`, `TransactionProducts`, D130).
-- **Uncommitted changes:** none, except Belal's `Frontend/sadat-erp/angular.json` (`analytics: false`) — never commit it. Build 0 errors, 350/350 tests (2026-12-18, run by Claude on Belal's PC at his request).
-- **Decisions taken in this step:** none yet.
+- **In progress / next part:** part 1 — transfers: `StockTransfer`/`StockTransferLine`, migration `M4StockTransfers` (drops `StoresTransaction`/`transactionProducts`), `StockTransferService`, `StockTransfersController`.
+- **Uncommitted changes:** none, except Belal's `Frontend/sadat-erp/angular.json` (`analytics: false`) — never commit it.
+- **Decisions taken in this step:** D134 a, D135 a, D136 b, D137 a (2026-12-18).
 - **Gotcha:** an API on 5036 locks the Debug `bin`: build/test with `--artifacts-path <scratchpad>/artifacts`; `dotnet test` on the `.slnx` does not build `AlSadat-Seram.Api`, so run `dotnet build` too. Migrations with `--configuration Release`. `dotnet run` without a launch profile is Production → old DB; use `--launch-profile http`. Frontend: `npx ng serve --port 4400 --host 127.0.0.1`. Dev DB = `SadatSearmErp` on `.\SQLEXPRESS` (Windows login; `sqlcmd -I` for writes, filtered indexes); 0 products and 0 warehouses. `Category.*` message keys belong to permission categories — product categories use `ProductCategory.*`. A DB check without a harness: a temporary xunit test on the dev DB inside a rolled-back transaction (fake `ICurrentUserService`/`ILocalizationService`), deleted after.
 - **Open questions:** Hosting: Huawei Cloud Egypt instead of Azure — not decided, revisit at the deploy session. `TaxCard` = "14" stays on purpose (D102). Draft vs confirm numbering for invoices — decide in M6/M7. The design writes account codes without dots (`1101`); we keep D9 (dotted).
 
@@ -203,6 +203,10 @@ Plan: `Docs/docs/refactor/PLAN.md` (online original: https://claude.ai/artifact/
 | 2026-12-18 | **D131** (M4-S2) An import never creates what it refers to: unknown/inactive category in the products import = row error; opening stock refuses an unknown product | categories are added on purpose from their tab, a typo can't make a second «خلاطات» | the import creates a missing category (D128 point 3) |
 | 2026-12-18 | **D132** (M4-S3) Opening-stock journal entry `SourceId` = warehouse id | the entry opens the warehouse it came from | allow a null `SourceId` for opening stock |
 | 2026-12-18 | **D133** (M4-S3) Product code locks after the first stock movement or the first invoice line (draft too) | printed drafts never show an old code | lock after a movement only |
+| 2026-12-18 | **D134** (M4-S4) All six parts stay in one session, commit after each | same plan as the contract | counts in their own session |
+| 2026-12-18 | **D135** (M4-S4) Ledger takes a shared lock on the warehouse row, count start/close and deactivation an exclusive one | no movement slips past a starting count | accept the rare race |
+| 2026-12-18 | **D136** (M4-S4) One notification per count to `StockCounts.Approve` holders when all lines are counted | a frozen warehouse stops sales, so a late approval is costly | no notification (contract) |
+| 2026-12-18 | **D137** (M4-S4) Drop the old transfer tables, create `StockTransfers`/`StockTransferLines` | no data (D0), clean schema | rename tables and columns |
 
 ## Pending decisions (decide when their module comes)
 D6 BackgroundService jobs · D11 wallet+ledger · D12 HR questions · D13 loyalty cash expense account · D14 warranty duration · D15 purchases before sales.
