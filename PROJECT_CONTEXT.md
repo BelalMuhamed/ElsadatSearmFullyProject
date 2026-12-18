@@ -2,11 +2,11 @@
 _Last updated: 2026-12-18 (M4-S4 closed, next M4-S5) · Read this first in any new session · Update it with `/handoff` at the end of every session._
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
-- **Step:** M4-S5 (frontend of M4: products, categories, product file), not started. M4-S4 is closed.
-- **Done in this step:** nothing yet.
-- **In progress / next part:** (1) first, approved by Belal 2026-12-18 (1a): update `Microsoft.Bcl.Cryptography` (10.0.2, NU1903 high) and `Microsoft.AspNetCore.Identity.EntityFrameworkCore` (10.0.15, NU1902 moderate) to patched 10.0.x versions, build + tests, own commit; if it needs a new major version, stop and ask. (2) Then explain M4-S5 and wait for his OK. Frontend notes: end of the README's M4-S4 section.
+- **Step:** M4-S5 (frontend: products, categories, product file, stock card), plan approved by Belal 2026-12-18 (`ok 1a 2a 3a`).
+- **Done in this step:** [x] part 1 security packages → 10.0.16 (3 CVEs closed).
+- **In progress / next part:** part 2, foundation: `Inventory.*` codes in `permission-codes.ts`, permission on the products nav item, routes, `OpeningStock` journal source, notification types 10/11. Then parts 3–8 as listed in the README section M4-S5.
 - **Uncommitted changes:** none, except Belal's `Frontend/sadat-erp/angular.json` (`analytics: false`) — never commit it.
-- **Decisions taken in this step:** none yet.
+- **Decisions taken in this step:** D138 a (list images: shrunk to 800px before upload, image endpoint outside the rate limit), D139 a (Claude creates test data through the API on the dev DB at hand-over) — 2026-12-18.
 - **Gotcha:** an API on 5036 locks the Debug `bin`: build/test with `--artifacts-path <scratchpad>/artifacts`; `dotnet test` on the `.slnx` does not build `AlSadat-Seram.Api`, so run `dotnet build` too. Migrations with `--configuration Release`. `dotnet run` without a launch profile is Production → old DB; use `--launch-profile http`. Frontend: `npx ng serve --port 4400 --host 127.0.0.1`. Dev DB = `SadatSearmErp` on `.\SQLEXPRESS` (Windows login; `sqlcmd -I` for writes, filtered indexes); 0 products and 0 warehouses. `Category.*` message keys belong to permission categories — product categories use `ProductCategory.*`. A DB check without a harness: a temporary xunit test on the dev DB inside a rolled-back transaction (fake `ICurrentUserService`/`ILocalizationService`), deleted after.
 - **Open questions:** Hosting: Huawei Cloud Egypt instead of Azure — not decided, revisit at the deploy session. `TaxCard` = "14" stays on purpose (D102). Draft vs confirm numbering for invoices — decide in M6/M7. The design writes account codes without dots (`1101`); we keep D9 (dotted).
 
@@ -18,7 +18,7 @@ Phase: **backend refactor to serve the new UI** (the new UI in `Docs/` is the so
 Plan: `Docs/docs/refactor/PLAN.md` (online original: https://claude.ai/artifact/BbH94DNQysKSDn5vQnkR6w).
 
 ## Stack
-- Backend: .NET 10 (`net10.0`, nullable on — since F1-S1), ASP.NET Core, EF Core 10.0.15 code-first, SQL Server,
+- Backend: .NET 10 (`net10.0`, nullable on — since F1-S1), ASP.NET Core, EF Core 10.0.16 code-first, SQL Server,
   ASP.NET Identity + JWT bearer + refresh tokens, no AutoMapper (D19), no FluentValidation (removed F1-S1), QuestPDF,
   ClosedXML/EPPlus/ExcelDataReader. Target after F1: **.NET 10 LTS**.
 - Frontend: Angular 17.3 (old, `New folder (6)/AlsadatUi`) — to be rebuilt per the redesign, module by module.
@@ -207,6 +207,8 @@ Plan: `Docs/docs/refactor/PLAN.md` (online original: https://claude.ai/artifact/
 | 2026-12-18 | **D135** (M4-S4) Ledger takes a shared lock on the warehouse row, count start/close and deactivation an exclusive one | no movement slips past a starting count | accept the rare race |
 | 2026-12-18 | **D136** (M4-S4) One notification per count to `StockCounts.Approve` holders when all lines are counted | a frozen warehouse stops sales, so a late approval is costly | no notification (contract) |
 | 2026-12-18 | **D137** (M4-S4) Drop the old transfer tables, create `StockTransfers`/`StockTransferLines` | no data (D0), clean schema | rename tables and columns |
+| 2026-12-18 | **D138** (M4-S5) Product images show in the list, shrunk to 800px in the browser before upload; `GET /api/products/{id}/image` is outside the 100/min limit, still signed-in only | as designed, small requests | image on the product file only; signed links |
+| 2026-12-18 | **D139** (M4-S5) Claude creates test data (2 warehouses, opening stock, a transfer) through the API on the dev DB | the stock card can be tested before screen 35 exists | build screen 35 now; test in M4-S6 |
 
 ## Pending decisions (decide when their module comes)
 D6 BackgroundService jobs · D11 wallet+ledger · D12 HR questions · D13 loyalty cash expense account · D14 warranty duration · D15 purchases before sales.
