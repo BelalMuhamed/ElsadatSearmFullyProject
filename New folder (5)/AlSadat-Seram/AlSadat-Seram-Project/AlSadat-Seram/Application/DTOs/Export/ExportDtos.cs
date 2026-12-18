@@ -26,7 +26,10 @@ public enum ExportColumnKind : byte
     Date = 4,
 
     /// <summary>A date and time (company local time): <c>2026-10-18 11:05</c>.</summary>
-    DateTime = 5
+    DateTime = 5,
+
+    /// <summary>A stock quantity (D124): <c>1,164</c>, with up to three decimals only when it has them (<c>12.5</c>).</summary>
+    Quantity = 6
 }
 
 /// <summary>One column of an export.</summary>

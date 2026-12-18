@@ -28,6 +28,7 @@ internal static class ExcelExportWriter
     private const string TextFormat = "@";
     private const string IntegerFormat = "#,##0";
     private const string MoneyFormat = "#,##0.00";
+    private const string QuantityFormat = "#,##0.###";
     private const string DateFormat = "yyyy-mm-dd";
     private const string DateTimeFormat = "yyyy-mm-dd hh:mm";
 
@@ -99,7 +100,7 @@ internal static class ExcelExportWriter
             sheet.Range(firstRow, i + 1, lastRow, i + 1).Style.NumberFormat.Format = columns[i].Kind switch
             {
                 ExportColumnKind.Text => TextFormat,
-                ExportColumnKind.Integer => IntegerFormat,
+                ExportColumnKind.Integer or ExportColumnKind.Quantity => IntegerFormat,
                 ExportColumnKind.Money => MoneyFormat,
                 ExportColumnKind.Date => DateFormat,
                 ExportColumnKind.DateTime => DateTimeFormat,
@@ -144,6 +145,13 @@ internal static class ExcelExportWriter
                     case ExportColumnKind.Money:
                         cell.Value = ExportValues.AsNumber(value, column);
                         break;
+                    case ExportColumnKind.Quantity:
+                        var quantity = ExportValues.AsNumber(value, column);
+                        cell.Value = quantity;
+                        // A whole quantity keeps the column's «1,164»; only a fraction shows its decimals.
+                        if (!ExportValues.IsWhole(quantity))
+                            cell.Style.NumberFormat.Format = QuantityFormat;
+                        break;
                     case ExportColumnKind.Date:
                         cell.Value = ExportValues.AsDate(value, column);
                         break;
@@ -178,7 +186,12 @@ internal static class ExcelExportWriter
             var letter = sheet.Column(index + 1).ColumnLetter();
             var cell = sheet.Cell(totalsRow, index + 1);
             cell.FormulaA1 = $"SUM({letter}{firstDataRow}:{letter}{lastDataRow})";
-            cell.Style.NumberFormat.Format = column.Kind == ExportColumnKind.Integer ? IntegerFormat : MoneyFormat;
+            cell.Style.NumberFormat.Format = column.Kind switch
+            {
+                ExportColumnKind.Integer => IntegerFormat,
+                ExportColumnKind.Quantity => HasFraction(sheet, index + 1, firstDataRow, lastDataRow) ? QuantityFormat : IntegerFormat,
+                _ => MoneyFormat
+            };
         }
 
         var style = sheet.Range(totalsRow, FirstColumn, totalsRow, columns.Count).Style;
@@ -186,6 +199,12 @@ internal static class ExcelExportWriter
         style.Border.TopBorder = XLBorderStyleValues.Thin;
         return totalsRow;
     }
+
+    /// <summary>True when a quantity in the column's data rows has decimals.</summary>
+    private static bool HasFraction(IXLWorksheet sheet, int column, int firstDataRow, int lastDataRow)
+        => Enumerable.Range(firstDataRow, lastDataRow - firstDataRow + 1)
+            .Select(row => sheet.Cell(row, column).Value)
+            .Any(value => value.IsNumber && !ExportValues.IsWhole((decimal)value.GetNumber()));
 
     /// <summary>Writes text; text Excel could read as a formula keeps a quote prefix so it stays text when edited.</summary>
     internal static void SetText(IXLCell cell, string text)

@@ -16,6 +16,9 @@ namespace Domain.Entities
         /// <summary><c>Attachments.OwnerType</c> of a product's image.</summary>
         public const string AttachmentOwner = "Product";
 
+        /// <summary>Largest product image: 2 MB (contract M4 §1.3).</summary>
+        public const long MaxImageBytes = 2 * 1024 * 1024;
+
         /// <summary>Longest product code.</summary>
         public const int CodeMaxLength = 50;
 

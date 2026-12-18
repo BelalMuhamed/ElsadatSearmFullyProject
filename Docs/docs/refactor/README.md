@@ -1621,3 +1621,16 @@ SELECT name FROM sys.tables WHERE name LIKE 'AspNet%Role%';   -- فاضي
 **مش هنا:** `StockMovements`/`IStockLedger`/الافتتاحي/كارت الصنف و`int` ← `decimal` في البيع والمعاينة (M4-S3)؛ التحويل والجرد والمصفوفة وإيقاف المخزن (M4-S4).
 
 **القرارات (2026-12-16):** D129 أ: إيقاف المخزن وتشغيله ومعاينة الإيقاف في M4-S4 مع التحويل · D130 أ: الـ 5 controllers والـ 6 خدمات القديمة بيتمسحوا في M4-S2.
+
+**D131 أ (2026-12-18):** الاستيراد مبيعملش حاجة ناقصة. التصنيف اللي مش موجود في شيت المنتجات بيطلع سطر غلط (`Products.Import.UnknownCategory`)، والتصنيف الموقوف كمان (`ProductCategory.Inactive`)، فالتصنيف لازم يتضاف من تابه الأول. وأي استيراد بيشاور على منتج (زي الرصيد الافتتاحي في M4-S3) بيرفض المنتج اللي مش موجود.
+
+**الجزء 3 — `api/products` (اتعمل 2026-12-18):**
+- `AlSadat-Seram.Api/Controllers/ProductsController.cs` (جديد): القايمة، والتفاصيل، والإضافة، والتعديل، والإيقاف والتشغيل، والصورة (قراءة بـ `[Authorize]` بس، ورفع، ومسح)، والتصدير، والاستيراد (template / preview / import / errors). كل endpoint عليه صلاحية `Inventory.Products.*` بتاعته.
+- `Infrastructure/Services/Inventory/ProductService.cs` + `IProductService` + `Application/DTOs/Inventory/ProductDtos.cs`: الكود بيتخزن upper-case وبيتقفل أول ما يبقى للمنتج سطر `Stock` أو سطر فاتورة (لحد ما `StockMovements` تيجي في M4-S3). التكلفة بتبقى `null` لمن مالوش `Inventory.Stock.ViewCost`. والتصنيف الموقوف مينفعش لمنتج جديد.
+- الصورة لحد 2 ميجا (`Product.ImageTooLarge`، لأن رسالة `File.TooLarge` بتقول 10). الصورة الجديدة بتتضاف الأول وبعدين القديمة بتتمسح، فلو الرفع فشل الصورة القديمة بتفضل.
+- `Infrastructure/Services/Inventory/ProductImportDefinition.cs` (جديد): بيضيف بس. الكود أو الاسم الموجود قبل كده، أو المتكرر في نفس الشيت، بيطلع سطر غلط. والتصنيف بيتقري بالاسم العربي أو الإنجليزي (D131).
+- `Application/Common/ProductCodes.cs` و`StockLevels.cs`: قواعد الكود، وحالة الرصيد (نفد / حرج / قرّب، لحد 125% من الحد الأدنى / سليم).
+- التصدير: نوع عمود جديد `ExportColumnKind.Quantity`، بيظهر `1,164` ولو فيه كسر بيظهر `12.5`.
+- مفاتيح جديدة في `LocalizationResources`: `Common.NotNegative`، و`Product.ImageTooLarge`، و`Product.Status.*`، و`Products.Title`، و`Products.Column.*`، و`Products.Import.*`.
+- Tests: `InventoryRulesTests` و`ProductImportDefinitionTests`. الـ build نجح والـ tests كلها عدّت (337/337).
+- **التجربة:** الجلسة دي باك بس، فالتجربة هتبقى من شاشة 31 لما جلسة الفرونت بتاعة M4 تخلص.

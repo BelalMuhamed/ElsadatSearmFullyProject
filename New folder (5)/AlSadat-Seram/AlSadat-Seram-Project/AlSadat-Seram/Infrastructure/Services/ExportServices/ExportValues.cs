@@ -10,7 +10,7 @@ internal static class ExportValues
     public static string AsText(object value)
         => Convert.ToString(value, CultureInfo.InvariantCulture) ?? string.Empty;
 
-    /// <summary>The number of an <see cref="ExportColumnKind.Integer"/> or <see cref="ExportColumnKind.Money"/> value.</summary>
+    /// <summary>The number of an <see cref="ExportColumnKind.Integer"/>, <see cref="ExportColumnKind.Money"/> or <see cref="ExportColumnKind.Quantity"/> value.</summary>
     public static decimal AsNumber(object value, ExportColumn column) => value switch
     {
         decimal d => d,
@@ -40,7 +40,11 @@ internal static class ExportValues
     };
 
     /// <summary>True when the column kind is summed and aligned as a number.</summary>
-    public static bool IsNumeric(ExportColumnKind kind) => kind is ExportColumnKind.Integer or ExportColumnKind.Money;
+    public static bool IsNumeric(ExportColumnKind kind)
+        => kind is ExportColumnKind.Integer or ExportColumnKind.Money or ExportColumnKind.Quantity;
+
+    /// <summary>True when the number has no decimals.</summary>
+    public static bool IsWhole(decimal value) => decimal.Truncate(value) == value;
 
     private static ArgumentException WrongType(object value, ExportColumn column)
         => new($"Export column '{column.Header}' ({column.Kind}) got a {value.GetType().Name}.");

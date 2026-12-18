@@ -110,7 +110,7 @@ internal sealed class ExportPdfDocument(PrintContext context, ExportTable table,
         return column.Kind switch
         {
             ExportColumnKind.Text => TextValue(ExportValues.AsText(value)),
-            ExportColumnKind.Integer or ExportColumnKind.Money => Context.FormatNumber(ExportValues.AsNumber(value, column)),
+            ExportColumnKind.Integer or ExportColumnKind.Money or ExportColumnKind.Quantity => Context.FormatNumber(ExportValues.AsNumber(value, column)),
             ExportColumnKind.Date => Context.Digits(ExportValues.AsDate(value, column).ToString(DateFormat, CultureInfo.InvariantCulture)),
             ExportColumnKind.DateTime => Context.Digits(CompanyClock.ToLocal(ExportValues.AsDateTime(value, column))
                 .ToString(DateTimeFormat, CultureInfo.InvariantCulture)),
