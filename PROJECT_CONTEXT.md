@@ -3,13 +3,13 @@ _Last updated: 2026-12-18 (M4-S5 closed, next M4-S6) · Read this first in any n
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
 - **Step:** M4-S6 (frontend: stock matrix screen 30, warehouses screen 35), in progress since 2026-12-18. Plan: README › M4-S6.
-- **Done in this step:** plan and decisions recorded.
-- **In progress / next part:** part 1 — permission codes, nav, routes, change-log opener, `rows` in `createListQuery`; then warehouses (`features/warehouses/`), then the matrix (`features/stock/`).
+- **Done in this step:** all 6 parts, `0b6be6b` (pushed): `features/warehouses/`, `features/stock/`, shared `pageOf`/`pinned`/`doneNote`/`whole`. Frontend 352/352, lint clean, both languages build; backend unchanged.
+- **In progress / next part:** waiting for Belal's browser test (scenarios in `claude-reply/index.html`); then close the session. Servers started by Claude on 5036 and 4400.
 - **Demo data on the dev DB (D139):** products `NL-200` (min 20) and `SF-110` (min 10), warehouses مخزن السادات and مخزن القاهرة, opening stock `JE-0002`, transfer `TR-0001`, plus what Belal added while testing.
 - **Uncommitted changes:** none, except Belal's `Frontend/sadat-erp/angular.json` (`analytics: false`) — never commit it.
 - **Decisions taken in this step:** D140 a, D141 a, D142 a (2026-12-18).
 - **Gotcha:** an API on 5036 locks the Debug `bin`: build/test with `--artifacts-path <scratchpad>/artifacts`; `dotnet test` on the `.slnx` does not build `AlSadat-Seram.Api`, so run `dotnet build` too. Migrations with `--configuration Release`. `dotnet run` without a launch profile is Production → old DB; use `--launch-profile http`. Frontend: `npx ng serve --port 4400 --host 127.0.0.1`. Dev DB = `SadatSearmErp` on `.\SQLEXPRESS` (Windows login; `sqlcmd -I` for writes, filtered indexes). `Category.*` message keys belong to permission categories — product categories use `ProductCategory.*`. A DB check without a harness: a temporary xunit test on the dev DB inside a rolled-back transaction (fake `ICurrentUserService`/`ILocalizationService`), deleted after.
-- **Open questions:** Hosting: Huawei Cloud Egypt instead of Azure — not decided, revisit at the deploy session. `TaxCard` = "14" stays on purpose (D102). Draft vs confirm numbering for invoices — decide in M6/M7. The design writes account codes without dots (`1101`); we keep D9 (dotted).
+- **Open questions:** D142 not done: adding demo data needs the seed password (user secrets) for `stockManager`; Belal has not allowed that yet. Hosting: Huawei Cloud Egypt instead of Azure — not decided, revisit at the deploy session. `TaxCard` = "14" stays on purpose (D102). Draft vs confirm numbering for invoices — decide in M6/M7. The design writes account codes without dots (`1101`); we keep D9 (dotted).
 
 ## Overview
 ERP for Sadat Searm (sanitary-ware / plumbing products manufacturer & distributor): sales/purchase invoices, stock & warehouses,

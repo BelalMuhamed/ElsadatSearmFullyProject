@@ -1785,3 +1785,15 @@ SELECT name FROM sys.tables WHERE name LIKE 'AspNet%Role%';   -- فاضي
 **القرارات (2026-12-18):** D140 أ: الإيقاف والرصيد الافتتاحي جوه «⋯» على كارت المخزن · D141 أ: خانة بحث فوق المصفوفة (مش في الديزاين) · D142 أ: Claude بيضيف داتا تجربة بالـ API على قاعدة التطوير.
 
 **مش هنا:** «تحويل بين مخزنين» ولينك الجرد الشغال لحد M4-S7.
+
+**اللي اتعمل فعلًا (`0b6be6b`)** (تحت `Frontend/sadat-erp/src/app/`):
+- `features/warehouses/`: `warehouses-page` (الكروت، و«الموقوفة كمان» على `?inactive=true`)، و`warehouse-modal` (الاسمين، والأمين بـ `sr-combobox`، والافتراضي مقفول بسببه)، و`deactivate-modal` (المعاينة، والمخزن البديل، وبعدها رقم التحويل و«اطبع الإذن»)، و`opening-stock-page` على `/stores/warehouses/:id/opening-stock` (بيعرض رقم القيد في الآخر).
+- `features/stock/stock-matrix-page`: الفلاتر والصفحة في الـ URL، والخانة بتفتح `/stores/products/{id}?warehouse=`. من غير `Inventory.Products.View` الخانات من غير لينك.
+- مشترك: `pageOf` في `createListQuery`، و`pinned` لعمود الجدول، و`doneNote` في `sr-import-flow`، و`whole` في `sr-export-button` (الشكل بس؛ الأعمدة من السيرفر)، و`countWarehouses`.
+- القايمة الجانبية بأكواد `Inventory.Stock.View` و`Inventory.Warehouses.View`، ولينك المخزن في سجل التغييرات.
+
+**مختلف عن الديزاين:** خانة البحث (D141)، و«⋯» على الكارت (D140)، ونص تنبيه الأمين (ممكن يبقى أمين لمخزن تاني).
+
+**الفحص:** الفرونت 352/352 test، والـ lint نضيف، والـ build باللغتين. الباك متغيّرش (build: 0 errors). **متشافش في متصفح لسه**، ومتجربش بمستخدم داخل.
+
+**D142 متنفذش:** إضافة الداتا محتاجة login بكلمة مرور الـ seed، وبلال لسه مأذنش بيها. الداتا الموجودة بتوري معظم الحالات، والسيناريوهات بتعمل الباقي من الشاشات.
