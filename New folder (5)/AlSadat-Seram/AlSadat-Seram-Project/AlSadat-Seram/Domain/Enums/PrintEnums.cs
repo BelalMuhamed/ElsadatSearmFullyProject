@@ -26,5 +26,8 @@ public enum PrintTemplate : byte
     AccountStatement = 3,
 
     /// <summary>كارت الصنف: one product's movements in one warehouse (M4 §2.5).</summary>
-    StockCard = 4
+    StockCard = 4,
+
+    /// <summary>إذن تحويل: a transfer between warehouses with two signatures (M4 §1.8).</summary>
+    StockTransfer = 5
 }

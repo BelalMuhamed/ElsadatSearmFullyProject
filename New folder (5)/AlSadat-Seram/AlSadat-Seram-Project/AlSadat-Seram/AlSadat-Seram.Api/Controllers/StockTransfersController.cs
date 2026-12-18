@@ -27,6 +27,12 @@ public sealed class StockTransfersController(
     public async Task<IActionResult> Get(int id, CancellationToken cancellationToken)
         => HandleResult(await transfers.GetAsync(id, cancellationToken));
 
+    /// <summary>The transfer slip on A4.</summary>
+    [HttpGet("{id:int}/print")]
+    [Authorize(Policy = InventoryPermissions.TransfersView)]
+    public async Task<IActionResult> Print(int id, CancellationToken cancellationToken)
+        => HandleFile(await transfers.PrintAsync(id, cancellationToken));
+
     /// <summary>Confirms a transfer → 201 <c>{ id, number }</c>.</summary>
     [HttpPost]
     [Authorize(Policy = InventoryPermissions.TransfersCreate)]

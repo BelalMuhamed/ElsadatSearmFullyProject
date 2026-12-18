@@ -1,5 +1,6 @@
 using Application.Common;
 using Application.CommonPagination;
+using Application.DTOs.Files;
 using Application.DTOs.Inventory;
 using Application.DTOs.Notifications;
 using Application.Services.contract.CurrentUserService;
@@ -24,6 +25,7 @@ public sealed class StockTransferService(
     IStockLedger ledger,
     IDocumentNumberService numbers,
     INotificationPublisher notifications,
+    IDocumentPrinter printer,
     ICurrentUserService currentUser,
     ILocalizationService localization) : IStockTransferService
 {
@@ -88,6 +90,27 @@ public sealed class StockTransferService(
         return transfer is null
             ? Result<StockTransferDto>.FailureKey(NotFound, HttpStatusCode.NotFound)
             : Result<StockTransferDto>.Success(transfer);
+    }
+
+    /// <inheritdoc />
+    public async Task<Result<FileDownload>> PrintAsync(int id, CancellationToken cancellationToken = default)
+    {
+        var found = await GetAsync(id, cancellationToken);
+        if (!found.IsSuccess)
+            return Result<FileDownload>.FailureFrom(found);
+
+        string Label(string name) => localization.Resolve($"Transfer.Print.{name}");
+        var labels = new StockTransferLabels(
+            Label("Date"), Label("From"), Label("To"), Label("CreatedBy"), Label("Note"),
+            localization.Resolve("Products.Column.code"), localization.Resolve("Products.Column.name"),
+            Label("Quantity"), Label("Total"), Label("DeliveredBy"), Label("ReceivedBy"));
+
+        var transfer = found.Data!;
+        var file = await printer.PrintAsync(
+            new PrintJob(PrintTemplate.StockTransfer, DocumentType.StoreTransfer, transfer.Id, transfer.Number, PaperSize.A4),
+            printContext => new StockTransferDocument(printContext, transfer, labels),
+            cancellationToken);
+        return Result<FileDownload>.Success(file);
     }
 
     /// <inheritdoc />

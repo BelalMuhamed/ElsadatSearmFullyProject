@@ -1,4 +1,5 @@
 using Application.CommonPagination;
+using Application.DTOs.Files;
 using Application.DTOs.Inventory;
 using Domain.Common;
 
@@ -15,6 +16,9 @@ public interface IStockTransferService
 
     /// <summary>One transfer with its lines, or <c>Transfer.NotFound</c>.</summary>
     Task<Result<StockTransferDto>> GetAsync(int id, CancellationToken cancellationToken = default);
+
+    /// <summary>The transfer slip on A4, without cost, or <c>Transfer.NotFound</c>.</summary>
+    Task<Result<FileDownload>> PrintAsync(int id, CancellationToken cancellationToken = default);
 
     /// <summary>Confirms a transfer in its own transaction → 201 with its id and number.</summary>
     Task<Result<CreatedDocumentDto>> CreateAsync(CreateStockTransferRequest request, CancellationToken cancellationToken = default);
