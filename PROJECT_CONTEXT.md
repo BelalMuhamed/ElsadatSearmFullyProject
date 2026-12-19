@@ -3,8 +3,8 @@ _Last updated: 2026-12-19 (M4-S6 closed, next M4-S7) · Read this first in any n
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
 - **Step:** M4-S8 (stock count, screen 34). M4-S7 is closed (Belal tested it, `s7 ok`, 2026-12-19).
-- **Done in this step:** nothing yet.
-- **In progress / next part:** 1. backend: D151 in `StockCountService` (start, save lines, add line, import, cancel) and what the screen needs to know about it · 2. `features/stock-counts` models, service, codes, routes `/stores/count` and `/:id` · 3. list + start · 4. sheet (autosave D152, «الفروقات بس», add product) · 5. approve/cancel · 6. import, sheet print, export · 7. links («جرد شغال» on the warehouse card, `CNT-` on the stock card) · 8. English, tests, hand-over.
+- **Done in this step:** ✔ backend D151 (`WarehouseKeeperQueries.MayCountAsync`, 403 `StockCount.NotAllowed`, `canCount` in the count) · ✔ `features/stock-counts/*` (list, start modal, screen 34 with autosave, import page), routes `/stores/count`, `/:id`, `/:id/import`, `saveBeforeLeavingGuard`, the import review's «هيحصل إيه» column, links from the warehouse card and the stock card, English. 380 backend and 379 frontend tests; the count flow checked end to end on a throwaway DB; the screens not looked at in a browser by Claude.
+- **In progress / next part:** Belal's browser test of M4-S8 (scenarios in `claude-reply/index.html`). On his `s8 ok`: close M4-S8 in the tracker/README, then the next session in `tools/tracker.py next` (explain first, wait for OK).
 - **Demo data on the dev DB (D139):** products `NL-200` (min 20) and `SF-110` (min 10), warehouses مخزن السادات and مخزن القاهرة, opening stock `JE-0002`, transfer `TR-0001`, plus what Belal added while testing.
 - **Uncommitted changes:** none, except Belal's `Frontend/sadat-erp/angular.json` (`analytics: false`) — never commit it.
 - **Decisions taken in this step (2026-12-19):** D151 a (the warehouse's keepers or a count approver) · D152 a (autosave).
