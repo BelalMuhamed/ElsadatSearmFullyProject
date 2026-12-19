@@ -45,11 +45,6 @@ export class WarehousesService {
     return this.api.post(`${warehouses}/${id}/activate`);
   }
 
-  /** The slip of the transfer that emptied a warehouse. */
-  transferSlip(transferId: number): Observable<DownloadedFile> {
-    return this.api.download(`stock-transfers/${transferId}/print`);
-  }
-
   // ---- Pickers ---------------------------------------------------------------------------------
 
   /** Every warehouse, the inactive ones too. */

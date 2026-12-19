@@ -11117,5 +11117,887 @@
         <target><ph id="0" equiv="count" disp="n"/> warehouses</target>
       </segment>
     </unit>
+    <unit id="route.newTransfer">
+      <notes>
+        <note category="location">src/app/app.routes.ts:126</note>
+        <note category="location">src/app/features/stock/stock-matrix-page.html:6,10</note>
+        <note category="location">src/app/features/transfers/transfer-page.html:2,3</note>
+      </notes>
+      <segment>
+        <source>تحويل بين مخزنين</source>
+        <target>Transfer between warehouses</target>
+      </segment>
+    </unit>
+    <unit id="route.transfer">
+      <notes>
+        <note category="location">src/app/app.routes.ts:127</note>
+        <note category="location">src/app/features/transfers/transfer-details-page.ts:78</note>
+        <note category="location">src/app/features/transfers/transfer-details-page.ts:83</note>
+      </notes>
+      <segment>
+        <source>تحويل</source>
+        <target>Transfer</target>
+      </segment>
+    </unit>
+    <unit id="approvals.group.stock">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals.models.ts:29</note>
+        <note category="location">src/app/features/approvals/approvals.models.ts:60</note>
+      </notes>
+      <segment>
+        <source>تحويل بضاعة</source>
+        <target>Goods transfers</target>
+      </segment>
+    </unit>
+    <unit id="approvals.reviewTransfer">
+      <notes>
+        <note category="location">src/app/features/approvals/approvals.models.ts:62</note>
+      </notes>
+      <segment>
+        <source>راجع ووافق</source>
+        <target>Review and approve</target>
+      </segment>
+    </unit>
+    <unit id="productFile.transfer">
+      <notes>
+        <note category="location">src/app/features/products/product-file-page.html:37,41</note>
+      </notes>
+      <segment>
+        <source>حوّل لمخزن تاني</source>
+        <target>Move to another warehouse</target>
+      </segment>
+    </unit>
+    <unit id="transferRequest.none">
+      <notes>
+        <note category="location">src/app/features/transfers/my-requests.ts:25,26</note>
+      </notes>
+      <segment>
+        <source>مبعتش طلبات لسه</source>
+        <target>You haven't sent any requests yet</target>
+      </segment>
+    </unit>
+    <unit id="transferRequest.noneHint">
+      <notes>
+        <note category="location">src/app/features/transfers/my-requests.ts:27,29</note>
+      </notes>
+      <segment>
+        <source>لما تحوّل من مخزن مش مخزنك، الطلب والرد عليه هيظهروا هنا.</source>
+        <target>When you transfer out of a warehouse you don't keep, the request and its answer show here.</target>
+      </segment>
+    </unit>
+    <unit id="transferRequest.waiting">
+      <notes>
+        <note category="location">src/app/features/transfers/my-requests.ts:44,46</note>
+      </notes>
+      <segment>
+        <source>مستني الرد</source>
+        <target>Waiting for an answer</target>
+      </segment>
+    </unit>
+    <unit id="transferRequest.withdrawn">
+      <notes>
+        <note category="location">src/app/features/transfers/my-requests.ts:53,56</note>
+      </notes>
+      <segment>
+        <source>سحبته</source>
+        <target>Withdrawn</target>
+      </segment>
+    </unit>
+    <unit id="transferRequest.open">
+      <notes>
+        <note category="location">src/app/features/transfers/my-requests.ts:69,71</note>
+      </notes>
+      <segment>
+        <source>افتح</source>
+        <target>Open</target>
+      </segment>
+    </unit>
+    <unit id="transferRequest.mine">
+      <notes>
+        <note category="location">src/app/features/transfers/my-requests.ts:79</note>
+        <note category="location">src/app/features/transfers/transfers-page.ts:75</note>
+      </notes>
+      <segment>
+        <source>طلباتي</source>
+        <target>My requests</target>
+      </segment>
+    </unit>
+    <unit id="transfer.from">
+      <notes>
+        <note category="location">src/app/features/transfers/my-requests.ts:85</note>
+        <note category="location">src/app/features/transfers/transfer-page.html:11,12</note>
+        <note category="location">src/app/features/transfers/transfers-page.ts:87</note>
+      </notes>
+      <segment>
+        <source>من</source>
+        <target>From</target>
+      </segment>
+    </unit>
+    <unit id="transfer.to">
+      <notes>
+        <note category="location">src/app/features/transfers/my-requests.ts:86</note>
+        <note category="location">src/app/features/transfers/transfer-page.html:39,40</note>
+        <note category="location">src/app/features/transfers/transfers-page.ts:88</note>
+      </notes>
+      <segment>
+        <source>إلى</source>
+        <target>To</target>
+      </segment>
+    </unit>
+    <unit id="transferRequest.askedColumn">
+      <notes>
+        <note category="location">src/app/features/transfers/my-requests.ts:87</note>
+      </notes>
+      <segment>
+        <source>المطلوب</source>
+        <target>Requested</target>
+      </segment>
+    </unit>
+    <unit id="transferRequest.approvedColumn">
+      <notes>
+        <note category="location">src/app/features/transfers/my-requests.ts:88</note>
+      </notes>
+      <segment>
+        <source>اللي اتوافق عليه</source>
+        <target>Approved quantity</target>
+      </segment>
+    </unit>
+    <unit id="transfers.number">
+      <notes>
+        <note category="location">src/app/features/transfers/my-requests.ts:90</note>
+      </notes>
+      <segment>
+        <source>رقم التحويل</source>
+        <target>Transfer number</target>
+      </segment>
+    </unit>
+    <unit id="transferRequest.made">
+      <notes>
+        <note category="location">src/app/features/transfers/request-modal.ts:40,41</note>
+      </notes>
+      <segment>
+        <source>البضاعة اتنقلت في التحويل <pc id="0" equivStart="START_TAG_BDI" equivEnd="CLOSE_TAG_BDI" type="other" dispStart="&lt;bdi class=&quot;mono&quot;&gt;" dispEnd="&lt;/bdi&gt;"><ph id="1" equiv="INTERPOLATION" disp="{{ transfer.number }}"/></pc>.</source>
+        <target>The goods were moved in transfer <pc id="0" equivStart="START_TAG_BDI" equivEnd="CLOSE_TAG_BDI" type="other" dispStart="&lt;bdi class=&quot;mono&quot;&gt;" dispEnd="&lt;/bdi&gt;"><ph id="1" equiv="INTERPOLATION" disp="{{ transfer.number }}"/></pc>.</target>
+      </segment>
+    </unit>
+    <unit id="transferRequest.route">
+      <notes>
+        <note category="location">src/app/features/transfers/request-modal.ts:42,43</note>
+      </notes>
+      <segment>
+        <source>من <pc id="0" equivStart="START_BOLD_TEXT" equivEnd="CLOSE_BOLD_TEXT" type="fmt" dispStart="&lt;b&gt;" dispEnd="&lt;/b&gt;"><ph id="1" equiv="INTERPOLATION" disp="{{ asked.fromName }}"/></pc> لـ <pc id="2" equivStart="START_BOLD_TEXT" equivEnd="CLOSE_BOLD_TEXT" type="fmt" dispStart="&lt;b&gt;" dispEnd="&lt;/b&gt;"><ph id="3" equiv="INTERPOLATION_1" disp="{{ asked.toName }}"/></pc> · طلبه <ph id="4" equiv="INTERPOLATION_2" disp="{{ asked.requestedByName }}"/></source>
+        <target>From <pc id="0" equivStart="START_BOLD_TEXT" equivEnd="CLOSE_BOLD_TEXT" type="fmt" dispStart="&lt;b&gt;" dispEnd="&lt;/b&gt;"><ph id="1" equiv="INTERPOLATION" disp="{{ asked.fromName }}"/></pc> to <pc id="2" equivStart="START_BOLD_TEXT" equivEnd="CLOSE_BOLD_TEXT" type="fmt" dispStart="&lt;b&gt;" dispEnd="&lt;/b&gt;"><ph id="3" equiv="INTERPOLATION_1" disp="{{ asked.toName }}"/></pc> · requested by <ph id="4" equiv="INTERPOLATION_2" disp="{{ asked.requestedByName }}"/></target>
+      </segment>
+    </unit>
+    <unit id="transferRequest.reason">
+      <notes>
+        <note category="location">src/app/features/transfers/request-modal.ts:43,44</note>
+      </notes>
+      <segment>
+        <source>السبب: «<ph id="0" equiv="INTERPOLATION" disp="{{ asked.reason }}"/>»</source>
+        <target>Reason: “<ph id="0" equiv="INTERPOLATION" disp="{{ asked.reason }}"/>”</target>
+      </segment>
+    </unit>
+    <unit id="transferRequest.askedAvailable">
+      <notes>
+        <note category="location">src/app/features/transfers/request-modal.ts:57,58</note>
+      </notes>
+      <segment>
+        <source>مطلوب <ph id="0" equiv="INTERPOLATION" disp="{{ line.quantity | srNumber: 3 }}"/> · متاح <ph id="1" equiv="INTERPOLATION_1" disp="{{ line.available | srNumber: 3 }}"/></source>
+        <target>Requested <ph id="0" equiv="INTERPOLATION" disp="{{ line.quantity | srNumber: 3 }}"/> · available <ph id="1" equiv="INTERPOLATION_1" disp="{{ line.available | srNumber: 3 }}"/></target>
+      </segment>
+    </unit>
+    <unit id="transferRequest.asked">
+      <notes>
+        <note category="location">src/app/features/transfers/request-modal.ts:59,60</note>
+      </notes>
+      <segment>
+        <source>مطلوب <ph id="0" equiv="INTERPOLATION" disp="{{ line.quantity | srNumber: 3 }}"/></source>
+        <target>Requested <ph id="0" equiv="INTERPOLATION" disp="{{ line.quantity | srNumber: 3 }}"/></target>
+      </segment>
+    </unit>
+    <unit id="transferRequest.approvedOf">
+      <notes>
+        <note category="location">src/app/features/transfers/request-modal.ts:68,69</note>
+      </notes>
+      <segment>
+        <source>الكمية اللي هتتنقل من <ph id="0" equiv="INTERPOLATION" disp="{{ line.name }}"/></source>
+        <target>Quantity of <ph id="0" equiv="INTERPOLATION" disp="{{ line.name }}"/> to move</target>
+      </segment>
+    </unit>
+    <unit id="transferRequest.approvedQuantity">
+      <notes>
+        <note category="location">src/app/features/transfers/request-modal.ts:75,76</note>
+      </notes>
+      <segment>
+        <source>اتوافق على <ph id="0" equiv="INTERPOLATION" disp="{{ line.approvedQuantity | srNumber: 3 }}"/></source>
+        <target>Approved <ph id="0" equiv="INTERPOLATION" disp="{{ line.approvedQuantity | srNumber: 3 }}"/></target>
+      </segment>
+    </unit>
+    <unit id="transferRequest.hint">
+      <notes>
+        <note category="location">src/app/features/transfers/request-modal.ts:81,83</note>
+      </notes>
+      <segment>
+        <source>تقدر تقلّل الكمية، أو تخليها صفر للصنف اللي مش هتبعته. الرصيد بيتنقل على طول بعد الموافقة.</source>
+        <target>You can lower a quantity, or set it to zero for an item you won't send. The stock moves as soon as you approve.</target>
+      </segment>
+    </unit>
+    <unit id="transferRequest.rejected">
+      <notes>
+        <note category="location">src/app/features/transfers/request-modal.ts:84,85</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="INTERPOLATION" disp="{{ asked.decidedByName }}"/> رفض: «<ph id="1" equiv="INTERPOLATION_1" disp="{{ asked.decisionReason }}"/>»</source>
+        <target><ph id="0" equiv="INTERPOLATION" disp="{{ asked.decidedByName }}"/> rejected it: “<ph id="1" equiv="INTERPOLATION_1" disp="{{ asked.decisionReason }}"/>”</target>
+      </segment>
+    </unit>
+    <unit id="transferRequest.approve">
+      <notes>
+        <note category="location">src/app/features/transfers/request-modal.ts:100,101</note>
+      </notes>
+      <segment>
+        <source>وافق وانقل البضاعة</source>
+        <target>Approve and move the goods</target>
+      </segment>
+    </unit>
+    <unit id="transferRequest.withdraw">
+      <notes>
+        <note category="location">src/app/features/transfers/request-modal.ts:102,105</note>
+      </notes>
+      <segment>
+        <source>اسحب الطلب</source>
+        <target>Withdraw the request</target>
+      </segment>
+    </unit>
+    <unit id="transferRequest.doneTitle">
+      <notes>
+        <note category="location">src/app/features/transfers/request-modal.ts:180</note>
+      </notes>
+      <segment>
+        <source>اتوافق على الطلب</source>
+        <target>Request approved</target>
+      </segment>
+    </unit>
+    <unit id="transferRequest.title">
+      <notes>
+        <note category="location">src/app/features/transfers/request-modal.ts:180</note>
+      </notes>
+      <segment>
+        <source>طلب تحويل بضاعة</source>
+        <target>Goods transfer request</target>
+      </segment>
+    </unit>
+    <unit id="transferRequest.invalid">
+      <notes>
+        <note category="location">src/app/features/transfers/request-modal.ts:204</note>
+      </notes>
+      <segment>
+        <source>اكتب كمية من صفر لحد المطلوب (<ph id="0" equiv="quantity" disp="this.number(line.quantity)"/>)</source>
+        <target>Enter a quantity from zero to what was requested (<ph id="0" equiv="quantity" disp="this.number(line.quantity)"/>)</target>
+      </segment>
+    </unit>
+    <unit id="transfer.tooMuch">
+      <notes>
+        <note category="location">src/app/features/transfers/request-modal.ts:206</note>
+        <note category="location">src/app/features/transfers/transfer-page.ts:315</note>
+      </notes>
+      <segment>
+        <source>متاح <ph id="0" equiv="quantity" disp="this.number(line.available)"/> بس — قلّل الكمية</source>
+        <target>Only <ph id="0" equiv="quantity" disp="this.number(line.available)"/> available — lower the quantity</target>
+      </segment>
+    </unit>
+    <unit id="transferRequest.fix">
+      <notes>
+        <note category="location">src/app/features/transfers/request-modal.ts:218</note>
+      </notes>
+      <segment>
+        <source>صلّح الكميات الأول</source>
+        <target>Fix the quantities first</target>
+      </segment>
+    </unit>
+    <unit id="transferRequest.allZero">
+      <notes>
+        <note category="location">src/app/features/transfers/request-modal.ts:221</note>
+      </notes>
+      <segment>
+        <source>كل الكميات صفر. لو مش موافق، ارفض الطلب بسبب</source>
+        <target>Every quantity is zero. If you don't agree, reject the request with a reason</target>
+      </segment>
+    </unit>
+    <unit id="transfers.openFailed">
+      <notes>
+        <note category="location">src/app/features/transfers/transfer-details-page.ts:29</note>
+      </notes>
+      <segment>
+        <source>مقدرناش نفتح التحويل</source>
+        <target>We couldn't open the transfer</target>
+      </segment>
+    </unit>
+    <unit id="transfers.back">
+      <notes>
+        <note category="location">src/app/features/transfers/transfer-details-page.ts:30,32</note>
+      </notes>
+      <segment>
+        <source>كل التحويلات</source>
+        <target>All transfers</target>
+      </segment>
+    </unit>
+    <unit id="transfers.closingNote">
+      <notes>
+        <note category="location">src/app/features/transfers/transfer-details-page.ts:34,35</note>
+      </notes>
+      <segment>
+        <source>التحويل ده اتعمل لما مخزن «<ph id="0" equiv="INTERPOLATION" disp="{{ shown.fromName }}"/>» اتوقف.</source>
+        <target>This transfer was made when the warehouse “<ph id="0" equiv="INTERPOLATION" disp="{{ shown.fromName }}"/>” was deactivated.</target>
+      </segment>
+    </unit>
+    <unit id="transfers.heading">
+      <notes>
+        <note category="location">src/app/features/transfers/transfer-details-page.ts:77</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="number" disp="transfer.number"/> · من <ph id="1" equiv="from" disp="transfer.fromName"/> لـ <ph id="2" equiv="to" disp="transfer.toName"/></source>
+        <target><ph id="0" equiv="number" disp="transfer.number"/> · from <ph id="1" equiv="from" disp="transfer.fromName"/> to <ph id="2" equiv="to" disp="transfer.toName"/></target>
+      </segment>
+    </unit>
+    <unit id="transfer.quantity">
+      <notes>
+        <note category="location">src/app/features/transfers/transfer-details-page.ts:105</note>
+        <note category="location">src/app/features/transfers/transfer-page.html:96</note>
+        <note category="location">src/app/features/transfers/transfers-page.ts:90</note>
+      </notes>
+      <segment>
+        <source>الكمية</source>
+        <target>Quantity</target>
+      </segment>
+    </unit>
+    <unit id="transfer.cancel">
+      <notes>
+        <note category="location">src/app/features/transfers/transfer-page.html:3,6</note>
+      </notes>
+      <segment>
+        <source>إلغاء</source>
+        <target>Cancel</target>
+      </segment>
+    </unit>
+    <unit id="transfer.loadFailed">
+      <notes>
+        <note category="location">src/app/features/transfers/transfer-page.html:7</note>
+      </notes>
+      <segment>
+        <source>مقدرناش نجيب المخازن</source>
+        <target>We couldn't load the warehouses</target>
+      </segment>
+    </unit>
+    <unit id="transfer.pickWarehouse">
+      <notes>
+        <note category="location">src/app/features/transfers/transfer-page.html:13,14</note>
+        <note category="location">src/app/features/transfers/transfer-page.html:41,42</note>
+      </notes>
+      <segment>
+        <source>اختار مخزن</source>
+        <target>Choose a warehouse</target>
+      </segment>
+    </unit>
+    <unit id="transfer.countingOption">
+      <notes>
+        <note category="location">src/app/features/transfers/transfer-page.html:18,20</note>
+        <note category="location">src/app/features/transfers/transfer-page.html:46,48</note>
+      </notes>
+      <segment>
+        <source>· عليه جرد شغال</source>
+        <target>· being counted</target>
+      </segment>
+    </unit>
+    <unit id="transfer.mine">
+      <notes>
+        <note category="location">src/app/features/transfers/transfer-page.html:25,26</note>
+        <note category="location">src/app/features/transfers/transfer-page.html:53,54</note>
+      </notes>
+      <segment>
+        <source>مخزنك</source>
+        <target>Your warehouse</target>
+      </segment>
+    </unit>
+    <unit id="transfer.needsKeeper">
+      <notes>
+        <note category="location">src/app/features/transfers/transfer-page.html:27,29</note>
+      </notes>
+      <segment>
+        <source>مش مخزنك — أمينه لازم يوافق</source>
+        <target>Not your warehouse — its keeper must approve</target>
+      </segment>
+    </unit>
+    <unit id="transfer.tapToChange">
+      <notes>
+        <note category="location">src/app/features/transfers/transfer-page.html:29,31</note>
+        <note category="location">src/app/features/transfers/transfer-page.html:55,57</note>
+      </notes>
+      <segment>
+        <source>اضغط تغيّر</source>
+        <target>Tap to change</target>
+      </segment>
+    </unit>
+    <unit id="transfer.swap">
+      <notes>
+        <note category="location">src/app/features/transfers/transfer-page.html:34,35</note>
+      </notes>
+      <segment>
+        <source>بدّل المخزنين</source>
+        <target>Swap the warehouses</target>
+      </segment>
+    </unit>
+    <unit id="transfer.addProduct">
+      <notes>
+        <note category="location">src/app/features/transfers/transfer-page.html:66,67</note>
+      </notes>
+      <segment>
+        <source>ضيف منتج</source>
+        <target>Add a product</target>
+      </segment>
+    </unit>
+    <unit id="transfer.lines">
+      <notes>
+        <note category="location">src/app/features/transfers/transfer-page.html:78,79</note>
+      </notes>
+      <segment>
+        <source>البضاعة</source>
+        <target>Goods</target>
+      </segment>
+    </unit>
+    <unit id="transfer.quantityOf">
+      <notes>
+        <note category="location">src/app/features/transfers/transfer-page.html:89,90</note>
+      </notes>
+      <segment>
+        <source>كمية <ph id="0" equiv="INTERPOLATION" disp="{{ line.name }}"/></source>
+        <target>Quantity of <ph id="0" equiv="INTERPOLATION" disp="{{ line.name }}"/></target>
+      </segment>
+    </unit>
+    <unit id="transfer.less">
+      <notes>
+        <note category="location">src/app/features/transfers/transfer-page.html:90,91</note>
+      </notes>
+      <segment>
+        <source>قلّل</source>
+        <target>Less</target>
+      </segment>
+    </unit>
+    <unit id="transfer.more">
+      <notes>
+        <note category="location">src/app/features/transfers/transfer-page.html:102,104</note>
+      </notes>
+      <segment>
+        <source>زوّد</source>
+        <target>More</target>
+      </segment>
+    </unit>
+    <unit id="transfer.remove">
+      <notes>
+        <note category="location">src/app/features/transfers/transfer-page.html:104,105</note>
+      </notes>
+      <segment>
+        <source>شيل <ph id="0" equiv="INTERPOLATION" disp="{{ line.name }}"/></source>
+        <target>Remove <ph id="0" equiv="INTERPOLATION" disp="{{ line.name }}"/></target>
+      </segment>
+    </unit>
+    <unit id="transfer.reason">
+      <notes>
+        <note category="location">src/app/features/transfers/transfer-page.html:112,114</note>
+      </notes>
+      <segment>
+        <source>سبب الطلب</source>
+        <target>Reason for the request</target>
+      </segment>
+    </unit>
+    <unit id="transfer.reasonHint">
+      <notes>
+        <note category="location">src/app/features/transfers/transfer-page.html:115,117</note>
+      </notes>
+      <segment>
+        <source>بيوصل لأمين المخزن والإدارة، وواحد منهم يكفي يوافق. الرصيد مش بيتحجز لحد ما يوافقوا.</source>
+        <target>Goes to the warehouse keeper and management; one of them approving is enough. The stock isn't reserved until then.</target>
+      </segment>
+    </unit>
+    <unit id="transfer.note">
+      <notes>
+        <note category="location">src/app/features/transfers/transfer-page.html:120</note>
+      </notes>
+      <segment>
+        <source>ملاحظة</source>
+        <target>Note</target>
+      </segment>
+    </unit>
+    <unit id="transfer.noteHint">
+      <notes>
+        <note category="location">src/app/features/transfers/transfer-page.html:120,121</note>
+      </notes>
+      <segment>
+        <source>بتتطبع على الإذن.</source>
+        <target>Printed on the slip.</target>
+      </segment>
+    </unit>
+    <unit id="transfer.add">
+      <notes>
+        <note category="location">src/app/features/transfers/transfer-page.ts:150</note>
+      </notes>
+      <segment>
+        <source>ضيف منتج — بيظهر بس اللي ليه رصيد في <ph id="0" equiv="warehouse" disp="name"/></source>
+        <target>Add a product — only what <ph id="0" equiv="warehouse" disp="name"/> has in stock shows</target>
+      </segment>
+    </unit>
+    <unit id="transfer.pickFromFirst">
+      <notes>
+        <note category="location">src/app/features/transfers/transfer-page.ts:151</note>
+      </notes>
+      <segment>
+        <source>اختار المخزن اللي هتحوّل منه الأول</source>
+        <target>Choose the warehouse to transfer from first</target>
+      </segment>
+    </unit>
+    <unit id="transfer.reading">
+      <notes>
+        <note category="location">src/app/features/transfers/transfer-page.ts:292</note>
+        <note category="location">src/app/features/transfers/transfer-page.ts:361</note>
+      </notes>
+      <segment>
+        <source>بنشوف المتاح…</source>
+        <target>Checking what's available…</target>
+      </segment>
+    </unit>
+    <unit id="transfer.available">
+      <notes>
+        <note category="location">src/app/features/transfers/transfer-page.ts:293</note>
+      </notes>
+      <segment>
+        <source>متاح في <ph id="0" equiv="warehouse" disp="this.source()?.name ?? &apos;&apos;"/> <ph id="1" equiv="quantity" disp="this.number(line.available)"/></source>
+        <target>Available in <ph id="0" equiv="warehouse" disp="this.source()?.name ?? &apos;&apos;"/>: <ph id="1" equiv="quantity" disp="this.number(line.available)"/></target>
+      </segment>
+    </unit>
+    <unit id="transfer.readFailed">
+      <notes>
+        <note category="location">src/app/features/transfers/transfer-page.ts:300</note>
+      </notes>
+      <segment>
+        <source>مقدرناش نعرف المتاح</source>
+        <target>We couldn't check what's available</target>
+      </segment>
+    </unit>
+    <unit id="transfer.stopped">
+      <notes>
+        <note category="location">src/app/features/transfers/transfer-page.ts:306</note>
+      </notes>
+      <segment>
+        <source>المنتج موقوف — شيل السطر</source>
+        <target>This product is inactive — remove the line</target>
+      </segment>
+    </unit>
+    <unit id="transfer.nothing">
+      <notes>
+        <note category="location">src/app/features/transfers/transfer-page.ts:309</note>
+      </notes>
+      <segment>
+        <source>مفيش منه في <ph id="0" equiv="warehouse" disp="this.source()?.name ?? &apos;&apos;"/> — شيل السطر</source>
+        <target>None of it in <ph id="0" equiv="warehouse" disp="this.source()?.name ?? &apos;&apos;"/> — remove the line</target>
+      </segment>
+    </unit>
+    <unit id="transfer.quantityNeeded">
+      <notes>
+        <note category="location">src/app/features/transfers/transfer-page.ts:313</note>
+      </notes>
+      <segment>
+        <source>اكتب كمية أكبر من صفر، ولحد ٣ أرقام عشرية</source>
+        <target>Enter a quantity above zero, with up to 3 decimals</target>
+      </segment>
+    </unit>
+    <unit id="transfer.ask">
+      <notes>
+        <note category="location">src/app/features/transfers/transfer-page.ts:334</note>
+      </notes>
+      <segment>
+        <source>ابعت الطلب لأمين المخزن</source>
+        <target>Send the request to the keeper</target>
+      </segment>
+    </unit>
+    <unit id="transfer.confirmPrint">
+      <notes>
+        <note category="location">src/app/features/transfers/transfer-page.ts:336</note>
+      </notes>
+      <segment>
+        <source>أكّد التحويل واطبع الإذن</source>
+        <target>Confirm and print the slip</target>
+      </segment>
+    </unit>
+    <unit id="transfer.confirm">
+      <notes>
+        <note category="location">src/app/features/transfers/transfer-page.ts:336</note>
+      </notes>
+      <segment>
+        <source>أكّد التحويل</source>
+        <target>Confirm the transfer</target>
+      </segment>
+    </unit>
+    <unit id="transfer.noFrom">
+      <notes>
+        <note category="location">src/app/features/transfers/transfer-page.ts:341</note>
+      </notes>
+      <segment>
+        <source>اختار المخزن اللي هتحوّل منه</source>
+        <target>Choose the warehouse to transfer from</target>
+      </segment>
+    </unit>
+    <unit id="transfer.noTo">
+      <notes>
+        <note category="location">src/app/features/transfers/transfer-page.ts:344</note>
+      </notes>
+      <segment>
+        <source>اختار المخزن اللي هتحوّل له</source>
+        <target>Choose the warehouse to transfer to</target>
+      </segment>
+    </unit>
+    <unit id="transfer.noLines">
+      <notes>
+        <note category="location">src/app/features/transfers/transfer-page.ts:348</note>
+      </notes>
+      <segment>
+        <source>ضيف منتج واحد على الأقل</source>
+        <target>Add at least one product</target>
+      </segment>
+    </unit>
+    <unit id="transfer.fixOne">
+      <notes>
+        <note category="location">src/app/features/transfers/transfer-page.ts:354</note>
+      </notes>
+      <segment>
+        <source>سطر واحد محتاج تصليح قبل التأكيد</source>
+        <target>One line needs fixing before you confirm</target>
+      </segment>
+    </unit>
+    <unit id="transfer.fixTwo">
+      <notes>
+        <note category="location">src/app/features/transfers/transfer-page.ts:355</note>
+      </notes>
+      <segment>
+        <source>سطرين محتاجين تصليح قبل التأكيد</source>
+        <target>Two lines need fixing before you confirm</target>
+      </segment>
+    </unit>
+    <unit id="transfer.fixFew">
+      <notes>
+        <note category="location">src/app/features/transfers/transfer-page.ts:356</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="count" disp="n"/> سطور محتاجة تصليح قبل التأكيد</source>
+        <target><ph id="0" equiv="count" disp="n"/> lines need fixing before you confirm</target>
+      </segment>
+    </unit>
+    <unit id="transfer.fixOther">
+      <notes>
+        <note category="location">src/app/features/transfers/transfer-page.ts:357</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="count" disp="n"/> سطر محتاج تصليح قبل التأكيد</source>
+        <target><ph id="0" equiv="count" disp="n"/> lines need fixing before you confirm</target>
+      </segment>
+    </unit>
+    <unit id="transfer.reasonNeeded">
+      <notes>
+        <note category="location">src/app/features/transfers/transfer-page.ts:363</note>
+      </notes>
+      <segment>
+        <source>اكتب سبب الطلب</source>
+        <target>Enter the reason for the request</target>
+      </segment>
+    </unit>
+    <unit id="transfer.asked">
+      <notes>
+        <note category="location">src/app/features/transfers/transfer-page.ts:380</note>
+      </notes>
+      <segment>
+        <source>الطلب اتبعت. هيوصلك إشعار لما يتردّ عليه.</source>
+        <target>Request sent. You'll be notified when it's answered.</target>
+      </segment>
+    </unit>
+    <unit id="transfer.slipFailed">
+      <notes>
+        <note category="location">src/app/features/transfers/transfer-page.ts:411</note>
+      </notes>
+      <segment>
+        <source>التحويل اتعمل، بس الإذن متفتحش. اطبعه من هنا.</source>
+        <target>The transfer is saved, but its slip didn't open. Print it from here.</target>
+      </segment>
+    </unit>
+    <unit id="transfer.done">
+      <notes>
+        <note category="location">src/app/features/transfers/transfer-page.ts:414</note>
+      </notes>
+      <segment>
+        <source>اتعمل التحويل <ph id="0" equiv="number" disp="made.number"/>.</source>
+        <target>Transfer <ph id="0" equiv="number" disp="made.number"/> is done.</target>
+      </segment>
+    </unit>
+    <unit id="transfers.new">
+      <notes>
+        <note category="location">src/app/features/transfers/transfers-page.html:3,7</note>
+      </notes>
+      <segment>
+        <source>+ تحويل جديد</source>
+        <target>+ New transfer</target>
+      </segment>
+    </unit>
+    <unit id="transfers.filters">
+      <notes>
+        <note category="location">src/app/features/transfers/transfers-page.html:14,16</note>
+      </notes>
+      <segment>
+        <source>فلاتر التحويلات</source>
+        <target>Transfer filters</target>
+      </segment>
+    </unit>
+    <unit id="transfers.search">
+      <notes>
+        <note category="location">src/app/features/transfers/transfers-page.html:17,18</note>
+      </notes>
+      <segment>
+        <source>رقم التحويل أو المنتج</source>
+        <target>Transfer number or product</target>
+      </segment>
+    </unit>
+    <unit id="transfers.loadFailed">
+      <notes>
+        <note category="location">src/app/features/transfers/transfers-page.html:49,50</note>
+      </notes>
+      <segment>
+        <source>مقدرناش نجيب التحويلات</source>
+        <target>We couldn't load the transfers</target>
+      </segment>
+    </unit>
+    <unit id="transfers.empty">
+      <notes>
+        <note category="location">src/app/features/transfers/transfers-page.html:51,52</note>
+      </notes>
+      <segment>
+        <source>مفيش تحويلات</source>
+        <target>No transfers</target>
+      </segment>
+    </unit>
+    <unit id="transfers.emptyHint">
+      <notes>
+        <note category="location">src/app/features/transfers/transfers-page.html:53,55</note>
+      </notes>
+      <segment>
+        <source>اعمل تحويل جديد، أو غيّر البحث والفلاتر.</source>
+        <target>Make a new transfer, or change the search and filters.</target>
+      </segment>
+    </unit>
+    <unit id="transfers.closing">
+      <notes>
+        <note category="location">src/app/features/transfers/transfers-page.html:68,70</note>
+      </notes>
+      <segment>
+        <source>إيقاف المخزن</source>
+        <target>Warehouse closing</target>
+      </segment>
+    </unit>
+    <unit id="transfers.items">
+      <notes>
+        <note category="location">src/app/features/transfers/transfers-page.ts:89</note>
+      </notes>
+      <segment>
+        <source>الأصناف</source>
+        <target>Items</target>
+      </segment>
+    </unit>
+    <unit id="count.items.zero">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:84</note>
+      </notes>
+      <segment>
+        <source>مفيش أصناف</source>
+        <target>No items</target>
+      </segment>
+    </unit>
+    <unit id="count.items.one">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:85</note>
+      </notes>
+      <segment>
+        <source>صنف واحد</source>
+        <target>1 item</target>
+      </segment>
+    </unit>
+    <unit id="count.items.two">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:86</note>
+      </notes>
+      <segment>
+        <source>صنفين</source>
+        <target>2 items</target>
+      </segment>
+    </unit>
+    <unit id="count.items.few">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:87</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="count" disp="n"/> أصناف</source>
+        <target><ph id="0" equiv="count" disp="n"/> items</target>
+      </segment>
+    </unit>
+    <unit id="count.items.other">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:88</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="count" disp="n"/> صنف</source>
+        <target><ph id="0" equiv="count" disp="n"/> items</target>
+      </segment>
+    </unit>
+    <unit id="count.units.zero">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:95</note>
+      </notes>
+      <segment>
+        <source>ولا قطعة</source>
+        <target>0 units</target>
+      </segment>
+    </unit>
+    <unit id="count.units.one">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:96</note>
+      </notes>
+      <segment>
+        <source>قطعة واحدة</source>
+        <target>1 unit</target>
+      </segment>
+    </unit>
+    <unit id="count.units.two">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:97</note>
+      </notes>
+      <segment>
+        <source>قطعتين</source>
+        <target>2 units</target>
+      </segment>
+    </unit>
+    <unit id="count.units.few">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:98</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="count" disp="n"/> قطع</source>
+        <target><ph id="0" equiv="count" disp="n"/> units</target>
+      </segment>
+    </unit>
+    <unit id="count.units.other">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:99</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="count" disp="n"/> قطعة</source>
+        <target><ph id="0" equiv="count" disp="n"/> units</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

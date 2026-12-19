@@ -1,0 +1,32 @@
+// «التحويلات», its details and «طلباتي» — on the list pattern (D143).
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-inline-size: 0;
+}
+
+.number {
+  color: var(--sr-gold);
+  font-family: var(--sr-font-mono);
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.answer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.why {
+  color: var(--sr-text-muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,73 @@
+<sr-page-header [crumbs]="crumbs" [heading]="title">
+  @if (canCreate()) {
+    <a srButton variant="primary" routerLink="/stores/transfers/new" i18n="@@transfers.new">+ تحويل جديد</a>
+  }
+</sr-page-header>
+
+@if (canCreate()) {
+  <sr-tabs [ariaLabel]="title" [tabs]="tabs" [selected]="open()" (selectedChange)="openTab($event)" #tabList />
+}
+
+@if (open() === 'requests') {
+  <sr-my-requests />
+} @else {
+  <sr-filter-bar i18n-label="@@transfers.filters" label="فلاتر التحويلات">
+    <sr-search
+      i18n-label="@@transfers.search"
+      label="رقم التحويل أو المنتج"
+      [value]="list.filter('search')"
+      (searched)="list.setFilter('search', $event)"
+    />
+    @if (warehouseOptions().length) {
+      <sr-filter-select
+        i18n-label="@@stock.warehouse"
+        label="المخزن"
+        [options]="warehouseOptions()"
+        [value]="list.filter('warehouseId') || null"
+        (valueChange)="list.setFilter('warehouseId', $event)"
+      />
+    }
+    <sr-filter-dates
+      i18n-label="@@statement.date"
+      label="التاريخ"
+      [maxDate]="today"
+      [from]="list.filter('from') || null"
+      [to]="list.filter('to') || null"
+      (fromChange)="list.setFilter('from', $event)"
+      (toChange)="list.setFilter('to', $event)"
+    />
+  </sr-filter-bar>
+
+  <sr-table
+    [caption]="title"
+    [columns]="columns"
+    [rows]="list.items()"
+    [loading]="list.loading()"
+    [error]="list.error()"
+    (retry)="list.reload()"
+    i18n-errorHeading="@@transfers.loadFailed"
+    errorHeading="مقدرناش نجيب التحويلات"
+    i18n-emptyHeading="@@transfers.empty"
+    emptyHeading="مفيش تحويلات"
+    i18n-emptyMessage="@@transfers.emptyHint"
+    emptyMessage="اعمل تحويل جديد، أو غيّر البحث والفلاتر."
+    [page]="list.page()"
+    [pageSize]="list.pageSize()"
+    [total]="list.total()"
+    (pageChange)="list.setPage($event)"
+    (pageSizeChange)="list.setPageSize($event)"
+    minWidth="920px"
+  >
+    <ng-template srCell="number" [srCellOf]="list.items()" let-row>
+      <a class="number" [routerLink]="['/stores/transfers', row.id]"><bdi>{{ row.number }}</bdi></a>
+    </ng-template>
+    <ng-template srCell="date" [srCellOf]="list.items()" let-row>{{ row.date | srDate: 'dateTime' }}</ng-template>
+    <ng-template srCell="from" [srCellOf]="list.items()" let-row>
+      {{ row.fromName }}
+      @if (row.reason === 'WarehouseClosing') {
+        <sr-chip i18n="@@transfers.closing">إيقاف المخزن</sr-chip>
+      }
+    </ng-template>
+    <ng-template srCell="totalQuantity" [srCellOf]="list.items()" let-row>{{ row.totalQuantity | srNumber: 3 }}</ng-template>
+  </sr-table>
+}

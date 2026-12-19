@@ -76,7 +76,7 @@ export const navGroups: readonly NavGroup[] = [
     items: [
       { path: 'stock', label: $localize`:@@nav.stores.stock:المخزون`, permission: 'Inventory.Stock.View' },
       { path: 'products', label: $localize`:@@nav.stores.products:المنتجات`, permission: 'Inventory.Products.View' },
-      { path: 'transfers', label: $localize`:@@nav.stores.transfers:التحويلات` },
+      { path: 'transfers', label: $localize`:@@nav.stores.transfers:التحويلات`, permission: 'Inventory.Transfers.View' },
       { path: 'count', label: $localize`:@@nav.stores.count:الجرد` },
       { path: 'warehouses', label: $localize`:@@nav.stores.warehouses:المخازن`, permission: 'Inventory.Warehouses.View' },
     ],

@@ -11,6 +11,7 @@ import { createListQuery } from '../../shared/list/list-query';
 import { SrNumberPipe, formatDate, formatNumber } from '../../shared/pipes/format.pipes';
 import { countProducts, countWarehouses, counted } from '../../shared/text/counts';
 import {
+  Button,
   CellDef,
   Crumb,
   FilterBar,
@@ -41,6 +42,7 @@ const TOTAL_WIDTH = 230;
 @Component({
   selector: 'sr-stock-matrix-page',
   imports: [
+    Button,
     CellDef,
     ExportButton,
     FilterBar,
@@ -75,6 +77,7 @@ export class StockMatrixPage {
   protected readonly crumbs: readonly Crumb[] = [{ label: $localize`:@@nav.stores:المخازن` }, { label: this.exportTitle }];
 
   protected readonly canExport = computed(() => this.auth.can(InventoryPermissions.stockExport));
+  protected readonly canTransfer = computed(() => this.auth.can(InventoryPermissions.transfersCreate));
   protected readonly canOpen = computed(() => this.auth.can(InventoryPermissions.productsView));
 
   /** When the numbers on screen arrived. */

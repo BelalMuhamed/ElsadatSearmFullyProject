@@ -23,14 +23,19 @@
         <b class="pts" i18n="@@productFile.points">{{ shown.pointsPerUnit | srNumber }} نقطة للقطعة</b>
       </p>
     </div>
-    @if (canUpdate()) {
+    @if (canUpdate() || canTransfer()) {
       <div class="actions">
-        @if (shown.isActive) {
-          <button srButton variant="ghost" type="button" (click)="setActive(false)" i18n="@@productFile.stop">وقّف المنتج</button>
-        } @else {
-          <button srButton type="button" (click)="setActive(true)" i18n="@@productFile.restart">رجّع المنتج</button>
+        @if (canUpdate()) {
+          @if (shown.isActive) {
+            <button srButton variant="ghost" type="button" (click)="setActive(false)" i18n="@@productFile.stop">وقّف المنتج</button>
+          } @else {
+            <button srButton type="button" (click)="setActive(true)" i18n="@@productFile.restart">رجّع المنتج</button>
+          }
+          <button srButton type="button" (click)="edit()" i18n="@@productFile.edit">عدّل المنتج</button>
         }
-        <button srButton type="button" (click)="edit()" i18n="@@productFile.edit">عدّل المنتج</button>
+        @if (canTransfer()) {
+          <a srButton routerLink="/stores/transfers/new" [queryParams]="{ from: warehouse()?.warehouseId, product: shown.id }" i18n="@@productFile.transfer">حوّل لمخزن تاني</a>
+        }
       </div>
     }
   </header>

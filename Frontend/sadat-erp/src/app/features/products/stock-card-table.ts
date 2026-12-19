@@ -38,6 +38,7 @@ type CardRow = Pick<StockCardLine, 'id' | 'typeLabel' | 'balance'> & Partial<Sto
 /** The page of each document a line opens, and who may open it. A module adds its own with its screen. */
 const documentPages: Readonly<Record<string, { readonly permission: string; readonly path: string }>> = {
   JournalEntry: { permission: AccountingPermissions.journalView, path: '/accounts/journal' },
+  StockTransfer: { permission: InventoryPermissions.transfersView, path: '/stores/transfers' },
 };
 
 /**

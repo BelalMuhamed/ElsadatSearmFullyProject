@@ -59,6 +59,10 @@ export class ProductFilePage {
   );
 
   protected readonly canUpdate = computed(() => this.auth.can(InventoryPermissions.productsUpdate));
+  /** «حوّل لمخزن تاني»: the open warehouse has some of it to move. */
+  protected readonly canTransfer = computed(
+    () => this.auth.can(InventoryPermissions.transfersCreate) && !!this.product()?.isActive && (this.warehouse()?.quantity ?? 0) > 0,
+  );
   protected readonly canSeeCard = computed(() => this.auth.can(InventoryPermissions.stockView));
 
   protected readonly crumbs = computed<readonly Crumb[]>(() => [

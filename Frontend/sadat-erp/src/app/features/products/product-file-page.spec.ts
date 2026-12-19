@@ -126,7 +126,7 @@ describe('ProductFilePage (screen 32)', () => {
     expect(rows[0]).toContain('رصيد أول المدة');
     expect(rows[0]).toContain('٢٤');
     expect(rows[2]).toContain('١٢٫٥');
-    expect(all('tbody a').map((link) => link.getAttribute('href'))).toEqual(['/accounts/journal/3']); // no page for a transfer yet
+    expect(all('tbody a').map((link) => link.getAttribute('href'))).toEqual(['/accounts/journal/3']); // no transfers permission
     expect(text(root())).not.toContain('تكلفة الوحدة');
     expect(text(root())).not.toContain('عدّل المنتج');
   });

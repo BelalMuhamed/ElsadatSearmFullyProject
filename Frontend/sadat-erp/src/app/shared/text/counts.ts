@@ -78,6 +78,28 @@ export function countProducts(locale: string, count: number): string {
   });
 }
 
+/** «٣ أصناف». */
+export function countItems(locale: string, count: number): string {
+  return counted(locale, count, {
+    zero: $localize`:@@count.items.zero:مفيش أصناف`,
+    one: $localize`:@@count.items.one:صنف واحد`,
+    two: $localize`:@@count.items.two:صنفين`,
+    few: (n) => $localize`:@@count.items.few:${n}:count: أصناف`,
+    other: (n) => $localize`:@@count.items.other:${n}:count: صنف`,
+  });
+}
+
+/** «٦٠ قطعة»; a quantity may have decimals. */
+export function countUnits(locale: string, count: number): string {
+  return counted(locale, count, {
+    zero: $localize`:@@count.units.zero:ولا قطعة`,
+    one: $localize`:@@count.units.one:قطعة واحدة`,
+    two: $localize`:@@count.units.two:قطعتين`,
+    few: (n) => $localize`:@@count.units.few:${n}:count: قطع`,
+    other: (n) => $localize`:@@count.units.other:${n}:count: قطعة`,
+  });
+}
+
 /** «٤ مخازن». */
 export function countWarehouses(locale: string, count: number): string {
   return counted(locale, count, {

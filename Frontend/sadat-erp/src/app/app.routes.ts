@@ -33,6 +33,9 @@ const screens: Readonly<Record<string, Route['loadComponent']>> = {
   'stores/stock': () => import('./features/stock/stock-matrix-page').then((m) => m.StockMatrixPage),
   'stores/warehouses': () => import('./features/warehouses/warehouses-page').then((m) => m.WarehousesPage),
   'stores/warehouses/:id/opening-stock': () => import('./features/warehouses/opening-stock-page').then((m) => m.OpeningStockPage),
+  'stores/transfers': () => import('./features/transfers/transfers-page').then((m) => m.TransfersPage),
+  'stores/transfers/new': () => import('./features/transfers/transfer-page').then((m) => m.TransferPage),
+  'stores/transfers/:id': () => import('./features/transfers/transfer-details-page').then((m) => m.TransferDetailsPage),
   'stores/products': () => import('./features/products/products-page').then((m) => m.ProductsPage),
   'stores/products/import': () => import('./features/products/products-import-page').then((m) => m.ProductsImportPage),
   'stores/products/:id': () => import('./features/products/product-file-page').then((m) => m.ProductFilePage),
@@ -51,6 +54,7 @@ const guarded: Readonly<Record<string, Partial<Route>>> = {
   'admin/leave-types': { canDeactivate: [unsavedChangesGuard], runGuardsAndResolvers: 'paramsOrQueryParamsChange' },
   'hr/departments': { canDeactivate: [unsavedChangesGuard] },
   'stores/products': { canDeactivate: [unsavedChangesGuard], runGuardsAndResolvers: 'paramsOrQueryParamsChange' },
+  'stores/transfers/new': { canDeactivate: [unsavedChangesGuard] },
   'accounts/journal/new': { canDeactivate: [unsavedChangesGuard] },
   'accounts/journal/:id': { canDeactivate: [unsavedChangesGuard] },
 };
@@ -119,6 +123,8 @@ export const routes: Routes = [
       page('stores/products/import', $localize`:@@route.productsImport:استيراد منتجات`, InventoryPermissions.productsImport),
       page('stores/products/:id', $localize`:@@route.productFile:ملف المنتج`, InventoryPermissions.productsView),
       page('stores/warehouses/:id/opening-stock', $localize`:@@route.openingStock:رصيد افتتاحي`, InventoryPermissions.warehousesUpdate),
+      page('stores/transfers/new', $localize`:@@route.newTransfer:تحويل بين مخزنين`, InventoryPermissions.transfersCreate),
+      page('stores/transfers/:id', $localize`:@@route.transfer:تحويل`, InventoryPermissions.transfersView),
       page('approvals', $localize`:@@route.approvals:مركز الموافقات`),
       page('notifications', $localize`:@@route.notifications:الإشعارات`),
       {

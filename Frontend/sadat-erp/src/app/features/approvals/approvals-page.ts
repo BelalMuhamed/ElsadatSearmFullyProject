@@ -20,6 +20,7 @@ import {
   ConfirmService,
   Field,
   InputControl,
+  ModalService,
   Note,
   PageHeader,
   RowKey,
@@ -34,6 +35,7 @@ import {
   Tabs,
   ToastService,
 } from '../../shared/ui';
+import { RequestModal, RequestModalData } from '../transfers/request-modal';
 import { UserActions } from '../users/user-actions';
 import {
   ApprovalGroup,
@@ -109,6 +111,7 @@ export class ApprovalsPage {
   private readonly counts = inject(TopCounts);
   private readonly injector = inject(Injector);
   private readonly language = inject(LanguageService);
+  private readonly modal = inject(ModalService);
   private readonly toast = inject(ToastService);
   private readonly userActions = inject(UserActions);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
@@ -217,7 +220,17 @@ export class ApprovalsPage {
   protected readonly busy = signal<number | null>(null);
 
   protected async approve(row: ApprovalRow): Promise<void> {
+    if (row.type === approvalType.stockTransfer && row.subjectId !== null) {
+      await this.reviewTransfer(row.subjectId);
+      return;
+    }
     await this.decide(row, () => firstValueFrom(this.approvals.approve(row.id)), $localize`:@@approvals.approved:اتوافق على الطلب.`);
+  }
+
+  /** D148: the goods and their quantities are looked at, and lowered if need be, before approving. */
+  private async reviewTransfer(id: number): Promise<void> {
+    const ref = this.modal.open<boolean, RequestModalData>(RequestModal, { data: { id, isMine: false } });
+    this.afterDecision((await firstValueFrom(ref.closed)) ? 1 : 0);
   }
 
   /** D94: the forgotten password is answered here, the same way as on the users screens. */

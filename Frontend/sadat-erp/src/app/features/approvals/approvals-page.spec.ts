@@ -21,6 +21,7 @@ const request = (id: number, more: Partial<ApprovalItem> = {}): ApprovalItem => 
   id,
   type: approvalType.permissionRequest,
   group: 5,
+  subjectId: null,
   title: `يوسف عايز «الفواتير ${id} · عرض»`,
   details: 'فئته «محاسب»',
   blockedReason: null,

@@ -2,6 +2,9 @@
   @if (canExport()) {
     <sr-export-button [title]="exportTitle" path="stock/matrix/export" fileNamePrefix="stock-matrix" whole [list]="list" />
   }
+  @if (canTransfer()) {
+    <a srButton variant="primary" routerLink="/stores/transfers/new" i18n="@@route.newTransfer">تحويل بين مخزنين</a>
+  }
 </sr-page-header>
 
 <sr-filter-bar i18n-label="@@stock.filters" label="فلاتر المخزون">

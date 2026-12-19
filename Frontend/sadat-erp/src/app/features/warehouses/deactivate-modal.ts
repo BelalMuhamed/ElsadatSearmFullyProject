@@ -11,6 +11,7 @@ import { InventoryPermissions } from '../../core/permissions/permission-codes';
 import { openPdf } from '../../shared/export/open-pdf';
 import { formatMoney, formatNumber } from '../../shared/pipes/format.pipes';
 import { Button, DialogBody, DialogFooter, DialogHeader, Field, InputControl, Note, Skeleton } from '../../shared/ui';
+import { TransfersService } from '../transfers/transfers.service';
 import { DeactivatedWarehouse } from './warehouses.models';
 import { WarehousesService } from './warehouses.service';
 
@@ -91,6 +92,7 @@ export interface DeactivateModalData {
 })
 export class DeactivateModal {
   private readonly service = inject(WarehousesService);
+  private readonly transfers = inject(TransfersService);
   private readonly language = inject(LanguageService);
   private readonly document = inject(DOCUMENT);
   private readonly warehouse = inject<DeactivateModalData>(DIALOG_DATA);
@@ -154,7 +156,7 @@ export class DeactivateModal {
     this.printing.set(true);
     this.failure.set(null);
     try {
-      await openPdf(this.document, this.service.transferSlip(transferId));
+      await openPdf(this.document, this.transfers.slip(transferId));
     } catch (error: unknown) {
       this.failed(error);
     } finally {

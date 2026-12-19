@@ -70,6 +70,10 @@ export const InventoryPermissions = {
   stockExport: 'Inventory.Stock.Export',
   /** The transfers and their printed slip. */
   transfersView: 'Inventory.Transfers.View',
+  /** Moving goods out of my warehouse, or asking for them out of another (D146). */
+  transfersCreate: 'Inventory.Transfers.Create',
+  /** Sensitive (▲): moving out of any warehouse at once, and answering every request. */
+  transfersApprove: 'Inventory.Transfers.Approve',
   warehousesView: 'Inventory.Warehouses.View',
   warehousesCreate: 'Inventory.Warehouses.Create',
   /** Names, keeper, default, and the opening stock. */

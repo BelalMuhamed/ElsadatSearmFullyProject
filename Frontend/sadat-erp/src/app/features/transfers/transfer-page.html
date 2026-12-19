@@ -1,0 +1,135 @@
+<header class="head">
+  <h1 class="h1" i18n="@@route.newTransfer">تحويل بين مخزنين</h1>
+  <a srButton size="lg" [routerLink]="back()" i18n="@@transfer.cancel">إلغاء</a>
+</header>
+
+@if (error(); as failed) {
+  <sr-state kind="error" i18n-heading="@@transfer.loadFailed" heading="مقدرناش نجيب المخازن" [error]="failed" (retry)="reload()" />
+} @else if (warehouses(); as list) {
+  <div class="route">
+    <label class="warehouse">
+      <span class="side" i18n="@@transfer.from">من</span>
+      <select class="from" (change)="pickFrom($event)">
+        <option value="" [selected]="from() === null" i18n="@@transfer.pickWarehouse">اختار مخزن</option>
+        @for (item of list; track item.id) {
+          <option [value]="item.id" [selected]="item.id === from()" [disabled]="item.status === 'Counting' || item.id === to()">
+            {{ item.name }}
+            @if (item.status === 'Counting') {
+              <ng-container i18n="@@transfer.countingOption">· عليه جرد شغال</ng-container>
+            }
+          </option>
+        }
+      </select>
+      <span class="hint">
+        @if (source()?.isMine) {
+          <ng-container i18n="@@transfer.mine">مخزنك</ng-container>
+        } @else if (asks()) {
+          <ng-container i18n="@@transfer.needsKeeper">مش مخزنك — أمينه لازم يوافق</ng-container>
+        } @else {
+          <ng-container i18n="@@transfer.tapToChange">اضغط تغيّر</ng-container>
+        }
+      </span>
+    </label>
+
+    <button class="swap" type="button" (click)="swap()" i18n-aria-label="@@transfer.swap" aria-label="بدّل المخزنين">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4l4 4-4 4M20 8H8M8 20l-4-4 4-4M4 16h12" /></svg>
+    </button>
+
+    <label class="warehouse target">
+      <span class="side" i18n="@@transfer.to">إلى</span>
+      <select class="to" (change)="pickTo($event)">
+        <option value="" [selected]="to() === null" i18n="@@transfer.pickWarehouse">اختار مخزن</option>
+        @for (item of list; track item.id) {
+          <option [value]="item.id" [selected]="item.id === to()" [disabled]="item.status === 'Counting' || item.id === from()">
+            {{ item.name }}
+            @if (item.status === 'Counting') {
+              <ng-container i18n="@@transfer.countingOption">· عليه جرد شغال</ng-container>
+            }
+          </option>
+        }
+      </select>
+      <span class="hint">
+        @if (target()?.isMine) {
+          <ng-container i18n="@@transfer.mine">مخزنك</ng-container>
+        } @else {
+          <ng-container i18n="@@transfer.tapToChange">اضغط تغيّر</ng-container>
+        }
+      </span>
+    </label>
+  </div>
+
+  <div class="add">
+    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+    <sr-combobox
+      required
+      i18n-ariaLabel="@@transfer.addProduct"
+      ariaLabel="ضيف منتج"
+      [placeholder]="addLabel()"
+      [disabled]="from() === null"
+      [search]="searchProducts"
+      (valueChange)="add($event)"
+    />
+  </div>
+
+  @if (failure(); as failed) {
+    <sr-note tone="bad" role="alert">{{ failed.message }}</sr-note>
+  }
+
+  <ul class="lines" tabindex="-1" i18n-aria-label="@@transfer.lines" aria-label="البضاعة">
+    @for (line of lines(); track line.productId) {
+      @let wrong = problem(line);
+      <li [class.bad]="wrong">
+        <div class="product">
+          <b>{{ line.name }}</b>
+          <span class="about" [id]="'held-' + line.productId" [attr.role]="wrong ? 'alert' : null">{{ wrong || held(line) }}</span>
+          @if (line.failed) {
+            <button srButton variant="text" size="sm" type="button" (click)="readAll()" i18n="@@state.retry">حاول تاني</button>
+          }
+        </div>
+        <div class="quantity" role="group" i18n-aria-label="@@transfer.quantityOf" aria-label="كمية {{ line.name }}">
+          <button type="button" [disabled]="!canLess(line)" (click)="step(line, -1)" i18n-aria-label="@@transfer.less" aria-label="قلّل">−</button>
+          <input
+            inputmode="decimal"
+            autocomplete="off"
+            i18n-aria-label="@@transfer.quantity"
+            aria-label="الكمية"
+            [attr.data-quantity]="line.productId"
+            [attr.aria-invalid]="wrong ? true : null"
+            [attr.aria-describedby]="'held-' + line.productId"
+            [value]="line.text"
+            (input)="type(line, $event)"
+          />
+          <button type="button" [disabled]="!canMore(line)" (click)="step(line, 1)" i18n-aria-label="@@transfer.more" aria-label="زوّد">+</button>
+        </div>
+        <button class="remove" type="button" (click)="remove(line)" i18n-aria-label="@@transfer.remove" aria-label="شيل {{ line.name }}">✕</button>
+      </li>
+    }
+  </ul>
+
+  @if (asks()) {
+    <sr-field
+      i18n-label="@@transfer.reason"
+      label="سبب الطلب"
+      required
+      i18n-hint="@@transfer.reasonHint"
+      hint="بيوصل لأمين المخزن والإدارة، وواحد منهم يكفي يوافق. الرصيد مش بيتحجز لحد ما يوافقوا."
+    >
+      <textarea srInput class="note" rows="2" [maxLength]="noteMaxLength" [value]="note()" (input)="note.set($any($event.target).value)"></textarea>
+    </sr-field>
+  } @else {
+    <sr-field i18n-label="@@transfer.note" label="ملاحظة" i18n-hint="@@transfer.noteHint" hint="بتتطبع على الإذن.">
+      <textarea srInput class="note" rows="2" [maxLength]="noteMaxLength" [value]="note()" (input)="note.set($any($event.target).value)"></textarea>
+    </sr-field>
+  }
+
+  <footer class="confirm">
+    <b aria-live="polite">{{ summary() }}</b>
+    <span class="go">
+      <button srButton variant="primary" size="lg" type="button" [loading]="busy()" [disabledReason]="blocked()" (click)="confirm()">{{ action() }}</button>
+    </span>
+  </footer>
+} @else {
+  <sr-skeleton height="110px" />
+  <sr-skeleton height="56px" />
+  <sr-skeleton height="240px" />
+}
