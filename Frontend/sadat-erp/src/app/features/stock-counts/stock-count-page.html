@@ -1,0 +1,180 @@
+<sr-page-header [crumbs]="crumbs()" [heading]="heading()" [sub]="sub()">
+  @if (count(); as open) {
+    <sr-chip [tone]="statuses[open.status].tone">{{ open.status === 'InProgress' ? progress() : statuses[open.status].label }}</sr-chip>
+    @if (open.canCount) {
+      <a srButton [routerLink]="['/stores/count', open.id, 'import']" i18n="@@stockCount.import">استيراد العدّ من Excel</a>
+    }
+    @if (open.status === 'InProgress') {
+      <button srButton type="button" [loading]="printing()" (click)="print()" i18n="@@stockCount.print">اطبع ورقة العدّ</button>
+    }
+    <button srButton type="button" (click)="export()" i18n="@@export.button">تصدير Excel / PDF</button>
+  }
+</sr-page-header>
+
+@if (error(); as problem) {
+  <sr-state kind="error" i18n-heading="@@stockCount.openFailed" heading="مقدرناش نفتح الجرد" [error]="problem" [retryable]="problem.status !== 404" (retry)="reload()">
+    <a srButton routerLink="/stores/count" i18n="@@stockCount.all">كل الجرد</a>
+  </sr-state>
+} @else if (count(); as open) {
+  @if (open.status === 'Approved') {
+    <sr-note tone="ok">
+      <ng-container i18n="@@stockCount.approvedBy">اعتمده {{ open.approvedBy ?? '—' }} {{ when(open.approvedAt) }}.</ng-container>
+      @if (open.journalEntryNumber) {
+        <ng-container i18n="@@stockCount.entry">قيد التسوية:</ng-container>
+        @if (canOpenEntry()) {
+          <a class="number" [routerLink]="['/accounts/journal', open.journalEntryId]"><bdi>{{ open.journalEntryNumber }}</bdi></a>
+        } @else {
+          <bdi class="mono">{{ open.journalEntryNumber }}</bdi>
+        }
+      } @else {
+        <ng-container i18n="@@stockCount.withoutEntry">من غير قيد: صافي الفرق صفر.</ng-container>
+      }
+    </sr-note>
+  } @else if (open.status === 'Cancelled') {
+    <sr-note tone="bad" i18n="@@stockCount.cancelledBy">لغاه {{ open.cancelledBy ?? '—' }} {{ when(open.cancelledAt) }}. السبب: {{ open.cancelReason }}</sr-note>
+  } @else if (!open.canCount) {
+    <sr-note i18n="@@stockCount.notMine">العدّ لأمناء المخزن، أو اللي معاه صلاحية اعتماد الجرد. انت بتتفرج بس.</sr-note>
+  }
+
+  @let sums = totals();
+  <div class="sr-kpis">
+    <sr-kpi i18n-label="@@stockCount.matching" label="أصناف مطابقة" [tone]="sums.matching ? 'ok' : ''">{{ sums.matching | srNumber }}</sr-kpi>
+    <sr-kpi i18n-label="@@stockCount.short" label="ناقص" [tone]="sums.shortItems ? 'bad' : ''" [sub]="worth(sums.shortValue)">{{ amount(sums.shortItems, sums.shortQuantity) }}</sr-kpi>
+    <sr-kpi i18n-label="@@stockCount.over" label="زيادة" [sub]="worth(sums.overValue)">{{ amount(sums.overItems, sums.overQuantity) }}</sr-kpi>
+    @if (seesCost()) {
+      <sr-kpi gold i18n-label="@@stockCounts.net" label="صافي الفرق"><ng-container i18n="@@stockCount.pounds"><bdi>{{ signed(sums.netValue, true) }}</bdi> ج.م</ng-container></sr-kpi>
+    }
+  </div>
+
+  <div class="body" [class.closed]="open.status !== 'InProgress'">
+    <sr-table
+      i18n-caption="@@stockCount.sheet"
+      caption="العدّ"
+      [columns]="columns()"
+      [rows]="shown()"
+      [rowKey]="rowKey"
+      [rowTone]="rowTone"
+      [emptyHeading]="differencesOnly() ? noDifferences : noProducts"
+      minWidth="780px"
+    >
+      <div srTableHead class="head">
+        <h2 class="h2" i18n="@@stockCount.sheet">العدّ</h2>
+        @if (open.canCount) {
+          <p class="saved" role="status">
+            @if (failure(); as problem) {
+              <span class="bad" i18n="@@stockCount.saveFailed">متحفظش: {{ problem.message }}</span>
+              <button srButton size="sm" type="button" (click)="save()" i18n="@@state.retry">حاول تاني</button>
+            } @else if (saving()) {
+              <ng-container i18n="@@stockCount.saving">بيتحفظ…</ng-container>
+            } @else if (unsaved()) {
+              <ng-container i18n="@@stockCount.unsaved">لسه متحفظش</ng-container>
+            } @else {
+              <span class="ok" i18n="@@stockCount.saved">✓ كله محفوظ</span>
+            }
+          </p>
+        }
+        <span class="push"></span>
+        @if (open.canCount) {
+          <sr-combobox
+            compact
+            required
+            i18n-ariaLabel="@@stockCount.add"
+            ariaLabel="ضيف منتج مش في القايمة"
+            i18n-placeholder="@@stockCount.add"
+            placeholder="ضيف منتج مش في القايمة"
+            [search]="searchProducts"
+            (valueChange)="add($event)"
+          />
+        }
+        <sr-filter-toggle i18n-label="@@stockCount.only" label="الفروقات بس" [on]="differencesOnly()" (onChange)="showDifferences($event)" />
+      </div>
+
+      <ng-template srCell="name" [srCellOf]="shown()" let-row>
+        <span class="product">{{ row.saved.name }} <bdi class="mono">{{ row.saved.code }}</bdi></span>
+      </ng-template>
+      <ng-template srCell="book" [srCellOf]="shown()" let-row>{{ row.saved.bookQuantity | srNumber: 3 }}</ng-template>
+      <ng-template srCell="counted" [srCellOf]="shown()" let-row>
+        @if (open.canCount) {
+          <input
+            srInput
+            class="counted"
+            inputmode="decimal"
+            autocomplete="off"
+            [attr.data-counted]="row.productId"
+            [invalid]="isInvalid(row)"
+            [value]="row.text"
+            (input)="type(row, { text: $any($event.target).value })"
+            (blur)="left()"
+            (keydown.enter)="next($event)"
+            i18n-aria-label="@@stockCount.countedOf"
+            aria-label="الفعلي من {{ row.saved.name }}"
+          />
+          @if (isInvalid(row)) {
+            <span class="wrong" role="alert" i18n="@@stockCount.invalid">صفر أو أكبر، ولحد ٣ أرقام عشرية</span>
+          }
+        } @else {
+          {{ row.text || '—' }}
+        }
+      </ng-template>
+      <ng-template srCell="difference" [srCellOf]="shown()" let-row>
+        @let difference = differenceOf(row);
+        @if (difference === null) {
+          <span class="none">—</span>
+        } @else {
+          <bdi class="diff" [class.short]="difference < 0" [class.over]="difference > 0">{{ signed(difference) }}</bdi>
+        }
+      </ng-template>
+      <ng-template srCell="differenceValue" [srCellOf]="shown()" let-row>
+        @let value = valueOf(row);
+        @if (value) {
+          <bdi [class.bad]="value < 0" [class.info]="value > 0">{{ signed(value, true) }}</bdi>
+        } @else {
+          <span class="none">—</span>
+        }
+      </ng-template>
+      <ng-template srCell="note" [srCellOf]="shown()" let-row>
+        @if (open.canCount && (differenceOf(row) || row.note || row.saved.note)) {
+          <input
+            srInput
+            [attr.maxlength]="noteMaxLength"
+            [value]="row.note"
+            [placeholder]="notePlaceholder(row)"
+            (input)="type(row, { note: $any($event.target).value })"
+            (blur)="left()"
+            i18n-aria-label="@@stockCount.noteOf"
+            aria-label="ملاحظة على {{ row.saved.name }}"
+          />
+        } @else {
+          <span [class.none]="!row.note">{{ row.note || '—' }}</span>
+        }
+      </ng-template>
+    </sr-table>
+
+    @if (open.status === 'InProgress') {
+      <div class="side">
+        <sr-card i18n-heading="@@stockCount.approval" heading="الاعتماد">
+          <p class="text" i18n="@@stockCount.approvalText">بيظبط الرصيد على الفعلي، ويعمل قيد تسوية بالفرق.</p>
+          @if (seesCost()) {
+            <p class="line">
+              <span i18n="@@stockCount.entryLabel">قيد التسوية</span>
+              <b i18n="@@stockCount.entryValue">{{ money(sums.netValue) }} ج.م</b>
+            </p>
+          }
+          <p class="text" i18n="@@stockCount.frozen">المخزن مقفول لأي حركة لحد ما الجرد يتعتمد أو يتلغي.</p>
+        </sr-card>
+        @if (unexplained(); as names) {
+          <sr-note tone="warn" i18n="@@stockCount.unexplained">فيه فرق من غير ملاحظة ({{ names }}). مش إجباري، بس المراجع هيسأل.</sr-note>
+        }
+        <button srButton variant="primary" block type="button" [loading]="busy()" [disabledReason]="blocked()" (click)="approve()" i18n="@@stockCount.approve">اعتمد الجرد</button>
+        @if (blocked(); as why) {
+          <p class="why" aria-hidden="true">{{ why }}</p>
+        }
+        @if (open.canCount) {
+          <button srButton variant="ghost" block type="button" (click)="cancel()" i18n="@@stockCount.cancel">الغي الجرد</button>
+        }
+      </div>
+    }
+  </div>
+} @else {
+  <sr-skeleton height="320px" />
+}

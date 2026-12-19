@@ -27,7 +27,11 @@
                 <sr-chip tone="gold" i18n="@@warehouses.default">افتراضي</sr-chip>
               }
               @if (warehouse.status === 'Counting') {
-                <sr-chip tone="warn" i18n="@@warehouses.counting">جرد شغال</sr-chip>
+                @if (warehouse.runningCountId !== null && canSeeCounts()) {
+                  <a class="count" [routerLink]="['/stores/count', warehouse.runningCountId]"><sr-chip tone="warn" i18n="@@warehouses.countingLink">جرد شغال ←</sr-chip></a>
+                } @else {
+                  <sr-chip tone="warn" i18n="@@warehouses.counting">جرد شغال</sr-chip>
+                }
               } @else if (warehouse.status === 'Inactive') {
                 <sr-chip i18n="@@users.suspendedStatus">موقوف</sr-chip>
               } @else if (!warehouse.isDefault) {

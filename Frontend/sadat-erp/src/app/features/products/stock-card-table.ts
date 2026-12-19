@@ -39,6 +39,7 @@ type CardRow = Pick<StockCardLine, 'id' | 'typeLabel' | 'balance'> & Partial<Sto
 const documentPages: Readonly<Record<string, { readonly permission: string; readonly path: string }>> = {
   JournalEntry: { permission: AccountingPermissions.journalView, path: '/accounts/journal' },
   StockTransfer: { permission: InventoryPermissions.transfersView, path: '/stores/transfers' },
+  StockCount: { permission: InventoryPermissions.stockCountsView, path: '/stores/count' },
 };
 
 /**

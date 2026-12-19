@@ -1,0 +1,153 @@
+// Screen 34 — StockCount.dc.html, and the counts list.
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-inline-size: 0;
+}
+
+.number {
+  color: var(--sr-gold);
+  font-family: var(--sr-font-mono);
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 16px;
+  align-items: start;
+
+  &.closed {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+
+  h2 {
+    margin: 0;
+  }
+
+  .push {
+    flex: 1;
+  }
+
+  sr-combobox {
+    inline-size: 240px;
+  }
+}
+
+.saved {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--sr-text-muted);
+  font-size: 12.5px;
+}
+
+.product {
+  font-weight: 600;
+
+  bdi {
+    display: block;
+    color: var(--sr-text-muted);
+    font-size: 11.5px;
+    font-weight: 400;
+  }
+}
+
+.counted {
+  inline-size: 100%;
+  font-variant-numeric: tabular-nums;
+}
+
+.wrong {
+  display: block;
+  margin-block-start: 2px;
+  color: var(--sr-bad);
+  font-size: 12px;
+}
+
+.diff {
+  display: inline-block;
+  min-inline-size: 52px;
+  padding: 3px 10px;
+  border-radius: 8px;
+  background: var(--sr-ok-bg);
+  color: var(--sr-ok);
+  font-weight: 600;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+
+  &.short {
+    background: var(--sr-bad-bg);
+    color: var(--sr-bad);
+  }
+
+  &.over {
+    background: var(--sr-info-bg);
+    color: var(--sr-info);
+  }
+}
+
+.ok {
+  color: var(--sr-ok);
+}
+
+.bad {
+  color: var(--sr-bad);
+}
+
+.info {
+  color: var(--sr-info);
+}
+
+.none {
+  color: var(--sr-text-faint);
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.text,
+.why {
+  margin: 0;
+  color: var(--sr-text-muted);
+  font-size: 12.5px;
+  line-height: 1.8;
+}
+
+.why {
+  text-align: center;
+}
+
+.line {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0;
+  padding-block: 12px;
+  border-block: 1px solid var(--sr-line);
+}
+
+@media (max-width: 1100px) {
+  .body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

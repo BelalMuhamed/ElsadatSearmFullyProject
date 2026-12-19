@@ -3,7 +3,7 @@ import { Params, Route, Routes } from '@angular/router';
 import { authGuard, guestGuard, permissionGuard } from './core/auth/auth.guards';
 import { AccountingPermissions, AdminPermissions, InventoryPermissions } from './core/permissions/permission-codes';
 import { navGroups } from './layout/nav/nav-items';
-import { unsavedChangesGuard } from './shared/forms/unsaved-changes';
+import { saveBeforeLeavingGuard, unsavedChangesGuard } from './shared/forms/unsaved-changes';
 import { defaultFiltersGuard } from './shared/list/list-query';
 import { WEEK_DAYS, addDays, firstOfMonth, today } from './shared/ui/date/days';
 
@@ -36,6 +36,9 @@ const screens: Readonly<Record<string, Route['loadComponent']>> = {
   'stores/transfers': () => import('./features/transfers/transfers-page').then((m) => m.TransfersPage),
   'stores/transfers/new': () => import('./features/transfers/transfer-page').then((m) => m.TransferPage),
   'stores/transfers/:id': () => import('./features/transfers/transfer-details-page').then((m) => m.TransferDetailsPage),
+  'stores/count': () => import('./features/stock-counts/stock-counts-page').then((m) => m.StockCountsPage),
+  'stores/count/:id': () => import('./features/stock-counts/stock-count-page').then((m) => m.StockCountPage),
+  'stores/count/:id/import': () => import('./features/stock-counts/stock-count-import-page').then((m) => m.StockCountImportPage),
   'stores/products': () => import('./features/products/products-page').then((m) => m.ProductsPage),
   'stores/products/import': () => import('./features/products/products-import-page').then((m) => m.ProductsImportPage),
   'stores/products/:id': () => import('./features/products/product-file-page').then((m) => m.ProductFilePage),
@@ -55,6 +58,7 @@ const guarded: Readonly<Record<string, Partial<Route>>> = {
   'hr/departments': { canDeactivate: [unsavedChangesGuard] },
   'stores/products': { canDeactivate: [unsavedChangesGuard], runGuardsAndResolvers: 'paramsOrQueryParamsChange' },
   'stores/transfers/new': { canDeactivate: [unsavedChangesGuard] },
+  'stores/count/:id': { canDeactivate: [saveBeforeLeavingGuard] },
   'accounts/journal/new': { canDeactivate: [unsavedChangesGuard] },
   'accounts/journal/:id': { canDeactivate: [unsavedChangesGuard] },
 };
@@ -125,6 +129,8 @@ export const routes: Routes = [
       page('stores/warehouses/:id/opening-stock', $localize`:@@route.openingStock:رصيد افتتاحي`, InventoryPermissions.warehousesUpdate),
       page('stores/transfers/new', $localize`:@@route.newTransfer:تحويل بين مخزنين`, InventoryPermissions.transfersCreate),
       page('stores/transfers/:id', $localize`:@@route.transfer:تحويل`, InventoryPermissions.transfersView),
+      page('stores/count/:id', $localize`:@@route.stockCount:جرد`, InventoryPermissions.stockCountsView),
+      page('stores/count/:id/import', $localize`:@@stockCount.import:استيراد العدّ من Excel`, InventoryPermissions.stockCountsCreate),
       page('approvals', $localize`:@@route.approvals:مركز الموافقات`),
       page('notifications', $localize`:@@route.notifications:الإشعارات`),
       {

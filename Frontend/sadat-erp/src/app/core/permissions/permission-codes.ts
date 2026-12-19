@@ -74,6 +74,11 @@ export const InventoryPermissions = {
   transfersCreate: 'Inventory.Transfers.Create',
   /** Sensitive (▲): moving out of any warehouse at once, and answering every request. */
   transfersApprove: 'Inventory.Transfers.Approve',
+  stockCountsView: 'Inventory.StockCounts.View',
+  /** Starting, filling in and cancelling the counts of the warehouses I keep (D151). */
+  stockCountsCreate: 'Inventory.StockCounts.Create',
+  /** Sensitive (▲): approving any count, and counting any warehouse. */
+  stockCountsApprove: 'Inventory.StockCounts.Approve',
   warehousesView: 'Inventory.Warehouses.View',
   warehousesCreate: 'Inventory.Warehouses.Create',
   /** Names, keeper, default, and the opening stock. */

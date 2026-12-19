@@ -12018,5 +12018,821 @@
         <target>Remove <ph id="0" equiv="INTERPOLATION" disp="{{ keeper.name }}"/></target>
       </segment>
     </unit>
+    <unit id="route.stockCount">
+      <notes>
+        <note category="location">src/app/app.routes.ts:132</note>
+        <note category="location">src/app/features/stock-counts/stock-count-import-page.ts:58</note>
+        <note category="location">src/app/features/stock-counts/stock-count-page.ts:126</note>
+        <note category="location">src/app/features/stock-counts/stock-count-page.ts:131</note>
+      </notes>
+      <segment>
+        <source>جرد</source>
+        <target>Stock count</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.import">
+      <notes>
+        <note category="location">src/app/app.routes.ts:133</note>
+        <note category="location">src/app/features/stock-counts/stock-count-import-page.ts:54</note>
+        <note category="location">src/app/features/stock-counts/stock-count-page.html:5,7</note>
+      </notes>
+      <segment>
+        <source>استيراد العدّ من Excel</source>
+        <target>Import counted quantities from Excel</target>
+      </segment>
+    </unit>
+    <unit id="stockCounts.startTitle">
+      <notes>
+        <note category="location">src/app/features/stock-counts/start-count-modal.ts:19,21</note>
+        <note category="location">src/app/features/stock-counts/start-count-modal.ts:47,49</note>
+      </notes>
+      <segment>
+        <source>ابدأ جرد</source>
+        <target>Start a count</target>
+      </segment>
+    </unit>
+    <unit id="stockCounts.pick">
+      <notes>
+        <note category="location">src/app/features/stock-counts/start-count-modal.ts:28,29</note>
+      </notes>
+      <segment>
+        <source>اختار المخزن</source>
+        <target>Choose a warehouse</target>
+      </segment>
+    </unit>
+    <unit id="stockCounts.freeze">
+      <notes>
+        <note category="location">src/app/features/stock-counts/start-count-modal.ts:36,38</note>
+      </notes>
+      <segment>
+        <source>المخزن هيتقفل لأي حركة (بيع، شراء، تحويل، مرتجع) لحد ما الجرد يتعتمد أو يتلغي.</source>
+        <target>The warehouse will be closed to every movement (sales, purchases, transfers, returns) until the count is approved or cancelled.</target>
+      </segment>
+    </unit>
+    <unit id="stockCounts.noneMine">
+      <notes>
+        <note category="location">src/app/features/stock-counts/start-count-modal.ts:38,40</note>
+      </notes>
+      <segment>
+        <source>مفيش مخزن شغال انت أمينه. الجرد بيعمله أمناء المخزن، أو اللي معاه صلاحية اعتماد الجرد.</source>
+        <target>You don't keep any working warehouse. A count is done by the warehouse's keepers, or by someone who can approve stock counts.</target>
+      </segment>
+    </unit>
+    <unit id="stockCounts.pickFirst">
+      <notes>
+        <note category="location">src/app/features/stock-counts/start-count-modal.ts:70</note>
+      </notes>
+      <segment>
+        <source>اختار المخزن الأول</source>
+        <target>Choose a warehouse first</target>
+      </segment>
+    </unit>
+    <unit id="stockCounts.alreadyCounting">
+      <notes>
+        <note category="location">src/app/features/stock-counts/start-count-modal.ts:76</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="warehouse" disp="name"/> — عليه جرد شغال</source>
+        <target><ph id="0" equiv="warehouse" disp="name"/> — already being counted</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.importSub">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-import-page.ts:15,16</note>
+      </notes>
+      <segment>
+        <source>الملف فيه كود المنتج، والفعلي، وملاحظة لو فيه.</source>
+        <target>The file has the product code, the counted quantity, and a note if there is one.</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.openFailed">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-import-page.ts:17</note>
+        <note category="location">src/app/features/stock-counts/stock-count-page.html:15</note>
+      </notes>
+      <segment>
+        <source>مقدرناش نفتح الجرد</source>
+        <target>We couldn't open the stock count</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.all">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-import-page.ts:18,20</note>
+        <note category="location">src/app/features/stock-counts/stock-count-page.html:16,18</note>
+      </notes>
+      <segment>
+        <source>كل الجرد</source>
+        <target>All stock counts</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.importNote">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-import-page.ts:22,23</note>
+      </notes>
+      <segment>
+        <source>الفعلي اللي في الملف بيتكتب مكان اللي متعدّ قبل كده. منتج مش في الجرد بيتضاف، والملاحظة الفاضية بتسيب القديمة.</source>
+        <target>Counted quantities in the file replace the ones already entered. A product that isn't in the count is added, and an empty note keeps the old one.</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.importClosed">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-import-page.ts:25,26</note>
+      </notes>
+      <segment>
+        <source>الجرد ده مقفول، أو مش انت اللي بتعدّه</source>
+        <target>This count is closed, or isn't yours to fill in</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.back">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-import-page.ts:26,28</note>
+      </notes>
+      <segment>
+        <source>ارجع للجرد</source>
+        <target>Back to the count</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.print">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.html:8,10</note>
+      </notes>
+      <segment>
+        <source>اطبع ورقة العدّ</source>
+        <target>Print count sheet</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.approvedBy">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.html:21,22</note>
+      </notes>
+      <segment>
+        <source>اعتمده <ph id="0" equiv="INTERPOLATION" disp="{{ open.approvedBy ?? &apos;—&apos; }}"/> <ph id="1" equiv="INTERPOLATION_1" disp="{{ when(open.approvedAt) }}"/>.</source>
+        <target>Approved by <ph id="0" equiv="INTERPOLATION" disp="{{ open.approvedBy ?? &apos;—&apos; }}"/> <ph id="1" equiv="INTERPOLATION_1" disp="{{ when(open.approvedAt) }}"/>.</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.entry">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.html:23,24</note>
+      </notes>
+      <segment>
+        <source>قيد التسوية:</source>
+        <target>Adjustment entry:</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.withoutEntry">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.html:30,32</note>
+      </notes>
+      <segment>
+        <source>من غير قيد: صافي الفرق صفر.</source>
+        <target>No entry: the net difference is zero.</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.cancelledBy">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.html:34,35</note>
+      </notes>
+      <segment>
+        <source>لغاه <ph id="0" equiv="INTERPOLATION" disp="{{ open.cancelledBy ?? &apos;—&apos; }}"/> <ph id="1" equiv="INTERPOLATION_1" disp="{{ when(open.cancelledAt) }}"/>. السبب: <ph id="2" equiv="INTERPOLATION_2" disp="{{ open.cancelReason }}"/></source>
+        <target>Cancelled by <ph id="0" equiv="INTERPOLATION" disp="{{ open.cancelledBy ?? &apos;—&apos; }}"/> <ph id="1" equiv="INTERPOLATION_1" disp="{{ when(open.cancelledAt) }}"/>. Reason: <ph id="2" equiv="INTERPOLATION_2" disp="{{ open.cancelReason }}"/></target>
+      </segment>
+    </unit>
+    <unit id="stockCount.notMine">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.html:36,39</note>
+      </notes>
+      <segment>
+        <source>العدّ لأمناء المخزن، أو اللي معاه صلاحية اعتماد الجرد. انت بتتفرج بس.</source>
+        <target>Only the warehouse's keepers, or someone who can approve stock counts, can fill this in. You can only view it.</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.matching">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.html:41</note>
+      </notes>
+      <segment>
+        <source>أصناف مطابقة</source>
+        <target>Matching items</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.short">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.html:42</note>
+      </notes>
+      <segment>
+        <source>ناقص</source>
+        <target>Short</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.over">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.html:43</note>
+      </notes>
+      <segment>
+        <source>زيادة</source>
+        <target>Over</target>
+      </segment>
+    </unit>
+    <unit id="stockCounts.net">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.html:45</note>
+        <note category="location">src/app/features/stock-counts/stock-counts-page.ts:129</note>
+      </notes>
+      <segment>
+        <source>صافي الفرق</source>
+        <target>Net difference</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.pounds">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.html:45</note>
+      </notes>
+      <segment>
+        <source><pc id="0" equivStart="START_TAG_BDI" equivEnd="CLOSE_TAG_BDI" type="other" dispStart="&lt;bdi&gt;" dispEnd="&lt;/bdi&gt;"><ph id="1" equiv="INTERPOLATION" disp="{{ signed(sums.netValue, true) }}"/></pc> ج.م</source>
+        <target><pc id="0" equivStart="START_TAG_BDI" equivEnd="CLOSE_TAG_BDI" type="other" dispStart="&lt;bdi&gt;" dispEnd="&lt;/bdi&gt;"><ph id="1" equiv="INTERPOLATION" disp="{{ signed(sums.netValue, true) }}"/></pc> EGP</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.sheet">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.html:53,54</note>
+        <note category="location">src/app/features/stock-counts/stock-count-page.html:61,62</note>
+      </notes>
+      <segment>
+        <source>العدّ</source>
+        <target>Count</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.saveFailed">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.html:65,66</note>
+      </notes>
+      <segment>
+        <source>متحفظش: <ph id="0" equiv="INTERPOLATION" disp="{{ problem.message }}"/></source>
+        <target>Not saved: <ph id="0" equiv="INTERPOLATION" disp="{{ problem.message }}"/></target>
+      </segment>
+    </unit>
+    <unit id="stockCount.saving">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.html:68,69</note>
+      </notes>
+      <segment>
+        <source>بيتحفظ…</source>
+        <target>Saving…</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.unsaved">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.html:70,71</note>
+      </notes>
+      <segment>
+        <source>لسه متحفظش</source>
+        <target>Not saved yet</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.saved">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.html:72,74</note>
+      </notes>
+      <segment>
+        <source>✓ كله محفوظ</source>
+        <target>✓ All saved</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.add">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.html:82,83</note>
+        <note category="location">src/app/features/stock-counts/stock-count-page.html:84,85</note>
+      </notes>
+      <segment>
+        <source>ضيف منتج مش في القايمة</source>
+        <target>Add a product that isn't listed</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.only">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.html:89</note>
+      </notes>
+      <segment>
+        <source>الفروقات بس</source>
+        <target>Differences only</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.countedOf">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.html:110,112</note>
+      </notes>
+      <segment>
+        <source>الفعلي من <ph id="0" equiv="INTERPOLATION" disp="{{ row.saved.name }}"/></source>
+        <target>Counted quantity of <ph id="0" equiv="INTERPOLATION" disp="{{ row.saved.name }}"/></target>
+      </segment>
+    </unit>
+    <unit id="stockCount.invalid">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.html:113,115</note>
+      </notes>
+      <segment>
+        <source>صفر أو أكبر، ولحد ٣ أرقام عشرية</source>
+        <target>Zero or more, up to 3 decimals</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.noteOf">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.html:145,147</note>
+      </notes>
+      <segment>
+        <source>ملاحظة على <ph id="0" equiv="INTERPOLATION" disp="{{ row.saved.name }}"/></source>
+        <target>Note on <ph id="0" equiv="INTERPOLATION" disp="{{ row.saved.name }}"/></target>
+      </segment>
+    </unit>
+    <unit id="stockCount.approval">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.html:155,156</note>
+      </notes>
+      <segment>
+        <source>الاعتماد</source>
+        <target>Approval</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.approvalText">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.html:156,158</note>
+      </notes>
+      <segment>
+        <source>بيظبط الرصيد على الفعلي، ويعمل قيد تسوية بالفرق.</source>
+        <target>Sets the stock to the counted quantities and posts an adjustment entry for the difference.</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.entryLabel">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.html:159,160</note>
+      </notes>
+      <segment>
+        <source>قيد التسوية</source>
+        <target>Adjustment entry</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.entryValue">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.html:160,161</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="INTERPOLATION" disp="{{ money(sums.netValue) }}"/> ج.م</source>
+        <target><ph id="0" equiv="INTERPOLATION" disp="{{ money(sums.netValue) }}"/> EGP</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.frozen">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.html:163,165</note>
+      </notes>
+      <segment>
+        <source>المخزن مقفول لأي حركة لحد ما الجرد يتعتمد أو يتلغي.</source>
+        <target>The warehouse is closed to every movement until the count is approved or cancelled.</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.unexplained">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.html:166,167</note>
+      </notes>
+      <segment>
+        <source>فيه فرق من غير ملاحظة (<ph id="0" equiv="INTERPOLATION" disp="{{ names }}"/>). مش إجباري، بس المراجع هيسأل.</source>
+        <target>There are differences without a note (<ph id="0" equiv="INTERPOLATION" disp="{{ names }}"/>). It isn't required, but the reviewer will ask.</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.approve">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.html:168,169</note>
+        <note category="location">src/app/features/stock-counts/stock-count-page.ts:426</note>
+      </notes>
+      <segment>
+        <source>اعتمد الجرد</source>
+        <target>Approve count</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.cancel">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.html:173,175</note>
+        <note category="location">src/app/features/stock-counts/stock-count-page.ts:438</note>
+      </notes>
+      <segment>
+        <source>الغي الجرد</source>
+        <target>Cancel count</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.heading">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.ts:126</note>
+      </notes>
+      <segment>
+        <source>جرد <ph id="0" equiv="warehouse" disp="count.warehouseName"/></source>
+        <target><ph id="0" equiv="warehouse" disp="count.warehouseName"/> stock count</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.sub">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.ts:136</note>
+      </notes>
+      <segment>
+        <source>بدأه <ph id="0" equiv="user" disp="count.startedBy ?? &apos;—&apos;"/> <ph id="1" equiv="when" disp="this.when(count.startedAt)"/> · الدفتري زي ما كان وقت البدء</source>
+        <target>Started by <ph id="0" equiv="user" disp="count.startedBy ?? &apos;—&apos;"/> <ph id="1" equiv="when" disp="this.when(count.startedAt)"/> · Book quantities as they were at the start</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.progress">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.ts:142</note>
+      </notes>
+      <segment>
+        <source>جاري · <ph id="0" equiv="counted" disp="counted"/> من <ph id="1" equiv="total" disp="total"/> اتعدّوا</source>
+        <target>In progress · <ph id="0" equiv="counted" disp="counted"/> of <ph id="1" equiv="total" disp="total"/> counted</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.worth">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.ts:156</note>
+      </notes>
+      <segment>
+        <source>قيمتها <ph id="0" equiv="value" disp="this.money(value)"/> ج.م بالتكلفة</source>
+        <target>Worth <ph id="0" equiv="value" disp="this.money(value)"/> EGP at cost</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.book">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.ts:169</note>
+      </notes>
+      <segment>
+        <source>الدفتري</source>
+        <target>Book</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.counted">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.ts:170</note>
+      </notes>
+      <segment>
+        <source>الفعلي</source>
+        <target>Counted</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.difference">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.ts:171</note>
+      </notes>
+      <segment>
+        <source>الفرق</source>
+        <target>Difference</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.differenceValue">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.ts:172</note>
+      </notes>
+      <segment>
+        <source>قيمة الفرق</source>
+        <target>Difference value</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.note">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.ts:173</note>
+      </notes>
+      <segment>
+        <source>ملاحظة</source>
+        <target>Note</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.noDifferences">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.ts:175</note>
+      </notes>
+      <segment>
+        <source>مفيش فروقات</source>
+        <target>No differences</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.noProducts">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.ts:176</note>
+      </notes>
+      <segment>
+        <source>مفيش أصناف في الجرد ده</source>
+        <target>No items in this count</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.whyShort">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.ts:203</note>
+      </notes>
+      <segment>
+        <source>ليه ناقص؟</source>
+        <target>Why is it short?</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.whyOver">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.ts:203</note>
+      </notes>
+      <segment>
+        <source>ليه زيادة؟</source>
+        <target>Why is it over?</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.there">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.ts:320</note>
+      </notes>
+      <segment>
+        <source>موجود في الجرد</source>
+        <target>Already in the count</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.approveNeeds">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.ts:370</note>
+      </notes>
+      <segment>
+        <source>محتاج صلاحية اعتماد الجرد</source>
+        <target>Needs permission to approve stock counts</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.fixFirst">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.ts:373</note>
+      </notes>
+      <segment>
+        <source>فيه كمية مكتوبة غلط. صلّحها الأول</source>
+        <target>A quantity is written wrong. Fix it first</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.left">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.ts:376</note>
+      </notes>
+      <segment>
+        <source>لسه <ph id="0" equiv="items" disp="countItems(this.language.intlLocale(), left)"/> من غير عدّ</source>
+        <target><ph id="0" equiv="items" disp="countItems(this.language.intlLocale(), left)"/> not counted yet</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.approvedEntry">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.ts:392</note>
+      </notes>
+      <segment>
+        <source>الجرد اتعتمد، والقيد <ph id="0" equiv="number" disp="journalEntryNumber"/> اتسجل.</source>
+        <target>Count approved, and entry <ph id="0" equiv="number" disp="journalEntryNumber"/> posted.</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.approvedPlain">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.ts:393</note>
+      </notes>
+      <segment>
+        <source>الجرد اتعتمد من غير قيد.</source>
+        <target>Count approved without an entry.</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.willDrop">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.ts:407</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="amount" disp="this.amount(shortItems, shortQuantity)"/> هتنقص من الرصيد.</source>
+        <target><ph id="0" equiv="amount" disp="this.amount(shortItems, shortQuantity)"/> will come off the stock.</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.willRise">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.ts:410</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="amount" disp="this.amount(overItems, overQuantity)"/> هتزيد على الرصيد.</source>
+        <target><ph id="0" equiv="amount" disp="this.amount(overItems, overQuantity)"/> will be added to the stock.</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.noChange">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.ts:413</note>
+      </notes>
+      <segment>
+        <source>الرصيد كله مطابق، ومش هيتغير.</source>
+        <target>Everything matches, so the stock won't change.</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.entryHidden">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.ts:415</note>
+      </notes>
+      <segment>
+        <source>لو صافي الفرق ليه قيمة، هيتسجل قيد تسوية.</source>
+        <target>If the net difference has a value, an adjustment entry will be posted.</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.entryOf">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.ts:417</note>
+      </notes>
+      <segment>
+        <source>هيتسجل قيد تسوية بـ <ph id="0" equiv="value" disp="this.money(netValue)"/> ج.م.</source>
+        <target>An adjustment entry of <ph id="0" equiv="value" disp="this.money(netValue)"/> EGP will be posted.</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.noEntry">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.ts:419</note>
+      </notes>
+      <segment>
+        <source>صافي الفرق صفر، فمفيش قيد هيتسجل.</source>
+        <target>The net difference is zero, so no entry will be posted.</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.reopens">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.ts:421</note>
+      </notes>
+      <segment>
+        <source>المخزن هيتفتح للحركة تاني.</source>
+        <target>The warehouse will open for movements again.</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.approveTitle">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.ts:423</note>
+      </notes>
+      <segment>
+        <source>تعتمد <ph id="0" equiv="count" disp="this.heading()"/>؟</source>
+        <target>Approve <ph id="0" equiv="count" disp="this.heading()"/>?</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.approveText">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.ts:424</note>
+      </notes>
+      <segment>
+        <source>بعد الاعتماد الجرد مبيتعدلش ومبيتلغيش.</source>
+        <target>An approved count can't be changed or cancelled.</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.cancelTitle">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.ts:435</note>
+      </notes>
+      <segment>
+        <source>تلغي <ph id="0" equiv="count" disp="this.heading()"/>؟</source>
+        <target>Cancel <ph id="0" equiv="count" disp="this.heading()"/>?</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.cancelText">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.ts:436</note>
+      </notes>
+      <segment>
+        <source>الرصيد هيفضل زي ما هو، والمخزن هيتفتح للحركة. اللي اتعدّ مش هيتطبق.</source>
+        <target>The stock stays as it is, and the warehouse opens for movements. What was counted won't be applied.</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.cancelDone">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.ts:448</note>
+      </notes>
+      <segment>
+        <source>الجرد اتلغى، والمخزن اتفتح.</source>
+        <target>Count cancelled, and the warehouse is open.</target>
+      </segment>
+    </unit>
+    <unit id="stockCount.report">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-count-page.ts:489</note>
+      </notes>
+      <segment>
+        <source>تقرير الفروقات</source>
+        <target>Differences report</target>
+      </segment>
+    </unit>
+    <unit id="stockCounts.start">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-counts-page.ts:35,37</note>
+      </notes>
+      <segment>
+        <source>+ ابدأ جرد</source>
+        <target>+ Start a count</target>
+      </segment>
+    </unit>
+    <unit id="stockCounts.filters">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-counts-page.ts:39,40</note>
+      </notes>
+      <segment>
+        <source>فلاتر الجرد</source>
+        <target>Stock count filters</target>
+      </segment>
+    </unit>
+    <unit id="stockCounts.status">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-counts-page.ts:52</note>
+        <note category="location">src/app/features/stock-counts/stock-counts-page.ts:123</note>
+      </notes>
+      <segment>
+        <source>الحالة</source>
+        <target>Status</target>
+      </segment>
+    </unit>
+    <unit id="stockCounts.startedAt">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-counts-page.ts:59,60</note>
+        <note category="location">src/app/features/stock-counts/stock-counts-page.ts:124</note>
+      </notes>
+      <segment>
+        <source>بدأ</source>
+        <target>Started</target>
+      </segment>
+    </unit>
+    <unit id="stockCounts.loadFailed">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-counts-page.ts:75,76</note>
+      </notes>
+      <segment>
+        <source>مقدرناش نجيب الجرد</source>
+        <target>We couldn't load the stock counts</target>
+      </segment>
+    </unit>
+    <unit id="stockCounts.empty">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-counts-page.ts:77,78</note>
+      </notes>
+      <segment>
+        <source>مفيش جرد</source>
+        <target>No stock counts</target>
+      </segment>
+    </unit>
+    <unit id="stockCounts.emptyHint">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-counts-page.ts:79,81</note>
+      </notes>
+      <segment>
+        <source>ابدأ جرد جديد، أو غيّر الفلاتر.</source>
+        <target>Start a new count, or change the filters.</target>
+      </segment>
+    </unit>
+    <unit id="stockCounts.startedBy">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-counts-page.ts:125</note>
+      </notes>
+      <segment>
+        <source>بدأه مين</source>
+        <target>Started by</target>
+      </segment>
+    </unit>
+    <unit id="stockCounts.differences">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-counts-page.ts:127</note>
+      </notes>
+      <segment>
+        <source>الفروقات</source>
+        <target>Differences</target>
+      </segment>
+    </unit>
+    <unit id="stockCounts.inProgress">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-counts.models.ts:80</note>
+      </notes>
+      <segment>
+        <source>جاري</source>
+        <target>In progress</target>
+      </segment>
+    </unit>
+    <unit id="stockCounts.approved">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-counts.models.ts:81</note>
+      </notes>
+      <segment>
+        <source>معتمد</source>
+        <target>Approved</target>
+      </segment>
+    </unit>
+    <unit id="stockCounts.cancelled">
+      <notes>
+        <note category="location">src/app/features/stock-counts/stock-counts.models.ts:82</note>
+      </notes>
+      <segment>
+        <source>ملغي</source>
+        <target>Cancelled</target>
+      </segment>
+    </unit>
+    <unit id="warehouses.countingLink">
+      <notes>
+        <note category="location">src/app/features/warehouses/warehouses-page.html:31,32</note>
+      </notes>
+      <segment>
+        <source>جرد شغال ←</source>
+        <target>Being counted →</target>
+      </segment>
+    </unit>
+    <unit id="import.change">
+      <notes>
+        <note category="location">src/app/shared/import/import-review.ts:202</note>
+      </notes>
+      <segment>
+        <source>هيحصل إيه</source>
+        <target>What will happen</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

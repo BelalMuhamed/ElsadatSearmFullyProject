@@ -63,7 +63,8 @@ describe('Sidebar', () => {
     const hrItems = [...element.querySelectorAll('#nav-hr a')].map((a) => a.getAttribute('href'));
     expect(hrItems).not.toContain('/hr/employees');
     expect(hrItems).toContain('/hr/attendance');
-    expect(element.querySelectorAll('.groups > li').length).toBe(11);
+    // All but «المخازن»: every item of it has its permission.
+    expect(element.querySelectorAll('.groups > li').length).toBe(10);
   });
 
   it('shows everything to the super admin', async () => {

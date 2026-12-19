@@ -28,6 +28,8 @@ export interface ImportRow {
   readonly values: Readonly<Record<string, string | null>>;
   /** Empty = the row is valid. */
   readonly errors: readonly ImportCellError[];
+  /** What a valid row will change («هيتغير من 58 لـ 60»); null or left out when there is nothing to say. */
+  readonly note?: string | null;
 }
 
 /** The review of an uploaded file (screen 74, step 2). */

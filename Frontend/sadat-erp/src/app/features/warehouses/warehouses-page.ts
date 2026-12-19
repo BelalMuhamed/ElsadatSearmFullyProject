@@ -64,6 +64,7 @@ export class WarehousesPage {
   protected readonly canCreate = computed(() => this.auth.can(InventoryPermissions.warehousesCreate));
   protected readonly canUpdate = computed(() => this.auth.can(InventoryPermissions.warehousesUpdate));
   protected readonly canSeeStock = computed(() => this.auth.can(InventoryPermissions.stockView));
+  protected readonly canSeeCounts = computed(() => this.auth.can(InventoryPermissions.stockCountsView));
   private readonly canDeactivate = computed(() => this.auth.can(InventoryPermissions.warehousesDeactivate));
 
   /** «في الخدمة: ٤ مخازن · الاسم باللغتين». */

@@ -10,6 +10,8 @@ type ReviewTab = 'errors' | 'all';
 
 /** The row-number column's key (not a file column, so it can't clash with one). */
 const ROW_KEY = '#';
+/** The key of what each row will change, after the file's columns. */
+const NOTE_KEY = '#note';
 
 /**
  * Step 2 of an import (screen 74 «مراجعة»): how many rows are ready and how many have errors, the
@@ -56,6 +58,8 @@ const ROW_KEY = '#';
       <ng-template srCell="*" [srCellOf]="pageRows()" let-row let-key="key">
         @if (key === rowKeyName) {
           <span class="num">{{ number(row.row) }}</span>
+        } @else if (key === noteKeyName) {
+          {{ row.note }}
         } @else {
           @let value = row.values[key];
           @let error = errorOf(row, key);
@@ -170,6 +174,7 @@ export class ImportReview {
   readonly uploadFixed = output<File>();
 
   protected readonly rowKeyName = ROW_KEY;
+  protected readonly noteKeyName = NOTE_KEY;
   protected readonly rowKey = (row: ImportRow) => row.row;
   protected readonly rowTone = (row: ImportRow) => (row.errors.length ? ('err' as const) : ('' as const));
 
@@ -194,6 +199,7 @@ export class ImportReview {
       header: column.required ? `${column.header} *` : column.header,
       cellClass: (row: ImportRow) => (this.errorOf(row, column.key) ? 'cell-err' : ''),
     })),
+    ...(this.preview().rows.some((row) => row.note) ? [{ key: NOTE_KEY, header: $localize`:@@import.change:هيحصل إيه` }] : []),
   ]);
 
   protected readonly shown = computed(() =>

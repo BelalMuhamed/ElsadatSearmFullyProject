@@ -1,4 +1,4 @@
-import { inject } from '@angular/core';
+import { Injector, inject, runInInjectionContext } from '@angular/core';
 import { CanDeactivateFn } from '@angular/router';
 import { AuthService } from '../../core/auth/auth.service';
 import { ConfirmService } from '../ui/dialog/confirm';
@@ -23,4 +23,18 @@ export const unsavedChangesGuard: CanDeactivateFn<HasUnsavedChanges> = (page) =>
     cancelLabel: $localize`:@@unsaved.stay:كمّل تعديل`,
     danger: true,
   });
+};
+
+/** A page that saves by itself (D152): what is left is saved on the way out. */
+export interface SavesBeforeLeaving extends HasUnsavedChanges {
+  saveBeforeLeaving(): Promise<void>;
+}
+
+/** Saves what is left, and asks only about what couldn't be saved. */
+export const saveBeforeLeavingGuard: CanDeactivateFn<SavesBeforeLeaving> = async (page, ...rest) => {
+  const injector = inject(Injector);
+  if (page?.hasUnsavedChanges()) {
+    await page.saveBeforeLeaving();
+  }
+  return (await runInInjectionContext(injector, () => unsavedChangesGuard(page, ...rest))) as boolean;
 };
