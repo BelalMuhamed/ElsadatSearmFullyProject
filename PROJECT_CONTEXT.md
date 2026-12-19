@@ -1,13 +1,13 @@
 # Sadat Searm ERP — Project Context
-_Last updated: 2026-12-19 (M4 complete, M5-S1 waiting for decisions) · Read this first in any new session · Update it with `/handoff` at the end of every session._
+_Last updated: 2026-12-19 (M4 complete, M5 contract written, waiting for its review) · Read this first in any new session · Update it with `/handoff` at the end of every session._
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
-- **Step:** M5-S1 (contract for customers, suppliers, plumbers and the points ledger; paper only). M4 is complete: M4-S8 closed after Belal's test (`s8 ok`, 2026-12-19).
-- **Done in this step:** screens 26–29, 46, 74 and the old code read; the explanation and 6 decisions sent in `claude-reply/index.html`.
-- **In progress / next part:** waiting for Belal's answers (recommended: all a): 1. points model D11 (wallet + ledger) · 2. `Customers` with its own int key · 3. opening balances of customers/suppliers by Excel · 4. tabs of modules not built yet stay hidden · 5. permissions `Sales.Customers` / `Purchases.Suppliers` / `Loyalty.Plumbers` with `ViewBalance` · 6. suspending a customer also closes their login. On his `ok`: record them (D11, D153–D157), then write `Docs/docs/contracts/M5.md` with its review points. No code in this session.
+- **Step:** M5-S1 (contract for customers, suppliers, plumbers and the points ledger; paper only). M4 is complete.
+- **Done in this step:** Belal chose all (a) on the 6 decisions; `Docs/docs/contracts/M5.md` written (tables, permissions, endpoints, messages, 12 review points) and self-reviewed against the code.
+- **In progress / next part:** waiting for Belal's review of contract §4 (`ok` or e.g. `ok 5b`). On his `ok`: record the review as D158, set the contract's status line to approved, close M5-S1 in the tracker/README, then explain M5-S2 (customers and suppliers, backend) before any code.
 - **Demo data on the dev DB (D139):** products `NL-200` (min 20) and `SF-110` (min 10), warehouses مخزن السادات and مخزن القاهرة, opening stock `JE-0002`, transfer `TR-0001`, plus what Belal added while testing.
 - **Uncommitted changes:** none, except Belal's `Frontend/sadat-erp/angular.json` (`analytics: false`) — never commit it.
-- **Decisions taken in this step:** none yet.
+- **Decisions taken in this step:** D11, D153–D157, all (a), 2026-12-19.
 - **Gotcha:** an API on 5036 locks the Debug `bin`: build/test with `--artifacts-path <scratchpad>/artifacts`; `dotnet test` on the `.slnx` does not build `AlSadat-Seram.Api`, so run `dotnet build` too. Migrations with `--configuration Release`. `dotnet run` without a launch profile is Production → old DB; use `--launch-profile http`. Frontend: `npx ng serve --port 4400 --host 127.0.0.1`. Dev DB = `SadatSearmErp` on `.\SQLEXPRESS` (Windows login; `sqlcmd -I` for writes, filtered indexes). `Category.*` message keys belong to permission categories — product categories use `ProductCategory.*`. A DB check without a harness: a temporary xunit test on the dev DB inside a rolled-back transaction (fake `ICurrentUserService`/`ILocalizationService`), deleted after.
 - **Open questions:** Hosting: Huawei Cloud Egypt instead of Azure — not decided, revisit at the deploy session. `TaxCard` = "14" stays on purpose (D102). Draft vs confirm numbering for invoices — decide in M6/M7. The design writes account codes without dots (`1101`); we keep D9 (dotted).
 
@@ -213,9 +213,15 @@ Plan: `Docs/docs/refactor/PLAN.md` (online original: https://claude.ai/artifact/
 | 2026-12-18 | **D140** (M4-S6) Opening stock and deactivate sit in the warehouse card's «⋯» | rare and sensitive; same as products and accounts | a visible red button |
 | 2026-12-18 | **D141** (M4-S6) The stock matrix gets a search box | hundreds of products; the API supports it | as the design, filters only |
 | 2026-12-18 | **D142** (M4-S6) Claude adds test data for the matrix through the API on the dev DB — not carried out: it needs the seed password, which Belal was not asked about; the screens were tested without it | every colour and hint can be seen | Belal adds it on the screens |
+| 2026-12-19 | **D11** (M5-S1, a) Points = a wallet per customer and plumber + an append-only ledger (reason, document, status) | one balance, every point has a line | keep `PointTransactions` |
+| 2026-12-19 | **D153** (M5-S1, a) `Customers` table with its own `int` key, linked to the user | same shape as suppliers and plumbers; tables are empty now | the user id stays the key |
+| 2026-12-19 | **D154** (M5-S1, a) Opening balances of customers and suppliers by a separate Excel import, one entry against «أرصدة افتتاحية», optional points for customers | hundreds of parties without typing errors | a manual opening entry |
+| 2026-12-19 | **D155** (M5-S1, a) Tabs and buttons of modules not built yet stay hidden | nothing on screen that doesn't work (as D114) | show them as «being built» |
+| 2026-12-19 | **D156** (M5-S1, a) Permissions `Sales.Customers`, `Purchases.Suppliers`, `Loyalty.Plumbers`; `ViewBalance` for customers and suppliers; Deactivate▲ | a rep can see customers without balances | no `ViewBalance` |
+| 2026-12-19 | **D157** (M5-S1, a) Suspending a customer also closes their login; statement and collection keep working | one switch, nothing forgotten | two separate suspensions |
 
 ## Pending decisions (decide when their module comes)
-D6 BackgroundService jobs · D11 wallet+ledger · D12 HR questions · D13 loyalty cash expense account · D14 warranty duration · D15 purchases before sales.
+D6 BackgroundService jobs · D12 HR questions · D13 loyalty cash expense account · D14 warranty duration · D15 purchases before sales.
 
 ## Refactor status
 Detailed per-session status: `Docs/docs/refactor/TRACKER.xlsx` (110 sessions). Change explanations: `Docs/docs/refactor/README.md`.
