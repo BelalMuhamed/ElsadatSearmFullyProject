@@ -1817,3 +1817,14 @@ SELECT name FROM sys.tables WHERE name LIKE 'AspNet%Role%';   -- فاضي
 - `ApprovalService`: النوع يقدر يسمح لمستخدم من غير الصلاحية يقرر طلبات بعينها (`IApprovalHandler.DecidableWithoutPermission`)، و`ApproveWithAsync` بيمرّر اللي الموافق غيّره. كمان رسايل الفشل بقت شايلة قيمها (كانت `{0}`).
 - `POST /api/stock-transfers` بيرجّع 403 `Transfer.NeedsApproval` من مخزن مش بتاعك. وجديد: `GET/POST /api/stock-transfers/requests`، و`GET …/requests/{id}`، و`POST …/requests/{id}/approve`.
 - **الفحص:** 0 errors و392/392. والدورة كلها اتجربت على قاعدة مؤقتة واتمسحت: المنع، والطلب، ومين بيشوفه ومين بيوصله إشعار، والموافقة بكمية أقل، والرصيد اللي اتسحب قبل الموافقة (بيترفض وبيفضل مستني)، وسحب الطلب.
+
+**الأجزاء 2–6 — الفرونت (`6fa9e5f`، مستني تجربة بلال)** (تحت `Frontend/sadat-erp/src/app/`):
+- `features/transfers/transfer-page` على `/stores/transfers/new`: من مخزني (أو مع `Approve`▲) بيحوّل على طول ويفتح الإذن؛ من مخزن غيري بيبعت طلب بسبب. `?from=` و`?product=` بيجهّزوا الشاشة. بعد رفض السيرفر السطور بتفضل والمتاح بيتقرا تاني.
+- `transfers-page` (القايمة و«طلباتي» على `?tab=requests`)، و`transfer-details-page` (الطباعة تاني)، و`request-modal` (الموافقة بالكميات، وسحب الطلب).
+- مركز الموافقات: تاب «تحويل بضاعة»، و«راجع ووافق» بيفتح `request-modal`. الموافقة الجماعية بتوافق بالكميات المطلوبة كاملة.
+- لينكات: المصفوفة، وملف المنتج، ورقم التحويل في كارت الصنف. وطباعة الإذن بقت في `TransfersService` بس.
+- مشترك: `quantityOf`، و`countItems`، و`countUnits`.
+
+**الفحص:** الفرونت 366/366 test، والـ lint نضيف، والـ build باللغتين. الـ migration اتطبقت على قاعدة التطوير. الشاشات متجربتش في المتصفح لسه.
+
+**تتأكد إزاي:** خلّي `Stock Manager` أمين القاهرة، وابعت بيه طلب من السادات من `/stores/transfers/new`، ووافق عليه بحساب super_admin بكمية أقل من مركز الموافقات ← التحويل بيتعمل بالكمية الأقل.
