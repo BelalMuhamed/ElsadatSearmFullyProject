@@ -47,6 +47,6 @@ public class StockTransferRequestLine
     /// <summary>What was asked for; it never changes.</summary>
     public decimal Quantity { get; set; }
 
-    /// <summary>What the approver let go, from zero to <see cref="Quantity"/> (D148); null before the approval.</summary>
+    /// <summary>What the approver let go, less or more than <see cref="Quantity"/> (D148, D149); null before the approval.</summary>
     public decimal? ApprovedQuantity { get; set; }
 }

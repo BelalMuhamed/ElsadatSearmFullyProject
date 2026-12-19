@@ -7195,7 +7195,7 @@
         <note category="location">src/app/features/transfers/request-modal.ts:81,83</note>
       </notes>
       <segment>
-        <source>تقدر تقلّل الكمية، أو تخليها صفر للصنف اللي مش هتبعته. الرصيد بيتنقل على طول بعد الموافقة.</source>
+        <source>تقدر تقلّل الكمية أو تزوّدها لحد المتاح، أو تخليها صفر للصنف اللي مش هتبعته. الرصيد بيتنقل على طول بعد الموافقة.</source>
       </segment>
     </unit>
     <unit id="transferRequest.rejected">
@@ -7263,7 +7263,7 @@
         <note category="location">src/app/features/transfers/request-modal.ts:204</note>
       </notes>
       <segment>
-        <source>اكتب كمية من صفر لحد المطلوب (<ph id="0" equiv="quantity" disp="this.number(line.quantity)"/>)</source>
+        <source>اكتب صفر أو أكبر، ولحد ٣ أرقام عشرية</source>
       </segment>
     </unit>
     <unit id="transfer.tooMuch">

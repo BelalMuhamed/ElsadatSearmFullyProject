@@ -22,8 +22,8 @@ export interface RequestModalData {
 }
 
 /**
- * A request for goods out of someone's warehouse (D146). Whoever decides it lowers the quantities
- * if need be and approves (D148); its requester reads it, and withdraws it while it waits. After
+ * A request for goods out of someone's warehouse (D146). Whoever decides it changes the quantities
+ * if need be, up to what the source holds, and approves (D148, D149); its requester reads it, and withdraws it while it waits. After
  * approving it stays open with the transfer's number and its slip. Closes with true when something
  * changed.
  */
@@ -78,7 +78,7 @@ export interface RequestModalData {
           }
         </ul>
         @if (asked.canDecide) {
-          <p class="hint" i18n="@@transferRequest.hint">تقدر تقلّل الكمية، أو تخليها صفر للصنف اللي مش هتبعته. الرصيد بيتنقل على طول بعد الموافقة.</p>
+          <p class="hint" i18n="@@transferRequest.hint">تقدر تقلّل الكمية أو تزوّدها لحد المتاح، أو تخليها صفر للصنف اللي مش هتبعته. الرصيد بيتنقل على طول بعد الموافقة.</p>
         }
         @if (asked.decisionReason) {
           <sr-note tone="bad" i18n="@@transferRequest.rejected">{{ asked.decidedByName }} رفض: «{{ asked.decisionReason }}»</sr-note>
@@ -201,7 +201,7 @@ export class RequestModal {
     }
     const approved = this.approvedOf(line);
     if (approved === null) {
-      return $localize`:@@transferRequest.invalid:اكتب كمية من صفر لحد المطلوب (${this.number(line.quantity)}:quantity:)`;
+      return $localize`:@@transferRequest.invalid:اكتب صفر أو أكبر، ولحد ٣ أرقام عشرية`;
     }
     return approved > line.available ? $localize`:@@transfer.tooMuch:متاح ${this.number(line.available)}:quantity: بس — قلّل الكمية` : '';
   }
@@ -268,11 +268,10 @@ export class RequestModal {
     }
   }
 
-  /** What is typed for a line when it is from zero to what was asked, else null. */
+  /** What is typed for a line when it is zero or more, else null. */
   private approvedOf(line: TransferRequestLine): number | null {
     const text = this.texts()[line.productId] ?? '';
-    const approved = cleanNumber(text) !== '' && Number(cleanNumber(text)) === 0 ? 0 : quantityOf(text);
-    return approved !== null && approved <= line.quantity ? approved : null;
+    return cleanNumber(text) !== '' && Number(cleanNumber(text)) === 0 ? 0 : quantityOf(text);
   }
 
   private failed(error: unknown): void {

@@ -488,7 +488,7 @@ namespace Infrastructure.Services.LocalizationServices
             ["Transfer.Requested"] = ("الطلب اتبعت لأمين المخزن", "The request was sent to the warehouse keeper"),
             ["Transfer.RequestNotFound"] = ("طلب التحويل ده مش موجود", "Transfer request not found"),
             ["Transfer.RequestLinesMismatch"] = ("الأصناف مش هي اللي في الطلب. افتحه من جديد", "The products don't match the request. Open it again"),
-            ["Transfer.ApprovedQuantityInvalid"] = ("الكمية لازم تكون من صفر لحد المطلوب", "The quantity must be from zero up to what was asked"),
+            ["Transfer.ApprovedQuantityInvalid"] = ("الكمية لازم تكون صفر أو أكبر، ولحد ٣ أرقام عشرية", "The quantity must be zero or more, with up to 3 decimals"),
             ["Transfer.NothingApproved"] = ("لازم صنف واحد على الأقل كميته أكبر من صفر. لو مش موافق، ارفض الطلب", "At least one product needs a quantity above zero. To refuse it all, reject the request"),
             ["Transfer.CardTitle"] = ("من {0} لـ {1}", "From {0} to {1}"),
             ["Transfer.CardDetails"] = ("{0} صنف · {1} قطعة. الموافقة بتنقل الرصيد على طول", "{0} items · {1} units. Approving moves the stock at once"),

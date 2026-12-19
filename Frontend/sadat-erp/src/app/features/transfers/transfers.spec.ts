@@ -305,8 +305,8 @@ describe('Transfers (screen 33)', () => {
       const closed = await openRequest(false);
       const boxes = [...modal().querySelectorAll('input')];
       expect(boxes.map(({ value }) => value)).toEqual(['٨', '٥']);
-      await write(boxes[1], '6');
-      expect(text(modal())).toContain('من صفر لحد المطلوب (٥)');
+      await write(boxes[1], '1.2345');
+      expect(text(modal())).toContain('اكتب صفر أو أكبر');
       await write(boxes[1], '0');
       button('وافق وانقل البضاعة')!.click();
       const call = backend.expectOne('/api/stock-transfers/requests/5/approve');
@@ -316,6 +316,19 @@ describe('Transfers (screen 33)', () => {
       expect(text(modal())).toContain('TR-0094');
       button('خلصت')!.click();
       expect(closed).toHaveBeenCalledWith(true);
+    });
+
+    it('may send more than was asked, up to what the source holds (D149)', async () => {
+      await openRequest(false);
+      const box = modal().querySelectorAll('input')[1];
+      await write(box, '51');
+      expect(text(modal())).toContain('متاح ٥٠ بس');
+      await write(box, '50');
+      button('وافق وانقل البضاعة')!.click();
+      const call = backend.expectOne('/api/stock-transfers/requests/5/approve');
+      expect(call.request.body).toEqual({ lines: [{ productId: 12, quantity: 8 }, { productId: 13, quantity: 50 }] });
+      call.flush(ok({ id: 94, number: 'TR-0094' }));
+      await settle();
     });
 
     it("can't be approved with nothing in it", async () => {

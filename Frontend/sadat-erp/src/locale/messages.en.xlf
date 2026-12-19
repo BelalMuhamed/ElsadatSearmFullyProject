@@ -11339,8 +11339,8 @@
         <note category="location">src/app/features/transfers/request-modal.ts:81,83</note>
       </notes>
       <segment>
-        <source>تقدر تقلّل الكمية، أو تخليها صفر للصنف اللي مش هتبعته. الرصيد بيتنقل على طول بعد الموافقة.</source>
-        <target>You can lower a quantity, or set it to zero for an item you won't send. The stock moves as soon as you approve.</target>
+        <source>تقدر تقلّل الكمية أو تزوّدها لحد المتاح، أو تخليها صفر للصنف اللي مش هتبعته. الرصيد بيتنقل على طول بعد الموافقة.</source>
+        <target>You can lower a quantity or raise it up to what's available, or set it to zero for an item you won't send. The stock moves as soon as you approve.</target>
       </segment>
     </unit>
     <unit id="transferRequest.rejected">
@@ -11393,8 +11393,8 @@
         <note category="location">src/app/features/transfers/request-modal.ts:204</note>
       </notes>
       <segment>
-        <source>اكتب كمية من صفر لحد المطلوب (<ph id="0" equiv="quantity" disp="this.number(line.quantity)"/>)</source>
-        <target>Enter a quantity from zero to what was requested (<ph id="0" equiv="quantity" disp="this.number(line.quantity)"/>)</target>
+        <source>اكتب صفر أو أكبر، ولحد ٣ أرقام عشرية</source>
+        <target>Enter zero or more, with up to 3 decimals</target>
       </segment>
     </unit>
     <unit id="transfer.tooMuch">

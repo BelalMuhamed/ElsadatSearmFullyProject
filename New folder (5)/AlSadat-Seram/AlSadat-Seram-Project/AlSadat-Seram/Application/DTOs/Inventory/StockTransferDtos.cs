@@ -108,7 +108,7 @@ public sealed class CreateStockTransferRequestRequest
 /// <summary>Approving a request with the quantities the approver lets go (D148).</summary>
 public sealed class ApproveStockTransferRequestRequest
 {
-    /// <summary>Every product of the request, each from zero (not sent) to what was asked for.</summary>
+    /// <summary>Every product of the request, each from zero (not sent) to what the source holds, more than was asked too (D149).</summary>
     public List<CreateStockTransferLineRequest> Lines { get; set; } = [];
 }
 

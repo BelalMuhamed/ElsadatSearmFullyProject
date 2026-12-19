@@ -172,16 +172,16 @@ public sealed class StockTransferRequestService(
         if (!found.IsSuccess)
             return Result<CreatedDocumentDto>.FailureFrom(found);
 
-        var asked = found.Data!.Lines.ToDictionary(l => l.ProductId, l => l.Quantity);
+        var asked = found.Data!.Lines.Select(l => l.ProductId).ToHashSet();
         var products = request.Lines.Select(l => l.ProductId ?? 0).ToHashSet();
-        if (request.Lines.Count != asked.Count || !products.SetEquals(asked.Keys))
+        if (request.Lines.Count != asked.Count || !products.SetEquals(asked))
             return Result<CreatedDocumentDto>.FailureKey("Transfer.RequestLinesMismatch");
 
         var errors = new Dictionary<string, string[]>();
         for (var i = 0; i < request.Lines.Count; i++)
         {
-            var line = request.Lines[i];
-            if (!TransferApprovalRules.IsValidApproved(line.Quantity, asked[line.ProductId!.Value]))
+            // More than was asked is fine (D149); what the source holds is checked when the goods move.
+            if (request.Lines[i].Quantity is not { } quantity || !Quantities.IsValidCount(quantity))
                 errors[$"lines[{i}].quantity"] = ["Transfer.ApprovedQuantityInvalid"];
         }
         if (errors.Count > 0)
