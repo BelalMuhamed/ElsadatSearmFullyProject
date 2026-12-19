@@ -79,21 +79,21 @@ public sealed class UpdateMyProfileRequest
     /// <summary>Longest phone (the column).</summary>
     public const int PhoneMaxLength = 20;
 
+    /// <summary>A customer's or plumber's is their phone, so what they send here is not read.</summary>
     [Required(ErrorMessage = "Common.Required")]
     [StringLength(NameMaxLength, ErrorMessage = "Common.TooLong")]
     [RegularExpression(@"^[a-zA-Z0-9\-._@+]+$", ErrorMessage = "User.InvalidUserName")]
     public string userName { get; set; } = string.Empty;
 
+    /// <summary>Checked in the service: a customer's or plumber's follows <c>PhoneNumbers</c>.</summary>
     [Required(ErrorMessage = "Common.Required")]
     [StringLength(PhoneMaxLength, ErrorMessage = "Common.TooLong")]
-    [RegularExpression(@"^\+?[0-9]{8,15}$", ErrorMessage = "User.InvalidPhone")]
     public string phoneNumber { get; set; } = string.Empty;
 
-    /// <summary>Required: emails are unique and checked by Identity (<c>RequireUniqueEmail</c>).</summary>
-    [Required(ErrorMessage = "Common.Required")]
+    /// <summary>Unique when set; only customers and plumbers may leave it empty (contract M5 §1.2).</summary>
     [StringLength(NameMaxLength, ErrorMessage = "Common.TooLong")]
     [EmailAddress(ErrorMessage = "User.InvalidEmail")]
-    public string email { get; set; } = string.Empty;
+    public string? email { get; set => field = string.IsNullOrWhiteSpace(value) ? null : value; }
 
     /// <summary>
     /// Needed only when the username or the phone changes (D85): whoever finds the session open can't

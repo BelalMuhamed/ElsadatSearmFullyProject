@@ -26,4 +26,16 @@ public static class PermissionPolicies
     /// <summary>The codes behind <see cref="ProductCategoryListRead"/>.</summary>
     public static readonly string[] ProductCategoryListReadCodes =
         [InventoryPermissions.ProductCategoriesView, InventoryPermissions.ProductsView];
+
+    /// <summary><c>GET /api/customers/phone-owner</c>: the add and the edit form (contract M5 §2.1).</summary>
+    public const string CustomerWrite = "Policy.Customers.Write";
+
+    /// <summary>The codes behind <see cref="CustomerWrite"/>.</summary>
+    public static readonly string[] CustomerWriteCodes = [SalesPermissions.CustomersCreate, SalesPermissions.CustomersUpdate];
+
+    /// <summary><c>GET /api/suppliers/phone-owner</c>: the add and the edit form (contract M5 §2.2).</summary>
+    public const string SupplierWrite = "Policy.Suppliers.Write";
+
+    /// <summary>The codes behind <see cref="SupplierWrite"/>.</summary>
+    public static readonly string[] SupplierWriteCodes = [PurchasesPermissions.SuppliersCreate, PurchasesPermissions.SuppliersUpdate];
 }

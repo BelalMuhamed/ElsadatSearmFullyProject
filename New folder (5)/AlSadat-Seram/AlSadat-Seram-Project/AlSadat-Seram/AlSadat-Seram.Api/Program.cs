@@ -114,6 +114,8 @@ internal class Program
         builder.Services.AddScoped<IDepartmentService, DepartmentService>();
         builder.Services.AddScoped<IProductCategoryService, ProductCategoryService>();
         builder.Services.AddScoped<IProductService, ProductService>();
+        builder.Services.AddScoped<Application.Services.contract.Parties.ICustomerService, Infrastructure.Services.Parties.CustomerService>();
+        builder.Services.AddScoped<Application.Services.contract.Parties.ISupplierService, Infrastructure.Services.Parties.SupplierService>();
         builder.Services.AddScoped<ProductImportDefinition>();
         builder.Services.AddScoped<IWarehouseService, WarehouseService>();
         builder.Services.AddScoped<IStockLedger, StockLedger>();
@@ -166,6 +168,10 @@ internal class Program
                 policy.Requirements.Add(new Infrastructure.Authorization.PermissionRequirement(Domain.Common.PermissionPolicies.CategoryListReadCodes)));
             options.AddPolicy(Domain.Common.PermissionPolicies.ProductCategoryListRead, policy =>
                 policy.Requirements.Add(new Infrastructure.Authorization.PermissionRequirement(Domain.Common.PermissionPolicies.ProductCategoryListReadCodes)));
+            options.AddPolicy(Domain.Common.PermissionPolicies.CustomerWrite, policy =>
+                policy.Requirements.Add(new Infrastructure.Authorization.PermissionRequirement(Domain.Common.PermissionPolicies.CustomerWriteCodes)));
+            options.AddPolicy(Domain.Common.PermissionPolicies.SupplierWrite, policy =>
+                policy.Requirements.Add(new Infrastructure.Authorization.PermissionRequirement(Domain.Common.PermissionPolicies.SupplierWriteCodes)));
         });
         builder.Services.AddSingleton<IAuthorizationHandler, Infrastructure.Authorization.PermissionAuthorizationHandler>();
         builder.Services.AddSingleton<IAuthorizationHandler, Infrastructure.Authorization.SuperAdminRolesHandler>();
@@ -216,13 +222,15 @@ internal class Program
             options.Password.RequireUppercase = false;
             options.Password.RequireNonAlphanumeric = false;
             options.Password.RequiredLength = 6;
-            options.User.RequireUniqueEmail = true;
+            // Unique when set, and required only for staff: OptionalEmailUserValidator (contract M5 §1.2).
+            options.User.RequireUniqueEmail = false;
             options.Lockout.MaxFailedAccessAttempts = 5;
             options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(15);
             options.Lockout.AllowedForNewUsers = true;
 
         })
         .AddSignInManager()
+        .AddUserValidator<Infrastructure.Services.AuthServices.OptionalEmailUserValidator>()
         .AddEntityFrameworkStores<AppDbContext>()
         .AddDefaultTokenProviders();
 

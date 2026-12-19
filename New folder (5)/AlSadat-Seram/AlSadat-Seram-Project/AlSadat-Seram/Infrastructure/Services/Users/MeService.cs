@@ -12,11 +12,12 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using System.Net;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 
 namespace Infrastructure.Services.Users;
 
 /// <inheritdoc cref="IMeService" />
-public sealed class MeService(
+public sealed partial class MeService(
     AppDbContext context,
     ICurrentUserService currentUser,
     ILocalizationService localization,
@@ -63,9 +64,19 @@ public sealed class MeService(
         if (user is null)
             return Result<UpdateMyProfileResultDto>.FailureKey("User.NotFound", HttpStatusCode.NotFound);
 
-        var userName = request.userName.Trim();
-        var phone = request.phoneNumber.Trim();
-        var email = request.email.Trim();
+        // A customer or plumber signs in with their phone and may have no email (contract M5 §1.2).
+        var signsInWithPhone = user.UserType is UserType.Customer or UserType.Plumber;
+        var phone = signsInWithPhone ? PhoneNumbers.Normalize(request.phoneNumber) : request.phoneNumber.Trim();
+        var userName = signsInWithPhone ? phone : request.userName.Trim();
+        var email = request.email?.Trim() is { Length: > 0 } text ? text : null;
+        var errors = new Dictionary<string, string[]>();
+        if (signsInWithPhone ? !PhoneNumbers.IsMobile(phone) : !StaffPhone().IsMatch(phone))
+            errors[nameof(request.phoneNumber)] = [signsInWithPhone ? "Party.InvalidPhone" : "User.InvalidPhone"];
+        if (email is null && !OptionalEmailUserValidator.IsEmailOptional(user.UserType))
+            errors[nameof(request.email)] = [Required];
+        if (errors.Count > 0)
+            return Result<UpdateMyProfileResultDto>.ValidationFailure(errors);
+
         var normalizedName = userManager.NormalizeName(userName);
         var normalizedEmail = userManager.NormalizeEmail(email);
 
@@ -85,7 +96,7 @@ public sealed class MeService(
             return Result<UpdateMyProfileResultDto>.FailureKey("User.UserNameTaken", HttpStatusCode.Conflict);
         if (await others.AnyAsync(u => u.PhoneNumber == phone, cancellationToken))
             return Result<UpdateMyProfileResultDto>.FailureKey("User.PhoneTaken", HttpStatusCode.Conflict);
-        if (await others.AnyAsync(u => u.NormalizedEmail == normalizedEmail, cancellationToken))
+        if (normalizedEmail is not null && await others.AnyAsync(u => u.NormalizedEmail == normalizedEmail, cancellationToken))
             return Result<UpdateMyProfileResultDto>.FailureKey("User.EmailTaken", HttpStatusCode.Conflict);
 
         user.UserName = userName;
@@ -163,6 +174,9 @@ public sealed class MeService(
         await context.SaveChangesAsync(cancellationToken);
         return Result<MyPreferencesDto>.SuccessKey("Preferences.Saved", ToDto(row, isSaved: true));
     }
+
+    [GeneratedRegex(@"^\+?[0-9]{8,15}$")]
+    private static partial Regex StaffPhone();
 
     private static MyPreferencesDto ToDto(UserPreferences row, bool isSaved) => new(
         isSaved,

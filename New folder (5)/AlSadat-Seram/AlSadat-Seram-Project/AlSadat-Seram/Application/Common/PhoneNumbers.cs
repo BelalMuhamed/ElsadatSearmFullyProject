@@ -20,6 +20,32 @@ public static class PhoneNumbers
     /// </summary>
     public static string Normalize(string? phone)
     {
+        var number = Clean(phone);
+        if (number.StartsWith('+'))
+            number = number[1..];
+        else if (number.StartsWith("00", StringComparison.Ordinal))
+            number = number[2..];
+        // A local number starts with 0, so a leading 20 is always the country code; +20 (0)10… is written too.
+        return number.StartsWith(CountryCode, StringComparison.Ordinal)
+            ? "0" + number[CountryCode.Length..].TrimStart('0')
+            : number;
+    }
+
+    /// <summary>
+    /// What a search box text looks for inside stored numbers, or null when it isn't part of a number. A bare
+    /// leading <c>20</c> stays: it may be the middle of a number.
+    /// </summary>
+    public static string? SearchText(string text)
+    {
+        var part = Clean(text);
+        if (part.StartsWith("+" + CountryCode, StringComparison.Ordinal) || part.StartsWith("00" + CountryCode, StringComparison.Ordinal))
+            part = Normalize(part);
+        return part.Length > 0 && part.All(char.IsAsciiDigit) ? part : null;
+    }
+
+    /// <summary>English digits, without spaces, dashes and invisible marks.</summary>
+    private static string Clean(string? phone)
+    {
         var text = new StringBuilder();
         foreach (var c in phone ?? string.Empty)
         {
@@ -29,15 +55,7 @@ public static class PhoneNumbers
                 text.Append(c);
         }
 
-        var number = text.ToString();
-        if (number.StartsWith('+'))
-            number = number[1..];
-        else if (number.StartsWith("00", StringComparison.Ordinal))
-            number = number[2..];
-        // A local number starts with 0, so a leading 20 is always the country code; +20 (0)10… is written too.
-        return number.StartsWith(CountryCode, StringComparison.Ordinal)
-            ? "0" + number[CountryCode.Length..].TrimStart('0')
-            : number;
+        return text.ToString();
     }
 
     /// <summary>True for a normalized 11-digit mobile number starting with 010, 011, 012 or 015.</summary>

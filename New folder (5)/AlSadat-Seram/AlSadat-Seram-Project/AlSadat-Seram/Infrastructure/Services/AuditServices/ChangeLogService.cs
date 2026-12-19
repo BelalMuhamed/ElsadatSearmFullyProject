@@ -194,7 +194,8 @@ public sealed class ChangeLogService(
             return localization.Resolve(value.GetBoolean() ? "ChangeLog.Yes" : "ChangeLog.No");
 
         var text = AuditChangeReader.Text(value, enumType);
-        return text is not null && enumType is not null && value.ValueKind == JsonValueKind.Number
+        // An event stores the member's name, a diffed column its number.
+        return text is not null && enumType is not null
             ? FirstKnown(text, $"Audit.Value.{enumType.Name}.{text}")
             : text;
     }

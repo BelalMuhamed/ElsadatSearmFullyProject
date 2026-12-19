@@ -1,0 +1,88 @@
+using Application.DTOs.FinanceDtos;
+using Application.DTOs.Parties;
+using Application.DTOs.Users;
+using Application.Services.contract.CurrentUserService;
+using Application.Services.contract.LocalizationService;
+using Application.Services.contract.Parties;
+using Domain.Common;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+
+namespace AlSadat_Seram.Api.Controllers;
+
+/// <summary>Customers, screens 26 and 27 (contract M5 §2.1).</summary>
+[Route("api/customers")]
+public sealed class CustomersController(
+    ICustomerService customers,
+    ILocalizationService localization,
+    ICurrentUserService currentUser) : BaseApiController(localization, currentUser)
+{
+    /// <summary>One page of customers, by name.</summary>
+    [HttpGet]
+    [Authorize(Policy = SalesPermissions.CustomersView)]
+    public async Task<IActionResult> List([FromQuery] CustomerListQuery query, CancellationToken cancellationToken)
+        => HandleResult(await customers.ListAsync(query, cancellationToken));
+
+    /// <summary>The customers as Excel or PDF.</summary>
+    [HttpGet("export")]
+    [Authorize(Policy = SalesPermissions.CustomersExport)]
+    public async Task<IActionResult> Export([FromQuery] CustomerExportQuery query, CancellationToken cancellationToken)
+        => HandleFile(await customers.ExportAsync(query, cancellationToken));
+
+    /// <summary>Who already has a phone number, for the form; null when nobody.</summary>
+    [HttpGet("phone-owner")]
+    [Authorize(Policy = PermissionPolicies.CustomerWrite)]
+    public async Task<IActionResult> PhoneOwner([FromQuery] string? phone, [FromQuery] int? exceptId, CancellationToken cancellationToken)
+        => HandleResult(await customers.PhoneOwnerAsync(phone, exceptId, cancellationToken));
+
+    /// <summary>The customer's file.</summary>
+    [HttpGet("{id:int}")]
+    [Authorize(Policy = SalesPermissions.CustomersView)]
+    public async Task<IActionResult> Get(int id, CancellationToken cancellationToken)
+        => HandleResult(await customers.GetAsync(id, cancellationToken));
+
+    /// <summary>New customer → 201 <c>{ id }</c>.</summary>
+    [HttpPost]
+    [Authorize(Policy = SalesPermissions.CustomersCreate)]
+    public async Task<IActionResult> Add([FromBody] SaveCustomerRequest body, CancellationToken cancellationToken)
+        => HandleResult(await customers.AddAsync(body, cancellationToken));
+
+    /// <summary>Edits a customer.</summary>
+    [HttpPut("{id:int}")]
+    [Authorize(Policy = SalesPermissions.CustomersUpdate)]
+    public async Task<IActionResult> Update(int id, [FromBody] SaveCustomerRequest body, CancellationToken cancellationToken)
+        => HandleResult(await customers.UpdateAsync(id, body, cancellationToken));
+
+    /// <summary>Suspends the customer and their login, with a reason (D157).</summary>
+    [HttpPost("{id:int}/suspend")]
+    [Authorize(Policy = SalesPermissions.CustomersDeactivate)]
+    public async Task<IActionResult> Suspend(int id, [FromBody] SuspendUserRequest body, CancellationToken cancellationToken)
+        => HandleResult(await customers.SuspendAsync(id, body, cancellationToken));
+
+    /// <summary>Lets a suspended customer back.</summary>
+    [HttpPost("{id:int}/reactivate")]
+    [Authorize(Policy = SalesPermissions.CustomersDeactivate)]
+    public async Task<IActionResult> Reactivate(int id, CancellationToken cancellationToken)
+        => HandleResult(await customers.ReactivateAsync(id, cancellationToken));
+
+    /// <summary>The account statement; needs the balance permission too.</summary>
+    [HttpGet("{id:int}/statement")]
+    [Authorize(Policy = SalesPermissions.CustomersView)]
+    [Authorize(Policy = SalesPermissions.CustomersViewBalance)]
+    public async Task<IActionResult> Statement(int id, [FromQuery] AccountStatementQuery query, CancellationToken cancellationToken)
+        => HandleResult(await customers.StatementAsync(id, query, cancellationToken));
+
+    /// <summary>The statement as Excel or PDF.</summary>
+    [HttpGet("{id:int}/statement/export")]
+    [Authorize(Policy = SalesPermissions.CustomersExport)]
+    [Authorize(Policy = SalesPermissions.CustomersViewBalance)]
+    public async Task<IActionResult> ExportStatement(int id, [FromQuery] AccountStatementExportQuery query, CancellationToken cancellationToken)
+        => HandleFile(await customers.ExportStatementAsync(id, query, cancellationToken));
+
+    /// <summary>The statement printed on A4.</summary>
+    [HttpGet("{id:int}/statement/print")]
+    [Authorize(Policy = SalesPermissions.CustomersView)]
+    [Authorize(Policy = SalesPermissions.CustomersViewBalance)]
+    public async Task<IActionResult> PrintStatement(int id, [FromQuery] AccountStatementPrintQuery query, CancellationToken cancellationToken)
+        => HandleFile(await customers.PrintStatementAsync(id, query, cancellationToken));
+}

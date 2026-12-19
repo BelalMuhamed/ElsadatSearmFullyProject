@@ -1,0 +1,87 @@
+using Application.DTOs.FinanceDtos;
+using Application.DTOs.Parties;
+using Application.Services.contract.CurrentUserService;
+using Application.Services.contract.LocalizationService;
+using Application.Services.contract.Parties;
+using Domain.Common;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+
+namespace AlSadat_Seram.Api.Controllers;
+
+/// <summary>Suppliers, screens 28 and 29 (contract M5 §2.2).</summary>
+[Route("api/suppliers")]
+public sealed class SuppliersController(
+    ISupplierService suppliers,
+    ILocalizationService localization,
+    ICurrentUserService currentUser) : BaseApiController(localization, currentUser)
+{
+    /// <summary>One page of suppliers, by name.</summary>
+    [HttpGet]
+    [Authorize(Policy = PurchasesPermissions.SuppliersView)]
+    public async Task<IActionResult> List([FromQuery] SupplierListQuery query, CancellationToken cancellationToken)
+        => HandleResult(await suppliers.ListAsync(query, cancellationToken));
+
+    /// <summary>The suppliers as Excel or PDF.</summary>
+    [HttpGet("export")]
+    [Authorize(Policy = PurchasesPermissions.SuppliersExport)]
+    public async Task<IActionResult> Export([FromQuery] SupplierExportQuery query, CancellationToken cancellationToken)
+        => HandleFile(await suppliers.ExportAsync(query, cancellationToken));
+
+    /// <summary>Who already has a phone number, for the form; null when nobody.</summary>
+    [HttpGet("phone-owner")]
+    [Authorize(Policy = PermissionPolicies.SupplierWrite)]
+    public async Task<IActionResult> PhoneOwner([FromQuery] string? phone, [FromQuery] int? exceptId, CancellationToken cancellationToken)
+        => HandleResult(await suppliers.PhoneOwnerAsync(phone, exceptId, cancellationToken));
+
+    /// <summary>The supplier's file.</summary>
+    [HttpGet("{id:int}")]
+    [Authorize(Policy = PurchasesPermissions.SuppliersView)]
+    public async Task<IActionResult> Get(int id, CancellationToken cancellationToken)
+        => HandleResult(await suppliers.GetAsync(id, cancellationToken));
+
+    /// <summary>New supplier → 201 <c>{ id }</c>.</summary>
+    [HttpPost]
+    [Authorize(Policy = PurchasesPermissions.SuppliersCreate)]
+    public async Task<IActionResult> Add([FromBody] SaveSupplierRequest body, CancellationToken cancellationToken)
+        => HandleResult(await suppliers.AddAsync(body, cancellationToken));
+
+    /// <summary>Edits a supplier.</summary>
+    [HttpPut("{id:int}")]
+    [Authorize(Policy = PurchasesPermissions.SuppliersUpdate)]
+    public async Task<IActionResult> Update(int id, [FromBody] SaveSupplierRequest body, CancellationToken cancellationToken)
+        => HandleResult(await suppliers.UpdateAsync(id, body, cancellationToken));
+
+    /// <summary>Takes a supplier out of new purchases.</summary>
+    [HttpPost("{id:int}/deactivate")]
+    [Authorize(Policy = PurchasesPermissions.SuppliersDeactivate)]
+    public async Task<IActionResult> Deactivate(int id, CancellationToken cancellationToken)
+        => HandleResult(await suppliers.SetActiveAsync(id, isActive: false, cancellationToken));
+
+    /// <summary>Puts them back.</summary>
+    [HttpPost("{id:int}/activate")]
+    [Authorize(Policy = PurchasesPermissions.SuppliersDeactivate)]
+    public async Task<IActionResult> Activate(int id, CancellationToken cancellationToken)
+        => HandleResult(await suppliers.SetActiveAsync(id, isActive: true, cancellationToken));
+
+    /// <summary>The account statement; needs the balance permission too.</summary>
+    [HttpGet("{id:int}/statement")]
+    [Authorize(Policy = PurchasesPermissions.SuppliersView)]
+    [Authorize(Policy = PurchasesPermissions.SuppliersViewBalance)]
+    public async Task<IActionResult> Statement(int id, [FromQuery] AccountStatementQuery query, CancellationToken cancellationToken)
+        => HandleResult(await suppliers.StatementAsync(id, query, cancellationToken));
+
+    /// <summary>The statement as Excel or PDF.</summary>
+    [HttpGet("{id:int}/statement/export")]
+    [Authorize(Policy = PurchasesPermissions.SuppliersExport)]
+    [Authorize(Policy = PurchasesPermissions.SuppliersViewBalance)]
+    public async Task<IActionResult> ExportStatement(int id, [FromQuery] AccountStatementExportQuery query, CancellationToken cancellationToken)
+        => HandleFile(await suppliers.ExportStatementAsync(id, query, cancellationToken));
+
+    /// <summary>The statement printed on A4.</summary>
+    [HttpGet("{id:int}/statement/print")]
+    [Authorize(Policy = PurchasesPermissions.SuppliersView)]
+    [Authorize(Policy = PurchasesPermissions.SuppliersViewBalance)]
+    public async Task<IActionResult> PrintStatement(int id, [FromQuery] AccountStatementPrintQuery query, CancellationToken cancellationToken)
+        => HandleFile(await suppliers.PrintStatementAsync(id, query, cancellationToken));
+}

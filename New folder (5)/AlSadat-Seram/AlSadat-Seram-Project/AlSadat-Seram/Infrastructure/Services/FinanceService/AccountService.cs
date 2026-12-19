@@ -12,7 +12,6 @@ using Domain.Entities.Finance;
 using Domain.Enums;
 using Infrastructure.Data;
 using Infrastructure.Printing;
-using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using System.Globalization;
 using System.Linq.Expressions;
@@ -37,9 +36,6 @@ public sealed class AccountService(
 
     /// <summary>Two users adding under the same parent at once: the unique code index keeps one, the other takes the next code.</summary>
     private const int CodeAttempts = 3;
-
-    private const int UniqueIndexViolation = 2601;
-    private const int UniqueConstraintViolation = 2627;
 
     /// <summary>The export writes this many spaces before a name for each level of depth.</summary>
     private const int IndentPerLevel = 4;
@@ -376,7 +372,7 @@ public sealed class AccountService(
                 await context.SaveChangesAsync(cancellationToken);
                 return account;
             }
-            catch (DbUpdateException ex) when (IsUniqueViolation(ex) && attempt < CodeAttempts)
+            catch (DbUpdateException ex) when (SqlErrors.IsUniqueViolation(ex) && attempt < CodeAttempts)
             {
                 context.Entry(account).State = EntityState.Detached;
             }
@@ -800,9 +796,6 @@ public sealed class AccountService(
     private static int Depth(string code) => code.Count(c => c == '.');
 
     private static string Money(decimal amount) => amount.ToString("N2", CultureInfo.InvariantCulture);
-
-    private static bool IsUniqueViolation(DbUpdateException exception)
-        => exception.InnerException is SqlException { Number: UniqueIndexViolation or UniqueConstraintViolation };
 
     /// <summary>One account of a form's list.</summary>
     private sealed record LookupRow(int Id, string Code, string SortKey, string NameAr, string? NameEn, AccountKind Kind);

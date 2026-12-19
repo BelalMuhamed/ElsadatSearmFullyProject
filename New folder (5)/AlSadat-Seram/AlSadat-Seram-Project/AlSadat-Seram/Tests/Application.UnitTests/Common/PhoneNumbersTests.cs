@@ -44,4 +44,16 @@ public class PhoneNumbersTests
     [InlineData("", false)]
     public void A_supplier_may_have_a_landline(string number, bool valid)
         => Assert.Equal(valid, PhoneNumbers.IsMobileOrLandline(number));
+
+    [Theory]
+    [InlineData("0100 123", "0100123")]
+    [InlineData("٠١٠٠", "0100")]
+    [InlineData("+20 100", "0100")]
+    [InlineData("0020100", "0100")]
+    [InlineData("2012", "2012")]         // may be the middle of a number
+    [InlineData("النور", null)]
+    [InlineData("محل 12", null)]
+    [InlineData(" ", null)]
+    public void A_search_looks_inside_numbers_only_when_it_is_one(string typed, string? digits)
+        => Assert.Equal(digits, PhoneNumbers.SearchText(typed));
 }
