@@ -509,6 +509,7 @@ namespace Infrastructure.Services.LocalizationServices
             ["Transfer.Created"] = ("اتعمل التحويل {0}", "Transfer {0} created"),
             ["Notification.StockCountReady"] = ("جرد {0} في {1} اتعدّ كله ومستني الاعتماد", "Stock count {0} in {1} is fully counted and waiting for approval"),
             ["StockCount.NotFound"] = ("الجرد ده مش موجود", "Stock count not found"),
+            ["StockCount.NotAllowed"] = ("جرد «{0}» لأمناء المخزن، أو لمن معاه صلاحية اعتماد الجرد", "Only the keepers of \"{0}\" or a stock count approver can count it"),
             ["StockCount.NotInProgress"] = ("الجرد ده اتقفل ({0})", "This stock count is closed ({0})"),
             ["StockCount.NotFullyCounted"] = ("لسه {0} صنف متعدّوش", "{0} items haven't been counted yet"),
             ["StockCount.LineExists"] = ("المنتج ده موجود في الجرد", "This product is already in the count"),

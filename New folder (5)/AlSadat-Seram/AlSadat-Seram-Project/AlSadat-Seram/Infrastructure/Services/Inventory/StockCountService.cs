@@ -39,6 +39,7 @@ public sealed class StockCountService(
     private const string NotInProgress = "StockCount.NotInProgress";
     private const string NotFullyCounted = "StockCount.NotFullyCounted";
     private const string Saved = "StockCount.Saved";
+    private const string NotAllowed = "StockCount.NotAllowed";
 
     /// <summary>The entry's statement; data, written in the company's language like other system entries.</summary>
     private const string EntryDescriptionFormat = "فروقات جرد {0} · {1}";
@@ -148,6 +149,9 @@ public sealed class StockCountService(
         var totals = StockCountRules.Totals(rows.Select(l => new StockCountFigures(l.BookQuantity, l.CountedQuantity, l.UnitCost)));
         var counted = rows.Count(l => l.CountedQuantity is not null);
         var blocked = ApproveRefusal(count.Status, rows.Count - counted);
+        var canCount = count.Status == StockCountStatus.InProgress
+            && currentUser.HasPermission(InventoryPermissions.StockCountsCreate)
+            && await context.WarehouseKeepers.MayCountAsync(count.WarehouseId, currentUser, cancellationToken);
         static bool Differs(StockCountLineDto line) => line.Difference is not (null or 0);
 
         return Result<StockCountDto>.Success(new StockCountDto(
@@ -173,6 +177,7 @@ public sealed class StockCountService(
                 totals.OverItems, totals.OverQuantity, showCost ? totals.OverValue : null,
                 showCost ? totals.NetValue : null),
             [.. lines.Where(l => Differs(l) && string.IsNullOrWhiteSpace(l.Note)).Select(l => l.Name)],
+            canCount,
             blocked is null,
             blocked is null ? null : localization.Resolve(blocked.Key, blocked.Args),
             differencesOnly ? [.. lines.Where(Differs)] : lines));
@@ -190,6 +195,8 @@ public sealed class StockCountService(
         if (warehouse is null)
             return Result<CreatedDocumentDto>.FailureKey("Warehouse.NotFound", HttpStatusCode.NotFound);
         var name = LocalizedNames.Pick(warehouse.NameAr, warehouse.NameEn, localization.CurrentLanguage);
+        if (!await context.WarehouseKeepers.MayCountAsync(warehouseId, currentUser, cancellationToken))
+            return Result<CreatedDocumentDto>.FailureKey(NotAllowed, HttpStatusCode.Forbidden, name);
         var running = await context.StockCounts.RunningNumberAsync(warehouseId, cancellationToken);
         if (WarehouseRefusals.Of(warehouse.Status, name, running) is { } refusal)
             return Result<CreatedDocumentDto>.FailureKey(refusal.Key, HttpStatusCode.Conflict, refusal.Args);
@@ -390,7 +397,7 @@ public sealed class StockCountService(
         return posted.Data.EntryNumber;
     }
 
-    /// <summary>The running count, locked until the transaction ends: for changing its lines.</summary>
+    /// <summary>The running count of a warehouse the user may count (D151), locked until the transaction ends: for changing its lines.</summary>
     private async Task<Result<StockCount>> OpenAsync(int id, CancellationToken cancellationToken)
     {
         await context.Database
@@ -399,6 +406,9 @@ public sealed class StockCountService(
         var count = await context.StockCounts.Include(c => c.Warehouse).FirstOrDefaultAsync(c => c.Id == id, cancellationToken);
         if (count is null)
             return Result<StockCount>.FailureKey(NotFound, HttpStatusCode.NotFound);
+        if (!await context.WarehouseKeepers.MayCountAsync(count.WarehouseId, currentUser, cancellationToken))
+            return Result<StockCount>.FailureKey(NotAllowed, HttpStatusCode.Forbidden,
+                LocalizedNames.Pick(count.Warehouse.NameAr, count.Warehouse.NameEn, localization.CurrentLanguage));
         return count.Status == StockCountStatus.InProgress
             ? Result<StockCount>.Success(count)
             : Result<StockCount>.FailureKey(NotInProgress, HttpStatusCode.Conflict, StatusName(count.Status));

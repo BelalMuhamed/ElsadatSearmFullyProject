@@ -66,6 +66,7 @@ public sealed record StockCountLineDto(
 
 /// <summary>A count with its sheet (screen 34).</summary>
 /// <param name="MissingNotes">Products that differ without a note: a warning, never required.</param>
+/// <param name="CanCount">Running, and the signed-in user may fill it in and cancel it (D151).</param>
 /// <param name="CanApprove">Running and every line counted.</param>
 /// <param name="ApproveBlockedReason">Why not, translated.</param>
 /// <param name="Lines">By name; only the differing ones with <c>differencesOnly</c>.</param>
@@ -88,6 +89,7 @@ public sealed record StockCountDto(
     int TotalLines,
     StockCountSummaryDto Summary,
     IReadOnlyList<string> MissingNotes,
+    bool CanCount,
     bool CanApprove,
     string? ApproveBlockedReason,
     IReadOnlyList<StockCountLineDto> Lines);

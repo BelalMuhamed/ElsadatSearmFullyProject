@@ -125,13 +125,20 @@ public sealed class StockCountFileService(
     /// <summary>The count's import, or why it takes none.</summary>
     private async Task<Result<StockCountImportDefinition>> DefinitionAsync(int id, CancellationToken cancellationToken)
     {
-        var status = await context.StockCounts.Where(c => c.Id == id).Select(c => (StockCountStatus?)c.Status).FirstOrDefaultAsync(cancellationToken);
-        return status switch
+        var count = await context.StockCounts
+            .Where(c => c.Id == id)
+            .Select(c => new { c.Status, c.WarehouseId, c.Warehouse.NameAr, c.Warehouse.NameEn })
+            .FirstOrDefaultAsync(cancellationToken);
+        if (count is null)
+            return Result<StockCountImportDefinition>.FailureKey("StockCount.NotFound", HttpStatusCode.NotFound);
+        if (!await context.WarehouseKeepers.MayCountAsync(count.WarehouseId, currentUser, cancellationToken))
+            return Result<StockCountImportDefinition>.FailureKey("StockCount.NotAllowed", HttpStatusCode.Forbidden,
+                LocalizedNames.Pick(count.NameAr, count.NameEn, localization.CurrentLanguage));
+        return count.Status switch
         {
-            null => Result<StockCountImportDefinition>.FailureKey("StockCount.NotFound", HttpStatusCode.NotFound),
             StockCountStatus.InProgress => Result<StockCountImportDefinition>.Success(new StockCountImportDefinition(context, counts, id)),
             _ => Result<StockCountImportDefinition>.FailureKey("StockCount.NotInProgress", HttpStatusCode.Conflict,
-                localization.Resolve($"StockCount.Status.{status}"))
+                localization.Resolve($"StockCount.Status.{count.Status}"))
         };
     }
 
