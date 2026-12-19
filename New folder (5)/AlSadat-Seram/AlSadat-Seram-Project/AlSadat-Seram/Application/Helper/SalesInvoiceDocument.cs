@@ -27,7 +27,7 @@ namespace Application.Helper
 
                 // Info
                 col.Item().AlignRight().Text($"التاريخ: {_invoice.createdAt:yyyy-MM-dd}");
-                col.Item().AlignRight().Text($"العميل: {_invoice.distributorName}");
+                col.Item().AlignRight().Text($"العميل: {_invoice.customerName}");
 
                 col.Spacing(15);
 

@@ -45,7 +45,6 @@ namespace Domain.Entities.Users
         public int? CityID { get; set; }
         public virtual City? City { get; set; }
         //----------- ICollection From Previews  ---------------------------------
-        public virtual ICollection<Previews> MerchantPreviews { get; set; } = [];
         public virtual ICollection<Previews> PlumberPreviews { get; set; } = [];
         public virtual ICollection<Previews> RepresentativePreviews { get; set; } = [];
         //----------- ICollection From PointTransactions  ---------------------------------

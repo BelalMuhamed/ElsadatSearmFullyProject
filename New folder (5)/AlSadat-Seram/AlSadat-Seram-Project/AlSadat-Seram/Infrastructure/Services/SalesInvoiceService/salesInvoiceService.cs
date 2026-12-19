@@ -201,7 +201,7 @@ namespace Infrastructure.Services.SalesInvoiceService
             {
                 var invoice = await unitOfWork.GetRepository<SalesInvoices, int>()
                     .GetQueryable()
-                    .Include(p => p.Distributor)
+                    .Include(p => p.Customer!.User)
                     .Include(p => p.SalesInvoiceItems)
                     .ThenInclude(i => i.Product) 
                     .FirstOrDefaultAsync(p => p.Id == req.id);
@@ -230,13 +230,12 @@ namespace Infrastructure.Services.SalesInvoiceService
                 List<SalesInvoiceItems> AddedItems = new List<SalesInvoiceItems>();
 
                 #region Validation
-                if (dto.distributorId == null)
+                if (dto.customerId == null)
                     return Result<string>.Failure("العميل مطلوب", HttpStatusCode.BadRequest);
 
-                var IsCustomerExist = await unitOfWork.GetRepository<Distributor_Merchant_Agent, string>()
+                var IsCustomerExist = await unitOfWork.GetRepository<Customer, int>()
                     .GetQueryable()
-                    .Include(x => x.User)
-                    .AnyAsync(x => x.UserId == dto.distributorId);
+                    .AnyAsync(x => x.Id == dto.customerId);
 
                 if (!IsCustomerExist)
                     return Result<string>.Failure("العميل غير مسجل في قاعدة البيانات", HttpStatusCode.BadRequest);
@@ -250,7 +249,7 @@ namespace Infrastructure.Services.SalesInvoiceService
                 {
                     TotalPoints = 0,
                     SalesInvoiceStatus = Domain.Enums.SalesInvoiceStatus.New,
-                    DistributorID = dto.distributorId,
+                    CustomerId = dto.customerId.Value,
                     InvoiceNumber = "", // temp, will set after saving to get Id
                     CreateBy = dto.createdBy,
                     CreateAt = DateTime.Now,
@@ -386,7 +385,7 @@ namespace Infrastructure.Services.SalesInvoiceService
                     return Result<string>.Failure("لا يمكن تأكيد فاتورة بدون منتجات  ", HttpStatusCode.BadRequest);
                 var invoice = await unitOfWork.GetRepository<SalesInvoices, int>()
                     .GetQueryable()
-                    .Include(p => p.Distributor)
+                    .Include(p => p.Customer!.User)
                     .Include(p => p.SalesInvoiceItems)
                     .ThenInclude(i => i.Product)
                     .FirstOrDefaultAsync(p => p.Id == req.invoiceId);
@@ -394,10 +393,6 @@ namespace Infrastructure.Services.SalesInvoiceService
                     return Result<string>.Failure("الفاتورة غير موجودة", HttpStatusCode.BadRequest);
                 if (invoice.SalesInvoiceStatus == SalesInvoiceStatus.Accepted)
                     return Result<string>.Failure("الفاتورة مؤكدة بالفعل", HttpStatusCode.BadRequest);
-                var TargetDis = await unitOfWork.GetRepository<Distributor_Merchant_Agent, int>().FindAsync(d => d.UserId == invoice.DistributorID);
-                var customerAccount = await unitOfWork.GetRepository<ChartOfAccounts, int>()
-               .FindAsync(a => a.UserId == invoice.DistributorID);
-                if (customerAccount == null) return Result<string>.Failure(" هذا العميل لا يوجد له حساب في شجرة الحسابات ", HttpStatusCode.BadRequest);
                 var stockAccount = await unitOfWork.GetRepository<ChartOfAccounts, int>()
                     .FindAsync(a => a.AccountCode == "1.1.3");
                 if (stockAccount == null) return Result<string>.Failure(" حساب 1.1.3 الخاص بمنتجات المخازن غير موجود ", HttpStatusCode.BadRequest);
@@ -467,7 +462,7 @@ namespace Infrastructure.Services.SalesInvoiceService
                 {
                     CreatedAt = DateTime.Now,
                     SenderId = CurrentUser.Id,
-                    ReceverId = invoice.DistributorID,
+                    ReceverId = invoice.Customer!.UserId,
                     TotalPoints = invoice.TotalPoints
                 };
                 await unitOfWork.GetRepository<PointTransactions, int>().AddWithoutSaveAsync(addedWithdrawnRecord);
@@ -529,7 +524,7 @@ namespace Infrastructure.Services.SalesInvoiceService
                 .AddWithoutSaveAsync(new JournalEntryDetails
                 {
                     JournalEntryId = journalEntry.Id,
-                    AccountId = customerAccount.Id,
+                    AccountId = invoice.Customer!.AccountId,
                     Debit = invoice.TotalNetAmount ?? 0,
                     Credit = 0
                 });
@@ -626,7 +621,7 @@ namespace Infrastructure.Services.SalesInvoiceService
                 if (exists)
                     return Result<string>.Failure("رقم الفاتورة موجود بالفعل", HttpStatusCode.Conflict);
 
-                if (dto.distributorId == null)
+                if (dto.customerId == null)
                     return Result<string>.Failure("العميل مطلوب", HttpStatusCode.BadRequest);
 
                 if (dto.items == null || dto.items.Count <= 0)
@@ -636,7 +631,7 @@ namespace Infrastructure.Services.SalesInvoiceService
 
                 #region Update Basic Data
 
-                invoice.DistributorID = dto.distributorId;
+                invoice.CustomerId = dto.customerId.Value;
                 invoice.InvoiceNumber = dto.invoiceNumber;
                 invoice.UpdateBy = dto.updateBy;
                 invoice.UpdateAt = DateTime.UtcNow;
@@ -847,14 +842,14 @@ namespace Infrastructure.Services.SalesInvoiceService
             {
                 IQueryable<SalesInvoices> query = unitOfWork.GetRepository<SalesInvoices, int>()
                     .GetQueryable()
-                    .Include(p => p.Distributor)
+                    .Include(p => p.Customer!.User)
                     .Include(p => p.SalesInvoiceItems);
 
                 if (!string.IsNullOrEmpty(req.invoiceNumber))
                     query = query.Where(p => p.InvoiceNumber.ToLower().Contains(req.invoiceNumber.ToLower()));
 
-                if (!string.IsNullOrEmpty(req.customerId))
-                    query = query.Where(p => p.DistributorID == req.customerId);
+                if (req.customerId != null)
+                    query = query.Where(p => p.CustomerId == req.customerId);
 
                 if (req.deleteStatus != null)
                     query = query.Where(p => (int)p.DeleteStatus == req.deleteStatus);
@@ -880,8 +875,8 @@ namespace Infrastructure.Services.SalesInvoiceService
                     .Select(p => new SalesInvoicesResponse
                     {
                         id = p.Id,
-                        distributorId = p.DistributorID,
-                        distributorName = p.Distributor.FullName,
+                        customerId = p.CustomerId,
+                        customerName = p.Customer!.User.FullName,
                         invoiceNumber = p.InvoiceNumber,
                         totalPoints = p.TotalPoints,
                         createdAt = (DateTime)p.CreateAt,
@@ -927,7 +922,7 @@ namespace Infrastructure.Services.SalesInvoiceService
             {
                 var invoice = await unitOfWork.GetRepository<SalesInvoices, int>()
                     .GetQueryable()
-                    .Include(p => p.Distributor)
+                    .Include(p => p.Customer!.User)
                     .Include(p => p.SalesInvoiceItems)
                     .ThenInclude(i => i.Product) // لو محتاج بيانات المنتج في كل item
                     .FirstOrDefaultAsync(p => p.Id == id);
@@ -938,8 +933,8 @@ namespace Infrastructure.Services.SalesInvoiceService
                 var response = new SalesInvoicesResponse
                 {
                     id = invoice.Id,
-                    distributorId = invoice.DistributorID,
-                    distributorName = invoice.Distributor?.FullName,
+                    customerId = invoice.CustomerId,
+                    customerName = invoice.Customer?.User.FullName,
                     invoiceNumber = invoice.InvoiceNumber,
                     totalPoints = invoice.TotalPoints,
                     createdAt = invoice.CreateAt ?? DateTime.MinValue,
@@ -988,7 +983,7 @@ namespace Infrastructure.Services.SalesInvoiceService
             {
                 var invoice = await unitOfWork.GetRepository<SalesInvoices, int>()
                     .GetQueryable()
-                    .Include(p => p.Distributor)
+                    .Include(p => p.Customer!.User)
                     .Include(p => p.SalesInvoiceItems)
                         .ThenInclude(i => i.Product)
                     .FirstOrDefaultAsync(p => p.Id == id);
@@ -1036,8 +1031,8 @@ namespace Infrastructure.Services.SalesInvoiceService
                 var result = new SalesInvoiceDetails
                 {
                     id = invoice.Id,
-                    distributorId = invoice.DistributorID,
-                    distributorName = invoice.Distributor?.FullName,
+                    customerId = invoice.CustomerId,
+                    customerName = invoice.Customer?.User.FullName,
                     totalPoints = invoice.TotalPoints,
                     createdAt = invoice.CreateAt ?? DateTime.Now,
                     createdBy = invoice.CreateBy,
@@ -1260,6 +1255,7 @@ namespace Infrastructure.Services.SalesInvoiceService
 
                 var invoice = await unitOfWork.GetRepository<SalesInvoices, int>()
                     .GetQueryable()
+                    .Include(i => i.Customer)
                     .Include(i => i.SalesInvoiceItems)
                     .FirstOrDefaultAsync(i => i.Id == id);
 
@@ -1309,7 +1305,7 @@ namespace Infrastructure.Services.SalesInvoiceService
                 var currentPoints = await unitOfWork
                     .GetRepository<PointTransactions, int>()
                     .GetQueryable()
-                    .Where(p => p.ReceverId == invoice.DistributorID)
+                    .Where(p => p.ReceverId == invoice.Customer!.UserId)
                     .SumAsync(p => p.TotalPoints);
 
                 if (currentPoints < invoice.TotalPoints)
@@ -1331,7 +1327,7 @@ namespace Infrastructure.Services.SalesInvoiceService
                 var reversePoints = new PointTransactions
                 {
                     CreatedAt = DateTime.Now,
-                    SenderId = invoice.DistributorID,
+                    SenderId = invoice.Customer!.UserId,
                     ReceverId = currentUser.Id,
                     TotalPoints = invoice.TotalPoints
                 };

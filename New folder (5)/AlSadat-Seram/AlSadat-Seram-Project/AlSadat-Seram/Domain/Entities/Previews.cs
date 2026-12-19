@@ -35,11 +35,9 @@ namespace Domain.Entities
         public string? Notes { get; set; }
         public string? RejectionReason { get; set; }
 
-        //------------- Obj From User and ForeignKey MerchantID ----------------
-        [ForeignKey(nameof(Merchant))]
-        public string MerchantID { get; set; } = string.Empty;
-        [InverseProperty("MerchantPreviews")]
-        public virtual ApplicationUser? Merchant { get; set; }
+        //------------- The merchant (contract M5 §1.5) ----------------
+        public int CustomerId { get; set; }
+        public virtual Customer? Customer { get; set; }
 
         //------------- Obj From User and ForeignKey PlumberID ----------------
         [ForeignKey(nameof(Plumber))]

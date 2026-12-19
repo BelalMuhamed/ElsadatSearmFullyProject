@@ -310,7 +310,6 @@ internal class Program
         builder.Services.AddSingleton<INotificationPushSender, SignalRNotificationPushSender>();
         builder.Services.AddHostedService<NotificationPushWorker>();
         builder.Services.AddScoped(typeof(IUnitOfWork),typeof(Infrastructure.UnitOfWork.UnitOfWork));
-        builder.Services.AddScoped(typeof(IExcelReaderService), typeof(ExcelReaderService));
 
         builder.Services.AddScoped(typeof(IServiceManager),typeof(ServiceManager));
         builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();

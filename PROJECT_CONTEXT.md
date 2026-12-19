@@ -3,7 +3,7 @@ _Last updated: 2026-12-19 (M5-S1 closed, M5-S2 in progress) · Read this first i
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
 - **Step:** M5-S2 (customers and suppliers, backend). M5-S1 closed: Belal approved the whole contract `Docs/docs/contracts/M5.md` (D158).
-- **Done in this step:** explanation approved (2026-12-19), D159 recorded; part 1 (permissions, `PhoneNumbers`, tests) done.
+- **Done in this step:** explanation approved (2026-12-19), D159 recorded; part 1 (permissions, `PhoneNumbers`); part 2 (`Customers`, `Suppliers`, migration `M5CustomersSuppliers`, invoices relinked, old party code + `ExcelReaderService` deleted) — migration tested on an empty DB and on a copy of the dev DB; not applied to the dev DB yet (the API applies it at startup). Scratch DB `SadatSearmErp_M5Copy` is used for service checks: drop it at the end of M5-S2.
 - **In progress / next part:** 5 parts, one commit each: 1 permissions `Sales.Customers` + `Purchases.Suppliers` + `PhoneNumbers` · 2 `Customers`/`Suppliers` tables, migration, old sales/purchase services relinked, old party code deleted · 3 `api/customers` + `PUT /api/me` optional email · 4 `api/suppliers` · 5 statement, print, export. All Excel imports (and `CreatePartyAccountsAsync` + the speed measurement) are in M5-S3 (D159).
 - **Demo data on the dev DB (D139):** products `NL-200` (min 20) and `SF-110` (min 10), warehouses مخزن السادات and مخزن القاهرة, opening stock `JE-0002`, transfer `TR-0001`, plus what Belal added while testing.
 - **Uncommitted changes:** none, except Belal's `Frontend/sadat-erp/angular.json` (`analytics: false`) — never commit it.

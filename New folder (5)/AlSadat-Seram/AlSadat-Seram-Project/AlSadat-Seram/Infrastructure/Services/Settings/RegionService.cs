@@ -48,7 +48,7 @@ public sealed class RegionService(AppDbContext context, ILocalizationService loc
                     .Distinct()
                     .Count(),
                 InUse = c.Users.Any() || c.SpecialRepresentiveCity.Any() || c.Previews.Any()
-                        || context.Suppliers.Any(s => s.cityId == c.Id) || context.Plumbers.Any(p => p.cityId == c.Id)
+                        || context.Suppliers.Any(s => s.CityId == c.Id) || context.Plumbers.Any(p => p.cityId == c.Id)
             })
             .ToListAsync(cancellationToken);
 
@@ -166,7 +166,7 @@ public sealed class RegionService(AppDbContext context, ILocalizationService loc
         var inUse = await context.Users.AnyAsync(u => u.CityID == id, cancellationToken)
                     || await context.SpecialRepresentiveCity.AnyAsync(s => s.CityID == id, cancellationToken)
                     || await context.Previews.AnyAsync(p => p.CityID == id, cancellationToken)
-                    || await context.Suppliers.AnyAsync(s => s.cityId == id, cancellationToken)
+                    || await context.Suppliers.AnyAsync(s => s.CityId == id, cancellationToken)
                     || await context.Plumbers.AnyAsync(p => p.cityId == id, cancellationToken);
         if (inUse)
             return Result<CreatedIdDto>.FailureKey(CityInUse, HttpStatusCode.Conflict);

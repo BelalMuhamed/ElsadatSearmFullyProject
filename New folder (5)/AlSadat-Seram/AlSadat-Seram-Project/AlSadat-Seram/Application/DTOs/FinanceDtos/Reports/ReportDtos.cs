@@ -51,7 +51,6 @@ namespace Application.DTOs.FinanceDtos.Reports
         public int accountId { get; set; }
         public string accountCode { get; set; } = default!;
         public string accountName { get; set; } = default!;
-        public string? userId { get; set; }
         /// <summary>Cumulative debits from inception through asOfDate.</summary>
         public decimal totalDebit { get; set; }
         /// <summary>Cumulative credits from inception through asOfDate.</summary>

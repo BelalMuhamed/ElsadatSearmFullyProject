@@ -34,10 +34,7 @@ namespace Application.Services.contract
         public ICopounService CopounService { get; }
         public IBillDiscount BillService { get; }
         public IEmployeeService EmployeeService { get; }
-        public IDistributorsAndMerchantsService DistributorsAndMerchantsService { get; }
         public ICollectionRepresentiveRateService CollectionRepresentiveRateService { get; }
-        public ITreeAccounts treeService { get; }
-        public ISupplierContract supplierService { get; }
 
         public IEmployeeBonusService EmployeeBonusService { get; } // خدمة مكافآت الموظفين
         public IEmployeeLeaveService EmployeeLeaveService { get; } // خدمة إجازات الموظفين

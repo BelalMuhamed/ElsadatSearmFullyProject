@@ -15,7 +15,7 @@ namespace Infrastructure.Services
     /// Application service for plumber management.
     /// <para>
     /// This service intentionally does NOT integrate with the chart of accounts —
-    /// plumbers are pure master data, in contrast to <see cref="SupplierService"/>.
+    /// plumbers are pure master data.
     /// That removes the need for cross-aggregate atomicity in Add/Edit, which
     /// simplifies the code considerably.
     /// </para>
@@ -819,7 +819,7 @@ namespace Infrastructure.Services
 
         /// <summary>
         /// Composes a case-insensitive lookup key for duplicate detection.
-        /// Same algorithm as <c>SupplierService.ComposeKey</c> for consistency.
+        /// Name and phone together.
         /// </summary>
         private static string ComposeKey(string name, string phone)
             => $"{name.Trim().ToLowerInvariant()}|{phone.Trim()}";

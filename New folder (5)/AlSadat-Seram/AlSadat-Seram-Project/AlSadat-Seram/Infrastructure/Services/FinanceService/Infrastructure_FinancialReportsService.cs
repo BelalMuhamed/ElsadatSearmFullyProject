@@ -198,7 +198,6 @@ namespace Infrastructure.Services.FinanceService
                         accountId = a.Id,
                         accountCode = a.AccountCode,
                         accountName = a.NameAr,
-                        userId = a.UserId,
                         totalDebit = cumulativeDebit,
                         totalCredit = cumulativeCredit,
                         openingBalance = opening,

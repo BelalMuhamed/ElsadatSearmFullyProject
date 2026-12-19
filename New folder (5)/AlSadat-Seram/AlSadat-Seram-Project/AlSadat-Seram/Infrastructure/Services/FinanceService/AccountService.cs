@@ -680,12 +680,12 @@ public sealed class AccountService(
     /// <summary>The customer, supplier or rep that owns the account, if any.</summary>
     private async Task<LinkedPartyDto?> LinkedPartyAsync(int accountId, CancellationToken cancellationToken)
     {
-        var customer = await context.Distributors_MerchantsAndAgents.AsNoTracking()
+        var customer = await context.Customers.AsNoTracking()
             .Where(c => c.AccountId == accountId)
-            .Select(c => new LinkedPartyDto("Customer", c.UserId, c.User != null ? c.User.FullName : string.Empty))
+            .Select(c => new { c.Id, c.User.FullName })
             .FirstOrDefaultAsync(cancellationToken);
         if (customer is not null)
-            return customer;
+            return new LinkedPartyDto("Customer", customer.Id.ToString(CultureInfo.InvariantCulture), customer.FullName);
 
         var supplier = await context.Suppliers.AsNoTracking()
             .Where(s => s.AccountId == accountId)

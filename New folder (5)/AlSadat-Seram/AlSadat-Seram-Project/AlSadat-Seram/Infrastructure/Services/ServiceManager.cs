@@ -66,11 +66,8 @@ public class ServiceManager : IServiceManager
     private readonly Lazy<IEmployeeAttendanceService> _EmployeeAttendanceService;
     private readonly Lazy<ICopounService> _CopounService;
     private readonly Lazy<IBillDiscount> _BillDiscountService;
-    private readonly Lazy<IDistributorsAndMerchantsService> _DistributorsAndMerchantsService;
     private readonly Lazy<IEmployeeService> _EmployeeService;
     private readonly Lazy<ICollectionRepresentiveRateService> _CollectionRepresentiveRateService;
-    private readonly Lazy<ITreeAccounts> _treeService;
-    private readonly Lazy<ISupplierContract> _supplierService;
     private readonly Lazy<IPlumberContract> _PlumberService;
 
     private readonly Lazy<IPayrollDeductionService> _PayrollDeductionService; // خدمة استقطاعات الرواتب
@@ -83,7 +80,6 @@ public class ServiceManager : IServiceManager
     private readonly Lazy<IRepresentativeService> _RepresentativeService;
     private readonly Lazy<IRepresentativeAttendanceService> _RepresentativeAttendanceService;
     private readonly Lazy<IPurchaseInvoiceContract> _purchaseInvoiceService;
-    private readonly IExcelReaderService excelReader;
 
     private readonly Lazy<IFinancialReportsService> _financialReports;
     private readonly Lazy<ISystemAccountGuard> _systemGuard;
@@ -97,7 +93,7 @@ public class ServiceManager : IServiceManager
     IHttpContextAccessor HttpContextAccessor,
     IOptions<JwtSettings> jwtSettings,
     IOptions<AuthSessionOptions> sessionOptions,
-    ILoggerFactory loggerFactory, IExcelReaderService ExcelReader, ICurrentUserService currentUserService, IJwtService jwtService, IAuthenticationService authService, IPermissionCatalogService   permissionCatalogService, IStockLedger stockLedger )
+    ILoggerFactory loggerFactory, ICurrentUserService currentUserService, IJwtService jwtService, IAuthenticationService authService, IPermissionCatalogService   permissionCatalogService, IStockLedger stockLedger )
     {
         // new
         _PermissionCatalogService = new Lazy<IPermissionCatalogService>(() => permissionCatalogService);
@@ -113,13 +109,9 @@ public class ServiceManager : IServiceManager
             _systemGuard = new Lazy<ISystemAccountGuard>(() => new SystemAccountGuard(UnitOfWork));
             _financialReports = new Lazy<IFinancialReportsService>(
                 () => new FinancialReportsService(UnitOfWork, _systemGuard.Value));
-            _treeService = new Lazy<ITreeAccounts>(() => new TreeAccountsService(UnitOfWork));
-            _supplierService = new Lazy<ISupplierContract>(
-        () => new SupplierService(UnitOfWork, ExcelReader, this));
             _PlumberService = new Lazy<IPlumberContract>(() => new PlumberService(UnitOfWork));
             _purchaseInvoiceService = new Lazy<IPurchaseInvoiceContract>(() => new PurchaseInvoiceService(UnitOfWork, _CurrentUserService.Value, stockLedger));
 
-            _DistributorsAndMerchantsService = new Lazy<IDistributorsAndMerchantsService>(() => new DistributorsAndMerchantsService(UnitOfWork, this, _CurrentUserService.Value, ExcelReader));
             _CoponCollectionRepresentiveRateService = new Lazy<ICoponCollectionRepresentiveRateService>(() => new CoponCollectionRepresentiveRateService(UnitOfWork, _CurrentUserService.Value));
             _EmployeeAttendanceService = new Lazy<IEmployeeAttendanceService>(() => new EmployeeAttendanceService(UnitOfWork, _CurrentUserService.Value, UserManager));
             _EmployeeService = new Lazy<IEmployeeService>(() => new EmployeeService(UserManager, _CurrentUserService.Value, UnitOfWork));
@@ -132,7 +124,6 @@ public class ServiceManager : IServiceManager
 
             _EmployeeBonusService = new Lazy<IEmployeeBonusService>(() => new EmployeeBonusService(UnitOfWork, _CurrentUserService.Value));
             _RepresentativeAttendanceService = new Lazy<IRepresentativeAttendanceService>(() => new RepresentativeAttendanceService(UnitOfWork, _CurrentUserService.Value, UserManager));
-            excelReader = ExcelReader;
         
     }
     // Properties to access the services
@@ -144,11 +135,8 @@ public class ServiceManager : IServiceManager
     public IEmployeeAttendanceService EmployeeAttendanceService => _EmployeeAttendanceService.Value;
     public ICopounService CopounService => _CopounService.Value;
     public IBillDiscount BillService => _BillDiscountService.Value;
-    public IDistributorsAndMerchantsService DistributorsAndMerchantsService => _DistributorsAndMerchantsService.Value;
     public IEmployeeService EmployeeService => _EmployeeService.Value;
     public ICollectionRepresentiveRateService CollectionRepresentiveRateService => _CollectionRepresentiveRateService.Value;
-    public ITreeAccounts treeService => _treeService.Value;
-    public ISupplierContract supplierService => _supplierService.Value;
     public IPurchaseInvoiceContract purchaseInvoiceService => _purchaseInvoiceService.Value;
 
 

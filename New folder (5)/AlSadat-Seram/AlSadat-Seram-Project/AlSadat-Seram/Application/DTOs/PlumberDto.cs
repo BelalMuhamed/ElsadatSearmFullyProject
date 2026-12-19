@@ -3,8 +3,7 @@ using System.ComponentModel.DataAnnotations;
 namespace Application.DTOs
 {
     /// <summary>
-    /// DTO bundle for plumber management. Follows the same nested-class layout as
-    /// <see cref="SupplierDtos"/> for consistency across the codebase.
+    /// DTO bundle for plumber management.
     /// </summary>
     public class PlumberDtos
     {

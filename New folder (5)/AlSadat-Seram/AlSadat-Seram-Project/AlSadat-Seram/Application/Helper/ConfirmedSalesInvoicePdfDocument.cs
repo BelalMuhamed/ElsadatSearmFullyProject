@@ -132,7 +132,7 @@ public class ConfirmedSalesInvoicePdfDocument
             .FontSize(18).Bold();
 
         col.Item().AlignRight().Text($"التاريخ: {_invoice.createdAt:yyyy-MM-dd}");
-        col.Item().AlignRight().Text($"العميل: {_invoice.distributorName}");
+        col.Item().AlignRight().Text($"العميل: {_invoice.customerName}");
     }
 
     // ✅ Reuse styles (in case not موجودة في Base)

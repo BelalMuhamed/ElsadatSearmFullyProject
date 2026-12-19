@@ -26,12 +26,6 @@ namespace Domain.Entities.Finance
         /// </summary>
         public string CodeSortKey { get; set; } = string.Empty;
 
-        /// <summary>
-        /// The owner's id as text (customer GUID, supplier id). Kept only for the old customer and
-        /// supplier services until M5/M6; new code uses the parties' <c>AccountId</c>.
-        /// </summary>
-        public string? UserId { get; set; }
-
         /// <inheritdoc />
         public string NameAr { get; set; } = default!;
 

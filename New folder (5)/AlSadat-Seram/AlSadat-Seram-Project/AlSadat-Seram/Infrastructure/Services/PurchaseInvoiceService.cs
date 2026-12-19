@@ -384,9 +384,9 @@ namespace Infrastructure.Services
                 #endregion
 
                 #region Accounting
-                var supplierAccount = await unitOfWork.GetRepository<ChartOfAccounts, int>()
-                    .FindAsync(a => a.UserId == dto.supplierId.ToString());
-                if (supplierAccount == null)
+                var supplier = await unitOfWork.GetRepository<Supplier, int>()
+                    .FindAsync(s => s.Id == dto.supplierId);
+                if (supplier == null)
                     return Result<string>.Failure("هذا المورد لا يوجد له حساب في شجرة الحسابات", HttpStatusCode.BadRequest);
 
                 var stockAccount = await unitOfWork.GetRepository<ChartOfAccounts, int>()
@@ -396,7 +396,7 @@ namespace Infrastructure.Services
 
                 await unitOfWork.GetRepository<JournalEntryDetails, int>().AddWithoutSaveAsync(new JournalEntryDetails
                 {
-                    AccountId = supplierAccount.Id,
+                    AccountId = supplier.AccountId,
                     JournalEntryId = journal.Id,
                     Credit = (decimal)invoice.TotalNetAmount,
                     Debit = 0

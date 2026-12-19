@@ -19,9 +19,9 @@ namespace Domain.Entities.Invoices
         public int TotalPoints { get; set; }
         public SalesInvoiceStatus SalesInvoiceStatus { get; set; } = SalesInvoiceStatus.New;
 
-        [ForeignKey(nameof(Distributor))]
-        public string DistributorID { get; set; } = string.Empty;
-        public virtual ApplicationUser? Distributor { get; set; }
+        [ForeignKey(nameof(Customer))]
+        public int CustomerId { get; set; }
+        public virtual Customer? Customer { get; set; }
         //------------- ICollection From SalesInvoiceItems ------------------------------
         public virtual ICollection<SalesInvoiceItems> SalesInvoiceItems { get; set; } = [];
         public string InvoiceNumber { get; set; } = string.Empty;

@@ -11,8 +11,8 @@ namespace Application.DTOs.SalesInvoices
     {
         public int id { get; set; }
         public int? totalCopouns { get; set; }
-        public string distributorId { get; set; }
-        public string? distributorName { get; set; } = string.Empty;
+        public int? customerId { get; set; }
+        public string? customerName { get; set; } = string.Empty;
         public float? firstDiscount { get; set; }
         public float? secondDiscount { get; set; }
         public float? thirdDiscount { get; set; }
@@ -50,7 +50,7 @@ namespace Application.DTOs.SalesInvoices
         public int? page { get; set; }
         public int? pageSize { get; set; }
         public string? invoiceNumber { get; set; }
-        public string? customerId { get; set; }
+        public int? customerId { get; set; }
         public DateTime? createAt { get; set; }
       
         public int? deleteStatus { get; set; }
@@ -72,8 +72,8 @@ namespace Application.DTOs.SalesInvoices
     {
         public int id { get; set; }
         public int? totalCopouns { get; set; }
-        public string distributorId { get; set; }
-        public string? distributorName { get; set; } = string.Empty;
+        public int? customerId { get; set; }
+        public string? customerName { get; set; } = string.Empty;
         public float? firstDiscount { get; set; }
         public float? secondDiscount { get; set; }
         public float? thirdDiscount { get; set; }

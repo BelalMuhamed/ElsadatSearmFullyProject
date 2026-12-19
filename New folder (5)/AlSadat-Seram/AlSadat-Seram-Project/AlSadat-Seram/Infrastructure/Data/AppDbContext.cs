@@ -56,7 +56,7 @@ namespace Infrastructure.Data
         public DbSet<RepresentativeCashTransactions> RepresentativeCashTransactions { get; set; }
         #endregion
         #region Users
-        public DbSet<Distributor_Merchant_Agent> Distributors_MerchantsAndAgents { get; set; }
+        public DbSet<Customer> Customers { get; set; }
         public DbSet<Employee> Employee { get; set; }
         //public DbSet<Plumbers> Plumbers { get; set; }
         public DbSet<Plumber> Plumbers { get; set; }
@@ -181,24 +181,19 @@ namespace Infrastructure.Data
             builder.Entity<Stock>()
                 .HasKey(x => new { x.WarehouseId, x.ProductId });
 
-            builder.Entity<Distributor_Merchant_Agent>().HasNoKey();
-
             builder.Entity<Previews>()
                 .HasOne(p => p.WarrantCertificate)
                 .WithOne(w => w.Previews)
                 .HasForeignKey<WarrantCertificates>(w => w.PreviewId);
 
-            builder.Entity<Distributor_Merchant_Agent>()
-                .HasKey(dm => dm.UserId);
-
             base.OnModelCreating(builder);
 
             // ======== إصلاح مشكلة Multiple Cascade Paths ========
             builder.Entity<Previews>()
-                .HasOne(p => p.Merchant)
+                .HasOne(p => p.Customer)
                 .WithMany()
-                .HasForeignKey(p => p.MerchantID)
-                .OnDelete(DeleteBehavior.Restrict); // تغيير من Cascade إلى Restrict
+                .HasForeignKey(p => p.CustomerId)
+                .OnDelete(DeleteBehavior.Restrict);
 
             builder.Entity<Previews>()
                 .HasOne(p => p.Plumber)
@@ -264,19 +259,6 @@ namespace Infrastructure.Data
                 .Property(e => e.DaysRequested)
                 .HasColumnType("decimal(6,2)");
 
-            // 7. جدول Distributor_Merchant_Agent
-            builder.Entity<Distributor_Merchant_Agent>()
-                .Property(d => d.FirstSpecialDiscount)
-                .HasColumnType("decimal(5,2)");
-
-            builder.Entity<Distributor_Merchant_Agent>()
-                .Property(d => d.SecondSpecialDiscount)
-                .HasColumnType("decimal(5,2)");
-
-            builder.Entity<Distributor_Merchant_Agent>()
-                .Property(d => d.ThirdSpecialDiscount)
-                .HasColumnType("decimal(5,2)");
-
             // 8. جدول EmployeeLoan (تأكد من وجود هذه الإصلاحات)
             builder.Entity<EmployeeLoan>()
                 .Property(e => e.LoanAmount)
@@ -326,34 +308,6 @@ namespace Infrastructure.Data
             // ======== إصلاح مشكلة Plumbers (لأنها HasNoKey) ========
      
 
-            builder.Entity<Supplier>(e =>
-            {
-                e.Property(s => s.Name)
-                    .IsRequired()
-                    .HasMaxLength(200);
-
-                e.Property(s => s.phoneNumbers)
-                    .IsRequired()
-                    .HasMaxLength(50);
-
-                e.Property(s => s.address)
-                    .HasMaxLength(500);
-
-                // cityId is NULLABLE → the supplier can exist without a city.
-                // Relationship: many suppliers → optional one city.
-                // OnDelete = Restrict so deleting a city never cascades into suppliers.
-                e.HasOne(s => s.city)
-                 .WithMany()
-                 .HasForeignKey(s => s.cityId)
-                 .IsRequired(false)
-                 .OnDelete(DeleteBehavior.Restrict);
-
-                // Performance: these columns are filtered/sorted on in GetAllSuppliers
-                e.HasIndex(s => s.Name);
-                e.HasIndex(s => s.phoneNumbers);
-                e.HasIndex(s => s.IsDeleted);
-                e.HasIndex(s => s.cityId);
-            });
             builder.Entity<Plumber>(e =>
             {
                 e.Property(p => p.Name).IsRequired().HasMaxLength(200);
@@ -393,9 +347,6 @@ namespace Infrastructure.Data
             builder.Entity<ChartOfAccounts>()
     .HasIndex(x => x.AccountCode)
     .HasDatabaseName("IX_ChartOfAccounts_AccountCode");
-            builder.Entity<ChartOfAccounts>()
- .HasIndex(x => x.UserId)
- .HasDatabaseName("IX_ChartOfAccounts_UserId");
 
             ConfigureAuditEntries(builder);
             ConfigureRegions(builder);
@@ -415,6 +366,8 @@ namespace Infrastructure.Data
             ConfigureInventory(builder);
             ConfigurePermissionCatalog(builder);
             builder.ApplyConfiguration(new ChartOfAccountsConfiguration());
+            builder.ApplyConfiguration(new CustomerConfiguration());
+            builder.ApplyConfiguration(new SupplierConfiguration());
             PartyAccountLinks.Configure(builder);
 
             // Keep last: it must see every relationship configured above.
@@ -814,9 +767,12 @@ namespace Infrastructure.Data
                     .OnDelete(DeleteBehavior.NoAction);
             });
 
-            builder.Entity<JournalEntryDetails>()
-                .Property(d => d.Description)
-                .HasMaxLength(JournalEntryDetails.DescriptionMaxLength);
+            builder.Entity<JournalEntryDetails>(line =>
+            {
+                line.Property(d => d.Description).HasMaxLength(JournalEntryDetails.DescriptionMaxLength);
+                // Covers the balances of a page of customers or suppliers (contract M5 §2.1).
+                line.HasIndex(d => d.AccountId).IncludeProperties(d => new { d.JournalEntryId, d.Debit, d.Credit });
+            });
         }
 
         /// <summary>

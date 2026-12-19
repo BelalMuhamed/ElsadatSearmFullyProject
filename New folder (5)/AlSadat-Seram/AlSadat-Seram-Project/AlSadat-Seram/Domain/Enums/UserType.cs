@@ -12,7 +12,7 @@ public enum UserType : byte
     /// <summary>مندوب.</summary>
     Representative = 2,
 
-    /// <summary>عميل: a merchant, distributor or agent (the kind stays in <c>Distributor_Merchant_Agent.Type</c>).</summary>
+    /// <summary>عميل: a merchant, distributor or agent (the kind is <c>Customer.Type</c>).</summary>
     Customer = 3,
 
     /// <summary>سبّاك (accounts arrive with M5).</summary>

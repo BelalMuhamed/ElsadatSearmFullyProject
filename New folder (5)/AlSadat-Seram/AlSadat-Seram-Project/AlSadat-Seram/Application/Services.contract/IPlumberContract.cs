@@ -6,7 +6,6 @@ namespace Application.Services.contract
 {
     /// <summary>
     /// Application-layer contract for plumber management.
-    /// Mirrors <see cref="ISupplierContract"/> in shape and conventions.
     /// All methods return <see cref="Result{T}"/> for uniform error/success semantics.
     /// </summary>
     public interface IPlumberContract

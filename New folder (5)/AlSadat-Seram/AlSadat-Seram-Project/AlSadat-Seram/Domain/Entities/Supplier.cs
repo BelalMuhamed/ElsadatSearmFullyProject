@@ -1,26 +1,47 @@
-﻿using Domain.Common;
+using Domain.Common;
 using Domain.Entities.Commonitems;
-using System.ComponentModel.DataAnnotations.Schema;
 
-namespace Domain.Entities
+namespace Domain.Entities;
+
+/// <summary>A supplier (contract M5 §1.3): no login and no wallet. The balance comes from the posted lines of <see cref="AccountId"/>.</summary>
+[Audited(AuditAreas.Suppliers, ReferenceProperty = nameof(Name), Only =
+    [nameof(Name), nameof(Phone), nameof(CityId), nameof(Address), nameof(IsActive)])]
+public class Supplier : BaseEntity, IAuditedEntity
 {
-    [Audited(AuditAreas.Suppliers, ReferenceProperty = nameof(Name))]
-    public class Supplier : BaseEntity
-    {
-        public string Name { get; set; } = string.Empty;
-        public bool IsDeleted { get; set; }
-        public string phoneNumbers { get; set; } = string.Empty;
-        public string? address { get; set; }
+    /// <summary>Longest name.</summary>
+    public const int NameMaxLength = 200;
 
-        // cityId is now NULLABLE:
-        //  - Add/Edit forms may skip it (city is not mandatory anymore).
-        //  - Excel import always leaves it null (import DTO is Name + Phone only).
-        //  - City navigation property is also nullable to match.
-        [ForeignKey(nameof(city))]
-        public int? cityId { get; set; }
-        public City? city { get; set; }
+    /// <summary>Longest phone number.</summary>
+    public const int PhoneMaxLength = 20;
 
-        /// <summary>The supplier's account under «الموردين» (contract M3 §1.2); null only for suppliers created before M3 without one.</summary>
-        public int? AccountId { get; set; }
-    }
+    /// <summary>Longest address.</summary>
+    public const int AddressMaxLength = 500;
+
+    public string Name { get; set; } = string.Empty;
+
+    /// <summary>A mobile or a landline with its area code, normalized; unique among suppliers (D158).</summary>
+    public string Phone { get; set; } = string.Empty;
+
+    public int? CityId { get; set; }
+    public City? City { get; set; }
+
+    public string? Address { get; set; }
+
+    /// <summary>False = not offered for a new purchase; the statement and paying them keep working.</summary>
+    public bool IsActive { get; set; } = true;
+
+    /// <summary>The supplier's own account under «الموردين».</summary>
+    public int AccountId { get; set; }
+
+    /// <inheritdoc />
+    public string? CreatedBy { get; set; }
+
+    /// <inheritdoc />
+    public DateTime CreatedAt { get; set; }
+
+    /// <inheritdoc />
+    public string? UpdatedBy { get; set; }
+
+    /// <inheritdoc />
+    public DateTime? UpdatedAt { get; set; }
 }
