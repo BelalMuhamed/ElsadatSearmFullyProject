@@ -21,7 +21,7 @@ const warehouse = (id: number, name: string, more: Partial<Warehouse> = {}): War
   nameEn: null,
   isDefault: false,
   status: 'Active',
-  keeper: { id: 'u-7', name: 'هاني رضا' },
+  keepers: [{ id: 'u-7', name: 'هاني رضا' }],
   productCount: 6,
   totalValue: 148600,
   runningCountId: null,
@@ -130,12 +130,13 @@ describe('WarehousesPage (screen 35)', () => {
       itemCount: 6,
       totalQuantity: 254,
       totalValue: 148600,
-      keeperName: 'هاني رضا',
+      keeperNames: ['هاني رضا', 'سمير علي'],
       targets: [
         { id: 1, name: 'السادات' },
         { id: 2, name: 'القاهرة' },
       ],
     });
+    expect(text(modal)).toContain('هاني رضا وسمير علي');
     const select = modal.querySelector('select')!;
     expect(select.value).toBe('1');
     select.value = '2';
@@ -155,14 +156,14 @@ describe('WarehousesPage (screen 35)', () => {
 
   it('deactivates an empty warehouse without a target, and offers nothing when no warehouse can receive', async () => {
     await open();
-    const modal = await openDeactivate({ itemCount: 3, totalQuantity: 5, totalValue: null, keeperName: null, targets: [] });
+    const modal = await openDeactivate({ itemCount: 3, totalQuantity: 5, totalValue: null, keeperNames: [], targets: [] });
     expect(button('انقل الرصيد وأوقف المخزن', modal)).toBeUndefined();
     button('رجوع', modal)!.click();
     await settle();
     flushList();
     await settle();
 
-    const empty = await openDeactivate({ itemCount: 0, totalQuantity: 0, totalValue: 0, keeperName: null, targets: [{ id: 1, name: 'السادات' }] });
+    const empty = await openDeactivate({ itemCount: 0, totalQuantity: 0, totalValue: 0, keeperNames: [], targets: [{ id: 1, name: 'السادات' }] });
     button('أوقف المخزن', empty)!.click();
     const call = backend.expectOne('/api/warehouses/4/deactivate');
     expect(call.request.body).toEqual({ targetWarehouseId: null });
@@ -182,14 +183,46 @@ describe('WarehousesPage (screen 35)', () => {
     button('احفظ', modal)!.click();
     await settle();
     const call = backend.expectOne('/api/warehouses/4');
-    expect(call.request.body).toEqual({ nameAr: 'الإسكندرية', nameEn: null, keeperUserId: 'u-7', isDefault: false });
+    expect(call.request.body).toEqual({ nameAr: 'الإسكندرية', nameEn: null, keeperUserIds: ['u-7'], isDefault: false });
     call.flush(...refusal(409, 'Warehouse.NameTaken', 'الاسم ده موجود'));
     await settle();
     expect(text(modal.querySelector('sr-field')!)).toContain('الاسم ده موجود');
   });
 
+  it('adds a second keeper, takes one off, and says why a keeper was refused (D150)', async () => {
+    await open('/stores/warehouses', [list[0], warehouse(4, 'الإسكندرية', { keepers: [{ id: 'u-7', name: 'هاني رضا' }, { id: 'u-8', name: 'سمير علي' }] })]);
+    expect(text(card(1))).toContain('هاني رضا وسمير علي');
+    button('تعديل', card(1))!.click();
+    await settle();
+    const modal = document.querySelector<HTMLElement>('sr-warehouse-modal')!;
+    const kept = () => [...modal.querySelectorAll('.keepers li')].map(text);
+    const box = modal.querySelector<HTMLInputElement>('sr-combobox input')!;
+    box.focus();
+    box.dispatchEvent(new Event('focus'));
+    await settle();
+    backend.match((request) => request.url === '/api/lookups/users').forEach((request) =>
+      request.flush(ok([{ id: 'u-9', name: 'منى سعد', categoryName: 'أمين مخزن' }])),
+    );
+    await settle();
+    const option = document.querySelector<HTMLElement>('[role=option]')!;
+    option.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true }));
+    option.click();
+    await settle();
+    expect(kept()).toEqual(['هاني رضا ✕', 'سمير علي ✕', 'منى سعد ✕']);
+    expect(box.value).toBe('');
+    modal.querySelector<HTMLButtonElement>('.keepers button')!.click();
+    await settle();
+    button('احفظ', modal)!.click();
+    await settle();
+    const call = backend.expectOne('/api/warehouses/4');
+    expect(call.request.body.keeperUserIds).toEqual(['u-8', 'u-9']);
+    call.flush(...refusal(400, 'Warehouse.InvalidKeeper', 'مينفعش يبقى أمين'));
+    await settle();
+    expect(text(modal)).toContain('مينفعش يبقى أمين');
+  });
+
   it('activates an inactive warehouse from its menu', async () => {
-    const inactive = [list[0], warehouse(5, 'طنطا', { status: 'Inactive', keeper: null, canDeactivate: false })];
+    const inactive = [list[0], warehouse(5, 'طنطا', { status: 'Inactive', keepers: [], canDeactivate: false })];
     await open('/stores/warehouses?inactive=true', inactive, true);
     // No stock link: the matrix refuses an inactive warehouse.
     expect(card(1).querySelector('a')).toBeNull();

@@ -13,7 +13,8 @@ export interface Warehouse {
   readonly nameEn: string | null;
   readonly isDefault: boolean;
   readonly status: WarehouseStatus;
-  readonly keeper: { readonly id: string; readonly name: string } | null;
+  /** All with the same rights (D150); may be empty. */
+  readonly keepers: readonly { readonly id: string; readonly name: string }[];
   /** Products with a quantity above zero. */
   readonly productCount: number;
   /** At cost; null without `Inventory.Stock.ViewCost`. */
@@ -26,7 +27,7 @@ export interface Warehouse {
 
 /** What `POST` and `PUT /api/warehouses` take. */
 export interface SaveWarehouse extends Names {
-  readonly keeperUserId: string | null;
+  readonly keeperUserIds: readonly string[];
   readonly isDefault: boolean;
 }
 
@@ -36,7 +37,7 @@ export interface DeactivatePreview {
   readonly totalQuantity: number;
   /** Null without `Inventory.Stock.ViewCost`. */
   readonly totalValue: number | null;
-  readonly keeperName: string | null;
+  readonly keeperNames: readonly string[];
   /** The default warehouse first. */
   readonly targets: readonly { readonly id: number; readonly name: string }[];
 }

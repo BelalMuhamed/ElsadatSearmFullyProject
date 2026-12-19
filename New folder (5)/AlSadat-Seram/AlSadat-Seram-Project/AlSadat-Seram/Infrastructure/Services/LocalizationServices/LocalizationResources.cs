@@ -365,6 +365,7 @@ namespace Infrastructure.Services.LocalizationServices
             ["Audit.LogoChanged"] = ("غيّر لوجو الشركة", "Changed the company logo"),
             ["Audit.JournalPosted"] = ("رحّل القيد {0}", "Posted entry {0}"),
             ["Audit.WarehouseDeactivated"] = ("أوقف المخزن {0}", "Deactivated warehouse {0}"),
+            ["Audit.WarehouseKeepersChanged"] = ("غيّر أمناء المخزن {0}", "Changed the keepers of warehouse {0}"),
             ["Audit.WarehouseActivated"] = ("شغّل المخزن {0}", "Reactivated warehouse {0}"),
             ["Audit.JournalReversed"] = ("عكس القيد {0}", "Reversed entry {0}"),
             // Leave types and public holidays (M2 §3)
@@ -626,6 +627,7 @@ namespace Infrastructure.Services.LocalizationServices
             ["Audit.Field.ProductCategory.NameAr"] = ("اسم التصنيف", "Category name"),
             ["Audit.Field.Warehouse.NameAr"] = ("اسم المخزن", "Warehouse name"),
             ["Audit.Field.Warehouse.KeeperUserId"] = ("أمين المخزن", "Keeper"),
+            ["Audit.Field.Warehouse.Keepers"] = ("أمناء المخزن", "Keepers"),
             ["Audit.Field.Warehouse.IsDefault"] = ("افتراضي", "Default"),
             ["Audit.Value.WarehouseStatus.Active"] = ("شغال", "Active"),
             ["Audit.Value.WarehouseStatus.Counting"] = ("جرد شغال", "Counting"),

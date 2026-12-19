@@ -3529,9 +3529,6 @@ namespace Infrastructure.Migrations
                     b.Property<bool>("IsDefault")
                         .HasColumnType("bit");
 
-                    b.Property<string>("KeeperUserId")
-                        .HasColumnType("nvarchar(450)");
-
                     b.Property<string>("NameAr")
                         .IsRequired()
                         .HasMaxLength(200)
@@ -3564,12 +3561,25 @@ namespace Infrastructure.Migrations
                         .IsUnique()
                         .HasFilter("[IsDefault] = 1");
 
-                    b.HasIndex("KeeperUserId");
-
                     b.HasIndex("NameAr")
                         .IsUnique();
 
                     b.ToTable("Warehouses", (string)null);
+                });
+
+            modelBuilder.Entity("Domain.Entities.WarehouseKeeper", b =>
+                {
+                    b.Property<int>("WarehouseId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("UserId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("WarehouseId", "UserId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("WarehouseKeepers", (string)null);
                 });
 
             modelBuilder.Entity("Domain.Entities.WarrantCertificates", b =>
@@ -4542,14 +4552,23 @@ namespace Infrastructure.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Domain.Entities.Warehouse", b =>
+            modelBuilder.Entity("Domain.Entities.WarehouseKeeper", b =>
                 {
-                    b.HasOne("Domain.Entities.Users.ApplicationUser", "Keeper")
+                    b.HasOne("Domain.Entities.Users.ApplicationUser", "User")
                         .WithMany()
-                        .HasForeignKey("KeeperUserId")
-                        .OnDelete(DeleteBehavior.NoAction);
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
 
-                    b.Navigation("Keeper");
+                    b.HasOne("Domain.Entities.Warehouse", "Warehouse")
+                        .WithMany("Keepers")
+                        .HasForeignKey("WarehouseId")
+                        .OnDelete(DeleteBehavior.ClientCascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+
+                    b.Navigation("Warehouse");
                 });
 
             modelBuilder.Entity("Domain.Entities.WarrantCertificates", b =>
@@ -4703,6 +4722,11 @@ namespace Infrastructure.Migrations
                     b.Navigation("RepresentativeAttendance");
 
                     b.Navigation("SpecialRepresentiveCities");
+                });
+
+            modelBuilder.Entity("Domain.Entities.Warehouse", b =>
+                {
+                    b.Navigation("Keepers");
                 });
 #pragma warning restore 612, 618
         }

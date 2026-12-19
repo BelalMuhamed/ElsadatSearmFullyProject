@@ -14,7 +14,7 @@ using System.Net;
 namespace Infrastructure.Services.Inventory;
 
 /// <summary>
-/// <c>StockTransfer</c> (D146–D148): goods asked out of a warehouse. Its current keeper decides, or a
+/// <c>StockTransfer</c> (D146–D148): goods asked out of a warehouse. Any of its current keepers decides, or a
 /// holder of <c>Inventory.Transfers.Approve</c>. Approving makes the transfer with the approver's
 /// quantities (<see cref="ApprovalSubject.Input"/>), or as asked from the approvals center.
 /// </summary>
@@ -33,14 +33,14 @@ public sealed class StockTransferRequestHandler(
     public IQueryable<int> DecidableWithoutPermission(string userId)
         => context.ApprovalRequests
             .Where(a => a.Type == ApprovalType.StockTransfer
-                        && context.StockTransferRequests.Any(r => r.Id == a.SubjectId && r.FromWarehouse.KeeperUserId == userId))
+                        && context.StockTransferRequests.Any(r => r.Id == a.SubjectId && r.FromWarehouse.Keepers.Any(k => k.UserId == userId)))
             .Select(a => a.Id);
 
     /// <inheritdoc />
     public async Task<IReadOnlyList<string>> OtherDecidersAsync(ApprovalSubject request, CancellationToken cancellationToken)
         => await context.StockTransferRequests
-            .Where(r => r.Id == request.SubjectId && r.FromWarehouse.KeeperUserId != null)
-            .Select(r => r.FromWarehouse.KeeperUserId!)
+            .Where(r => r.Id == request.SubjectId)
+            .SelectMany(r => r.FromWarehouse.Keepers.Select(k => k.UserId))
             .ToListAsync(cancellationToken);
 
     /// <inheritdoc />

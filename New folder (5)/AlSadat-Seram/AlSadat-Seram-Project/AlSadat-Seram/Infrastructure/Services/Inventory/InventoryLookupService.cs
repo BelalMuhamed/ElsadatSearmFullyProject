@@ -95,7 +95,7 @@ public sealed class InventoryLookupService(
         var rows = await warehouses
             .OrderByDescending(w => w.IsDefault)
             .ThenBy(LocalizedNames.Selector<Warehouse>(language))
-            .Select(w => new { w.Id, w.NameAr, w.NameEn, w.IsDefault, IsMine = userId != null && w.KeeperUserId == userId, w.Status })
+            .Select(w => new { w.Id, w.NameAr, w.NameEn, w.IsDefault, IsMine = userId != null && w.Keepers.Any(k => k.UserId == userId), w.Status })
             .ToListAsync(cancellationToken);
 
         IReadOnlyList<WarehouseLookupDto> list = rows

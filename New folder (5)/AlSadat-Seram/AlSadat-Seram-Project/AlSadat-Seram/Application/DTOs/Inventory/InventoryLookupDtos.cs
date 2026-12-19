@@ -67,6 +67,9 @@ public sealed record WarehouseLookupDto(int Id, string Name, bool IsDefault, boo
 /// <summary>The users picker's query.</summary>
 public sealed class UserLookupQuery
 {
+    /// <summary>Longest user id (<c>AspNetUsers.Id</c>).</summary>
+    private const int UserIdMaxLength = 450;
+
     /// <summary>The most users one answer holds.</summary>
     public const int MaxItems = 50;
 
@@ -77,7 +80,7 @@ public sealed class UserLookupQuery
     public string? Search { get; set; }
 
     /// <summary>The user the form already holds, listed even if they no longer fit.</summary>
-    [StringLength(SaveWarehouseRequest.UserIdMaxLength, ErrorMessage = "Common.TooLong")]
+    [StringLength(UserIdMaxLength, ErrorMessage = "Common.TooLong")]
     public string? IncludeId { get; set; }
 }
 

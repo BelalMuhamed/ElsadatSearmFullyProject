@@ -1830,3 +1830,9 @@ SELECT name FROM sys.tables WHERE name LIKE 'AspNet%Role%';   -- فاضي
 **تتأكد إزاي:** خلّي `Stock Manager` أمين القاهرة، وابعت بيه طلب من السادات من `/stores/transfers/new`، ووافق عليه بحساب super_admin بكمية أقل من مركز الموافقات ← التحويل بيتعمل بالكمية الأقل.
 
 **تعديل D149 (2026-12-19، طلب بلال):** الموافق يقدر يبعت أكتر من المطلوب لحد المتاح في المخزن المصدر. اتشال `TransferApprovalRules.IsValidApproved`، والكمية بتتراجع بـ `Quantities.IsValidCount`، والمتاح بيتراجع وقت النقل في `IStockLedger`. الفرونت 367/367 والباك 385/385.
+
+**تعديل D150 (2026-12-19، طلب بلال):** المخزن ليه أكتر من أمين بنفس الحقوق.
+- جدول `WarehouseKeepers` بدل `Warehouse.KeeperUserId`؛ الـ migration `M4WarehouseKeepers` بتنقل الأمين الحالي قبل ما تشيل الخانة.
+- `WarehouseService` بياخد `keeperUserIds`، وتغيير الأمناء بيتسجل بالأسماء (`Audit.WarehouseKeepersChanged`). التحويل والطلبات والتنبيهات بتشوف كل الأمناء (`WarehouseKeeperQueries`). اتشال `TransferApprovalRules`.
+- الفرونت: إضافة وشيل أمناء في `warehouse-modal`، وأساميهم على الكارت وفي رسالة الإيقاف.
+- **الفحص:** الباك 0 errors و380/380، والفرونت 368/368. والدورة كلها على قاعدة مؤقتة واتمسحت: نقل الأمين القديم، وأمينين بيحوّلوا ويشوفوا نفس الطلب، والتنبيهات للاتنين، وشيل أمين، والإيقاف، والرجوع للـ migration القديمة.

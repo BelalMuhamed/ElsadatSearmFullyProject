@@ -8,7 +8,7 @@ import { AuthService } from '../../core/auth/auth.service';
 import { LanguageService } from '../../core/i18n/language.service';
 import { InventoryPermissions } from '../../core/permissions/permission-codes';
 import { SrMoneyPipe, SrNumberPipe } from '../../shared/pipes/format.pipes';
-import { countWarehouses } from '../../shared/text/counts';
+import { countWarehouses, joined } from '../../shared/text/counts';
 import {
   Button,
   Chip,
@@ -31,7 +31,7 @@ import { WarehousesService } from './warehouses.service';
 type CardAction = 'opening' | 'deactivate' | 'activate';
 
 /**
- * Screen 35 — a card per warehouse: its keeper, products and value (M4-S6). «⋯» has the opening
+ * Screen 35 — a card per warehouse: its keepers, products and value (M4-S6). «⋯» has the opening
  * stock and deactivating, locked with the reason when it can't be done (D140). `?inactive=true`
  * shows the inactive ones too.
  */
@@ -80,6 +80,11 @@ export class WarehousesPage {
       return null;
     }
     return this.language.language === 'ar' ? warehouse.nameEn : warehouse.nameAr;
+  }
+
+  /** «هاني وسمير». */
+  protected names(warehouse: Warehouse): string {
+    return joined(this.language.intlLocale(), warehouse.keepers.map(({ name }) => name));
   }
 
   protected actions(warehouse: Warehouse): readonly MenuItem<CardAction>[] {

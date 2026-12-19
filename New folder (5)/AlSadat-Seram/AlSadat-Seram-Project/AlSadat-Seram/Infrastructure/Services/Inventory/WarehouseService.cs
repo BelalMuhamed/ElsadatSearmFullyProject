@@ -48,8 +48,7 @@ public sealed class WarehouseService(
                 w.NameEn,
                 w.IsDefault,
                 w.Status,
-                w.KeeperUserId,
-                KeeperName = w.Keeper == null ? null : w.Keeper.FullName,
+                Keepers = w.Keepers.OrderBy(k => k.User.FullName).Select(k => new WarehouseKeeperDto(k.UserId, k.User.FullName)).ToList(),
                 ProductCount = context.Stocks.Count(s => s.WarehouseId == w.Id && s.Quantity > 0),
                 TotalValue = context.Stocks.Where(s => s.WarehouseId == w.Id && s.Quantity > 0)
                     .Sum(s => (decimal?)(s.Quantity * s.AvgCost)) ?? 0,
@@ -71,7 +70,7 @@ public sealed class WarehouseService(
                 x.Row.NameEn,
                 x.Row.IsDefault,
                 x.Row.Status.ToString(),
-                x.Row.KeeperUserId is null ? null : new WarehouseKeeperDto(x.Row.KeeperUserId, x.Row.KeeperName ?? string.Empty),
+                x.Row.Keepers,
                 x.Row.ProductCount,
                 showCost ? x.Row.TotalValue : null,
                 x.Row.RunningCount?.Id,
@@ -86,8 +85,8 @@ public sealed class WarehouseService(
     {
         if (await NameExistsAsync(request.NameAr, exceptId: null, cancellationToken))
             return Result<CreatedIdDto>.FailureKey(NameTaken, HttpStatusCode.Conflict);
-        var keeperId = Blank(request.KeeperUserId);
-        if (keeperId is not null && !await CanKeepAsync(keeperId, cancellationToken))
+        var keeperIds = request.KeeperUserIds.Distinct().ToList();
+        if (!await CanKeepAsync(keeperIds, cancellationToken))
             return Result<CreatedIdDto>.FailureKey(InvalidKeeper, HttpStatusCode.BadRequest);
 
         var oldDefault = await context.Warehouses.FirstOrDefaultAsync(w => w.IsDefault, cancellationToken);
@@ -98,10 +97,15 @@ public sealed class WarehouseService(
         if (makeDefault && oldDefault is not null)
             await UnsetDefaultAsync(oldDefault, cancellationToken);
 
-        var warehouse = new Warehouse { KeeperUserId = keeperId, IsDefault = makeDefault };
+        var warehouse = new Warehouse { IsDefault = makeDefault };
         LocalizedNames.Apply(warehouse, request.NameAr, request.NameEn);
         context.Warehouses.Add(warehouse);
         await context.SaveChangesAsync(cancellationToken);
+        if (keeperIds.Count > 0)
+        {
+            await SetKeepersAsync(warehouse, keeperIds, cancellationToken);
+            await context.SaveChangesAsync(cancellationToken);
+        }
         await transaction.CommitAsync(cancellationToken);
         return Result<CreatedIdDto>.SuccessKey(Saved, new CreatedIdDto(warehouse.Id), HttpStatusCode.Created);
     }
@@ -109,15 +113,15 @@ public sealed class WarehouseService(
     /// <inheritdoc />
     public async Task<Result<CreatedIdDto>> UpdateAsync(int id, SaveWarehouseRequest request, CancellationToken cancellationToken = default)
     {
-        var warehouse = await context.Warehouses.FirstOrDefaultAsync(w => w.Id == id, cancellationToken);
+        var warehouse = await context.Warehouses.Include(w => w.Keepers).FirstOrDefaultAsync(w => w.Id == id, cancellationToken);
         if (warehouse is null)
             return Result<CreatedIdDto>.FailureKey(NotFound, HttpStatusCode.NotFound);
         if (await NameExistsAsync(request.NameAr, exceptId: id, cancellationToken))
             return Result<CreatedIdDto>.FailureKey(NameTaken, HttpStatusCode.Conflict);
 
-        var keeperId = Blank(request.KeeperUserId);
-        // A keeper suspended after being set doesn't block renaming the warehouse; only a new keeper is checked.
-        if (keeperId is not null && keeperId != warehouse.KeeperUserId && !await CanKeepAsync(keeperId, cancellationToken))
+        var keeperIds = request.KeeperUserIds.Distinct().ToList();
+        // A keeper suspended after being set doesn't block renaming the warehouse; only the added ones are checked.
+        if (!await CanKeepAsync([.. keeperIds.Except(warehouse.Keepers.Select(k => k.UserId))], cancellationToken))
             return Result<CreatedIdDto>.FailureKey(InvalidKeeper, HttpStatusCode.BadRequest);
 
         if (warehouse.IsDefault && !request.IsDefault)
@@ -132,7 +136,7 @@ public sealed class WarehouseService(
             await UnsetDefaultAsync(oldDefault, cancellationToken);
 
         LocalizedNames.Apply(warehouse, request.NameAr, request.NameEn);
-        warehouse.KeeperUserId = keeperId;
+        await SetKeepersAsync(warehouse, keeperIds, cancellationToken);
         warehouse.IsDefault = request.IsDefault;
         await context.SaveChangesAsync(cancellationToken);
         await transaction.CommitAsync(cancellationToken);
@@ -152,7 +156,7 @@ public sealed class WarehouseService(
                 w.NameEn,
                 w.Status,
                 w.IsDefault,
-                KeeperName = w.Keeper == null ? null : w.Keeper.FullName,
+                KeeperNames = w.Keepers.OrderBy(k => k.User.FullName).Select(k => k.User.FullName).ToList(),
                 CountNumber = context.StockCounts.Where(c => c.WarehouseId == w.Id && c.Status == StockCountStatus.InProgress).Select(c => c.Number).FirstOrDefault()
             })
             .FirstOrDefaultAsync(cancellationToken);
@@ -179,7 +183,7 @@ public sealed class WarehouseService(
             held?.Count ?? 0,
             held?.Quantity ?? 0,
             currentUser.HasPermission(InventoryPermissions.StockViewCost) ? held?.Value ?? 0 : null,
-            warehouse.KeeperName,
+            warehouse.KeeperNames,
             [.. targets.Select(w => new LookupDto(w.Id, LocalizedNames.Pick(w.NameAr, w.NameEn, language)))]));
     }
 
@@ -190,7 +194,7 @@ public sealed class WarehouseService(
         // Waits for the running movements of both warehouses, so nothing is left behind (D135).
         await WarehouseLocks.ExclusiveAsync(context, request.TargetWarehouseId is { } lockId ? [id, lockId] : [id], cancellationToken);
 
-        var warehouse = await context.Warehouses.FirstOrDefaultAsync(w => w.Id == id, cancellationToken);
+        var warehouse = await context.Warehouses.Include(w => w.Keepers).FirstOrDefaultAsync(w => w.Id == id, cancellationToken);
         if (warehouse is null)
             return Result<DeactivatedWarehouseDto>.FailureKey(NotFound, HttpStatusCode.NotFound);
         var name = LocalizedNames.Pick(warehouse.NameAr, warehouse.NameEn, localization.CurrentLanguage);
@@ -222,7 +226,7 @@ public sealed class WarehouseService(
         }
 
         warehouse.Status = WarehouseStatus.Inactive;
-        warehouse.KeeperUserId = null;
+        await SetKeepersAsync(warehouse, [], cancellationToken);
         RecordEvent("Audit.WarehouseDeactivated", warehouse, transfer?.Number);
         await context.SaveChangesAsync(cancellationToken);
         await transaction.CommitAsync(cancellationToken);
@@ -261,6 +265,32 @@ public sealed class WarehouseService(
             AuditAreas.Inventory, eventKey, nameof(Warehouse), warehouse.Id.ToString(CultureInfo.InvariantCulture), warehouse.NameAr, note));
 
     /// <summary>
+    /// Makes these the warehouse's only keepers on the caller's next save, and logs the names before and after.
+    /// The warehouse row counts as changed, so two people changing its keepers together get a 409 (D33).
+    /// </summary>
+    private async Task SetKeepersAsync(Warehouse warehouse, IReadOnlyCollection<string> userIds, CancellationToken cancellationToken)
+    {
+        var before = warehouse.Keepers.Select(k => k.UserId).ToList();
+        if (before.ToHashSet().SetEquals(userIds))
+            return;
+
+        var names = await context.Users
+            .Where(u => before.Contains(u.Id) || userIds.Contains(u.Id))
+            .ToDictionaryAsync(u => u.Id, u => u.FullName, cancellationToken);
+        context.WarehouseKeepers.RemoveRange(warehouse.Keepers.Where(k => !userIds.Contains(k.UserId)).ToList());
+        context.WarehouseKeepers.AddRange(userIds.Except(before).Select(userId => new WarehouseKeeper { WarehouseId = warehouse.Id, UserId = userId }));
+        context.Entry(warehouse).Property(w => w.UpdatedAt).IsModified = true;
+
+        auditTrail.Record(new AuditEvent(
+            AuditAreas.Inventory, "Audit.WarehouseKeepersChanged", nameof(Warehouse),
+            warehouse.Id.ToString(CultureInfo.InvariantCulture), warehouse.NameAr,
+            Changes: [new AuditFieldChange(nameof(Warehouse.Keepers), Names(before), Names(userIds))]));
+
+        string? Names(IReadOnlyCollection<string> ids)
+            => ids.Count == 0 ? null : string.Join("، ", ids.Select(id => names[id]).Order(StringComparer.Ordinal));
+    }
+
+    /// <summary>
     /// Saves the old default as not default before the new one is set, so the filtered unique index never
     /// sees two. Its row version stops two users moving the default at the same time (409).
     /// </summary>
@@ -270,9 +300,9 @@ public sealed class WarehouseService(
         await context.SaveChangesAsync(cancellationToken);
     }
 
-    /// <summary>True for an active, not deleted user who is not a customer or a plumber.</summary>
-    private Task<bool> CanKeepAsync(string userId, CancellationToken cancellationToken)
-        => context.Users.AnyAsync(u => u.Id == userId
+    /// <summary>True when each is an active, not deleted user who is not a customer or a plumber.</summary>
+    private async Task<bool> CanKeepAsync(IReadOnlyCollection<string> userIds, CancellationToken cancellationToken)
+        => userIds.Count == 0 || userIds.Count == await context.Users.CountAsync(u => userIds.Contains(u.Id)
             && !u.IsDeleted
             && u.Status == UserStatus.Active
             && u.UserType != UserType.Customer
@@ -283,6 +313,4 @@ public sealed class WarehouseService(
         var name = nameAr.Trim();
         return context.Warehouses.AnyAsync(w => w.NameAr == name && w.Id != exceptId, cancellationToken);
     }
-
-    private static string? Blank(string? value) => string.IsNullOrWhiteSpace(value) ? null : value.Trim();
 }

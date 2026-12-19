@@ -1,16 +1,15 @@
 using Domain.Common;
 using Domain.Entities.Commonitems;
-using Domain.Entities.Users;
 using Domain.Enums;
 using System.ComponentModel.DataAnnotations;
 
 namespace Domain.Entities;
 
 /// <summary>
-/// A warehouse (contract M4 §1.4, was <c>Store</c>). Exactly one is the default; a keeper is optional and
-/// may keep several warehouses.
+/// A warehouse (contract M4 §1.4, was <c>Store</c>). Exactly one is the default. Its keepers
+/// (D150) are logged by their own event, not diffed here.
 /// </summary>
-[Audited(AuditAreas.Inventory, ReferenceProperty = nameof(NameAr), Only = [nameof(NameAr), nameof(NameEn), nameof(KeeperUserId), nameof(IsDefault)])]
+[Audited(AuditAreas.Inventory, ReferenceProperty = nameof(NameAr), Only = [nameof(NameAr), nameof(NameEn), nameof(IsDefault)])]
 public class Warehouse : BaseEntity, ILocalizedName, IAuditedEntity
 {
     /// <inheritdoc />
@@ -19,9 +18,8 @@ public class Warehouse : BaseEntity, ILocalizedName, IAuditedEntity
     /// <inheritdoc />
     public string? NameEn { get; set; }
 
-    /// <summary>The user who keeps the warehouse; null = none.</summary>
-    public string? KeeperUserId { get; set; }
-    public ApplicationUser? Keeper { get; set; }
+    /// <summary>The users who keep the warehouse; may be empty.</summary>
+    public ICollection<WarehouseKeeper> Keepers { get; set; } = [];
 
     /// <summary>The warehouse documents start from; exactly one.</summary>
     public bool IsDefault { get; set; }

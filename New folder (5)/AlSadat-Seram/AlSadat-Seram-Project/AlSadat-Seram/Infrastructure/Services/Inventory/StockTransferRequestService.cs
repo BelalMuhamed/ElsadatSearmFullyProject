@@ -72,7 +72,7 @@ public sealed class StockTransferRequestService(
                 r.CreatedAt,
                 r.CreatedBy,
                 RequestedByName = context.Users.Where(u => u.Id == r.CreatedBy).Select(u => u.FullName).FirstOrDefault(),
-                r.FromWarehouse.KeeperUserId,
+                Keeps = r.FromWarehouse.Keepers.Any(k => k.UserId == userId),
                 From = new WarehouseState(r.FromWarehouse.NameAr, r.FromWarehouse.NameEn, r.FromWarehouse.Status,
                     context.StockCounts.Where(c => c.WarehouseId == r.FromWarehouseId && c.Status == StockCountStatus.InProgress).Select(c => c.Number).FirstOrDefault()),
                 To = new WarehouseState(r.ToWarehouse.NameAr, r.ToWarehouse.NameEn, r.ToWarehouse.Status,
@@ -97,7 +97,7 @@ public sealed class StockTransferRequestService(
             })
             .FirstOrDefaultAsync(cancellationToken);
 
-        var decides = row is not null && CanTransferAtOnce(row.KeeperUserId, userId);
+        var decides = row is not null && (row.Keeps || currentUser.HasPermission(InventoryPermissions.TransfersApprove));
         if (row is null || (!decides && row.CreatedBy != userId))
             return Result<StockTransferRequestDto>.FailureKey(NotFound, HttpStatusCode.NotFound);
 
@@ -140,11 +140,8 @@ public sealed class StockTransferRequestService(
         if (!check.IsSuccess)
             return Result<int>.FailureFrom(check);
 
-        var keeperId = await context.Warehouses
-            .Where(w => w.Id == draft.FromWarehouseId)
-            .Select(w => w.KeeperUserId)
-            .FirstOrDefaultAsync(cancellationToken);
-        if (CanTransferAtOnce(keeperId, currentUser.RequireUserId()))
+        if (currentUser.HasPermission(InventoryPermissions.TransfersApprove)
+            || await context.WarehouseKeepers.KeepsAsync(draft.FromWarehouseId, currentUser.RequireUserId(), cancellationToken))
             return Result<int>.FailureKey("Transfer.NoApprovalNeeded", HttpStatusCode.Conflict);
 
         await using var transaction = await context.Database.BeginTransactionAsync(cancellationToken);
@@ -205,7 +202,4 @@ public sealed class StockTransferRequestService(
         result.MessageArgs = [made.Number];
         return result;
     }
-
-    private bool CanTransferAtOnce(string? keeperUserId, string userId)
-        => TransferApprovalRules.CanTransferAtOnce(keeperUserId, userId, currentUser.HasPermission(InventoryPermissions.TransfersApprove));
 }

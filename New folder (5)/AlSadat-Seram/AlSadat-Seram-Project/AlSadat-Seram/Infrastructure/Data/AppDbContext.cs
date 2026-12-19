@@ -81,6 +81,7 @@ namespace Infrastructure.Data
         public DbSet<Stock> Stocks { get; set; }
         public DbSet<StockMovement> StockMovements { get; set; }
         public DbSet<Warehouse> Warehouses { get; set; }
+        public DbSet<WarehouseKeeper> WarehouseKeepers { get; set; }
         public DbSet<ProductCategory> ProductCategories { get; set; }
         public DbSet<StockTransfer> StockTransfers { get; set; }
         public DbSet<StockTransferRequest> StockTransferRequests { get; set; }
@@ -476,7 +477,14 @@ namespace Infrastructure.Data
                 warehouse.HasIndex(w => w.NameAr).IsUnique();
                 warehouse.HasIndex(w => w.IsDefault).IsUnique().HasFilter("[IsDefault] = 1");
                 warehouse.Property(w => w.Status).HasDefaultValue(WarehouseStatus.Active);
-                warehouse.HasOne(w => w.Keeper).WithMany().HasForeignKey(w => w.KeeperUserId).OnDelete(DeleteBehavior.NoAction);
+            });
+
+            builder.Entity<WarehouseKeeper>(keeper =>
+            {
+                keeper.ToTable("WarehouseKeepers");
+                keeper.HasKey(k => new { k.WarehouseId, k.UserId });
+                keeper.HasOne(k => k.Warehouse).WithMany(w => w.Keepers).HasForeignKey(k => k.WarehouseId);
+                keeper.HasOne(k => k.User).WithMany().HasForeignKey(k => k.UserId).OnDelete(DeleteBehavior.NoAction);
             });
 
             builder.Entity<StockMovement>(movement =>

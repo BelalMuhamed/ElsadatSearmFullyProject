@@ -73,7 +73,7 @@ public class AuditedColumnsTests
         Assert.Equal(
             new[]
             {
-                nameof(Warehouse.IsDefault), nameof(Warehouse.KeeperUserId), nameof(Warehouse.NameAr),
+                nameof(Warehouse.IsDefault), nameof(Warehouse.NameAr),
                 nameof(Warehouse.NameEn)
             },
             columns.Order(StringComparer.Ordinal));

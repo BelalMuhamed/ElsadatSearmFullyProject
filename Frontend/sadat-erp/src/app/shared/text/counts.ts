@@ -23,6 +23,11 @@ export function counted(locale: string, count: number, forms: CountForms): strin
   return count <= 10 ? forms.few(text) : forms.other(text);
 }
 
+/** «هاني وسمير»: names as a sentence lists them. */
+export function joined(locale: string, names: readonly string[]): string {
+  return new Intl.ListFormat(locale, { type: 'conjunction' }).format(names);
+}
+
 /** «٧ مستخدمين». */
 export function countUsers(locale: string, count: number): string {
   return counted(locale, count, {

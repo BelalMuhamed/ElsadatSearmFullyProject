@@ -10,6 +10,7 @@ import { LanguageService } from '../../core/i18n/language.service';
 import { InventoryPermissions } from '../../core/permissions/permission-codes';
 import { openPdf } from '../../shared/export/open-pdf';
 import { formatMoney, formatNumber } from '../../shared/pipes/format.pipes';
+import { joined } from '../../shared/text/counts';
 import { Button, DialogBody, DialogFooter, DialogHeader, Field, InputControl, Note, Skeleton } from '../../shared/ui';
 import { TransfersService } from '../transfers/transfers.service';
 import { DeactivatedWarehouse } from './warehouses.models';
@@ -21,7 +22,7 @@ export interface DeactivateModalData {
 }
 
 /**
- * «توقف مخزن …؟» (screen 35): what it holds, where it goes, and what happens to its keeper. After
+ * «توقف مخزن …؟» (screen 35): what it holds, where it goes, and what happens to its keepers. After
  * the move it stays open with the transfer's number and its slip. The page reads the list again
  * however it closes.
  */
@@ -63,8 +64,8 @@ export interface DeactivateModalData {
             <sr-note tone="bad" i18n="@@deactivate.noTarget">مفيش مخزن تاني شغال ينفع يستقبل الرصيد. ضيف مخزن أو شغّل واحد موقوف الأول.</sr-note>
           }
         }
-        @if (held.keeperName) {
-          <sr-note tone="warn" i18n="@@deactivate.keeper">المخزن هيبقى من غير أمين: {{ held.keeperName }}. فئة صلاحياته هتفضل زي ما هي، ولو محتاج تغيّرها غيّرها من صفحة المستخدمين.</sr-note>
+        @if (held.keeperNames.length) {
+          <sr-note tone="warn" i18n="@@deactivate.keepers">المخزن هيبقى من غير أمناء: {{ names(held.keeperNames) }}. صلاحياتهم هتفضل زي ما هي، ولو محتاج تغيّرها غيّرها من صفحة المستخدمين.</sr-note>
         }
       } @else if (!error()) {
         <sr-skeleton [lines]="4" />
@@ -104,6 +105,10 @@ export class DeactivateModal {
   /** The default warehouse until another is picked. */
   protected readonly target = linkedSignal<number | null>(() => this.preview()?.targets[0]?.id ?? null);
   protected readonly targetName = computed(() => this.preview()?.targets.find((item) => item.id === this.target())?.name ?? '');
+
+  protected names(names: readonly string[]): string {
+    return joined(this.language.intlLocale(), names);
+  }
 
   protected readonly busy = signal(false);
   protected readonly printing = signal(false);

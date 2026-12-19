@@ -337,8 +337,8 @@
         <note category="location">src/app/features/leave-types/holiday-modal.ts:89,90</note>
         <note category="location">src/app/features/regions/governorate-modal.ts:42,43</note>
         <note category="location">src/app/features/transfers/request-modal.ts:97,98</note>
-        <note category="location">src/app/features/warehouses/deactivate-modal.ts:80,81</note>
-        <note category="location">src/app/features/warehouses/warehouse-modal.ts:63,64</note>
+        <note category="location">src/app/features/warehouses/deactivate-modal.ts:81,82</note>
+        <note category="location">src/app/features/warehouses/warehouse-modal.ts:73,74</note>
         <note category="location">src/app/shared/ui/dialog/confirm.ts:95</note>
       </notes>
       <segment>
@@ -4524,7 +4524,7 @@
       <notes>
         <note category="location">src/app/features/leave-types/holiday-modal.ts:90,91</note>
         <note category="location">src/app/features/regions/governorate-modal.ts:43,44</note>
-        <note category="location">src/app/features/warehouses/warehouse-modal.ts:64,65</note>
+        <note category="location">src/app/features/warehouses/warehouse-modal.ts:74,75</note>
       </notes>
       <segment>
         <source>احفظ</source>
@@ -7210,7 +7210,7 @@
       <notes>
         <note category="location">src/app/features/transfers/request-modal.ts:93,95</note>
         <note category="location">src/app/features/transfers/transfer-details-page.ts:24,26</note>
-        <note category="location">src/app/features/warehouses/deactivate-modal.ts:76,78</note>
+        <note category="location">src/app/features/warehouses/deactivate-modal.ts:77,79</note>
       </notes>
       <segment>
         <source>اطبع الإذن</source>
@@ -7219,7 +7219,7 @@
     <unit id="import.finish">
       <notes>
         <note category="location">src/app/features/transfers/request-modal.ts:95,97</note>
-        <note category="location">src/app/features/warehouses/deactivate-modal.ts:78,80</note>
+        <note category="location">src/app/features/warehouses/deactivate-modal.ts:79,81</note>
         <note category="location">src/app/shared/import/import-flow.ts:75,76</note>
       </notes>
       <segment>
@@ -7391,7 +7391,7 @@
         <note category="location">src/app/features/transfers/transfer-page.html:27,29</note>
       </notes>
       <segment>
-        <source>مش مخزنك — أمينه لازم يوافق</source>
+        <source>مش مخزنك — محتاج موافقة أمين منه</source>
       </segment>
     </unit>
     <unit id="transfer.tapToChange">
@@ -7481,7 +7481,7 @@
         <note category="location">src/app/features/transfers/transfer-page.html:115,117</note>
       </notes>
       <segment>
-        <source>بيوصل لأمين المخزن والإدارة، وواحد منهم يكفي يوافق. الرصيد مش بيتحجز لحد ما يوافقوا.</source>
+        <source>بيوصل لأمناء المخزن والإدارة، وواحد منهم يكفي يوافق. الرصيد مش بيتحجز لحد ما يوافقوا.</source>
       </segment>
     </unit>
     <unit id="transfer.note">
@@ -8533,7 +8533,7 @@
     </unit>
     <unit id="deactivate.moved">
       <notes>
-        <note category="location">src/app/features/warehouses/deactivate-modal.ts:40,41</note>
+        <note category="location">src/app/features/warehouses/deactivate-modal.ts:41,42</note>
       </notes>
       <segment>
         <source>الرصيد كله اتنقل لـ «<ph id="0" equiv="INTERPOLATION" disp="{{ targetName() }}"/>» في التحويل <pc id="1" equivStart="START_TAG_BDI" equivEnd="CLOSE_TAG_BDI" type="other" dispStart="&lt;bdi class=&quot;mono&quot;&gt;" dispEnd="&lt;/bdi&gt;"><ph id="2" equiv="INTERPOLATION_1" disp="{{ result.transferNumber }}"/></pc>.</source>
@@ -8541,7 +8541,7 @@
     </unit>
     <unit id="deactivate.doneEmpty">
       <notes>
-        <note category="location">src/app/features/warehouses/deactivate-modal.ts:42,44</note>
+        <note category="location">src/app/features/warehouses/deactivate-modal.ts:43,45</note>
       </notes>
       <segment>
         <source>المخزن كان فاضي، فمفيش تحويل اتعمل.</source>
@@ -8549,7 +8549,7 @@
     </unit>
     <unit id="deactivate.target">
       <notes>
-        <note category="location">src/app/features/warehouses/deactivate-modal.ts:51,53</note>
+        <note category="location">src/app/features/warehouses/deactivate-modal.ts:52,54</note>
       </notes>
       <segment>
         <source>انقل الرصيد لـ</source>
@@ -8557,7 +8557,7 @@
     </unit>
     <unit id="deactivate.targetHint">
       <notes>
-        <note category="location">src/app/features/warehouses/deactivate-modal.ts:54,56</note>
+        <note category="location">src/app/features/warehouses/deactivate-modal.ts:55,57</note>
       </notes>
       <segment>
         <source>هيتعمل تحويل واحد بكل الأصناف بتكلفتها، وتقدر تطبع إذنه.</source>
@@ -8565,24 +8565,24 @@
     </unit>
     <unit id="deactivate.noTarget">
       <notes>
-        <note category="location">src/app/features/warehouses/deactivate-modal.ts:63,66</note>
+        <note category="location">src/app/features/warehouses/deactivate-modal.ts:64,67</note>
       </notes>
       <segment>
         <source>مفيش مخزن تاني شغال ينفع يستقبل الرصيد. ضيف مخزن أو شغّل واحد موقوف الأول.</source>
       </segment>
     </unit>
-    <unit id="deactivate.keeper">
+    <unit id="deactivate.keepers">
       <notes>
-        <note category="location">src/app/features/warehouses/deactivate-modal.ts:67,68</note>
+        <note category="location">src/app/features/warehouses/deactivate-modal.ts:68,69</note>
       </notes>
       <segment>
-        <source>المخزن هيبقى من غير أمين: <ph id="0" equiv="INTERPOLATION" disp="{{ held.keeperName }}"/>. فئة صلاحياته هتفضل زي ما هي، ولو محتاج تغيّرها غيّرها من صفحة المستخدمين.</source>
+        <source>المخزن هيبقى من غير أمناء: <ph id="0" equiv="INTERPOLATION" disp="{{ names(held.keeperNames) }}"/>. صلاحياتهم هتفضل زي ما هي، ولو محتاج تغيّرها غيّرها من صفحة المستخدمين.</source>
       </segment>
     </unit>
     <unit id="warehouses.deactivate">
       <notes>
-        <note category="location">src/app/features/warehouses/deactivate-modal.ts:83,84</note>
-        <note category="location">src/app/features/warehouses/warehouses-page.ts:103</note>
+        <note category="location">src/app/features/warehouses/deactivate-modal.ts:84,85</note>
+        <note category="location">src/app/features/warehouses/warehouses-page.ts:108</note>
       </notes>
       <segment>
         <source>أوقف المخزن</source>
@@ -8590,7 +8590,7 @@
     </unit>
     <unit id="deactivate.confirm">
       <notes>
-        <note category="location">src/app/features/warehouses/deactivate-modal.ts:85,88</note>
+        <note category="location">src/app/features/warehouses/deactivate-modal.ts:86,89</note>
       </notes>
       <segment>
         <source>انقل الرصيد وأوقف المخزن</source>
@@ -8598,7 +8598,7 @@
     </unit>
     <unit id="deactivate.doneTitle">
       <notes>
-        <note category="location">src/app/features/warehouses/deactivate-modal.ts:116</note>
+        <note category="location">src/app/features/warehouses/deactivate-modal.ts:122</note>
       </notes>
       <segment>
         <source>«<ph id="0" equiv="name" disp="this.warehouse.name"/>» اتوقف</source>
@@ -8606,7 +8606,7 @@
     </unit>
     <unit id="deactivate.title">
       <notes>
-        <note category="location">src/app/features/warehouses/deactivate-modal.ts:117</note>
+        <note category="location">src/app/features/warehouses/deactivate-modal.ts:123</note>
       </notes>
       <segment>
         <source>توقف «<ph id="0" equiv="name" disp="this.warehouse.name"/>»؟</source>
@@ -8614,7 +8614,7 @@
     </unit>
     <unit id="deactivate.empty">
       <notes>
-        <note category="location">src/app/features/warehouses/deactivate-modal.ts:127</note>
+        <note category="location">src/app/features/warehouses/deactivate-modal.ts:133</note>
       </notes>
       <segment>
         <source>المخزن فاضي، فمفيش رصيد يتنقل. مش هيظهر في أي حركة جديدة لحد ما تشغّله تاني.</source>
@@ -8622,7 +8622,7 @@
     </unit>
     <unit id="deactivate.held">
       <notes>
-        <note category="location">src/app/features/warehouses/deactivate-modal.ts:132</note>
+        <note category="location">src/app/features/warehouses/deactivate-modal.ts:138</note>
       </notes>
       <segment>
         <source>فيه <ph id="0" equiv="quantity" disp="quantity"/> قطعة. مينفعش المخزن يتقفل وفيه بضاعة، فلازم تختار مخزن تتنقل له.</source>
@@ -8630,7 +8630,7 @@
     </unit>
     <unit id="deactivate.heldValue">
       <notes>
-        <note category="location">src/app/features/warehouses/deactivate-modal.ts:133</note>
+        <note category="location">src/app/features/warehouses/deactivate-modal.ts:139</note>
       </notes>
       <segment>
         <source>فيه <ph id="0" equiv="quantity" disp="quantity"/> قطعة بقيمة <ph id="1" equiv="value" disp="formatMoney(locale, held.totalValue)"/> ج.م. مينفعش المخزن يتقفل وفيه بضاعة، فلازم تختار مخزن تتنقل له.</source>
@@ -8728,26 +8728,43 @@
         <source>كل التكاليف صفر، فمفيش قيد اتسجل.</source>
       </segment>
     </unit>
-    <unit id="warehouses.keeper">
+    <unit id="warehouses.keepers">
       <notes>
         <note category="location">src/app/features/warehouses/warehouse-modal.ts:50,51</note>
+        <note category="location">src/app/features/warehouses/warehouse-modal.ts:58,59</note>
         <note category="location">src/app/features/warehouses/warehouses-page.html:40,42</note>
       </notes>
       <segment>
-        <source>أمين المخزن</source>
+        <source>أمناء المخزن</source>
       </segment>
     </unit>
-    <unit id="warehouses.keeperHint">
+    <unit id="warehouses.keepersHint">
       <notes>
-        <note category="location">src/app/features/warehouses/warehouse-modal.ts:52,53</note>
+        <note category="location">src/app/features/warehouses/warehouse-modal.ts:52,54</note>
       </notes>
       <segment>
-        <source>بيوصله تنبيه لما صنف ينزل تحت الحد الأدنى، أو لما ييجي له تحويل.</source>
+        <source>كلهم بنفس الحقوق: بيحوّلوا من المخزن، وبيردّوا على الطلبات منه، وبيوصلهم تنبيهاته.</source>
+      </segment>
+    </unit>
+    <unit id="warehouses.addKeeper">
+      <notes>
+        <note category="location">src/app/features/warehouses/warehouse-modal.ts:55</note>
+      </notes>
+      <segment>
+        <source>ضيف أمين</source>
+      </segment>
+    </unit>
+    <unit id="warehouses.removeKeeper">
+      <notes>
+        <note category="location">src/app/features/warehouses/warehouse-modal.ts:62,63</note>
+      </notes>
+      <segment>
+        <source>شيل <ph id="0" equiv="INTERPOLATION" disp="{{ keeper.name }}"/></source>
       </segment>
     </unit>
     <unit id="warehouses.makeDefault">
       <notes>
-        <note category="location">src/app/features/warehouses/warehouse-modal.ts:58,59</note>
+        <note category="location">src/app/features/warehouses/warehouse-modal.ts:68,69</note>
       </notes>
       <segment>
         <source>المخزن الافتراضي</source>
@@ -8755,7 +8772,7 @@
     </unit>
     <unit id="warehouses.edit">
       <notes>
-        <note category="location">src/app/features/warehouses/warehouse-modal.ts:91</note>
+        <note category="location">src/app/features/warehouses/warehouse-modal.ts:133</note>
       </notes>
       <segment>
         <source>تعديل المخزن</source>
@@ -8763,7 +8780,7 @@
     </unit>
     <unit id="warehouses.newTitle">
       <notes>
-        <note category="location">src/app/features/warehouses/warehouse-modal.ts:91</note>
+        <note category="location">src/app/features/warehouses/warehouse-modal.ts:133</note>
       </notes>
       <segment>
         <source>مخزن جديد</source>
@@ -8771,7 +8788,7 @@
     </unit>
     <unit id="warehouses.defaultHint">
       <notes>
-        <note category="location">src/app/features/warehouses/warehouse-modal.ts:95</note>
+        <note category="location">src/app/features/warehouses/warehouse-modal.ts:137</note>
       </notes>
       <segment>
         <source>لو فعّلته، هيتشال من المخزن الافتراضي الحالي.</source>
@@ -8779,7 +8796,7 @@
     </unit>
     <unit id="warehouses.defaultLocked">
       <notes>
-        <note category="location">src/app/features/warehouses/warehouse-modal.ts:98</note>
+        <note category="location">src/app/features/warehouses/warehouse-modal.ts:140</note>
       </notes>
       <segment>
         <source>عشان تغيّره، خلّي مخزن تاني افتراضي.</source>
@@ -8787,7 +8804,7 @@
     </unit>
     <unit id="warehouses.defaultInactive">
       <notes>
-        <note category="location">src/app/features/warehouses/warehouse-modal.ts:100</note>
+        <note category="location">src/app/features/warehouses/warehouse-modal.ts:142</note>
       </notes>
       <segment>
         <source>المخزن موقوف. شغّله الأول.</source>
@@ -8915,7 +8932,7 @@
     </unit>
     <unit id="warehouses.activate">
       <notes>
-        <note category="location">src/app/features/warehouses/warehouses-page.ts:89</note>
+        <note category="location">src/app/features/warehouses/warehouses-page.ts:94</note>
       </notes>
       <segment>
         <source>شغّله تاني</source>
@@ -8923,7 +8940,7 @@
     </unit>
     <unit id="warehouses.opening">
       <notes>
-        <note category="location">src/app/features/warehouses/warehouses-page.ts:96</note>
+        <note category="location">src/app/features/warehouses/warehouses-page.ts:101</note>
       </notes>
       <segment>
         <source>استيراد رصيد افتتاحي</source>
@@ -8931,7 +8948,7 @@
     </unit>
     <unit id="warehouses.openingCounting">
       <notes>
-        <note category="location">src/app/features/warehouses/warehouses-page.ts:97</note>
+        <note category="location">src/app/features/warehouses/warehouses-page.ts:102</note>
       </notes>
       <segment>
         <source>عليه جرد شغال. استنى لما يخلص.</source>
@@ -8939,7 +8956,7 @@
     </unit>
     <unit id="warehouses.saved">
       <notes>
-        <note category="location">src/app/features/warehouses/warehouses-page.ts:118</note>
+        <note category="location">src/app/features/warehouses/warehouses-page.ts:123</note>
       </notes>
       <segment>
         <source>المخزن اتحفظ.</source>
@@ -8947,7 +8964,7 @@
     </unit>
     <unit id="warehouses.activated">
       <notes>
-        <note category="location">src/app/features/warehouses/warehouses-page.ts:154</note>
+        <note category="location">src/app/features/warehouses/warehouses-page.ts:159</note>
       </notes>
       <segment>
         <source>«<ph id="0" equiv="name" disp="warehouse.name"/>» اشتغل تاني. هو فاضي ومن غير أمين.</source>
@@ -10126,7 +10143,7 @@
     </unit>
     <unit id="count.users.zero">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:29</note>
+        <note category="location">src/app/shared/text/counts.ts:34</note>
       </notes>
       <segment>
         <source>مفيش مستخدمين</source>
@@ -10134,7 +10151,7 @@
     </unit>
     <unit id="count.users.one">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:30</note>
+        <note category="location">src/app/shared/text/counts.ts:35</note>
       </notes>
       <segment>
         <source>مستخدم واحد</source>
@@ -10142,7 +10159,7 @@
     </unit>
     <unit id="count.users.two">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:31</note>
+        <note category="location">src/app/shared/text/counts.ts:36</note>
       </notes>
       <segment>
         <source>مستخدمين اتنين</source>
@@ -10150,7 +10167,7 @@
     </unit>
     <unit id="count.users.few">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:32</note>
+        <note category="location">src/app/shared/text/counts.ts:37</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="count" disp="n"/> مستخدمين</source>
@@ -10158,7 +10175,7 @@
     </unit>
     <unit id="count.users.other">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:33</note>
+        <note category="location">src/app/shared/text/counts.ts:38</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="count" disp="n"/> مستخدم</source>
@@ -10166,7 +10183,7 @@
     </unit>
     <unit id="count.permissions.zero">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:40</note>
+        <note category="location">src/app/shared/text/counts.ts:45</note>
       </notes>
       <segment>
         <source>مفيش صلاحيات</source>
@@ -10174,7 +10191,7 @@
     </unit>
     <unit id="count.permissions.one">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:41</note>
+        <note category="location">src/app/shared/text/counts.ts:46</note>
       </notes>
       <segment>
         <source>صلاحية واحدة</source>
@@ -10182,7 +10199,7 @@
     </unit>
     <unit id="count.permissions.two">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:42</note>
+        <note category="location">src/app/shared/text/counts.ts:47</note>
       </notes>
       <segment>
         <source>صلاحيتين</source>
@@ -10190,7 +10207,7 @@
     </unit>
     <unit id="count.permissions.few">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:43</note>
+        <note category="location">src/app/shared/text/counts.ts:48</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="count" disp="n"/> صلاحيات</source>
@@ -10198,7 +10215,7 @@
     </unit>
     <unit id="count.permissions.other">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:44</note>
+        <note category="location">src/app/shared/text/counts.ts:49</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="count" disp="n"/> صلاحية</source>
@@ -10206,7 +10223,7 @@
     </unit>
     <unit id="count.requests.zero">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:51</note>
+        <note category="location">src/app/shared/text/counts.ts:56</note>
       </notes>
       <segment>
         <source>مفيش طلبات</source>
@@ -10214,7 +10231,7 @@
     </unit>
     <unit id="count.requests.one">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:52</note>
+        <note category="location">src/app/shared/text/counts.ts:57</note>
       </notes>
       <segment>
         <source>طلب واحد</source>
@@ -10222,7 +10239,7 @@
     </unit>
     <unit id="count.requests.two">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:53</note>
+        <note category="location">src/app/shared/text/counts.ts:58</note>
       </notes>
       <segment>
         <source>طلبين</source>
@@ -10230,7 +10247,7 @@
     </unit>
     <unit id="count.requests.few">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:54</note>
+        <note category="location">src/app/shared/text/counts.ts:59</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="count" disp="n"/> طلبات</source>
@@ -10238,7 +10255,7 @@
     </unit>
     <unit id="count.requests.other">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:55</note>
+        <note category="location">src/app/shared/text/counts.ts:60</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="count" disp="n"/> طلب</source>
@@ -10246,7 +10263,7 @@
     </unit>
     <unit id="count.cities.zero">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:62</note>
+        <note category="location">src/app/shared/text/counts.ts:67</note>
       </notes>
       <segment>
         <source>مفيش مدن</source>
@@ -10254,7 +10271,7 @@
     </unit>
     <unit id="count.cities.one">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:63</note>
+        <note category="location">src/app/shared/text/counts.ts:68</note>
       </notes>
       <segment>
         <source>مدينة واحدة</source>
@@ -10262,7 +10279,7 @@
     </unit>
     <unit id="count.cities.two">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:64</note>
+        <note category="location">src/app/shared/text/counts.ts:69</note>
       </notes>
       <segment>
         <source>مدينتين</source>
@@ -10270,7 +10287,7 @@
     </unit>
     <unit id="count.cities.few">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:65</note>
+        <note category="location">src/app/shared/text/counts.ts:70</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="count" disp="n"/> مدن</source>
@@ -10278,7 +10295,7 @@
     </unit>
     <unit id="count.cities.other">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:66</note>
+        <note category="location">src/app/shared/text/counts.ts:71</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="count" disp="n"/> مدينة</source>
@@ -10286,7 +10303,7 @@
     </unit>
     <unit id="count.products.zero">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:73</note>
+        <note category="location">src/app/shared/text/counts.ts:78</note>
       </notes>
       <segment>
         <source>مفيش منتجات</source>
@@ -10294,7 +10311,7 @@
     </unit>
     <unit id="count.products.one">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:74</note>
+        <note category="location">src/app/shared/text/counts.ts:79</note>
       </notes>
       <segment>
         <source>منتج واحد</source>
@@ -10302,7 +10319,7 @@
     </unit>
     <unit id="count.products.two">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:75</note>
+        <note category="location">src/app/shared/text/counts.ts:80</note>
       </notes>
       <segment>
         <source>منتجين</source>
@@ -10310,7 +10327,7 @@
     </unit>
     <unit id="count.products.few">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:76</note>
+        <note category="location">src/app/shared/text/counts.ts:81</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="count" disp="n"/> منتجات</source>
@@ -10318,7 +10335,7 @@
     </unit>
     <unit id="count.products.other">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:77</note>
+        <note category="location">src/app/shared/text/counts.ts:82</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="count" disp="n"/> منتج</source>
@@ -10326,7 +10343,7 @@
     </unit>
     <unit id="count.items.zero">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:84</note>
+        <note category="location">src/app/shared/text/counts.ts:89</note>
       </notes>
       <segment>
         <source>مفيش أصناف</source>
@@ -10334,7 +10351,7 @@
     </unit>
     <unit id="count.items.one">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:85</note>
+        <note category="location">src/app/shared/text/counts.ts:90</note>
       </notes>
       <segment>
         <source>صنف واحد</source>
@@ -10342,7 +10359,7 @@
     </unit>
     <unit id="count.items.two">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:86</note>
+        <note category="location">src/app/shared/text/counts.ts:91</note>
       </notes>
       <segment>
         <source>صنفين</source>
@@ -10350,7 +10367,7 @@
     </unit>
     <unit id="count.items.few">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:87</note>
+        <note category="location">src/app/shared/text/counts.ts:92</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="count" disp="n"/> أصناف</source>
@@ -10358,7 +10375,7 @@
     </unit>
     <unit id="count.items.other">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:88</note>
+        <note category="location">src/app/shared/text/counts.ts:93</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="count" disp="n"/> صنف</source>
@@ -10366,7 +10383,7 @@
     </unit>
     <unit id="count.units.zero">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:95</note>
+        <note category="location">src/app/shared/text/counts.ts:100</note>
       </notes>
       <segment>
         <source>ولا قطعة</source>
@@ -10374,7 +10391,7 @@
     </unit>
     <unit id="count.units.one">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:96</note>
+        <note category="location">src/app/shared/text/counts.ts:101</note>
       </notes>
       <segment>
         <source>قطعة واحدة</source>
@@ -10382,7 +10399,7 @@
     </unit>
     <unit id="count.units.two">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:97</note>
+        <note category="location">src/app/shared/text/counts.ts:102</note>
       </notes>
       <segment>
         <source>قطعتين</source>
@@ -10390,7 +10407,7 @@
     </unit>
     <unit id="count.units.few">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:98</note>
+        <note category="location">src/app/shared/text/counts.ts:103</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="count" disp="n"/> قطع</source>
@@ -10398,7 +10415,7 @@
     </unit>
     <unit id="count.units.other">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:99</note>
+        <note category="location">src/app/shared/text/counts.ts:104</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="count" disp="n"/> قطعة</source>
@@ -10406,7 +10423,7 @@
     </unit>
     <unit id="count.warehouses.zero">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:106</note>
+        <note category="location">src/app/shared/text/counts.ts:111</note>
       </notes>
       <segment>
         <source>مفيش مخازن</source>
@@ -10414,7 +10431,7 @@
     </unit>
     <unit id="count.warehouses.one">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:107</note>
+        <note category="location">src/app/shared/text/counts.ts:112</note>
       </notes>
       <segment>
         <source>مخزن واحد</source>
@@ -10422,7 +10439,7 @@
     </unit>
     <unit id="count.warehouses.two">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:108</note>
+        <note category="location">src/app/shared/text/counts.ts:113</note>
       </notes>
       <segment>
         <source>مخزنين</source>
@@ -10430,7 +10447,7 @@
     </unit>
     <unit id="count.warehouses.few">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:109</note>
+        <note category="location">src/app/shared/text/counts.ts:114</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="count" disp="n"/> مخازن</source>
@@ -10438,7 +10455,7 @@
     </unit>
     <unit id="count.warehouses.other">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:110</note>
+        <note category="location">src/app/shared/text/counts.ts:115</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="count" disp="n"/> مخزن</source>
@@ -10446,7 +10463,7 @@
     </unit>
     <unit id="count.days.zero">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:117</note>
+        <note category="location">src/app/shared/text/counts.ts:122</note>
       </notes>
       <segment>
         <source>ولا يوم</source>
@@ -10454,7 +10471,7 @@
     </unit>
     <unit id="count.days.one">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:118</note>
+        <note category="location">src/app/shared/text/counts.ts:123</note>
       </notes>
       <segment>
         <source>يوم واحد</source>
@@ -10462,7 +10479,7 @@
     </unit>
     <unit id="count.days.two">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:119</note>
+        <note category="location">src/app/shared/text/counts.ts:124</note>
       </notes>
       <segment>
         <source>يومين</source>
@@ -10470,7 +10487,7 @@
     </unit>
     <unit id="count.days.few">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:120</note>
+        <note category="location">src/app/shared/text/counts.ts:125</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="count" disp="n"/> أيام</source>
@@ -10478,7 +10495,7 @@
     </unit>
     <unit id="count.days.other">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:121</note>
+        <note category="location">src/app/shared/text/counts.ts:126</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="count" disp="n"/> يوم</source>

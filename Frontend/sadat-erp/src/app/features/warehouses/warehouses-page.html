@@ -37,10 +37,10 @@
           </div>
           <dl>
             <div>
-              <dt i18n="@@warehouses.keeper">أمين المخزن</dt>
+              <dt i18n="@@warehouses.keepers">أمناء المخزن</dt>
               <dd>
-                @if (warehouse.keeper) {
-                  {{ warehouse.keeper.name }}
+                @if (warehouse.keepers.length) {
+                  {{ names(warehouse) }}
                 } @else {
                   <span class="none" i18n="@@warehouses.noKeeper">من غير أمين</span>
                 }

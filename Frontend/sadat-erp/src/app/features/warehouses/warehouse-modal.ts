@@ -1,5 +1,5 @@
 import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Injector, afterNextRender, inject, signal, viewChild } from '@angular/core';
 import { FormField, FormRoot, TreeValidationResult, form, schema } from '@angular/forms/signals';
 import { firstValueFrom, map } from 'rxjs';
 import { ApiError } from '../../core/api/api.models';
@@ -15,14 +15,14 @@ export interface WarehouseModalData {
   readonly warehouse?: Warehouse;
 }
 
-interface WarehouseForm extends NamesForm {
-  /** Named as the server names it, so its field errors land here. */
-  keeperUserId: ComboboxOption | null;
+interface Keeper {
+  readonly id: string;
+  readonly name: string;
 }
 
-const warehouseSchema = schema<WarehouseForm>((path) => nameRules(path.nameAr, path.nameEn));
+const warehouseSchema = schema<NamesForm>((path) => nameRules(path.nameAr, path.nameEn));
 
-/** «+ مخزن جديد» and «تعديل»: the names, the keeper and the default. Closes with true once saved. */
+/** «+ مخزن جديد» and «تعديل»: the names, the keepers (D150) and the default. Closes with true once saved. */
 @Component({
   selector: 'sr-warehouse-modal',
   imports: [Button, Combobox, DialogBody, DialogFooter, DialogHeader, Field, FormField, FormRoot, InputControl, Note, Switch],
@@ -46,14 +46,24 @@ const warehouseSchema = schema<WarehouseForm>((path) => nameRules(path.nameAr, p
           <input srInput type="text" dir="ltr" autocomplete="off" [formField]="form.nameEn" />
         </sr-field>
         <sr-field
-          i18n-label="@@warehouses.keeper"
-          label="أمين المخزن"
-          i18n-hint="@@warehouses.keeperHint"
-          hint="بيوصله تنبيه لما صنف ينزل تحت الحد الأدنى، أو لما ييجي له تحويل."
-          [error]="errorOf(form.keeperUserId)"
+          i18n-label="@@warehouses.keepers"
+          label="أمناء المخزن"
+          i18n-hint="@@warehouses.keepersHint"
+          hint="كلهم بنفس الحقوق: بيحوّلوا من المخزن، وبيردّوا على الطلبات منه، وبيوصلهم تنبيهاته."
+          [error]="keepersError()"
         >
-          <sr-combobox [formField]="form.keeperUserId" [search]="searchKeepers" />
+          <sr-combobox required i18n-placeholder="@@warehouses.addKeeper" placeholder="ضيف أمين" [search]="searchKeepers" (valueChange)="add($event)" />
         </sr-field>
+        @if (keepers().length) {
+          <ul class="keepers" i18n-aria-label="@@warehouses.keepers" aria-label="أمناء المخزن">
+            @for (keeper of keepers(); track keeper.id) {
+              <li>
+                {{ keeper.name }}
+                <button type="button" (click)="remove(keeper)" i18n-aria-label="@@warehouses.removeKeeper" aria-label="شيل {{ keeper.name }}">✕</button>
+              </li>
+            }
+          </ul>
+        }
         <div class="default">
           <sr-switch [(checked)]="isDefault" [locked]="!!defaultLock"><ng-container i18n="@@warehouses.makeDefault">المخزن الافتراضي</ng-container></sr-switch>
           <span class="hint">{{ defaultLock || defaultHint }}</span>
@@ -70,6 +80,38 @@ const warehouseSchema = schema<WarehouseForm>((path) => nameRules(path.nameAr, p
       display: flex;
       flex-direction: column;
       min-block-size: 0;
+    }
+    .keepers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .keepers li {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding-inline-start: 12px;
+      border: 1px solid var(--sr-control-border);
+      border-radius: var(--sr-radius-control);
+      background: var(--sr-control-bg);
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+    .keepers button {
+      flex: none;
+      inline-size: 32px;
+      block-size: 32px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--sr-text-muted);
+      cursor: pointer;
+    }
+    .keepers button:hover {
+      color: var(--sr-bad);
     }
     .default {
       display: flex;
@@ -100,23 +142,54 @@ export class WarehouseModal {
       ? $localize`:@@warehouses.defaultInactive:المخزن موقوف. شغّله الأول.`
       : '';
 
-  private readonly model = signal<WarehouseForm>({
-    ...toNamesForm(this.warehouse),
-    keeperUserId: this.warehouse?.keeper ? { id: this.warehouse.keeper.id, label: this.warehouse.keeper.name } : null,
-  });
+  private readonly model = signal(toNamesForm(this.warehouse));
   protected readonly form = form(this.model, warehouseSchema, { submission: { action: () => this.save() } });
+
+  // ---- Keepers -----------------------------------------------------------------------------------
+
+  private readonly injector = inject(Injector);
+  private readonly adder = viewChild.required(Combobox);
+  protected readonly keepers = signal<readonly Keeper[]>(this.warehouse?.keepers ?? []);
+  protected readonly keepersError = signal('');
+  /** The names the searches answered, by id: a choice also shows the category. */
+  private readonly found = new Map<string, string>();
+
+  protected add(option: ComboboxOption | null): void {
+    if (!option) {
+      return;
+    }
+    const id = String(option.id);
+    this.keepersError.set('');
+    if (!this.keepers().some((keeper) => keeper.id === id)) {
+      this.keepers.update((keepers) => [...keepers, { id, name: this.found.get(id) ?? option.label }]);
+    }
+    // Ready for the next one.
+    afterNextRender({ write: () => this.adder().value.set(null) }, { injector: this.injector });
+  }
+
+  protected remove(keeper: Keeper): void {
+    this.keepersError.set('');
+    this.keepers.update((keepers) => keepers.filter(({ id }) => id !== keeper.id));
+  }
 
   protected readonly searchKeepers: ComboboxSearch = (term) =>
     this.service
       .keepers(term)
-      .pipe(map((users) => users.map((user) => ({ id: user.id, label: user.categoryName ? `${user.name} · ${user.categoryName}` : user.name }))));
+      .pipe(
+        map((users) =>
+          users.map((user) => {
+            this.found.set(user.id, user.name);
+            return { id: user.id, label: user.categoryName ? `${user.name} · ${user.categoryName}` : user.name };
+          }),
+        ),
+      );
 
   private async save(): Promise<TreeValidationResult> {
     this.error.set(null);
-    const model = this.model();
+    this.keepersError.set('');
     const body = {
-      ...toNames(model),
-      keeperUserId: model.keeperUserId ? String(model.keeperUserId.id) : null,
+      ...toNames(this.model()),
+      keeperUserIds: this.keepers().map(({ id }) => id),
       isDefault: this.isDefault(),
     };
     try {
@@ -131,7 +204,8 @@ export class WarehouseModal {
         return { kind: 'server', message: error.message, fieldTree: this.form.nameAr };
       }
       if (error.code === WarehouseErrors.invalidKeeper) {
-        return { kind: 'server', message: error.message, fieldTree: this.form.keeperUserId };
+        this.keepersError.set(error.message);
+        return undefined;
       }
       const fieldErrors = serverErrors(this.form, error);
       if (fieldErrors.length === 0) {

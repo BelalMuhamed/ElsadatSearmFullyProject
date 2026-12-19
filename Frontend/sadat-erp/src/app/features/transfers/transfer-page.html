@@ -24,7 +24,7 @@
         @if (source()?.isMine) {
           <ng-container i18n="@@transfer.mine">مخزنك</ng-container>
         } @else if (asks()) {
-          <ng-container i18n="@@transfer.needsKeeper">مش مخزنك — أمينه لازم يوافق</ng-container>
+          <ng-container i18n="@@transfer.needsKeeper">مش مخزنك — محتاج موافقة أمين منه</ng-container>
         } @else {
           <ng-container i18n="@@transfer.tapToChange">اضغط تغيّر</ng-container>
         }
@@ -112,7 +112,7 @@
       label="سبب الطلب"
       required
       i18n-hint="@@transfer.reasonHint"
-      hint="بيوصل لأمين المخزن والإدارة، وواحد منهم يكفي يوافق. الرصيد مش بيتحجز لحد ما يوافقوا."
+      hint="بيوصل لأمناء المخزن والإدارة، وواحد منهم يكفي يوافق. الرصيد مش بيتحجز لحد ما يوافقوا."
     >
       <textarea srInput class="note" rows="2" [maxLength]="noteMaxLength" [value]="note()" (input)="note.set($any($event.target).value)"></textarea>
     </sr-field>

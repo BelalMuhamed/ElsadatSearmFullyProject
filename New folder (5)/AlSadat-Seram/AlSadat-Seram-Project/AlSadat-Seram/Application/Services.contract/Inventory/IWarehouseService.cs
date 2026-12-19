@@ -19,7 +19,7 @@ public interface IWarehouseService
     /// <summary>
     /// Edits a warehouse. 404 <c>Warehouse.NotFound</c>; 409 <c>Warehouse.NameTaken</c>,
     /// <c>Warehouse.DefaultRequired</c> (unsetting the default) or <c>Warehouse.Inactive</c> (an inactive one made default);
-    /// 400 <c>Warehouse.InvalidKeeper</c> when the keeper changes to a user who can't keep it.
+    /// 400 <c>Warehouse.InvalidKeeper</c> when an added keeper can't keep it.
     /// </summary>
     Task<Result<CreatedIdDto>> UpdateAsync(int id, SaveWarehouseRequest request, CancellationToken cancellationToken = default);
 

@@ -10645,15 +10645,6 @@
         <target>There is no other active warehouse to receive the stock. Add one, or activate an inactive one first.</target>
       </segment>
     </unit>
-    <unit id="deactivate.keeper">
-      <notes>
-        <note category="location">src/app/features/warehouses/deactivate-modal.ts:66,67</note>
-      </notes>
-      <segment>
-        <source>المخزن هيبقى من غير أمين: <ph id="0" equiv="INTERPOLATION" disp="{{ held.keeperName }}"/>. فئة صلاحياته هتفضل زي ما هي، ولو محتاج تغيّرها غيّرها من صفحة المستخدمين.</source>
-        <target>The warehouse will have no keeper: <ph id="0" equiv="INTERPOLATION" disp="{{ held.keeperName }}"/>. Their permission category stays as it is; to change it, use the users page.</target>
-      </segment>
-    </unit>
     <unit id="deactivate.print">
       <notes>
         <note category="location">src/app/features/warehouses/deactivate-modal.ts:75,77</note>
@@ -10817,25 +10808,6 @@
       <segment>
         <source>كل التكاليف صفر، فمفيش قيد اتسجل.</source>
         <target>Every cost is zero, so no entry was posted.</target>
-      </segment>
-    </unit>
-    <unit id="warehouses.keeper">
-      <notes>
-        <note category="location">src/app/features/warehouses/warehouse-modal.ts:50,51</note>
-        <note category="location">src/app/features/warehouses/warehouses-page.html:40,42</note>
-      </notes>
-      <segment>
-        <source>أمين المخزن</source>
-        <target>Keeper</target>
-      </segment>
-    </unit>
-    <unit id="warehouses.keeperHint">
-      <notes>
-        <note category="location">src/app/features/warehouses/warehouse-modal.ts:52,53</note>
-      </notes>
-      <segment>
-        <source>بيوصله تنبيه لما صنف ينزل تحت الحد الأدنى، أو لما ييجي له تحويل.</source>
-        <target>They are alerted when a product drops below its minimum or a transfer arrives.</target>
       </segment>
     </unit>
     <unit id="warehouses.makeDefault">
@@ -11525,8 +11497,8 @@
         <note category="location">src/app/features/transfers/transfer-page.html:27,29</note>
       </notes>
       <segment>
-        <source>مش مخزنك — أمينه لازم يوافق</source>
-        <target>Not your warehouse — its keeper must approve</target>
+        <source>مش مخزنك — محتاج موافقة أمين منه</source>
+        <target>Not your warehouse — needs approval from one of its keepers</target>
       </segment>
     </unit>
     <unit id="transfer.tapToChange">
@@ -11616,8 +11588,8 @@
         <note category="location">src/app/features/transfers/transfer-page.html:115,117</note>
       </notes>
       <segment>
-        <source>بيوصل لأمين المخزن والإدارة، وواحد منهم يكفي يوافق. الرصيد مش بيتحجز لحد ما يوافقوا.</source>
-        <target>Goes to the warehouse keeper and management; one of them approving is enough. The stock isn't reserved until then.</target>
+        <source>بيوصل لأمناء المخزن والإدارة، وواحد منهم يكفي يوافق. الرصيد مش بيتحجز لحد ما يوافقوا.</source>
+        <target>Goes to the warehouse's keepers and management; one of them approving is enough. The stock isn't reserved until then.</target>
       </segment>
     </unit>
     <unit id="transfer.note">
@@ -11997,6 +11969,53 @@
       <segment>
         <source><ph id="0" equiv="count" disp="n"/> قطعة</source>
         <target><ph id="0" equiv="count" disp="n"/> units</target>
+      </segment>
+    </unit>
+    <unit id="deactivate.keepers">
+      <notes>
+        <note category="location">src/app/features/warehouses/deactivate-modal.ts:68,69</note>
+      </notes>
+      <segment>
+        <source>المخزن هيبقى من غير أمناء: <ph id="0" equiv="INTERPOLATION" disp="{{ names(held.keeperNames) }}"/>. صلاحياتهم هتفضل زي ما هي، ولو محتاج تغيّرها غيّرها من صفحة المستخدمين.</source>
+        <target>The warehouse will have no keepers: <ph id="0" equiv="INTERPOLATION" disp="{{ names(held.keeperNames) }}"/>. Their permissions stay as they are; to change them, use the users page.</target>
+      </segment>
+    </unit>
+    <unit id="warehouses.keepers">
+      <notes>
+        <note category="location">src/app/features/warehouses/warehouse-modal.ts:50,51</note>
+        <note category="location">src/app/features/warehouses/warehouse-modal.ts:58,59</note>
+        <note category="location">src/app/features/warehouses/warehouses-page.html:40,42</note>
+      </notes>
+      <segment>
+        <source>أمناء المخزن</source>
+        <target>Warehouse keepers</target>
+      </segment>
+    </unit>
+    <unit id="warehouses.keepersHint">
+      <notes>
+        <note category="location">src/app/features/warehouses/warehouse-modal.ts:52,54</note>
+      </notes>
+      <segment>
+        <source>كلهم بنفس الحقوق: بيحوّلوا من المخزن، وبيردّوا على الطلبات منه، وبيوصلهم تنبيهاته.</source>
+        <target>All with the same rights: they transfer out of the warehouse, answer requests for its goods, and get its alerts.</target>
+      </segment>
+    </unit>
+    <unit id="warehouses.addKeeper">
+      <notes>
+        <note category="location">src/app/features/warehouses/warehouse-modal.ts:55</note>
+      </notes>
+      <segment>
+        <source>ضيف أمين</source>
+        <target>Add a keeper</target>
+      </segment>
+    </unit>
+    <unit id="warehouses.removeKeeper">
+      <notes>
+        <note category="location">src/app/features/warehouses/warehouse-modal.ts:62,63</note>
+      </notes>
+      <segment>
+        <source>شيل <ph id="0" equiv="INTERPOLATION" disp="{{ keeper.name }}"/></source>
+        <target>Remove <ph id="0" equiv="INTERPOLATION" disp="{{ keeper.name }}"/></target>
       </segment>
     </unit>
   </file>

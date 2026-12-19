@@ -10,7 +10,7 @@ public sealed class WarehouseListQuery
     public bool IncludeInactive { get; set; }
 }
 
-/// <summary>A warehouse's keeper.</summary>
+/// <summary>One of a warehouse's keepers.</summary>
 public sealed record WarehouseKeeperDto(string Id, string Name);
 
 /// <summary>A warehouse card on screen 35.</summary>
@@ -20,7 +20,7 @@ public sealed record WarehouseKeeperDto(string Id, string Name);
 /// <param name="NameEn">English name, for the edit form.</param>
 /// <param name="IsDefault">The default warehouse.</param>
 /// <param name="Status"><c>Active</c>, <c>Counting</c> or <c>Inactive</c>.</param>
-/// <param name="Keeper">The keeper; null = none.</param>
+/// <param name="Keepers">Its keepers by name, all with the same rights (D150); may be empty.</param>
 /// <param name="ProductCount">Products with a quantity above zero.</param>
 /// <param name="TotalValue">Stock value at cost; null without <c>Inventory.Stock.ViewCost</c>.</param>
 /// <param name="RunningCountId">The count that freezes it; null = none.</param>
@@ -33,7 +33,7 @@ public sealed record WarehouseDto(
     string? NameEn,
     bool IsDefault,
     string Status,
-    WarehouseKeeperDto? Keeper,
+    IReadOnlyList<WarehouseKeeperDto> Keepers,
     int ProductCount,
     decimal? TotalValue,
     int? RunningCountId,
@@ -44,13 +44,13 @@ public sealed record WarehouseDto(
 /// <param name="ItemCount">Products with a quantity above zero.</param>
 /// <param name="TotalQuantity">Their total quantity.</param>
 /// <param name="TotalValue">Their value at cost; null without <c>Inventory.Stock.ViewCost</c>.</param>
-/// <param name="KeeperName">The keeper who is taken off; null = none.</param>
+/// <param name="KeeperNames">The keepers who are taken off; may be empty.</param>
 /// <param name="Targets">The active warehouses that can receive it, the default first.</param>
 public sealed record DeactivateWarehousePreviewDto(
     int ItemCount,
     decimal TotalQuantity,
     decimal? TotalValue,
-    string? KeeperName,
+    IReadOnlyList<string> KeeperNames,
     IReadOnlyList<LookupDto> Targets);
 
 /// <summary>Deactivates a warehouse; the target is required when it holds stock.</summary>
@@ -66,12 +66,9 @@ public sealed record DeactivatedWarehouseDto(int? TransferId, string? TransferNu
 /// <summary>Add or edit a warehouse (contract M4 §2.3). The status never changes here.</summary>
 public sealed class SaveWarehouseRequest : ReferenceNameRequest
 {
-    /// <summary>Longest user id (<c>AspNetUsers.Id</c>).</summary>
-    public const int UserIdMaxLength = 450;
-
-    /// <summary>The keeper: an active user who is not a customer or a plumber; null = none.</summary>
-    [MaxLength(UserIdMaxLength, ErrorMessage = "Common.TooLong")]
-    public string? KeeperUserId { get; set; }
+    /// <summary>All its keepers: active users who are not customers or plumbers; empty = none.</summary>
+    [Required(ErrorMessage = "Common.Required")]
+    public List<string> KeeperUserIds { get; set; } = [];
 
     /// <summary>Makes it the default (taken from the old one); the default can't be unset here.</summary>
     public bool IsDefault { get; set; }

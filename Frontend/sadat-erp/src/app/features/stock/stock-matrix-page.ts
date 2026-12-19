@@ -9,7 +9,7 @@ import { InventoryPermissions } from '../../core/permissions/permission-codes';
 import { ExportButton } from '../../shared/export';
 import { createListQuery } from '../../shared/list/list-query';
 import { SrNumberPipe, formatDate, formatNumber } from '../../shared/pipes/format.pipes';
-import { countProducts, countWarehouses, counted } from '../../shared/text/counts';
+import { countProducts, countWarehouses, counted, joined } from '../../shared/text/counts';
 import {
   Button,
   CellDef,
@@ -164,7 +164,7 @@ export class StockMatrixPage {
     if (total.hint === 'NeedsPurchase') {
       parts.push($localize`:@@stock.needsPurchase:محتاج شراء`);
     } else if (total.hint === 'Misdistributed') {
-      const places = new Intl.ListFormat(locale, { type: 'conjunction' }).format(total.hintWarehouses);
+      const places = joined(locale, total.hintWarehouses);
       parts.push($localize`:@@stock.needsTransfer:محتاج تحويل لـ: ${places}:warehouses:`);
     }
     return parts.join(' · ');

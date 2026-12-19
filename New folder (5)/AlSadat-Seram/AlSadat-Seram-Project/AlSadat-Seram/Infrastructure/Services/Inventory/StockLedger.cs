@@ -43,7 +43,7 @@ public sealed class StockLedger(
         var warehouses = await context.Warehouses
             .AsNoTracking()
             .Where(w => warehouseIds.Contains(w.Id))
-            .Select(w => new WarehouseInfo(w.Id, w.NameAr, w.NameEn, w.Status, w.KeeperUserId,
+            .Select(w => new WarehouseInfo(w.Id, w.NameAr, w.NameEn, w.Status,
                 context.StockCounts.Where(c => c.WarehouseId == w.Id && c.Status == StockCountStatus.InProgress).Select(c => c.Number).FirstOrDefault()))
             .ToDictionaryAsync(w => w.Id, cancellationToken);
         if (warehouses.Count != warehouseIds.Count)
@@ -177,7 +177,7 @@ public sealed class StockLedger(
         }
     }
 
-    /// <summary>One notification per (product, warehouse) that dropped, to its keeper or the warehouse editors.</summary>
+    /// <summary>One notification per (product, warehouse) that dropped, to its keepers or the warehouse editors.</summary>
     private async Task NotifyLowStockAsync(
         List<(ProductInfo Product, WarehouseInfo Warehouse)> dropped,
         Dictionary<(int WarehouseId, int ProductId), Stock> stocks,
@@ -193,8 +193,9 @@ public sealed class StockLedger(
                 NotificationLinks.Product,
                 product.Id.ToString(CultureInfo.InvariantCulture));
 
-            if (warehouse.KeeperUserId is { } keeperId)
-                await notifications.PublishAsync(message, [keeperId], cancellationToken);
+            var keepers = await context.WarehouseKeepers.OfAsync(warehouse.Id, cancellationToken);
+            if (keepers.Count > 0)
+                await notifications.PublishAsync(message, keepers, cancellationToken);
             else
                 await notifications.PublishToPermissionAsync(message, InventoryPermissions.WarehousesUpdate, cancellationToken: cancellationToken);
         }
@@ -203,7 +204,7 @@ public sealed class StockLedger(
     private static Result<IReadOnlyList<StockMovementResult>> Failure(string key, params object[] args)
         => Result<IReadOnlyList<StockMovementResult>>.FailureKey(key, HttpStatusCode.Conflict, args);
 
-    private sealed record WarehouseInfo(int Id, string NameAr, string? NameEn, WarehouseStatus Status, string? KeeperUserId, string? CountNumber)
+    private sealed record WarehouseInfo(int Id, string NameAr, string? NameEn, WarehouseStatus Status, string? CountNumber)
     {
         public string Name(string? language) => LocalizedNames.Pick(NameAr, NameEn, language);
     }

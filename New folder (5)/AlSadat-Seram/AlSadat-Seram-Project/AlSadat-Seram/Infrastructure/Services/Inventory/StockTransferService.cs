@@ -120,12 +120,9 @@ public sealed class StockTransferService(
         if (QuantityErrors(request.Lines) is { } errors)
             return Result<CreatedDocumentDto>.ValidationFailure(errors);
 
-        var keeperId = await context.Warehouses
-            .Where(w => w.Id == request.FromWarehouseId)
-            .Select(w => w.KeeperUserId)
-            .FirstOrDefaultAsync(cancellationToken);
-        if (!TransferApprovalRules.CanTransferAtOnce(
-                keeperId, currentUser.RequireUserId(), currentUser.HasPermission(InventoryPermissions.TransfersApprove)))
+        // Any keeper of the source moves its goods at once, and so does a transfers approver (D146, D150).
+        if (!currentUser.HasPermission(InventoryPermissions.TransfersApprove)
+            && !await context.WarehouseKeepers.KeepsAsync(request.FromWarehouseId!.Value, currentUser.RequireUserId(), cancellationToken))
             return Result<CreatedDocumentDto>.FailureKey("Transfer.NeedsApproval", HttpStatusCode.Forbidden);
 
         var draft = new StockTransferDraft(
@@ -218,7 +215,7 @@ public sealed class StockTransferService(
         var rows = await context.Warehouses
             .AsNoTracking()
             .Where(w => w.Id == draft.FromWarehouseId || w.Id == draft.ToWarehouseId)
-            .Select(w => new WarehouseRow(w.Id, w.NameAr, w.NameEn, w.Status, w.KeeperUserId,
+            .Select(w => new WarehouseRow(w.Id, w.NameAr, w.NameEn, w.Status,
                 context.StockCounts.Where(c => c.WarehouseId == w.Id && c.Status == StockCountStatus.InProgress).Select(c => c.Number).FirstOrDefault()))
             .ToDictionaryAsync(w => w.Id, cancellationToken);
         if (!rows.TryGetValue(draft.FromWarehouseId, out var from) || !rows.TryGetValue(draft.ToWarehouseId, out var to))
@@ -293,10 +290,11 @@ public sealed class StockTransferService(
         return errors.Count == 0 ? null : errors;
     }
 
-    /// <summary>«تحويل TR-0094 من السادات: 3 صنف · 60 قطعة» to the receiving warehouse's keeper, if it has one.</summary>
+    /// <summary>«تحويل TR-0094 من السادات: 3 صنف · 60 قطعة» to the receiving warehouse's keepers.</summary>
     private async Task NotifyReceiverAsync(StockTransfer transfer, WarehouseRow from, WarehouseRow to, CancellationToken cancellationToken)
     {
-        if (to.KeeperUserId is not { } keeperId)
+        var keepers = await context.WarehouseKeepers.OfAsync(to.Id, cancellationToken);
+        if (keepers.Count == 0)
             return;
 
         await notifications.PublishAsync(new NotificationMessage(
@@ -309,7 +307,7 @@ public sealed class StockTransferService(
                 NotificationArg.Of(Quantities.Format(transfer.Lines.Sum(l => l.Quantity)))
             ],
             NotificationLinks.StockTransfer,
-            transfer.Id.ToString(CultureInfo.InvariantCulture)), [keeperId], cancellationToken);
+            transfer.Id.ToString(CultureInfo.InvariantCulture)), keepers, cancellationToken);
     }
 
     private IQueryable<StockTransfer> Filtered(StockTransferListQuery query)
@@ -336,7 +334,7 @@ public sealed class StockTransferService(
         return transfers;
     }
 
-    private sealed record WarehouseRow(int Id, string NameAr, string? NameEn, WarehouseStatus Status, string? KeeperUserId, string? CountNumber);
+    private sealed record WarehouseRow(int Id, string NameAr, string? NameEn, WarehouseStatus Status, string? CountNumber);
 
     private sealed record WarehousePair(WarehouseRow From, WarehouseRow To);
 }
