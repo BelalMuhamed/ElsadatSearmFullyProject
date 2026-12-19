@@ -1,13 +1,13 @@
 # Sadat Searm ERP — Project Context
-_Last updated: 2026-12-19 (M4 complete, M5 contract written, waiting for its review) · Read this first in any new session · Update it with `/handoff` at the end of every session._
+_Last updated: 2026-12-19 (M5-S1 closed, M5-S2 explained, waiting for Belal's OK) · Read this first in any new session · Update it with `/handoff` at the end of every session._
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
-- **Step:** M5-S1 (contract for customers, suppliers, plumbers and the points ledger; paper only). M4 is complete.
-- **Done in this step:** Belal chose all (a) on the 6 decisions; `Docs/docs/contracts/M5.md` written (tables, permissions, endpoints, messages, 12 review points) and self-reviewed against the code.
-- **In progress / next part:** waiting for Belal's review of contract §4 (`ok` or e.g. `ok 5b`). On his `ok`: record the review as D158, set the contract's status line to approved, close M5-S1 in the tracker/README, then explain M5-S2 (customers and suppliers, backend) before any code.
+- **Step:** M5-S2 (customers and suppliers, backend). M5-S1 closed: Belal approved the whole contract `Docs/docs/contracts/M5.md` (D158).
+- **Done in this step:** the code it touches read; the explanation and one decision sent in `claude-reply/index.html`. No code yet.
+- **In progress / next part:** waiting for Belal's `ok` and the decision: the customers/suppliers Excel import in M5-S2 and the opening balances in M5-S3 with the points ledger (recommended a), or all imports in M5-S3 (b). Then the 6 parts, one commit each: 1 permissions + `PhoneNumbers` · 2 `Customers`/`Suppliers` tables, migration, old sales/purchase services relinked · 3 `api/customers` · 4 `api/suppliers` · 5 statement, print, export · 6 import + batch accounts.
 - **Demo data on the dev DB (D139):** products `NL-200` (min 20) and `SF-110` (min 10), warehouses مخزن السادات and مخزن القاهرة, opening stock `JE-0002`, transfer `TR-0001`, plus what Belal added while testing.
 - **Uncommitted changes:** none, except Belal's `Frontend/sadat-erp/angular.json` (`analytics: false`) — never commit it.
-- **Decisions taken in this step:** D11, D153–D157, all (a), 2026-12-19.
+- **Decisions taken in this step:** D158 (contract review, all a), 2026-12-19.
 - **Gotcha:** an API on 5036 locks the Debug `bin`: build/test with `--artifacts-path <scratchpad>/artifacts`; `dotnet test` on the `.slnx` does not build `AlSadat-Seram.Api`, so run `dotnet build` too. Migrations with `--configuration Release`. `dotnet run` without a launch profile is Production → old DB; use `--launch-profile http`. Frontend: `npx ng serve --port 4400 --host 127.0.0.1`. Dev DB = `SadatSearmErp` on `.\SQLEXPRESS` (Windows login; `sqlcmd -I` for writes, filtered indexes). `Category.*` message keys belong to permission categories — product categories use `ProductCategory.*`. A DB check without a harness: a temporary xunit test on the dev DB inside a rolled-back transaction (fake `ICurrentUserService`/`ILocalizationService`), deleted after.
 - **Open questions:** Hosting: Huawei Cloud Egypt instead of Azure — not decided, revisit at the deploy session. `TaxCard` = "14" stays on purpose (D102). Draft vs confirm numbering for invoices — decide in M6/M7. The design writes account codes without dots (`1101`); we keep D9 (dotted).
 
@@ -219,6 +219,7 @@ Plan: `Docs/docs/refactor/PLAN.md` (online original: https://claude.ai/artifact/
 | 2026-12-19 | **D155** (M5-S1, a) Tabs and buttons of modules not built yet stay hidden | nothing on screen that doesn't work (as D114) | show them as «being built» |
 | 2026-12-19 | **D156** (M5-S1, a) Permissions `Sales.Customers`, `Purchases.Suppliers`, `Loyalty.Plumbers`; `ViewBalance` for customers and suppliers; Deactivate▲ | a rep can see customers without balances | no `ViewBalance` |
 | 2026-12-19 | **D157** (M5-S1, a) Suspending a customer also closes their login; statement and collection keep working | one switch, nothing forgotten | two separate suspensions |
+| 2026-12-19 | **D158** (M5-S1) M5 contract review, all 12 points (a) | — | the alternatives are in the contract §4 |
 
 ## Pending decisions (decide when their module comes)
 D6 BackgroundService jobs · D12 HR questions · D13 loyalty cash expense account · D14 warranty duration · D15 purchases before sales.
@@ -366,3 +367,4 @@ Order: F0 → F1 → F2+F3 → F4+F5+F6 → F7+F8 → (F9 in M1; F10–F15 wired
 - 2026-12-18 — M4-S5 closed: Microsoft packages 10.0.16 (3 CVEs); screens 31 and 32 in `features/products/`, shared `shared/products/`, `shared/export/open-pdf.ts`, `shared/text/numbers.ts`; image endpoint outside the rate limit; D138–D139. Backend 0 errors, 380/380; frontend 339/339. Belal tested in the browser. Commits `0713c03`, `61b69d6`, `1e088f5`. Left: M4-S6.
 - 2026-12-19 — M4-S6 closed: screens 35 (`features/warehouses/`: cards, add/edit, deactivate, opening stock) and 30 (`features/stock/`: matrix, filters, export); shared `pageOf` in `createListQuery`, `pinned` column, `doneNote`, `whole` export; D140–D142 (D142 not carried out). Backend 0 errors, 380/380; frontend 352/352. Belal tested in the browser. Commits `0b6be6b`, `4aa4cfe`. Next: M4-S7.
 - 2026-12-19 (Claude Code) — M4-S7 and M4-S8 closed: transfers with requests (D143–D150) and the stock count screens (D151–D152). M4 complete; M5-S1 explained.
+- 2026-12-19 (Claude Code) — M5-S1 closed (Belal approved the contract): `Docs/docs/contracts/M5.md`; D11, D153–D158; paper only; commit `a308fe3`. Next: M5-S2.
