@@ -56,6 +56,9 @@ public class PermissionCatalogTests
     [InlineData(typeof(DepartmentPermissions))]
     [InlineData(typeof(GeneralSettingsPermissions))]
     [InlineData(typeof(AccountingPermissions))]
+    [InlineData(typeof(InventoryPermissions))]
+    [InlineData(typeof(SalesPermissions))]
+    [InlineData(typeof(PurchasesPermissions))]
     public void Every_policy_constant_is_in_the_catalog(Type permissionsClass)
     {
         var codes = Catalog.AllPermissions.Select(p => p.Code).ToHashSet();
@@ -161,5 +164,19 @@ public class PermissionCatalogTests
 
         Assert.Equal(8, seeded.Count(code => code.StartsWith(AccountingPermissions.ModuleCode + ".")));
         Assert.DoesNotContain(AccountingPermissions.JournalEntriesReverse, seeded);
+    }
+
+    [Theory] // contract M5 §1.9, D156
+    [InlineData(SalesPermissions.CustomersScreen, SalesPermissions.CustomersDeactivate)]
+    [InlineData(PurchasesPermissions.SuppliersScreen, PurchasesPermissions.SuppliersDeactivate)]
+    public void Accountant_category_starts_with_every_party_code_but_deactivate(string screen, string deactivate)
+    {
+        var codes = Catalog.AllPermissions.Where(p => p.ScreenCode == screen).ToList();
+
+        Assert.Equal(7, codes.Count);
+        Assert.Equal([deactivate], codes.Where(p => p.Definition.IsSensitive).Select(p => p.Code));
+        Assert.Equal([deactivate], codes
+            .Where(p => p.Definition.SeedCategories?.Contains(SeedPermissionCategory.Accountant) != true)
+            .Select(p => p.Code));
     }
 }

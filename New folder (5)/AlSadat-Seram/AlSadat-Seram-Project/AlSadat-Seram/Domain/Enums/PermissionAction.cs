@@ -46,6 +46,9 @@ public enum PermissionAction : byte
     /// <summary>إدارة: add, edit, deactivate and delete in one cell (contract M4 §1.11).</summary>
     Manage = 13,
 
-    /// <summary>إيقاف وتشغيل (a warehouse, contract M4 §1.11).</summary>
-    Deactivate = 14
+    /// <summary>إيقاف وتشغيل (a warehouse, contract M4 §1.11; a party, contract M5 §1.9).</summary>
+    Deactivate = 14,
+
+    /// <summary>عرض الرصيد: a party's balance and statement (contract M5 §1.9).</summary>
+    ViewBalance = 15
 }

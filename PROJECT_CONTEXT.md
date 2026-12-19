@@ -1,13 +1,13 @@
 # Sadat Searm ERP — Project Context
-_Last updated: 2026-12-19 (M5-S1 closed, M5-S2 explained, waiting for Belal's OK) · Read this first in any new session · Update it with `/handoff` at the end of every session._
+_Last updated: 2026-12-19 (M5-S1 closed, M5-S2 in progress) · Read this first in any new session · Update it with `/handoff` at the end of every session._
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
 - **Step:** M5-S2 (customers and suppliers, backend). M5-S1 closed: Belal approved the whole contract `Docs/docs/contracts/M5.md` (D158).
-- **Done in this step:** the code it touches read; the explanation and one decision sent in `claude-reply/index.html`. No code yet.
-- **In progress / next part:** waiting for Belal's `ok` and the decision: the customers/suppliers Excel import in M5-S2 and the opening balances in M5-S3 with the points ledger (recommended a), or all imports in M5-S3 (b). Then the 6 parts, one commit each: 1 permissions + `PhoneNumbers` · 2 `Customers`/`Suppliers` tables, migration, old sales/purchase services relinked · 3 `api/customers` · 4 `api/suppliers` · 5 statement, print, export · 6 import + batch accounts.
+- **Done in this step:** explanation approved (2026-12-19), D159 recorded; part 1 (permissions, `PhoneNumbers`, tests) done.
+- **In progress / next part:** 5 parts, one commit each: 1 permissions `Sales.Customers` + `Purchases.Suppliers` + `PhoneNumbers` · 2 `Customers`/`Suppliers` tables, migration, old sales/purchase services relinked, old party code deleted · 3 `api/customers` + `PUT /api/me` optional email · 4 `api/suppliers` · 5 statement, print, export. All Excel imports (and `CreatePartyAccountsAsync` + the speed measurement) are in M5-S3 (D159).
 - **Demo data on the dev DB (D139):** products `NL-200` (min 20) and `SF-110` (min 10), warehouses مخزن السادات and مخزن القاهرة, opening stock `JE-0002`, transfer `TR-0001`, plus what Belal added while testing.
 - **Uncommitted changes:** none, except Belal's `Frontend/sadat-erp/angular.json` (`analytics: false`) — never commit it.
-- **Decisions taken in this step:** D158 (contract review, all a), 2026-12-19.
+- **Decisions taken in this step:** D158 (contract review, all a), D159 (imports in M5-S3), 2026-12-19.
 - **Gotcha:** an API on 5036 locks the Debug `bin`: build/test with `--artifacts-path <scratchpad>/artifacts`; `dotnet test` on the `.slnx` does not build `AlSadat-Seram.Api`, so run `dotnet build` too. Migrations with `--configuration Release`. `dotnet run` without a launch profile is Production → old DB; use `--launch-profile http`. Frontend: `npx ng serve --port 4400 --host 127.0.0.1`. Dev DB = `SadatSearmErp` on `.\SQLEXPRESS` (Windows login; `sqlcmd -I` for writes, filtered indexes). `Category.*` message keys belong to permission categories — product categories use `ProductCategory.*`. A DB check without a harness: a temporary xunit test on the dev DB inside a rolled-back transaction (fake `ICurrentUserService`/`ILocalizationService`), deleted after.
 - **Open questions:** Hosting: Huawei Cloud Egypt instead of Azure — not decided, revisit at the deploy session. `TaxCard` = "14" stays on purpose (D102). Draft vs confirm numbering for invoices — decide in M6/M7. The design writes account codes without dots (`1101`); we keep D9 (dotted).
 
@@ -220,6 +220,7 @@ Plan: `Docs/docs/refactor/PLAN.md` (online original: https://claude.ai/artifact/
 | 2026-12-19 | **D156** (M5-S1, a) Permissions `Sales.Customers`, `Purchases.Suppliers`, `Loyalty.Plumbers`; `ViewBalance` for customers and suppliers; Deactivate▲ | a rep can see customers without balances | no `ViewBalance` |
 | 2026-12-19 | **D157** (M5-S1, a) Suspending a customer also closes their login; statement and collection keep working | one switch, nothing forgotten | two separate suspensions |
 | 2026-12-19 | **D158** (M5-S1) M5 contract review, all 12 points (a) | — | the alternatives are in the contract §4 |
+| 2026-12-19 | **D159** (M5-S2) all M5 Excel imports (customers, suppliers, plumbers, opening balances) are built in M5-S3 (b) | M5-S2 is shorter, so the customer screens can start sooner | customers/suppliers imports in M5-S2 |
 
 ## Pending decisions (decide when their module comes)
 D6 BackgroundService jobs · D12 HR questions · D13 loyalty cash expense account · D14 warranty duration · D15 purchases before sales.

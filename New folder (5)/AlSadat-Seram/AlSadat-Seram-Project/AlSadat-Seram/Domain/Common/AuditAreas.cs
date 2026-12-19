@@ -9,6 +9,10 @@ public static class AuditAreas
 {
     public const string Products = "Products";
     public const string Suppliers = "Suppliers";
+
+    /// <summary>Customers (contract M5 §1.9).</summary>
+    public const string Customers = "Customers";
+
     public const string Accounting = "Accounting";
     public const string Approvals = "Approvals";
     public const string PermissionCategories = "PermissionCategories";
