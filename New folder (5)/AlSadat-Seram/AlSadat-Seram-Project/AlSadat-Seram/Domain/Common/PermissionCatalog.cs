@@ -19,6 +19,7 @@ public sealed class PermissionCatalog : IPermissionCatalog
             SalesPermissions.Module,
             PurchasesPermissions.Module,
             InventoryPermissions.Module,
+            LoyaltyPermissions.Module,
             AccountingPermissions.Module,
             AdminPermissions.Module,
         ];

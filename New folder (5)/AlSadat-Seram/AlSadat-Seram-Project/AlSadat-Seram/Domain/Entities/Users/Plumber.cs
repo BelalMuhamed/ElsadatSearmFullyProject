@@ -1,4 +1,4 @@
-﻿using Domain.Entities.Commonitems;
+using Domain.Entities.Commonitems;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Domain.Entities
@@ -41,5 +41,8 @@ namespace Domain.Entities
         /// Optional. The UI offers a dropdown of common values but accepts free input.
         /// </summary>
         public string? Specialty { get; set; }
+
+        /// <summary>Their points.</summary>
+        public Domain.Entities.Loyalty.LoyaltyWallet Wallet { get; set; } = null!;
     }
 }

@@ -2,9 +2,9 @@
 _Last updated: 2026-12-19 (M5-S2 closed, M5-S3 explained) · Read this first in any new session · Update it with `/handoff` at the end of every session._
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
-- **Step:** M5-S3 (plumbers, points ledger, all M5 imports, backend) — explanation sent, waiting for Belal's OK. M5-S2 closed.
-- **Done in this step:** nothing coded yet.
-- **In progress / next part:** after the OK, 6 parts, one commit each: 1 `LoyaltyPermissions` + wallets, ledger, `ILoyaltyLedger`, guard interceptor (M5-S2 customers without a wallet get one) · 2 new `Plumbers` table, migration, `PointTransactions` dropped, invoice confirm/cancel on the ledger, `Previews.PlumberId` · 3 `api/plumbers`, account creation, `PlumberAccountSync` · 4 points endpoints, `points` in the customers list/file/export · 5 imports of customers, suppliers, plumbers + `CreatePartyAccountsAsync` + measure 1000 rows · 6 opening balances import + its reversal. Contract: `Docs/docs/contracts/M5.md` §1.4, §1.6–1.9, §2.1, §2.3, §2.4.
+- **Step:** M5-S3 (plumbers, points ledger, all M5 imports, backend) — started 2026-12-20 after Belal's go-ahead. M5-S2 closed.
+- **Done in this step:** ✔ part 1: `LoyaltyPermissions`, `LoyaltyWallets`/`LoyaltyLedgerEntries` (`Domain/Entities/Loyalty`), `ILoyaltyLedger`, `LoyaltyLedgerGuardInterceptor`, migration `M5Loyalty`, a wallet with every new customer.
+- **In progress / next part:** 6 parts, one commit each; next is **2**: new `Plumbers` table, migration, `PointTransactions` dropped, invoice confirm/cancel on the ledger, `Previews.PlumberId` · 3 `api/plumbers`, account creation, `PlumberAccountSync` · 4 points endpoints, `points` in the customers list/file/export · 5 imports of customers, suppliers, plumbers + `CreatePartyAccountsAsync` + measure 1000 rows · 6 opening balances import + its reversal. Contract: `Docs/docs/contracts/M5.md` §1.4, §1.6–1.9, §2.1, §2.3, §2.4.
 - **Demo data on the dev DB (D139):** products `NL-200` (min 20) and `SF-110` (min 10), warehouses مخزن السادات and مخزن القاهرة, opening stock `JE-0002`, transfer `TR-0001`, plus what Belal added while testing.
 - **Uncommitted changes:** none, except Belal's `Frontend/sadat-erp/angular.json` (`analytics: false`) — never commit it.
 - **Decisions taken in this step:** none yet. (D159: all M5 imports are here.)

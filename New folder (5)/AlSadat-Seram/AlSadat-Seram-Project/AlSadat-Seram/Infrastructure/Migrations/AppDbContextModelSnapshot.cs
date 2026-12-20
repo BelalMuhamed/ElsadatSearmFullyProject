@@ -2029,6 +2029,118 @@ namespace Infrastructure.Migrations
                     b.ToTable("SalesInvoices");
                 });
 
+            modelBuilder.Entity("Domain.Entities.Loyalty.LoyaltyLedgerEntry", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<int?>("BalanceAfter")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("CounterpartWalletId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedByName")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("CreatedByUserId")
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Note")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<int>("Points")
+                        .HasColumnType("int");
+
+                    b.Property<byte>("Reason")
+                        .HasColumnType("tinyint");
+
+                    b.Property<DateTime?>("SettledAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("SourceId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("SourceNumber")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<byte?>("SourceType")
+                        .HasColumnType("tinyint");
+
+                    b.Property<byte>("Status")
+                        .HasColumnType("tinyint");
+
+                    b.Property<int>("WalletId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CounterpartWalletId");
+
+                    b.HasIndex("SourceType", "SourceId");
+
+                    b.HasIndex("WalletId", "Status", "SettledAt", "Id");
+
+                    b.ToTable("LoyaltyLedgerEntries", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_LoyaltyLedgerEntries_Points", "[Points] <> 0");
+                        });
+                });
+
+            modelBuilder.Entity("Domain.Entities.Loyalty.LoyaltyWallet", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("CustomerId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("PlumberId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Points")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(0);
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CustomerId")
+                        .IsUnique()
+                        .HasFilter("[CustomerId] IS NOT NULL");
+
+                    b.HasIndex("PlumberId")
+                        .IsUnique()
+                        .HasFilter("[PlumberId] IS NOT NULL");
+
+                    b.ToTable("LoyaltyWallets", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_LoyaltyWallets_OneOwner", "([CustomerId] IS NOT NULL AND [PlumberId] IS NULL) OR ([CustomerId] IS NULL AND [PlumberId] IS NOT NULL)");
+
+                            t.HasCheckConstraint("CK_LoyaltyWallets_Points", "[Points] >= 0");
+                        });
+                });
+
             modelBuilder.Entity("Domain.Entities.Notifications.Notification", b =>
                 {
                     b.Property<int>("Id")
@@ -4121,6 +4233,41 @@ namespace Infrastructure.Migrations
                     b.Navigation("journalEntry");
                 });
 
+            modelBuilder.Entity("Domain.Entities.Loyalty.LoyaltyLedgerEntry", b =>
+                {
+                    b.HasOne("Domain.Entities.Loyalty.LoyaltyWallet", "CounterpartWallet")
+                        .WithMany()
+                        .HasForeignKey("CounterpartWalletId")
+                        .OnDelete(DeleteBehavior.NoAction);
+
+                    b.HasOne("Domain.Entities.Loyalty.LoyaltyWallet", "Wallet")
+                        .WithMany()
+                        .HasForeignKey("WalletId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("CounterpartWallet");
+
+                    b.Navigation("Wallet");
+                });
+
+            modelBuilder.Entity("Domain.Entities.Loyalty.LoyaltyWallet", b =>
+                {
+                    b.HasOne("Domain.Entities.Customer", "Customer")
+                        .WithOne("Wallet")
+                        .HasForeignKey("Domain.Entities.Loyalty.LoyaltyWallet", "CustomerId")
+                        .OnDelete(DeleteBehavior.NoAction);
+
+                    b.HasOne("Domain.Entities.Plumber", "Plumber")
+                        .WithOne("Wallet")
+                        .HasForeignKey("Domain.Entities.Loyalty.LoyaltyWallet", "PlumberId")
+                        .OnDelete(DeleteBehavior.NoAction);
+
+                    b.Navigation("Customer");
+
+                    b.Navigation("Plumber");
+                });
+
             modelBuilder.Entity("Domain.Entities.Notifications.Notification", b =>
                 {
                     b.HasOne("Domain.Entities.Approvals.ApprovalRequest", null)
@@ -4651,6 +4798,12 @@ namespace Infrastructure.Migrations
                     b.Navigation("Users");
                 });
 
+            modelBuilder.Entity("Domain.Entities.Customer", b =>
+                {
+                    b.Navigation("Wallet")
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("Domain.Entities.Finance.JournalEntries", b =>
                 {
                     b.Navigation("Details");
@@ -4674,6 +4827,12 @@ namespace Infrastructure.Migrations
             modelBuilder.Entity("Domain.Entities.Invoices.SalesInvoices", b =>
                 {
                     b.Navigation("SalesInvoiceItems");
+                });
+
+            modelBuilder.Entity("Domain.Entities.Plumber", b =>
+                {
+                    b.Navigation("Wallet")
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Domain.Entities.Previews", b =>

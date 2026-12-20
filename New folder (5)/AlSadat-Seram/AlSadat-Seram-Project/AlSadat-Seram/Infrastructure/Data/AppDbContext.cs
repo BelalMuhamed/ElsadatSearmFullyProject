@@ -11,6 +11,7 @@ using Domain.Entities.Printing;
 using Domain.Entities.Files;
 using Domain.Entities.HR;
 using Domain.Entities.Invoices;
+using Domain.Entities.Loyalty;
 using Domain.Entities.Transactions;
 using Domain.Entities.Users;
 using Domain.Enums;
@@ -57,6 +58,8 @@ namespace Infrastructure.Data
         #endregion
         #region Users
         public DbSet<Customer> Customers { get; set; }
+        public DbSet<LoyaltyWallet> LoyaltyWallets { get; set; }
+        public DbSet<LoyaltyLedgerEntry> LoyaltyLedgerEntries { get; set; }
         public DbSet<Employee> Employee { get; set; }
         //public DbSet<Plumbers> Plumbers { get; set; }
         public DbSet<Plumber> Plumbers { get; set; }
@@ -368,6 +371,8 @@ namespace Infrastructure.Data
             builder.ApplyConfiguration(new ChartOfAccountsConfiguration());
             builder.ApplyConfiguration(new CustomerConfiguration());
             builder.ApplyConfiguration(new SupplierConfiguration());
+            builder.ApplyConfiguration(new LoyaltyWalletConfiguration());
+            builder.ApplyConfiguration(new LoyaltyLedgerEntryConfiguration());
             PartyAccountLinks.Configure(builder);
 
             // Keep last: it must see every relationship configured above.

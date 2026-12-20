@@ -81,13 +81,15 @@ internal class Program
         builder.Services.AddSingleton<NotificationPushQueue>();
         builder.Services.AddSingleton<PostedJournalGuardInterceptor>();
         builder.Services.AddSingleton<StockMovementGuardInterceptor>();
-        // Order matters: the posted-entry and stock-movement guards reject the save first (D36), then the audit columns
+        builder.Services.AddSingleton<LoyaltyLedgerGuardInterceptor>();
+        // Order matters: the posted-entry, stock-movement and points guards reject the save first (D36), then the audit columns
         // are stamped before the change log diffs the entity.
         builder.Services.AddDbContext<AppDbContext>((serviceProvider, options) =>
           options.UseSqlServer(builder.Configuration.GetConnectionString("con"))
                  .AddInterceptors(
                      serviceProvider.GetRequiredService<PostedJournalGuardInterceptor>(),
                      serviceProvider.GetRequiredService<StockMovementGuardInterceptor>(),
+                     serviceProvider.GetRequiredService<LoyaltyLedgerGuardInterceptor>(),
                      serviceProvider.GetRequiredService<AuditFieldsInterceptor>(),
                      serviceProvider.GetRequiredService<AuditEntriesInterceptor>(),
                      serviceProvider.GetRequiredService<NotificationPushInterceptor>(),
@@ -119,6 +121,7 @@ internal class Program
         builder.Services.AddScoped<ProductImportDefinition>();
         builder.Services.AddScoped<IWarehouseService, WarehouseService>();
         builder.Services.AddScoped<IStockLedger, StockLedger>();
+        builder.Services.AddScoped<Application.Services.contract.Loyalty.ILoyaltyLedger, Infrastructure.Services.Loyalty.LoyaltyLedger>();
         builder.Services.AddScoped<IOpeningStockService, OpeningStockService>();
         builder.Services.AddScoped<IStockTransferService, StockTransferService>();
         builder.Services.AddScoped<IStockTransferRequestService, StockTransferRequestService>();

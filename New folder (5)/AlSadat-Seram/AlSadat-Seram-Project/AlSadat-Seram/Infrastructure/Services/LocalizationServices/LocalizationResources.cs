@@ -699,6 +699,15 @@ namespace Infrastructure.Services.LocalizationServices
             ["Audit.Value.CustomerType.Distributor"] = ("موزّع", "Distributor"),
             ["Audit.Value.CustomerType.Agent"] = ("وكيل", "Agent"),
             ["Audit.Value.CustomerType.Merchant"] = ("تاجر", "Merchant"),
+
+            // Points (M5-S3, contract M5 §1.6)
+            ["Loyalty.InsufficientPoints"] = ("رصيد «{0}» {1} نقطة بس", "\"{0}\" only has {1} points"),
+            ["LoyaltyReason.OpeningBalance"] = ("رصيد افتتاحي", "Opening balance"),
+            ["LoyaltyReason.InvoiceConfirmed"] = ("فاتورة بيع", "Sales invoice"),
+            ["LoyaltyReason.InvoiceCancelled"] = ("إلغاء فاتورة", "Cancelled invoice"),
+            ["LoyaltyStatus.Posted"] = ("منفّذة", "Posted"),
+            ["LoyaltyStatus.Pending"] = ("معلّقة", "Pending"),
+            ["LoyaltyStatus.Cancelled"] = ("اتلغت", "Cancelled"),
         };
     }
 }

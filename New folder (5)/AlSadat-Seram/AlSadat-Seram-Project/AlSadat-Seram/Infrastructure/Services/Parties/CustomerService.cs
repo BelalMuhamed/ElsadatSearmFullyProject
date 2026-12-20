@@ -16,6 +16,7 @@ using Application.Services.contract.Parties;
 using Application.Services.contract.Users;
 using Domain.Common;
 using Domain.Entities;
+using Domain.Entities.Loyalty;
 using Domain.Entities.Users;
 using Domain.Enums;
 using Infrastructure.Data;
@@ -154,7 +155,8 @@ public sealed class CustomerService(
             var customer = new Customer
             {
                 UserId = user.Id,
-                AccountId = await accounts.CreatePartyAccountAsync(PartyAccountParent.Customers, name, nameEn: null, cancellationToken)
+                AccountId = await accounts.CreatePartyAccountAsync(PartyAccountParent.Customers, name, nameEn: null, cancellationToken),
+                Wallet = new LoyaltyWallet()
             };
             Apply(customer, request);
             context.Customers.Add(customer);

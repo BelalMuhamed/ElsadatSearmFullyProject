@@ -1,5 +1,6 @@
 using Domain.Common;
 using Domain.Entities.Commonitems;
+using Domain.Entities.Loyalty;
 using Domain.Entities.Users;
 using Domain.Enums;
 
@@ -19,6 +20,9 @@ public class Customer : BaseEntity, IAuditedEntity
 
     /// <summary>The customer's own account under «العملاء».</summary>
     public int AccountId { get; set; }
+
+    /// <summary>Their points; created with the customer.</summary>
+    public LoyaltyWallet Wallet { get; set; } = null!;
 
     public CustomerType Type { get; set; }
 

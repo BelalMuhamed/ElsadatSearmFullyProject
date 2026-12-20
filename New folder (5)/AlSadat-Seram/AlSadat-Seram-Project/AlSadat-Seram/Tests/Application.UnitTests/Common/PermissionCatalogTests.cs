@@ -59,6 +59,7 @@ public class PermissionCatalogTests
     [InlineData(typeof(InventoryPermissions))]
     [InlineData(typeof(SalesPermissions))]
     [InlineData(typeof(PurchasesPermissions))]
+    [InlineData(typeof(LoyaltyPermissions))]
     public void Every_policy_constant_is_in_the_catalog(Type permissionsClass)
     {
         var codes = Catalog.AllPermissions.Select(p => p.Code).ToHashSet();
@@ -167,13 +168,14 @@ public class PermissionCatalogTests
     }
 
     [Theory] // contract M5 §1.9, D156
-    [InlineData(SalesPermissions.CustomersScreen, SalesPermissions.CustomersDeactivate)]
-    [InlineData(PurchasesPermissions.SuppliersScreen, PurchasesPermissions.SuppliersDeactivate)]
-    public void Accountant_category_starts_with_every_party_code_but_deactivate(string screen, string deactivate)
+    [InlineData(SalesPermissions.CustomersScreen, SalesPermissions.CustomersDeactivate, 7)]
+    [InlineData(PurchasesPermissions.SuppliersScreen, PurchasesPermissions.SuppliersDeactivate, 7)]
+    [InlineData(LoyaltyPermissions.PlumbersScreen, LoyaltyPermissions.PlumbersDeactivate, 6)]
+    public void Accountant_category_starts_with_every_party_code_but_deactivate(string screen, string deactivate, int count)
     {
         var codes = Catalog.AllPermissions.Where(p => p.ScreenCode == screen).ToList();
 
-        Assert.Equal(7, codes.Count);
+        Assert.Equal(count, codes.Count);
         Assert.Equal([deactivate], codes.Where(p => p.Definition.IsSensitive).Select(p => p.Code));
         Assert.Equal([deactivate], codes
             .Where(p => p.Definition.SeedCategories?.Contains(SeedPermissionCategory.Accountant) != true)
