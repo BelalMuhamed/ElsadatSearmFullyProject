@@ -28,6 +28,7 @@ public sealed class ImportRowContext
     private const string DecimalPoint = ".";
 
     private readonly List<ImportError> _errors = [];
+    private readonly Dictionary<string, string> _options = [];
 
     /// <summary>Creates the row as read from the file.</summary>
     /// <param name="row">The row number in Excel.</param>
@@ -66,6 +67,15 @@ public sealed class ImportRowContext
         AddError(column, ImportErrorCodes.TooLong, maxLength);
         return null;
     }
+
+    /// <summary>The message key of the word chosen in a column with a fixed list; null when empty or not in the list.</summary>
+    /// <param name="column">The column key.</param>
+    public string? Option(string column) => _options.GetValueOrDefault(column);
+
+    /// <summary>Sets <see cref="Option"/>; the engine calls it before the module parses the row.</summary>
+    /// <param name="column">The column key.</param>
+    /// <param name="optionKey">The word's key in LocalizationResources.</param>
+    public void SetOption(string column, string optionKey) => _options[column] = optionKey;
 
     /// <summary>
     /// A whole number between <paramref name="min"/> and <paramref name="max"/>; null when the cell

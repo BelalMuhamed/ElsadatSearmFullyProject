@@ -32,6 +32,16 @@ public static class PhoneNumbers
     }
 
     /// <summary>
+    /// <see cref="Normalize"/> for an Excel cell: a phone typed as a number loses its leading zero
+    /// (<c>1001234567</c>), and every Egyptian number starts with one, so it is put back.
+    /// </summary>
+    public static string FromCell(string cell)
+    {
+        var number = Normalize(cell);
+        return !number.StartsWith('0') && IsMobileOrLandline("0" + number) ? "0" + number : number;
+    }
+
+    /// <summary>
     /// What a search box text looks for inside stored numbers, or null when it isn't part of a number. A bare
     /// leading <c>20</c> stays: it may be the middle of a number.
     /// </summary>

@@ -37,6 +37,14 @@ public static class AccountCodes
     /// <param name="siblingCodes">The codes of the parent's current sub-accounts.</param>
     /// <exception cref="InvalidOperationException">The parent already has <see cref="MaxSegment"/> sub-accounts.</exception>
     public static string NextChildCode(string parentCode, IEnumerable<string> siblingCodes)
+        => NextChildCodes(parentCode, siblingCodes, count: 1)[0];
+
+    /// <summary><see cref="NextChildCode"/> for several new sub-accounts at once, in order.</summary>
+    /// <param name="parentCode">The parent's code.</param>
+    /// <param name="siblingCodes">The codes of the parent's current sub-accounts.</param>
+    /// <param name="count">How many codes.</param>
+    /// <exception cref="InvalidOperationException">The parent would pass <see cref="MaxSegment"/> sub-accounts.</exception>
+    public static IReadOnlyList<string> NextChildCodes(string parentCode, IEnumerable<string> siblingCodes, int count)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(parentCode);
         var last = siblingCodes
@@ -44,9 +52,9 @@ public static class AccountCodes
             .Select(segment => int.TryParse(segment, NumberStyles.None, CultureInfo.InvariantCulture, out var n) ? n : 0)
             .DefaultIfEmpty(0)
             .Max();
-        if (last >= MaxSegment)
-            throw new InvalidOperationException($"Account {parentCode} already has {MaxSegment} sub-accounts.");
-        return $"{parentCode}{Separator}{(last + 1).ToString(CultureInfo.InvariantCulture)}";
+        if (last + count > MaxSegment)
+            throw new InvalidOperationException($"Account {parentCode} can't pass {MaxSegment} sub-accounts.");
+        return [.. Enumerable.Range(last + 1, count).Select(n => $"{parentCode}{Separator}{n.ToString(CultureInfo.InvariantCulture)}")];
     }
 
     private static int Segment(string segment, string code)

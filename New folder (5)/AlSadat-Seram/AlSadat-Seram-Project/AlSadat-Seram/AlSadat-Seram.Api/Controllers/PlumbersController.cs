@@ -1,13 +1,17 @@
+using Application.DTOs.Files;
 using Application.DTOs.Loyalty;
 using Application.DTOs.Parties;
 using Application.Services.contract.CurrentUserService;
+using Application.Services.contract.Import;
 using Application.Services.contract.LocalizationService;
 using Application.Services.contract.Loyalty;
 using Application.Services.contract.Parties;
 using Domain.Common;
+using Infrastructure.Services.Parties;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
+using System.ComponentModel.DataAnnotations;
 
 namespace AlSadat_Seram.Api.Controllers;
 
@@ -16,6 +20,8 @@ namespace AlSadat_Seram.Api.Controllers;
 public sealed class PlumbersController(
     IPlumberService plumbers,
     ILoyaltyPointsService points,
+    IImportService import,
+    PlumberImportDefinition importDefinition,
     ILocalizationService localization,
     ICurrentUserService currentUser) : BaseApiController(localization, currentUser)
 {
@@ -79,4 +85,36 @@ public sealed class PlumbersController(
     [Authorize(Policy = LoyaltyPermissions.PlumbersDeactivate)]
     public async Task<IActionResult> Activate(int id, CancellationToken cancellationToken)
         => HandleResult(await plumbers.ActivateAsync(id, cancellationToken));
+
+    /// <summary>The empty import sheet.</summary>
+    [HttpGet("import/template")]
+    [Authorize(Policy = LoyaltyPermissions.PlumbersImport)]
+    public IActionResult ImportTemplate() => HandleFile(import.Template(importDefinition));
+
+    /// <summary>Checks an uploaded file; nothing is saved (D61).</summary>
+    [HttpPost("import/preview")]
+    [Authorize(Policy = LoyaltyPermissions.PlumbersImport)]
+    public async Task<IActionResult> ImportPreview([Required(ErrorMessage = "Common.Required")] IFormFile file, CancellationToken cancellationToken)
+    {
+        await using var content = file.OpenReadStream();
+        return HandleResult(await import.PreviewAsync(importDefinition, new AttachmentUpload(content, file.FileName), cancellationToken));
+    }
+
+    /// <summary>Adds the valid rows in one transaction; the rest come back as skipped (D62).</summary>
+    [HttpPost("import")]
+    [Authorize(Policy = LoyaltyPermissions.PlumbersImport)]
+    public async Task<IActionResult> Import([Required(ErrorMessage = "Common.Required")] IFormFile file, CancellationToken cancellationToken)
+    {
+        await using var content = file.OpenReadStream();
+        return HandleResult(await import.ImportAsync(importDefinition, new AttachmentUpload(content, file.FileName), cancellationToken));
+    }
+
+    /// <summary>The file's wrong rows with their reasons, as Excel.</summary>
+    [HttpPost("import/errors")]
+    [Authorize(Policy = LoyaltyPermissions.PlumbersImport)]
+    public async Task<IActionResult> ImportErrors([Required(ErrorMessage = "Common.Required")] IFormFile file, CancellationToken cancellationToken)
+    {
+        await using var content = file.OpenReadStream();
+        return HandleFile(await import.ErrorsFileAsync(importDefinition, new AttachmentUpload(content, file.FileName), cancellationToken));
+    }
 }

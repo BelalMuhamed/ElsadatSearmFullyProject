@@ -43,6 +43,16 @@ public interface IAccountService
     /// <returns>The new account's id.</returns>
     Task<int> CreatePartyAccountAsync(PartyAccountParent parent, string nameAr, string? nameEn, CancellationToken cancellationToken = default);
 
+    /// <summary>
+    /// <see cref="CreatePartyAccountAsync"/> for an import: the codes are taken once and all the accounts are
+    /// saved together, instead of reading every sibling code for each one.
+    /// </summary>
+    /// <param name="parent">Whose accounts.</param>
+    /// <param name="names">One Arabic name per account.</param>
+    /// <param name="cancellationToken">Cancels the database calls.</param>
+    /// <returns>The new accounts' ids, in the order of <paramref name="names"/>.</returns>
+    Task<IReadOnlyList<int>> CreatePartyAccountsAsync(PartyAccountParent parent, IReadOnlyList<string> names, CancellationToken cancellationToken = default);
+
     /// <summary>The party was renamed: its account follows.</summary>
     Task RenamePartyAccountAsync(int accountId, string nameAr, string? nameEn, CancellationToken cancellationToken = default);
 

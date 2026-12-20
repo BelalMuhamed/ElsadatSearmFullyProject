@@ -308,6 +308,23 @@ public sealed class AccountService(
     /// <inheritdoc />
     public async Task<int> CreatePartyAccountAsync(PartyAccountParent parent, string nameAr, string? nameEn, CancellationToken cancellationToken = default)
     {
+        var parentAccount = await PartyParentAsync(parent, cancellationToken);
+        var account = await InsertChildAsync(parentAccount, nameAr.Trim(), nameEn, AccountKind.Normal, cancellationToken);
+        return account.Id;
+    }
+
+    /// <inheritdoc />
+    public async Task<IReadOnlyList<int>> CreatePartyAccountsAsync(
+        PartyAccountParent parent, IReadOnlyList<string> names, CancellationToken cancellationToken = default)
+    {
+        var parentAccount = await PartyParentAsync(parent, cancellationToken);
+        var created = await InsertChildrenAsync(
+            parentAccount, [.. names.Select(name => (name.Trim(), (string?)null))], AccountKind.Normal, cancellationToken);
+        return [.. created.Select(a => a.Id)];
+    }
+
+    private async Task<ChartOfAccounts> PartyParentAsync(PartyAccountParent parent, CancellationToken cancellationToken)
+    {
         var systemCode = parent switch
         {
             PartyAccountParent.Customers => SystemAccountCode.ReceivablesParent,
@@ -315,11 +332,8 @@ public sealed class AccountService(
             PartyAccountParent.RepCustody => SystemAccountCode.RepCustody,
             _ => throw new ArgumentOutOfRangeException(nameof(parent), parent, null)
         };
-        var parentAccount = await context.Accounts.FirstOrDefaultAsync(a => a.SystemCode == systemCode, cancellationToken)
+        return await context.Accounts.FirstOrDefaultAsync(a => a.SystemCode == systemCode, cancellationToken)
             ?? throw new InvalidOperationException($"System account '{systemCode}' is missing; the startup seed adds it.");
-
-        var account = await InsertChildAsync(parentAccount, nameAr.Trim(), nameEn, AccountKind.Normal, cancellationToken);
-        return account.Id;
     }
 
     /// <inheritdoc />
@@ -338,12 +352,16 @@ public sealed class AccountService(
         await context.SaveChangesAsync(cancellationToken);
     }
 
-    /// <summary>
-    /// Saves a leaf under <paramref name="parent"/> with the next free code; the parent stops being a leaf.
-    /// Inside a caller's transaction EF rolls back to its savepoint on a clash, so retrying is safe there too.
-    /// </summary>
     private async Task<ChartOfAccounts> InsertChildAsync(
         ChartOfAccounts parent, string nameAr, string? nameEn, AccountKind kind, CancellationToken cancellationToken)
+        => (await InsertChildrenAsync(parent, [(nameAr, nameEn)], kind, cancellationToken))[0];
+
+    /// <summary>
+    /// Saves leaves under <paramref name="parent"/> with the next free codes; the parent stops being a leaf.
+    /// Inside a caller's transaction EF rolls back to its savepoint on a clash, so retrying is safe there too.
+    /// </summary>
+    private async Task<IReadOnlyList<ChartOfAccounts>> InsertChildrenAsync(
+        ChartOfAccounts parent, IReadOnlyList<(string NameAr, string? NameEn)> names, AccountKind kind, CancellationToken cancellationToken)
     {
         for (var attempt = 1; ; attempt++)
         {
@@ -351,30 +369,36 @@ public sealed class AccountService(
                 .Where(a => a.ParentAccountId == parent.Id)
                 .Select(a => a.AccountCode)
                 .ToListAsync(cancellationToken);
-            var code = AccountCodes.NextChildCode(parent.AccountCode, siblingCodes);
-            var account = new ChartOfAccounts
-            {
-                AccountCode = code,
-                CodeSortKey = AccountCodes.SortKey(code),
-                Type = parent.Type,
-                Kind = kind,
-                ParentAccountId = parent.Id,
-                IsLeaf = true,
-                IsActive = true,
-                IsSystemAccount = false
-            };
-            LocalizedNames.Apply(account, nameAr, nameEn);
-            context.Accounts.Add(account);
+            var accounts = AccountCodes.NextChildCodes(parent.AccountCode, siblingCodes, names.Count)
+                .Zip(names, (code, name) =>
+                {
+                    var account = new ChartOfAccounts
+                    {
+                        AccountCode = code,
+                        CodeSortKey = AccountCodes.SortKey(code),
+                        Type = parent.Type,
+                        Kind = kind,
+                        ParentAccountId = parent.Id,
+                        IsLeaf = true,
+                        IsActive = true,
+                        IsSystemAccount = false
+                    };
+                    LocalizedNames.Apply(account, name.NameAr, name.NameEn);
+                    return account;
+                })
+                .ToList();
+            context.Accounts.AddRange(accounts);
             parent.IsLeaf = false;
 
             try
             {
                 await context.SaveChangesAsync(cancellationToken);
-                return account;
+                return accounts;
             }
             catch (DbUpdateException ex) when (SqlErrors.IsUniqueViolation(ex) && attempt < CodeAttempts)
             {
-                context.Entry(account).State = EntityState.Detached;
+                foreach (var account in accounts)
+                    context.Entry(account).State = EntityState.Detached;
             }
         }
     }

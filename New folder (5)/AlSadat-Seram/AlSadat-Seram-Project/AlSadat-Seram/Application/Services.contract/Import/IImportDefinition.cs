@@ -6,7 +6,11 @@ namespace Application.Services.contract.Import;
 /// <param name="Key">Stable camelCase name, e.g. <c>phone</c>.</param>
 /// <param name="HeaderKey">The header's key in LocalizationResources; the file may use its Arabic or English text.</param>
 /// <param name="Required">True when an empty cell makes the row invalid (the engine adds the error).</param>
-public sealed record ImportField(string Key, string HeaderKey, bool Required);
+/// <param name="OptionKeys">
+/// When the cell holds one of a few words: each word's key in LocalizationResources. The template offers
+/// them as a list, the engine refuses anything else, and <c>Parse</c> reads the key with <c>row.Option</c>.
+/// </param>
+public sealed record ImportField(string Key, string HeaderKey, bool Required, IReadOnlyList<string>? OptionKeys = null);
 
 /// <summary>A row that passed <see cref="IImportDefinition{TRow}.Parse"/>, with what the module built from it.</summary>
 /// <param name="Context">The row; add errors to it to refuse it.</param>

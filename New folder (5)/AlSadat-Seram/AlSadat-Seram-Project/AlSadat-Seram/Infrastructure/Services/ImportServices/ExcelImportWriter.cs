@@ -1,3 +1,4 @@
+using Application.DTOs.Import;
 using ClosedXML.Excel;
 using Infrastructure.Services.ExportServices;
 
@@ -27,11 +28,18 @@ internal static class ExcelImportWriter
     /// <summary>An empty sheet with the headers only.</summary>
     /// <param name="sheetName">The module's title.</param>
     /// <param name="headers">The headers, required ones already marked.</param>
+    /// <param name="options">For each header, the words its cells choose from, or null.</param>
     /// <param name="rightToLeft">True in Arabic.</param>
-    public static byte[] Template(string sheetName, IReadOnlyList<string> headers, bool rightToLeft)
+    public static byte[] Template(string sheetName, IReadOnlyList<string> headers, IReadOnlyList<IReadOnlyList<string>?> options, bool rightToLeft)
     {
         using var workbook = new XLWorkbook();
         var sheet = NewSheet(workbook, sheetName, headers, rightToLeft);
+        for (var c = 0; c < options.Count; c++)
+        {
+            if (options[c] is { } words)
+                sheet.Range(HeaderRow + 1, c + 1, HeaderRow + ImportLimits.MaxRows, c + 1)
+                    .CreateDataValidation().List($"\"{string.Join(',', words)}\"", inCellDropdown: true);
+        }
         return Save(workbook, sheet, headers.Count, wideLastColumn: false);
     }
 

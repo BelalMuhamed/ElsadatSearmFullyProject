@@ -111,7 +111,8 @@ public sealed class ImportService(
     public Result<FileDownload> Template<TRow>(IImportDefinition<TRow> definition) where TRow : class
     {
         ArgumentNullException.ThrowIfNull(definition);
-        var content = ExcelImportWriter.Template(localization.Resolve(definition.TitleKey), TemplateHeaders(definition), IsArabic);
+        var content = ExcelImportWriter.Template(localization.Resolve(definition.TitleKey), TemplateHeaders(definition),
+            [.. definition.Fields.Select(f => f.OptionKeys?.Select(key => localization.Resolve(key)).ToList())], IsArabic);
         return Result<FileDownload>.Success(new FileDownload(content, $"{definition.FileNamePrefix}{TemplateSuffix}{Extension}", FileDownload.ExcelContentType));
     }
 
@@ -146,6 +147,9 @@ public sealed class ImportService(
             foreach (var field in definition.Fields.Where(f => f.Required && row.Text(f.Key) is null))
                 row.AddError(field.Key, ImportErrorCodes.Required, localization.Resolve(field.HeaderKey));
 
+            foreach (var field in definition.Fields.Where(f => f.OptionKeys is not null))
+                ReadOption(row, field);
+
             var value = definition.Parse(row);
             if (value is null && row.IsValid)
                 throw new InvalidOperationException($"Import '{definition.FileNamePrefix}' returned no row for Excel row {row.Row} without adding an error.");
@@ -157,6 +161,22 @@ public sealed class ImportService(
             await definition.CheckAsync(candidates, cancellationToken);
 
         return new CheckedFile<TRow>(null, sheet.Rows, [.. candidates.Where(c => c.Context.IsValid)]);
+    }
+
+    /// <summary>Finds the cell's word in the column's list, in either language, or adds the error.</summary>
+    private void ReadOption(ImportRowContext row, ImportField field)
+    {
+        if (row.Text(field.Key) is not { } text)
+            return;
+        var word = OptionWord(text);
+        if (field.OptionKeys!.FirstOrDefault(key => localization.AllTexts(key).Any(t => OptionWord(t) == word)) is { } option)
+            row.SetOption(field.Key, option);
+        else
+            row.AddError(field.Key, ImportErrorCodes.NotAnOption,
+                string.Join(IsArabic ? ArabicListSeparator : ListSeparator, field.OptionKeys!.Select(key => localization.Resolve(key))));
+
+        // «موزع» is how people type «موزّع».
+        static string OptionWord(string value) => NameMatching.Key(NameMatching.WithoutMarks(value));
     }
 
     private ImportRowDto ToDto(ImportRowContext row)
