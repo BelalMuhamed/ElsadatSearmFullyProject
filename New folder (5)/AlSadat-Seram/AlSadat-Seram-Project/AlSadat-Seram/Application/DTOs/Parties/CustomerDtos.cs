@@ -57,6 +57,7 @@ public sealed record CustomerListItemDto(
     string Phone,
     string? CityName,
     decimal? Balance,
+    int Points,
     [property: JsonConverter(typeof(JsonStringEnumConverter<UserStatus>))] UserStatus Status);
 
 /// <summary>One of the customer's three discounts.</summary>
@@ -78,6 +79,7 @@ public sealed record CustomerDetailsDto(
     string? Address,
     IReadOnlyList<CustomerDiscountDto> Discounts,
     decimal? Balance,
+    int Points,
     [property: JsonConverter(typeof(JsonStringEnumConverter<UserStatus>))] UserStatus Status,
     string? SuspendedReason,
     DateTime? LastLoginAt,
@@ -141,8 +143,9 @@ public static class CustomerExportColumns
     public const string City = "city";
     public const string Address = "address";
     public const string Balance = "balance";
+    public const string Points = "points";
     public const string Status = "status";
 
     /// <summary>Every column, in the table's order.</summary>
-    public static readonly IReadOnlyList<string> All = [Name, Type, Phone, Governorate, City, Address, Balance, Status];
+    public static readonly IReadOnlyList<string> All = [Name, Type, Phone, Governorate, City, Address, Balance, Points, Status];
 }

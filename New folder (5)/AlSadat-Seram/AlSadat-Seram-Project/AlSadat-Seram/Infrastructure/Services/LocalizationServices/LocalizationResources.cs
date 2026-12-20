@@ -663,6 +663,7 @@ namespace Infrastructure.Services.LocalizationServices
             ["Customers.Column.city"] = ("المدينة", "City"),
             ["Customers.Column.address"] = ("العنوان", "Address"),
             ["Customers.Column.balance"] = ("الرصيد", "Balance"),
+            ["Customers.Column.points"] = ("النقاط", "Points"),
             ["Customers.Column.status"] = ("الحالة", "Status"),
             ["Customers.Balance.Owes"] = ("عليه فلوس", "Owes us"),
             ["Customers.Balance.Credit"] = ("ليه فلوس", "We owe them"),

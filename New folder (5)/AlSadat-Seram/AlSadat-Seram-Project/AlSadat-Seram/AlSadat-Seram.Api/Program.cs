@@ -123,6 +123,7 @@ internal class Program
         builder.Services.AddScoped<IWarehouseService, WarehouseService>();
         builder.Services.AddScoped<IStockLedger, StockLedger>();
         builder.Services.AddScoped<Application.Services.contract.Loyalty.ILoyaltyLedger, Infrastructure.Services.Loyalty.LoyaltyLedger>();
+        builder.Services.AddScoped<Application.Services.contract.Loyalty.ILoyaltyPointsService, Infrastructure.Services.Loyalty.LoyaltyPointsService>();
         builder.Services.AddScoped<IOpeningStockService, OpeningStockService>();
         builder.Services.AddScoped<IStockTransferService, StockTransferService>();
         builder.Services.AddScoped<IStockTransferRequestService, StockTransferRequestService>();

@@ -54,7 +54,7 @@ public sealed class CustomerService(
             return Result<PagedResult<CustomerListItemDto>>.FailureKey(ErrorCodes.PermissionDenied, HttpStatusCode.Forbidden);
 
         var page = await Rows(Filtered(filters))
-            .Select(r => new CustomerListItemDto(r.Id, r.Name, r.Type, r.Phone, r.City, r.Balance, r.Status))
+            .Select(r => new CustomerListItemDto(r.Id, r.Name, r.Type, r.Phone, r.City, r.Balance, r.Points, r.Status))
             .ToPagedResultAsync(query, cancellationToken);
         return Result<PagedResult<CustomerListItemDto>>.Success(page, HttpStatusCode.OK);
     }
@@ -87,6 +87,7 @@ public sealed class CustomerService(
                 c.User.Status,
                 c.User.SuspendedReason,
                 c.User.LastLoginAt,
+                c.Wallet.Points,
                 Balance = !showBalance
                     ? (decimal?)null
                     : context.journalEntriesDetails
@@ -118,6 +119,7 @@ public sealed class CustomerService(
                 Discount(3, row.ThirdDiscount, general?.ThirdDiscount)
             ],
             row.Balance,
+            row.Points,
             row.Status,
             row.SuspendedReason,
             row.LastLoginAt is { } at ? DateTime.SpecifyKind(at, DateTimeKind.Utc) : null,
@@ -274,7 +276,12 @@ public sealed class CustomerService(
             FileNamePrefix,
             keys.Select(key => new ExportColumn(
                 localization.Resolve($"Customers.Column.{key}"),
-                key == CustomerExportColumns.Balance ? ExportColumnKind.Money : ExportColumnKind.Text)).ToList(),
+                key switch
+                {
+                    CustomerExportColumns.Balance => ExportColumnKind.Money,
+                    CustomerExportColumns.Points => ExportColumnKind.Integer,
+                    _ => ExportColumnKind.Text
+                })).ToList(),
             rows.Select(row => (IReadOnlyList<object?>)keys.Select(key => Cell(row, key)).ToList()).ToList(),
             await ExportFiltersAsync(filters, cancellationToken));
         return await export.ExportAsync(table, query.Format, cancellationToken);
@@ -289,6 +296,7 @@ public sealed class CustomerService(
         CustomerExportColumns.City => row.City,
         CustomerExportColumns.Address => row.Address,
         CustomerExportColumns.Balance => row.Balance,
+        CustomerExportColumns.Points => row.Points,
         CustomerExportColumns.Status => localization.Resolve($"UserStatus.{row.Status}"),
         _ => throw new ArgumentOutOfRangeException(nameof(key), key, "Unknown export column.")
     };
@@ -352,6 +360,7 @@ public sealed class CustomerService(
                 City = c.User.City == null ? null : en ? c.User.City.NameEn ?? c.User.City.NameAr : c.User.City.NameAr,
                 Address = c.User.Address,
                 Status = c.User.Status,
+                Points = c.Wallet.Points,
                 Balance = !showBalance
                     ? null
                     : context.journalEntriesDetails
@@ -488,6 +497,7 @@ public sealed class CustomerService(
         public string? City { get; init; }
         public string? Address { get; init; }
         public decimal? Balance { get; init; }
+        public required int Points { get; init; }
         public required UserStatus Status { get; init; }
     }
 }

@@ -1,6 +1,8 @@
+using Application.DTOs.Loyalty;
 using Application.DTOs.Parties;
 using Application.Services.contract.CurrentUserService;
 using Application.Services.contract.LocalizationService;
+using Application.Services.contract.Loyalty;
 using Application.Services.contract.Parties;
 using Domain.Common;
 using Microsoft.AspNetCore.Authorization;
@@ -13,6 +15,7 @@ namespace AlSadat_Seram.Api.Controllers;
 [Route("api/plumbers")]
 public sealed class PlumbersController(
     IPlumberService plumbers,
+    ILoyaltyPointsService points,
     ILocalizationService localization,
     ICurrentUserService currentUser) : BaseApiController(localization, currentUser)
 {
@@ -39,6 +42,12 @@ public sealed class PlumbersController(
     [Authorize(Policy = LoyaltyPermissions.PlumbersView)]
     public async Task<IActionResult> Get(int id, CancellationToken cancellationToken)
         => HandleResult(await plumbers.GetAsync(id, cancellationToken));
+
+    /// <summary>The plumber's points and their history.</summary>
+    [HttpGet("{id:int}/points")]
+    [Authorize(Policy = LoyaltyPermissions.PlumbersView)]
+    public async Task<IActionResult> Points(int id, [FromQuery] LoyaltyPointsQuery query, CancellationToken cancellationToken)
+        => HandleResult(await points.ForPlumberAsync(id, query, cancellationToken));
 
     /// <summary>New plumber, without a login → 201 <c>{ id }</c>.</summary>
     [HttpPost]

@@ -1,8 +1,10 @@
 using Application.DTOs.FinanceDtos;
+using Application.DTOs.Loyalty;
 using Application.DTOs.Parties;
 using Application.DTOs.Users;
 using Application.Services.contract.CurrentUserService;
 using Application.Services.contract.LocalizationService;
+using Application.Services.contract.Loyalty;
 using Application.Services.contract.Parties;
 using Domain.Common;
 using Microsoft.AspNetCore.Authorization;
@@ -14,6 +16,7 @@ namespace AlSadat_Seram.Api.Controllers;
 [Route("api/customers")]
 public sealed class CustomersController(
     ICustomerService customers,
+    ILoyaltyPointsService points,
     ILocalizationService localization,
     ICurrentUserService currentUser) : BaseApiController(localization, currentUser)
 {
@@ -64,6 +67,12 @@ public sealed class CustomersController(
     [Authorize(Policy = SalesPermissions.CustomersDeactivate)]
     public async Task<IActionResult> Reactivate(int id, CancellationToken cancellationToken)
         => HandleResult(await customers.ReactivateAsync(id, cancellationToken));
+
+    /// <summary>The customer's points and their history.</summary>
+    [HttpGet("{id:int}/points")]
+    [Authorize(Policy = SalesPermissions.CustomersView)]
+    public async Task<IActionResult> Points(int id, [FromQuery] LoyaltyPointsQuery query, CancellationToken cancellationToken)
+        => HandleResult(await points.ForCustomerAsync(id, query, cancellationToken));
 
     /// <summary>The account statement; needs the balance permission too.</summary>
     [HttpGet("{id:int}/statement")]
