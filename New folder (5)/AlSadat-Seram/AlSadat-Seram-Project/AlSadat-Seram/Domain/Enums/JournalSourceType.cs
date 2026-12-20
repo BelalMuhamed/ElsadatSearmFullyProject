@@ -47,5 +47,11 @@ public enum JournalSourceType : byte
     Gifts = 13,
 
     /// <summary>Opening-stock import of one warehouse (D125); <c>SourceId</c> is the warehouse id (D132).</summary>
-    OpeningStock = 14
+    OpeningStock = 14,
+
+    /// <summary>
+    /// Opening balances of customers or suppliers (D154). <c>SourceId</c> is their parent account; there is no
+    /// document to open, so the entry is its own link and is reversed from the journal (D158).
+    /// </summary>
+    OpeningBalance = 15
 }

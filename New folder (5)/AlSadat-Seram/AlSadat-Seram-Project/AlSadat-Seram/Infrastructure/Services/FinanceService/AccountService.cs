@@ -576,7 +576,7 @@ public sealed class AccountService(
         return rows.Select(r =>
         {
             var source = r.SourceType is { } value ? (JournalSourceType?)value : null;
-            var link = source is { } kind && kind != JournalSourceType.Manual && r.SourceId is { } documentId
+            var link = ManualJournalRules.HasDocument(source) && source is { } kind && r.SourceId is { } documentId
                 ? new JournalLinkDto(kind.ToString(), documentId.ToString(CultureInfo.InvariantCulture))
                 : new JournalLinkDto("JournalEntry", r.EntryId.ToString(CultureInfo.InvariantCulture));
             return new StatementLineDto(

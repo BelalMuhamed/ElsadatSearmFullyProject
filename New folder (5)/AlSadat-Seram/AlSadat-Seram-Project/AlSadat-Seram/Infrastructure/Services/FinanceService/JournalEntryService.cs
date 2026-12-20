@@ -188,7 +188,9 @@ public sealed class JournalEntryService(
         var isDraft = entry.Status == JournalEntryStatus.Draft;
         var postReason = isDraft ? PostBlockedReason(amounts) : null;
         var reverseReason = ReverseBlockedReason(
-            ManualJournalRules.ReverseBlocker(entry.Status, entry.IsSystemGenerated, entry.ReversalOf is not null, entry.ReversedBy is not null),
+            ManualJournalRules.ReverseBlocker(
+                entry.Status, ManualJournalRules.IsReversedFromDocument(entry.IsSystemGenerated, entry.SourceType),
+                entry.ReversalOf is not null, entry.ReversedBy is not null),
             entry.ReversedBy);
 
         return Result<JournalEntryDetailDto>.Success(new JournalEntryDetailDto(
@@ -314,7 +316,7 @@ public sealed class JournalEntryService(
             .FirstOrDefaultAsync(cancellationToken);
         if (original is null)
             return Result<SavedJournalEntryDto>.FailureKey(JournalErrorCodes.EntryNotFound, HttpStatusCode.NotFound);
-        if (original.Status == JournalEntryStatus.Posted && original.IsSystemGenerated)
+        if (original.Status == JournalEntryStatus.Posted && ManualJournalRules.IsReversedFromDocument(original.IsSystemGenerated, original.SourceType))
             return Result<SavedJournalEntryDto>.FailureKey(
                 JournalErrorCodes.SystemEntry, HttpStatusCode.Conflict, SourceName(original.SourceType) ?? string.Empty);
 
@@ -552,9 +554,9 @@ public sealed class JournalEntryService(
     private string? SourceName(JournalSourceType? source)
         => source is { } value ? localization.Resolve($"Journal.Source.{value}") : null;
 
-    /// <summary>A system entry opens its document; a manual one has no link (contract M3 §2.3).</summary>
+    /// <summary>A system entry opens its document; one without a document has no link (contract M3 §2.3).</summary>
     private static JournalLinkDto? DocumentLink(JournalSourceType? source, int? sourceId)
-        => source is { } value && value != JournalSourceType.Manual && sourceId is { } id
+        => ManualJournalRules.HasDocument(source) && source is { } value && sourceId is { } id
             ? new JournalLinkDto(value.ToString(), id.ToString(CultureInfo.InvariantCulture))
             : null;
 

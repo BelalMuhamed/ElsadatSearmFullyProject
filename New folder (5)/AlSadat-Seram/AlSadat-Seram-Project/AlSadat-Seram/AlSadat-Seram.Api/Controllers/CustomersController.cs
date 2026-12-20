@@ -21,6 +21,7 @@ namespace AlSadat_Seram.Api.Controllers;
 public sealed class CustomersController(
     ICustomerService customers,
     ILoyaltyPointsService points,
+    IOpeningBalanceService openingBalances,
     IImportService import,
     CustomerImportDefinition importDefinition,
     ILocalizationService localization,
@@ -131,5 +132,41 @@ public sealed class CustomersController(
     {
         await using var content = file.OpenReadStream();
         return HandleFile(await import.ErrorsFileAsync(importDefinition, new AttachmentUpload(content, file.FileName), cancellationToken));
+    }
+
+    /// <summary>The empty opening-balances sheet; needs the balance permission too, like the rest of them.</summary>
+    [HttpGet("opening-balances/import/template")]
+    [Authorize(Policy = SalesPermissions.CustomersImport)]
+    [Authorize(Policy = SalesPermissions.CustomersViewBalance)]
+    public IActionResult OpeningTemplate() => HandleFile(openingBalances.Template(OpeningBalanceParty.Customers));
+
+    /// <summary>Checks an opening-balances file and adds it up; nothing is saved (D61).</summary>
+    [HttpPost("opening-balances/import/preview")]
+    [Authorize(Policy = SalesPermissions.CustomersImport)]
+    [Authorize(Policy = SalesPermissions.CustomersViewBalance)]
+    public async Task<IActionResult> OpeningPreview([Required(ErrorMessage = "Common.Required")] IFormFile file, CancellationToken cancellationToken)
+    {
+        await using var content = file.OpenReadStream();
+        return HandleResult(await openingBalances.PreviewAsync(OpeningBalanceParty.Customers, new AttachmentUpload(content, file.FileName), cancellationToken));
+    }
+
+    /// <summary>Posts the valid rows in one entry; the rest come back as skipped (D62).</summary>
+    [HttpPost("opening-balances/import")]
+    [Authorize(Policy = SalesPermissions.CustomersImport)]
+    [Authorize(Policy = SalesPermissions.CustomersViewBalance)]
+    public async Task<IActionResult> OpeningImport([Required(ErrorMessage = "Common.Required")] IFormFile file, CancellationToken cancellationToken)
+    {
+        await using var content = file.OpenReadStream();
+        return HandleResult(await openingBalances.ImportAsync(OpeningBalanceParty.Customers, new AttachmentUpload(content, file.FileName), cancellationToken));
+    }
+
+    /// <summary>The opening-balances file's wrong rows with their reasons, as Excel.</summary>
+    [HttpPost("opening-balances/import/errors")]
+    [Authorize(Policy = SalesPermissions.CustomersImport)]
+    [Authorize(Policy = SalesPermissions.CustomersViewBalance)]
+    public async Task<IActionResult> OpeningErrors([Required(ErrorMessage = "Common.Required")] IFormFile file, CancellationToken cancellationToken)
+    {
+        await using var content = file.OpenReadStream();
+        return HandleFile(await openingBalances.ErrorsFileAsync(OpeningBalanceParty.Customers, new AttachmentUpload(content, file.FileName), cancellationToken));
     }
 }

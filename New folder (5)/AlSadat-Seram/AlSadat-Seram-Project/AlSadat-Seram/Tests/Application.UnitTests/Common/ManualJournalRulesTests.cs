@@ -56,6 +56,19 @@ public class ManualJournalRulesTests
         JournalEntryStatus status, bool isSystem, bool isReversal, bool isReversed, JournalReverseBlock expected)
         => Assert.Equal(expected, ManualJournalRules.ReverseBlocker(status, isSystem, isReversal, isReversed));
 
+    [Theory]
+    [InlineData(true, JournalSourceType.SalesInvoice, true, true)]
+    [InlineData(true, JournalSourceType.OpeningStock, true, true)]
+    [InlineData(true, JournalSourceType.OpeningBalance, false, false)]
+    [InlineData(false, JournalSourceType.Manual, false, false)]
+    [InlineData(true, null, true, false)]
+    public void Only_the_opening_balances_entry_has_no_document_and_is_reversed_by_hand(
+        bool isSystem, JournalSourceType? source, bool fromDocument, bool hasDocument)
+    {
+        Assert.Equal(fromDocument, ManualJournalRules.IsReversedFromDocument(isSystem, source));
+        Assert.Equal(hasDocument, ManualJournalRules.HasDocument(source));
+    }
+
     [Fact]
     public void Only_a_date_after_today_is_in_the_future()
     {

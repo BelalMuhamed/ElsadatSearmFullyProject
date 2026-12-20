@@ -74,20 +74,34 @@ public static class ManualJournalRules
 
     /// <summary>What stops an entry from being reversed by hand; the first reason wins.</summary>
     /// <param name="status">The entry's status.</param>
-    /// <param name="isSystemGenerated">The system wrote it from a document.</param>
+    /// <param name="isFromDocument">A document wrote it: <see cref="IsReversedFromDocument"/>.</param>
     /// <param name="isReversal">It reverses another entry.</param>
     /// <param name="isReversed">Another entry reverses it.</param>
     public static JournalReverseBlock ReverseBlocker(
-        JournalEntryStatus status, bool isSystemGenerated, bool isReversal, bool isReversed)
+        JournalEntryStatus status, bool isFromDocument, bool isReversal, bool isReversed)
     {
         if (status != JournalEntryStatus.Posted)
             return JournalReverseBlock.Draft;
-        if (isSystemGenerated)
+        if (isFromDocument)
             return JournalReverseBlock.System;
         if (isReversal)
             return JournalReverseBlock.IsReversal;
         return isReversed ? JournalReverseBlock.Reversed : JournalReverseBlock.None;
     }
+
+    /// <summary>
+    /// True when the entry is reversed by cancelling its document (D110). The opening-balances entry has none,
+    /// so it is reversed from the journal like a manual one (D158).
+    /// </summary>
+    /// <param name="isSystemGenerated">The system wrote it.</param>
+    /// <param name="source">Where it came from.</param>
+    public static bool IsReversedFromDocument(bool isSystemGenerated, JournalSourceType? source)
+        => isSystemGenerated && source != JournalSourceType.OpeningBalance;
+
+    /// <summary>True when there is a document to open from the entry.</summary>
+    /// <param name="source">Where it came from.</param>
+    public static bool HasDocument(JournalSourceType? source)
+        => source is not (null or JournalSourceType.Manual or JournalSourceType.OpeningBalance);
 
     /// <summary>True when <paramref name="entryDate"/> is after <paramref name="today"/> (company dates).</summary>
     /// <param name="entryDate">The entry's accounting date.</param>

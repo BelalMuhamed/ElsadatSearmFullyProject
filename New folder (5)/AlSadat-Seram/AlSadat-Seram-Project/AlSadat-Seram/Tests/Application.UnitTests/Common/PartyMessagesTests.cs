@@ -17,6 +17,8 @@ public class PartyMessagesTests
         .. Enum.GetNames<CustomerType>().SelectMany(t => new[] { $"CustomerType.{t}", $"Audit.Value.CustomerType.{t}" }),
         .. Enum.GetNames<CustomerBalanceFilter>().Select(b => $"Customers.Balance.{b}"),
         .. Enum.GetNames<SupplierBalanceFilter>().Select(b => $"Suppliers.Balance.{b}"),
+        .. Enum.GetNames<JournalSourceType>().Select(s => $"Journal.Source.{s}"),
+        .. Enum.GetNames<LoyaltyReason>().Select(r => $"LoyaltyReason.{r}"),
         .. Enum.GetNames<UserStatus>().Select(s => $"UserStatus.{s}")
     ];
 

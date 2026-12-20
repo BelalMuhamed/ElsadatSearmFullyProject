@@ -26,7 +26,7 @@ public sealed record ImportRowDto(int Row, IReadOnlyDictionary<string, string?> 
 /// <param name="Rows">Every data row, at most <see cref="ImportLimits.MaxRows"/>.</param>
 /// <param name="ValidCount">Rows that «ضيف السليمين» would add.</param>
 /// <param name="InvalidCount">Rows with at least one error.</param>
-public sealed record ImportPreviewDto(
+public record ImportPreviewDto(
     string FileName,
     IReadOnlyList<ImportColumnDto> Columns,
     IReadOnlyList<ImportRowDto> Rows,

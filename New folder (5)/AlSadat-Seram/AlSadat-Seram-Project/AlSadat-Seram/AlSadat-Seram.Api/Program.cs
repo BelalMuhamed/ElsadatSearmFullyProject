@@ -120,6 +120,7 @@ internal class Program
         builder.Services.AddScoped<Application.Services.contract.Parties.IPlumberService, Infrastructure.Services.Parties.PlumberService>();
         builder.Services.AddScoped<Application.Services.contract.Parties.ISupplierService, Infrastructure.Services.Parties.SupplierService>();
         builder.Services.AddScoped<ProductImportDefinition>();
+        builder.Services.AddScoped<Application.Services.contract.Parties.IOpeningBalanceService, Infrastructure.Services.Parties.OpeningBalanceService>();
         builder.Services.AddScoped<Infrastructure.Services.Parties.CustomerImportDefinition>();
         builder.Services.AddScoped<Infrastructure.Services.Parties.SupplierImportDefinition>();
         builder.Services.AddScoped<Infrastructure.Services.Parties.PlumberImportDefinition>();

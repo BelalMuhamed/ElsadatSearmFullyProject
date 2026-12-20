@@ -42,6 +42,9 @@ public static class ImportErrorCodes
     /// <summary>A quantity with more than three decimals (D124).</summary>
     public const string TooManyDecimals = "Import.TooManyDecimals";
 
+    /// <summary>An amount with more than two decimals.</summary>
+    public const string TooManyMoneyDecimals = "Import.TooManyMoneyDecimals";
+
     /// <summary>A word outside the column's fixed list; arg 0 = the list.</summary>
     public const string NotAnOption = "Import.NotAnOption";
 
