@@ -358,11 +358,18 @@ public sealed class AccountService(
 
     /// <summary>
     /// Saves leaves under <paramref name="parent"/> with the next free codes; the parent stops being a leaf.
-    /// Inside a caller's transaction EF rolls back to its savepoint on a clash, so retrying is safe there too.
+    /// Inside a caller's transaction the parent's row is locked first, so two callers never take the same codes:
+    /// with MARS on, EF has no savepoint to go back to and a retry there would leave half a batch behind.
     /// </summary>
     private async Task<IReadOnlyList<ChartOfAccounts>> InsertChildrenAsync(
         ChartOfAccounts parent, IReadOnlyList<(string NameAr, string? NameEn)> names, AccountKind kind, CancellationToken cancellationToken)
     {
+        var inTransaction = context.Database.CurrentTransaction is not null;
+        if (inTransaction)
+            await context.Database
+                .SqlQuery<int>($"SELECT [Id] AS [Value] FROM [dbo].[Accounts] WITH (UPDLOCK, HOLDLOCK, ROWLOCK) WHERE [Id] = {parent.Id}")
+                .ToListAsync(cancellationToken);
+
         for (var attempt = 1; ; attempt++)
         {
             var siblingCodes = await context.Accounts
@@ -395,7 +402,7 @@ public sealed class AccountService(
                 await context.SaveChangesAsync(cancellationToken);
                 return accounts;
             }
-            catch (DbUpdateException ex) when (SqlErrors.IsUniqueViolation(ex) && attempt < CodeAttempts)
+            catch (DbUpdateException ex) when (!inTransaction && SqlErrors.IsUniqueViolation(ex) && attempt < CodeAttempts)
             {
                 foreach (var account in accounts)
                     context.Entry(account).State = EntityState.Detached;
