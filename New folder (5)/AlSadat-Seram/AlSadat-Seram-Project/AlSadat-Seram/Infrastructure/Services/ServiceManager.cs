@@ -1,3 +1,4 @@
+using Application.Services.contract.Loyalty;
 using Application.Services.contract.Inventory;
 using Application.Services.contract;
 using Application.Services.contract.Authorization;
@@ -68,7 +69,6 @@ public class ServiceManager : IServiceManager
     private readonly Lazy<IBillDiscount> _BillDiscountService;
     private readonly Lazy<IEmployeeService> _EmployeeService;
     private readonly Lazy<ICollectionRepresentiveRateService> _CollectionRepresentiveRateService;
-    private readonly Lazy<IPlumberContract> _PlumberService;
 
     private readonly Lazy<IPayrollDeductionService> _PayrollDeductionService; // خدمة استقطاعات الرواتب
     private readonly Lazy<IEmployeeSalaryAdjustmentService> _EmployeeSalaryAdjustmentService; // خدمة تعديل رواتب الموظفين
@@ -93,7 +93,7 @@ public class ServiceManager : IServiceManager
     IHttpContextAccessor HttpContextAccessor,
     IOptions<JwtSettings> jwtSettings,
     IOptions<AuthSessionOptions> sessionOptions,
-    ILoggerFactory loggerFactory, ICurrentUserService currentUserService, IJwtService jwtService, IAuthenticationService authService, IPermissionCatalogService   permissionCatalogService, IStockLedger stockLedger )
+    ILoggerFactory loggerFactory, ICurrentUserService currentUserService, IJwtService jwtService, IAuthenticationService authService, IPermissionCatalogService   permissionCatalogService, IStockLedger stockLedger, ILoyaltyLedger loyaltyLedger)
     {
         // new
         _PermissionCatalogService = new Lazy<IPermissionCatalogService>(() => permissionCatalogService);
@@ -102,14 +102,13 @@ public class ServiceManager : IServiceManager
             _JwtService = new Lazy<IJwtService>(() => jwtService);
             _AuthenticationService = new Lazy<IAuthenticationService>(() => authService);
             _PayrollDeductionService = new Lazy<IPayrollDeductionService>(() => new PayrollDeductionService(UnitOfWork, _CurrentUserService.Value));
-            _salesInvoiceService = new Lazy<IsalesInvoiceService>(() => new salesInvoiceService(UnitOfWork, _CurrentUserService.Value, stockLedger));
+            _salesInvoiceService = new Lazy<IsalesInvoiceService>(() => new salesInvoiceService(UnitOfWork, _CurrentUserService.Value, stockLedger, loyaltyLedger));
             _CopounService = new Lazy<ICopounService>(() => new CopounService(UnitOfWork));
             _BillDiscountService = new Lazy<IBillDiscount>(() => new BillsDiscountSr(UnitOfWork));
             // مفيش أي:
             _systemGuard = new Lazy<ISystemAccountGuard>(() => new SystemAccountGuard(UnitOfWork));
             _financialReports = new Lazy<IFinancialReportsService>(
                 () => new FinancialReportsService(UnitOfWork, _systemGuard.Value));
-            _PlumberService = new Lazy<IPlumberContract>(() => new PlumberService(UnitOfWork));
             _purchaseInvoiceService = new Lazy<IPurchaseInvoiceContract>(() => new PurchaseInvoiceService(UnitOfWork, _CurrentUserService.Value, stockLedger));
 
             _CoponCollectionRepresentiveRateService = new Lazy<ICoponCollectionRepresentiveRateService>(() => new CoponCollectionRepresentiveRateService(UnitOfWork, _CurrentUserService.Value));
@@ -162,6 +161,5 @@ public class ServiceManager : IServiceManager
     public IFinancialReportsService financialReports => _financialReports.Value;
     public ISystemAccountGuard systemAccountGuard => _systemGuard.Value;
 
-    public IPlumberContract plumberService => _PlumberService.Value;
     public IPermissionCatalogService PermissionCatalogService => _PermissionCatalogService.Value;
 }

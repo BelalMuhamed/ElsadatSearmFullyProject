@@ -53,7 +53,6 @@ namespace Infrastructure.Data
         public DbSet<SalesInvoices> SalesInvoices { get; set; }
         #endregion
         #region Transactions
-        public DbSet<PointTransactions> PointTransactions { get; set; }
         public DbSet<RepresentativeCashTransactions> RepresentativeCashTransactions { get; set; }
         #endregion
         #region Users
@@ -61,7 +60,6 @@ namespace Infrastructure.Data
         public DbSet<LoyaltyWallet> LoyaltyWallets { get; set; }
         public DbSet<LoyaltyLedgerEntry> LoyaltyLedgerEntries { get; set; }
         public DbSet<Employee> Employee { get; set; }
-        //public DbSet<Plumbers> Plumbers { get; set; }
         public DbSet<Plumber> Plumbers { get; set; }
         public DbSet<Representatives> Representatives { get; set; }
         public DbSet<RefreshToken> RefreshTokens { get; set; }
@@ -201,7 +199,7 @@ namespace Infrastructure.Data
             builder.Entity<Previews>()
                 .HasOne(p => p.Plumber)
                 .WithMany()
-                .HasForeignKey(p => p.PlumberID)
+                .HasForeignKey(p => p.PlumberId)
                 .OnDelete(DeleteBehavior.Restrict); // تغيير من Cascade إلى Restrict
 
             builder.Entity<Previews>()
@@ -308,42 +306,6 @@ namespace Infrastructure.Data
                 .HasForeignKey(e => e.DepartmentID)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            // ======== إصلاح مشكلة Plumbers (لأنها HasNoKey) ========
-     
-
-            builder.Entity<Plumber>(e =>
-            {
-                e.Property(p => p.Name).IsRequired().HasMaxLength(200);
-                e.Property(p => p.phoneNumbers).IsRequired().HasMaxLength(50);
-                e.Property(p => p.address).HasMaxLength(500);
-                e.Property(p => p.LicenseNumber).HasMaxLength(50);
-                e.Property(p => p.Specialty).HasMaxLength(100);
-
-                // Many plumbers → optional one city, same convention as Supplier.
-                e.HasOne(p => p.city)
-                 .WithMany()
-                 .HasForeignKey(p => p.cityId)
-                 .IsRequired(false)
-                 .OnDelete(DeleteBehavior.Restrict);
-
-                // Performance: filtered/sorted columns
-                e.HasIndex(p => p.Name);
-                e.HasIndex(p => p.phoneNumbers);
-                e.HasIndex(p => p.IsDeleted);
-                e.HasIndex(p => p.cityId);
-
-                // Filtered unique index on LicenseNumber for ACTIVE plumbers only.
-                // LicenseNumber is nullable — many plumbers can have NULL — but two
-                // ACTIVE plumbers must never share the same non-null license number.
-                // The service-level duplicate guard is the primary defence; this DB
-                // constraint catches concurrent inserts that race past that guard.
-                e.HasIndex(p => p.LicenseNumber)
-                 .IsUnique()
-                 .HasFilter("[LicenseNumber] IS NOT NULL AND [IsDeleted] = 0")
-                 .HasDatabaseName("IX_Plumbers_LicenseNumber_ActiveUnique");
-            });
-
-
             builder.Entity<JournalEntries>()
                .HasIndex(j => j.ReferenceNo)
                .HasDatabaseName("IX_JournalEntries_ReferenceNo");
@@ -371,6 +333,7 @@ namespace Infrastructure.Data
             builder.ApplyConfiguration(new ChartOfAccountsConfiguration());
             builder.ApplyConfiguration(new CustomerConfiguration());
             builder.ApplyConfiguration(new SupplierConfiguration());
+            builder.ApplyConfiguration(new PlumberConfiguration());
             builder.ApplyConfiguration(new LoyaltyWalletConfiguration());
             builder.ApplyConfiguration(new LoyaltyLedgerEntryConfiguration());
             PartyAccountLinks.Configure(builder);

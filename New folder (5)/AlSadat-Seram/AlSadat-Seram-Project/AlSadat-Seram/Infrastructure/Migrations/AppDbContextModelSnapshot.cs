@@ -2307,8 +2307,24 @@ namespace Infrastructure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<bool>("IsDeleted")
-                        .HasColumnType("bit");
+                    b.Property<string>("Address")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int?>("CityId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<bool>("IsActive")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
 
                     b.Property<string>("LicenseNumber")
                         .HasMaxLength(50)
@@ -2319,36 +2335,41 @@ namespace Infrastructure.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
+                    b.Property<string>("Phone")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
                     b.Property<string>("Specialty")
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
-                    b.Property<string>("address")
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
 
-                    b.Property<int?>("cityId")
-                        .HasColumnType("int");
+                    b.Property<string>("UpdatedBy")
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
 
-                    b.Property<string>("phoneNumbers")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
+                    b.Property<string>("UserId")
+                        .HasColumnType("nvarchar(450)");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("IsDeleted");
+                    b.HasIndex("CityId");
 
                     b.HasIndex("LicenseNumber")
                         .IsUnique()
-                        .HasDatabaseName("IX_Plumbers_LicenseNumber_ActiveUnique")
-                        .HasFilter("[LicenseNumber] IS NOT NULL AND [IsDeleted] = 0");
+                        .HasFilter("[LicenseNumber] IS NOT NULL");
 
                     b.HasIndex("Name");
 
-                    b.HasIndex("cityId");
+                    b.HasIndex("Phone")
+                        .IsUnique();
 
-                    b.HasIndex("phoneNumbers");
+                    b.HasIndex("UserId")
+                        .IsUnique()
+                        .HasFilter("[UserId] IS NOT NULL");
 
                     b.ToTable("Plumbers");
                 });
@@ -2390,9 +2411,6 @@ namespace Infrastructure.Migrations
                     b.Property<string>("ApplicationUserId")
                         .HasColumnType("nvarchar(450)");
 
-                    b.Property<string>("ApplicationUserId1")
-                        .HasColumnType("nvarchar(450)");
-
                     b.Property<int>("CityID")
                         .HasColumnType("int");
 
@@ -2426,9 +2444,8 @@ namespace Infrastructure.Migrations
                     b.Property<string>("Notes")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("PlumberID")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(450)");
+                    b.Property<int>("PlumberId")
+                        .HasColumnType("int");
 
                     b.Property<string>("PreviewAddress")
                         .IsRequired()
@@ -2469,13 +2486,11 @@ namespace Infrastructure.Migrations
 
                     b.HasIndex("ApplicationUserId");
 
-                    b.HasIndex("ApplicationUserId1");
-
                     b.HasIndex("CityID");
 
                     b.HasIndex("CustomerId");
 
-                    b.HasIndex("PlumberID");
+                    b.HasIndex("PlumberId");
 
                     b.HasIndex("RepresentativeID");
 
@@ -3144,42 +3159,6 @@ namespace Infrastructure.Migrations
                         .IsUnique();
 
                     b.ToTable("Suppliers");
-                });
-
-            modelBuilder.Entity("Domain.Entities.Transactions.PointTransactions", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<int?>("PreviewId")
-                        .HasColumnType("int");
-
-                    b.Property<string>("ReceverId")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(450)");
-
-                    b.Property<string>("SenderId")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(450)");
-
-                    b.Property<int>("TotalPoints")
-                        .HasColumnType("int");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("PreviewId");
-
-                    b.HasIndex("ReceverId");
-
-                    b.HasIndex("SenderId");
-
-                    b.ToTable("PointTransactions");
                 });
 
             modelBuilder.Entity("Domain.Entities.Transactions.RepresentativeCashTransactions", b =>
@@ -4293,12 +4272,19 @@ namespace Infrastructure.Migrations
 
             modelBuilder.Entity("Domain.Entities.Plumber", b =>
                 {
-                    b.HasOne("Domain.Entities.City", "city")
+                    b.HasOne("Domain.Entities.City", "City")
                         .WithMany()
-                        .HasForeignKey("cityId")
-                        .OnDelete(DeleteBehavior.Restrict);
+                        .HasForeignKey("CityId")
+                        .OnDelete(DeleteBehavior.NoAction);
 
-                    b.Navigation("city");
+                    b.HasOne("Domain.Entities.Users.ApplicationUser", "User")
+                        .WithOne()
+                        .HasForeignKey("Domain.Entities.Plumber", "UserId")
+                        .OnDelete(DeleteBehavior.NoAction);
+
+                    b.Navigation("City");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("Domain.Entities.PreviewItems", b =>
@@ -4321,12 +4307,8 @@ namespace Infrastructure.Migrations
             modelBuilder.Entity("Domain.Entities.Previews", b =>
                 {
                     b.HasOne("Domain.Entities.Users.ApplicationUser", null)
-                        .WithMany("PlumberPreviews")
-                        .HasForeignKey("ApplicationUserId");
-
-                    b.HasOne("Domain.Entities.Users.ApplicationUser", null)
                         .WithMany("RepresentativePreviews")
-                        .HasForeignKey("ApplicationUserId1");
+                        .HasForeignKey("ApplicationUserId");
 
                     b.HasOne("Domain.Entities.City", "City")
                         .WithMany("Previews")
@@ -4340,9 +4322,9 @@ namespace Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Domain.Entities.Users.ApplicationUser", "Plumber")
+                    b.HasOne("Domain.Entities.Plumber", "Plumber")
                         .WithMany()
-                        .HasForeignKey("PlumberID")
+                        .HasForeignKey("PlumberId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
@@ -4589,31 +4571,6 @@ namespace Infrastructure.Migrations
                     b.Navigation("City");
                 });
 
-            modelBuilder.Entity("Domain.Entities.Transactions.PointTransactions", b =>
-                {
-                    b.HasOne("Domain.Entities.Previews", "Preview")
-                        .WithMany("PointTransactions")
-                        .HasForeignKey("PreviewId");
-
-                    b.HasOne("Domain.Entities.Users.ApplicationUser", "Recever")
-                        .WithMany("ReceverTransactions")
-                        .HasForeignKey("ReceverId")
-                        .OnDelete(DeleteBehavior.ClientCascade)
-                        .IsRequired();
-
-                    b.HasOne("Domain.Entities.Users.ApplicationUser", "Sender")
-                        .WithMany("SenderTransactions")
-                        .HasForeignKey("SenderId")
-                        .OnDelete(DeleteBehavior.ClientCascade)
-                        .IsRequired();
-
-                    b.Navigation("Preview");
-
-                    b.Navigation("Recever");
-
-                    b.Navigation("Sender");
-                });
-
             modelBuilder.Entity("Domain.Entities.Transactions.RepresentativeCashTransactions", b =>
                 {
                     b.HasOne("Domain.Entities.Previews", "Preview")
@@ -4837,8 +4794,6 @@ namespace Infrastructure.Migrations
 
             modelBuilder.Entity("Domain.Entities.Previews", b =>
                 {
-                    b.Navigation("PointTransactions");
-
                     b.Navigation("PreviewItems");
 
                     b.Navigation("RepresentativeCashTransactions");
@@ -4870,17 +4825,11 @@ namespace Infrastructure.Migrations
 
             modelBuilder.Entity("Domain.Entities.Users.ApplicationUser", b =>
                 {
-                    b.Navigation("PlumberPreviews");
-
-                    b.Navigation("ReceverTransactions");
-
                     b.Navigation("RefreshTokens");
 
                     b.Navigation("RepresentativeCashTransactions");
 
                     b.Navigation("RepresentativePreviews");
-
-                    b.Navigation("SenderTransactions");
                 });
 
             modelBuilder.Entity("Domain.Entities.Users.Employee", b =>

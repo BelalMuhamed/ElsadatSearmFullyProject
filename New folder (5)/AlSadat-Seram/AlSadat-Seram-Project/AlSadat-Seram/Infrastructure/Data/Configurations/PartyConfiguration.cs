@@ -45,3 +45,27 @@ public sealed class SupplierConfiguration : IEntityTypeConfiguration<Supplier>
         b.HasIndex(s => s.AccountId).IsUnique();
     }
 }
+
+
+/// <summary>Plumbers (contract M5 §1.4).</summary>
+public sealed class PlumberConfiguration : IEntityTypeConfiguration<Plumber>
+{
+    public void Configure(EntityTypeBuilder<Plumber> b)
+    {
+        b.Property(p => p.Name).IsRequired().HasMaxLength(Plumber.NameMaxLength);
+        b.Property(p => p.Phone).IsRequired().HasMaxLength(Plumber.PhoneMaxLength);
+        b.Property(p => p.Address).HasMaxLength(Plumber.AddressMaxLength);
+        b.Property(p => p.Specialty).HasMaxLength(Plumber.SpecialtyMaxLength);
+        b.Property(p => p.LicenseNumber).HasMaxLength(Plumber.LicenseNumberMaxLength);
+        b.Property(p => p.IsActive).HasDefaultValue(true);
+        b.Property(p => p.CreatedBy).HasMaxLength(450);
+        b.Property(p => p.UpdatedBy).HasMaxLength(450);
+
+        b.HasIndex(p => p.Name);
+        b.HasIndex(p => p.Phone).IsUnique();
+        b.HasIndex(p => p.LicenseNumber).IsUnique().HasFilter("[LicenseNumber] IS NOT NULL");
+        b.HasIndex(p => p.UserId).IsUnique().HasFilter("[UserId] IS NOT NULL");
+        b.HasOne(p => p.City).WithMany().HasForeignKey(p => p.CityId).OnDelete(DeleteBehavior.NoAction);
+        b.HasOne(p => p.User).WithOne().HasForeignKey<Plumber>(p => p.UserId).OnDelete(DeleteBehavior.NoAction);
+    }
+}

@@ -39,11 +39,9 @@ namespace Domain.Entities
         public int CustomerId { get; set; }
         public virtual Customer? Customer { get; set; }
 
-        //------------- Obj From User and ForeignKey PlumberID ----------------
-        [ForeignKey(nameof(Plumber))]
-        public string PlumberID { get; set; } = string.Empty;
-        [InverseProperty("PlumberPreviews")]
-        public virtual ApplicationUser? Plumber { get; set; }
+        //------------- The plumber (contract M5 §1.5) ----------------
+        public int PlumberId { get; set; }
+        public virtual Plumber? Plumber { get; set; }
 
         //------------- Obj From User and ForeignKey RepresentativeID ----------------
         [ForeignKey(nameof(Representative))]
@@ -60,8 +58,6 @@ namespace Domain.Entities
         public virtual WarrantCertificates? WarrantCertificate { get; set; }
         //------------- ICollection From PreviewItems ------------------------------
         public virtual ICollection<PreviewItems> PreviewItems { get; set; } = [];
-        //------------- ICollection From PointTransactions ------------------------------
-        public virtual ICollection<PointTransactions> PointTransactions { get; set; } = [];
         //------------- ICollection From RepresentativeCashTransactions ------------------------------
         public virtual ICollection<RepresentativeCashTransactions> RepresentativeCashTransactions { get; set; } = [];
 

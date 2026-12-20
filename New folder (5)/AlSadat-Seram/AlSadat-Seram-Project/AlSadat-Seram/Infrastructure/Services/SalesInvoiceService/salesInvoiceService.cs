@@ -2,8 +2,10 @@ using AlSadatSeram.Services.contract;
 using AlSadatSeram.Services.contract.SalesInvoiceItemsDD.Dtos;
 using Application.DTOs;
 using Application.DTOs.Inventory;
+using Application.DTOs.Loyalty;
 using Application.DTOs.SalesInvoices;
 using Application.Services.contract.Inventory;
+using Application.Services.contract.Loyalty;
 using Application.Helper;
 using Application.Services.contract.CurrentUserService;
 using Application.Services.contract.SalesInvoiceService;
@@ -12,6 +14,7 @@ using Domain.Entities;
 using Domain.Entities.copounModel;
 using Domain.Entities.Finance;
 using Domain.Entities.Invoices;
+using Domain.Entities.Loyalty;
 using Domain.Entities.Transactions;
 using Domain.Entities.Users;
 using Domain.Enums;
@@ -34,12 +37,14 @@ namespace Infrastructure.Services.SalesInvoiceService
         private readonly IUnitOfWork unitOfWork;
         private readonly ICurrentUserService currentUserService;
         private readonly IStockLedger stockLedger;
+        private readonly ILoyaltyLedger loyaltyLedger;
 
-        public salesInvoiceService(IUnitOfWork unitOfWork, ICurrentUserService _currentUserService, IStockLedger stockLedger)
+        public salesInvoiceService(IUnitOfWork unitOfWork, ICurrentUserService _currentUserService, IStockLedger stockLedger, ILoyaltyLedger loyaltyLedger)
         {
             this.unitOfWork = unitOfWork;
             currentUserService = _currentUserService;
             this.stockLedger = stockLedger;
+            this.loyaltyLedger = loyaltyLedger;
         }
 
         //public async Task<Result<string>> AddNewSalesInvoice(SalesInvoicesResponse dto)
@@ -444,29 +449,17 @@ namespace Infrastructure.Services.SalesInvoiceService
                 TotalCostAmount = moved.Data!.Zip(saleLines, (result, line) => result.UnitCost * -line.Quantity).Sum();
                 #endregion
 
-                #region WithdrawPoints
-                // Audit identity resolved from the token via the already-injected
-                // ICurrentUserService, never from req.updateBy — that field was a
-                // client-supplied string previously matched with a Contains() scan
-                // over every user's FullName, which is both wrong (substring match,
-                // first-match-wins) and forgeable (the client controls req.updateBy).
-                var currentUserId = currentUserService.UserId;
-                if (string.IsNullOrEmpty(currentUserId))
-                    return Result<string>.Failure("يجب تسجيل الدخول أولاً", HttpStatusCode.Unauthorized);
-
-                var CurrentUser = await unitOfWork.GetRepository<ApplicationUser, string>().GetByIdAsync(currentUserId);
-                if(CurrentUser == null)
-                    return Result<string>.Failure("لا يمكن ايجاد المستخدم الحالي في قاعدة البيانات", HttpStatusCode.BadRequest);
-
-                var addedWithdrawnRecord = new PointTransactions()
+                #region Points
+                // D11: the customer earns the invoice's points in their wallet, in this transaction.
+                if (invoice.TotalPoints > 0)
                 {
-                    CreatedAt = DateTime.Now,
-                    SenderId = CurrentUser.Id,
-                    ReceverId = invoice.Customer!.UserId,
-                    TotalPoints = invoice.TotalPoints
-                };
-                await unitOfWork.GetRepository<PointTransactions, int>().AddWithoutSaveAsync(addedWithdrawnRecord);
-
+                    var earned = await ApplyPointsAsync(invoice, LoyaltyReason.InvoiceConfirmed, invoice.TotalPoints);
+                    if (!earned.IsSuccess)
+                    {
+                        await unitOfWork.RollbackAsync();
+                        return Result<string>.FailureFrom(earned);
+                    }
+                }
                 #endregion
                 #region updateinvoice
              
@@ -1079,173 +1072,18 @@ namespace Infrastructure.Services.SalesInvoiceService
             }
         }
 
-        //public async Task<Result<string>> ReverseInvoice(int id)
-        //{
-        //    await unitOfWork.BeginTransactionAsync();
-        //    try
-        //    {
-        //        #region Get Invoice
+        /// <summary>Moves the invoice customer's points, signed, with the invoice as their document.</summary>
+        private async Task<Result<IReadOnlyList<LoyaltyEntryResult>>> ApplyPointsAsync(SalesInvoices invoice, LoyaltyReason reason, int points)
+        {
+            var walletId = await unitOfWork.GetRepository<LoyaltyWallet, int>()
+                .GetQueryable()
+                .Where(w => w.CustomerId == invoice.CustomerId)
+                .Select(w => w.Id)
+                .SingleAsync();
+            return await loyaltyLedger.ApplyAsync(new LoyaltyBatch(
+                DocumentType.SalesInvoice, invoice.Id, invoice.InvoiceNumber, [new LoyaltyLine(walletId, reason, points)]));
+        }
 
-        //        var invoice = await unitOfWork.GetRepository<SalesInvoices, int>()
-        //            .GetQueryable()
-        //            .Include(i => i.SalesInvoiceItems)
-        //            .FirstOrDefaultAsync(i => i.Id == id);
-
-        //        if (invoice == null)
-        //            return Result<string>.Failure("الفاتورة غير موجودة", HttpStatusCode.BadRequest);
-
-
-        //        #endregion
-
-        //        #region Reverse Stock
-
-        //        var withdrawnItems = await unitOfWork
-        //            .GetRepository<SalesInvoiceItemStoresQuantities, int>()
-        //            .GetQueryable()
-        //            .Where(x => x.InvoiceId == id)
-        //            .ToListAsync();
-
-        //        foreach (var item in withdrawnItems)
-        //        {
-        //            var stock = await unitOfWork
-        //                .GetRepository<Stock, int>()
-        //                .FindAsync(s => s.StoreId == item.StoreID && s.ProductId == item.ProductId);
-
-        //            if (stock == null)
-        //                return Result<string>.Failure("المخزون غير موجود", HttpStatusCode.BadRequest);
-
-        //            stock.Quantity += item.Quantity;
-
-        //            unitOfWork.GetRepository<Stock, int>().UpdateWithoutSaveAsync(stock);
-        //        }
-
-        //        #endregion
-
-        //        #region Reverse Points
-
-        //        var currentPoints = await unitOfWork
-        //            .GetRepository<PointTransactions, int>()
-        //            .GetQueryable()
-        //            .Where(p => p.ReceverId == invoice.DistributorID)
-        //            .SumAsync(p => p.TotalPoints);
-
-        //        if (currentPoints < invoice.TotalPoints)
-        //            return Result<string>.Failure(
-        //                "لا يمكن عكس الفاتورة لأن التاجر لا يملك نقاط كافية",
-        //                HttpStatusCode.BadRequest);
-        //        var ReqUpdatedUserMail= invoice.UpdateBy.Split('|')[1];
-        //        if(ReqUpdatedUserMail==null)
-        //        {
-        //            return Result<string>.Failure("لا يمكن تحديد المستخدم الحالي", HttpStatusCode.BadRequest);
-
-        //        }
-        //        var currentUser = await unitOfWork
-        //            .GetRepository<ApplicationUser, string>()
-        //            .FindAsync(u => u.Email == ReqUpdatedUserMail);
-
-        //        if (currentUser == null)
-        //            return Result<string>.Failure("لا يمكن تحديد المستخدم الحالي", HttpStatusCode.BadRequest);
-
-        //        var reversePoints = new PointTransactions
-        //        {
-        //            CreatedAt = DateTime.Now,
-        //            SenderId = invoice.DistributorID,
-        //            ReceverId = currentUser.Id,
-        //            TotalPoints = invoice.TotalPoints
-        //        };
-
-        //        await unitOfWork
-        //            .GetRepository<PointTransactions, int>()
-        //            .AddWithoutSaveAsync(reversePoints);
-
-        //        #endregion
-
-        //        #region Reverse Journal Entry
-
-        //        var originalEntry = await unitOfWork
-        //            .GetRepository<JournalEntries, int>()
-        //            .FindAsync(j =>
-        //                j.referenceType == ReferenceType.SalesInvoice &&
-        //                j.ReferenceNo == invoice.Id.ToString());
-
-        //        if (originalEntry == null)
-        //            return Result<string>.Failure("لا يوجد قيد محاسبي مرتبط بالفاتورة", HttpStatusCode.BadRequest);
-
-
-        //        var originalDetails = await unitOfWork
-        //            .GetRepository<JournalEntryDetails, int>()
-        //            .GetQueryable()
-        //            .Where(d => d.JournalEntryId == originalEntry.Id)
-        //            .ToListAsync();
-
-
-        //        var reverseEntry = new JournalEntries
-        //        {
-        //            EntryDate = DateTime.Now,
-        //            PostedDate = DateTime.Now,
-        //            referenceType = ReferenceType.SalesInvoice,
-        //            Desc = $"قيد عكسي لفاتورة بيع رقم {invoice.InvoiceNumber}",
-        //            ReferenceNo = invoice.Id.ToString()
-        //        };
-
-        //        await unitOfWork
-        //            .GetRepository<JournalEntries, int>()
-        //            .AddWithoutSaveAsync(reverseEntry);
-
-        //        var res = await unitOfWork.SaveChangesAsync();
-
-        //        if (res <= 0)
-        //        {
-        //            await unitOfWork.RollbackAsync();
-        //            return Result<string>.Failure("فشل إنشاء القيد العكسي", HttpStatusCode.InternalServerError);
-        //        }
-
-
-        //        foreach (var line in originalDetails)
-        //        {
-        //            await unitOfWork
-        //                .GetRepository<JournalEntryDetails, int>()
-        //                .AddWithoutSaveAsync(new JournalEntryDetails
-        //                {
-        //                    JournalEntryId = reverseEntry.Id,
-        //                    AccountId = line.AccountId,
-        //                    Debit = line.Credit,
-        //                    Credit = line.Debit
-        //                });
-        //        }
-
-        //        #endregion
-
-        //        #region Update Invoice
-
-        //        invoice.SalesInvoiceStatus = SalesInvoiceStatus.canceled;
-
-        //        invoice.UpdateAt = DateTime.Now;
-
-        //        unitOfWork
-        //            .GetRepository<SalesInvoices, int>()
-        //            .UpdateWithoutSaveAsync(invoice);
-
-        //        #endregion
-
-        //        res = await unitOfWork.SaveChangesAsync();
-
-        //        if (res <= 0)
-        //        {
-        //            await unitOfWork.RollbackAsync();
-        //            return Result<string>.Failure("حدث خطأ أثناء عكس الفاتورة", HttpStatusCode.InternalServerError);
-        //        }
-
-        //        await unitOfWork.CommitAsync();
-
-        //        return Result<string>.Success("تم عكس الفاتورة بنجاح");
-        //    }
-        //    catch (Exception)
-        //    {
-        //        await unitOfWork.RollbackAsync();
-        //        return Result<string>.Failure("حدث خطأ أثناء عكس الفاتورة", HttpStatusCode.InternalServerError);
-        //    }
-        //}
         public async Task<Result<string>> ReverseInvoice(int id)
         {
             await unitOfWork.BeginTransactionAsync();
@@ -1302,39 +1140,21 @@ namespace Infrastructure.Services.SalesInvoiceService
 
                 #region Reverse Points
 
-                var currentPoints = await unitOfWork
-                    .GetRepository<PointTransactions, int>()
+                // What this invoice gave, as the ledger has it; a customer who spent it can't be taken below zero (M5 §1.7).
+                var given = await unitOfWork
+                    .GetRepository<LoyaltyLedgerEntry, long>()
                     .GetQueryable()
-                    .Where(p => p.ReceverId == invoice.Customer!.UserId)
-                    .SumAsync(p => p.TotalPoints);
-
-                if (currentPoints < invoice.TotalPoints)
-                    return Result<string>.Failure(
-                        "لا يمكن عكس الفاتورة لأن التاجر لا يملك نقاط كافية",
-                        HttpStatusCode.BadRequest);
-
-                var ReqUpdatedUserMail = invoice.UpdateBy.Split('|')[1];
-                if (ReqUpdatedUserMail == null)
-                    return Result<string>.Failure("لا يمكن تحديد المستخدم الحالي", HttpStatusCode.BadRequest);
-
-                var currentUser = await unitOfWork
-                    .GetRepository<ApplicationUser, string>()
-                    .FindAsync(u => u.Email == ReqUpdatedUserMail);
-
-                if (currentUser == null)
-                    return Result<string>.Failure("لا يمكن تحديد المستخدم الحالي", HttpStatusCode.BadRequest);
-
-                var reversePoints = new PointTransactions
+                    .Where(e => e.SourceType == DocumentType.SalesInvoice && e.SourceId == id && e.Status == LoyaltyEntryStatus.Posted)
+                    .SumAsync(e => e.Points);
+                if (given > 0)
                 {
-                    CreatedAt = DateTime.Now,
-                    SenderId = invoice.Customer!.UserId,
-                    ReceverId = currentUser.Id,
-                    TotalPoints = invoice.TotalPoints
-                };
-
-                await unitOfWork
-                    .GetRepository<PointTransactions, int>()
-                    .AddWithoutSaveAsync(reversePoints);
+                    var takenBack = await ApplyPointsAsync(invoice, LoyaltyReason.InvoiceCancelled, -given);
+                    if (!takenBack.IsSuccess)
+                    {
+                        await unitOfWork.RollbackAsync();
+                        return Result<string>.FailureFrom(takenBack);
+                    }
+                }
 
                 #endregion
 

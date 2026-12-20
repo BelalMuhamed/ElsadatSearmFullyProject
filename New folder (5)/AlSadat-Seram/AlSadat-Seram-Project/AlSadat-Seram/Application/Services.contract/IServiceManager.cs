@@ -50,7 +50,6 @@ namespace Application.Services.contract
         public IFinancialReportsService financialReports { get; }
         public ISystemAccountGuard systemAccountGuard { get; }
         /// <summary>Plumber master-data service (no chart-of-accounts integration).</summary>
-        public IPlumberContract plumberService { get; }
         public IPermissionCatalogService PermissionCatalogService { get; }
     }
 }
