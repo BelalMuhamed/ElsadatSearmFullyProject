@@ -8,6 +8,7 @@ using Domain.Entities.Users;
 using Domain.Enums;
 using Infrastructure.Data;
 using Infrastructure.Services.AuthServices;
+using Infrastructure.Services.Parties;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using System.Net;
@@ -94,7 +95,9 @@ public sealed partial class MeService(
         var others = context.Users.Where(u => u.Id != userId);
         if (await others.AnyAsync(u => u.NormalizedUserName == normalizedName, cancellationToken))
             return Result<UpdateMyProfileResultDto>.FailureKey("User.UserNameTaken", HttpStatusCode.Conflict);
-        if (await others.AnyAsync(u => u.PhoneNumber == phone, cancellationToken))
+        if (await others.AnyAsync(u => u.PhoneNumber == phone, cancellationToken)
+            // A plumber without a login may have it: two plumbers never share a number (M5 §1.4).
+            || (user.UserType == UserType.Plumber && await context.Plumbers.AnyAsync(p => p.Phone == phone && p.UserId != userId, cancellationToken)))
             return Result<UpdateMyProfileResultDto>.FailureKey("User.PhoneTaken", HttpStatusCode.Conflict);
         if (normalizedEmail is not null && await others.AnyAsync(u => u.NormalizedEmail == normalizedEmail, cancellationToken))
             return Result<UpdateMyProfileResultDto>.FailureKey("User.EmailTaken", HttpStatusCode.Conflict);
@@ -106,6 +109,7 @@ public sealed partial class MeService(
         user.NormalizedEmail = normalizedEmail;
         if (loginChanged)
             await UserSessions.EndAllAsync(context, user, RevokedReason.LoginIdChanged, clock.GetUtcNow().UtcDateTime, currentUser.IpAddress, cancellationToken);
+        await PlumberAccountSync.ToPlumberAsync(context, user, cancellationToken);
 
         await context.SaveChangesAsync(cancellationToken);
         return Result<UpdateMyProfileResultDto>.SuccessKey(

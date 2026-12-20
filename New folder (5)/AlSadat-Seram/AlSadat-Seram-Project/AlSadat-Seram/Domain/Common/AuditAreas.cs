@@ -13,6 +13,9 @@ public static class AuditAreas
     /// <summary>Customers (contract M5 §1.9).</summary>
     public const string Customers = "Customers";
 
+    /// <summary>Plumbers (contract M5 §1.9).</summary>
+    public const string Plumbers = "Plumbers";
+
     public const string Accounting = "Accounting";
     public const string Approvals = "Approvals";
     public const string PermissionCategories = "PermissionCategories";

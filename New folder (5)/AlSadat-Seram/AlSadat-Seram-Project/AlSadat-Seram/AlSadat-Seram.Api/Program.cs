@@ -117,6 +117,7 @@ internal class Program
         builder.Services.AddScoped<IProductCategoryService, ProductCategoryService>();
         builder.Services.AddScoped<IProductService, ProductService>();
         builder.Services.AddScoped<Application.Services.contract.Parties.ICustomerService, Infrastructure.Services.Parties.CustomerService>();
+        builder.Services.AddScoped<Application.Services.contract.Parties.IPlumberService, Infrastructure.Services.Parties.PlumberService>();
         builder.Services.AddScoped<Application.Services.contract.Parties.ISupplierService, Infrastructure.Services.Parties.SupplierService>();
         builder.Services.AddScoped<ProductImportDefinition>();
         builder.Services.AddScoped<IWarehouseService, WarehouseService>();
@@ -175,6 +176,8 @@ internal class Program
                 policy.Requirements.Add(new Infrastructure.Authorization.PermissionRequirement(Domain.Common.PermissionPolicies.CustomerWriteCodes)));
             options.AddPolicy(Domain.Common.PermissionPolicies.SupplierWrite, policy =>
                 policy.Requirements.Add(new Infrastructure.Authorization.PermissionRequirement(Domain.Common.PermissionPolicies.SupplierWriteCodes)));
+            options.AddPolicy(Domain.Common.PermissionPolicies.PlumberWrite, policy =>
+                policy.Requirements.Add(new Infrastructure.Authorization.PermissionRequirement(Domain.Common.PermissionPolicies.PlumberWriteCodes)));
         });
         builder.Services.AddSingleton<IAuthorizationHandler, Infrastructure.Authorization.PermissionAuthorizationHandler>();
         builder.Services.AddSingleton<IAuthorizationHandler, Infrastructure.Authorization.SuperAdminRolesHandler>();

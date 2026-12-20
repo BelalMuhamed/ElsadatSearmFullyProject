@@ -20,7 +20,6 @@ using Domain.Entities.Loyalty;
 using Domain.Entities.Users;
 using Domain.Enums;
 using Infrastructure.Data;
-using Infrastructure.Services.AuthServices;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using System.Globalization;
@@ -134,18 +133,8 @@ public sealed class CustomerService(
             return failure;
 
         var name = request.Name.Trim();
-        var user = new ApplicationUser
-        {
-            FullName = name,
-            Address = PartyQueries.Clean(request.Address),
-            CityID = request.CityId,
-            UserType = UserType.Customer,
-            PermissionCategoryId = (int)SeedPermissionCategory.Customer,
-            MustChangePassword = true,
-            LockoutEnabled = true
-        };
-        SetPhone(user, phone);
-        user.PasswordHash = userManager.PasswordHasher.HashPassword(user, InitialPasswordPolicy.Build(phone, name));
+        var user = PhoneLogins.New(
+            userManager, UserType.Customer, SeedPermissionCategory.Customer, name, phone, request.CityId, PartyQueries.Clean(request.Address));
 
         await using var transaction = await context.Database.BeginTransactionAsync(cancellationToken);
         try
@@ -191,27 +180,11 @@ public sealed class CustomerService(
         var name = request.Name.Trim();
         var before = await FieldsAsync(customer, cancellationToken);
         var renamed = user.FullName != name;
-        var phoneChanged = user.PhoneNumber != phone;
 
-        // They never signed in and still have the first password: it follows the corrected phone or name, or
-        // nobody would know why they can't get in. A temporary password from the users screen stays.
-        var firstPassword = InitialPasswordPolicy.Build(phone, name);
-        var oldFirstPassword = InitialPasswordPolicy.Build(user.PhoneNumber!, user.FullName);
-        var rebuildPassword = user.LastLoginAt is null && firstPassword != oldFirstPassword && user.PasswordHash is { } hash
-            && userManager.PasswordHasher.VerifyHashedPassword(user, hash, oldFirstPassword) != PasswordVerificationResult.Failed;
-
-        user.FullName = name;
-        user.CityID = request.CityId;
-        user.Address = PartyQueries.Clean(request.Address);
         Apply(customer, request);
-        if (phoneChanged)
-        {
-            SetPhone(user, phone);
-            await UserSessions.EndAllAsync(
-                context, user, RevokedReason.LoginIdChanged, clock.GetUtcNow().UtcDateTime, currentUser.IpAddress, cancellationToken);
-        }
-        if (rebuildPassword)
-            user.PasswordHash = userManager.PasswordHasher.HashPassword(user, firstPassword);
+        var phoneChanged = await PhoneLogins.ChangeAsync(
+            context, userManager, user, name, phone, request.CityId, PartyQueries.Clean(request.Address),
+            clock.GetUtcNow().UtcDateTime, currentUser.IpAddress, cancellationToken);
 
         var after = await FieldsAsync(customer, cancellationToken);
         var changes = before.Zip(after, (old, now) => new AuditFieldChange(old.Field, old.Value, now.Value))
@@ -415,21 +388,11 @@ public sealed class CustomerService(
     {
         if (phone.Length == 0)
             return null;
-        var owner = await context.Users
-            .AsNoTracking()
-            .Where(u => u.Id != exceptUserId && (u.PhoneNumber == phone || u.NormalizedUserName == phone))
+        var owner = await PhoneLogins.Owners(context, phone, exceptUserId)
             .OrderBy(u => u.PhoneNumber == phone ? 0 : 1)
             .Select(u => new { u.FullName, CustomerId = context.Customers.Where(c => c.UserId == u.Id).Select(c => (int?)c.Id).FirstOrDefault() })
             .FirstOrDefaultAsync(cancellationToken);
         return owner is null ? null : new CustomerPhoneOwnerDto(owner.CustomerId is null ? null : owner.FullName, owner.CustomerId);
-    }
-
-    /// <summary>The phone is also the login id (D17).</summary>
-    private void SetPhone(ApplicationUser user, string phone)
-    {
-        user.PhoneNumber = phone;
-        user.UserName = phone;
-        user.NormalizedUserName = userManager.NormalizeName(phone);
     }
 
     private static void Apply(Customer customer, SaveCustomerRequest request)

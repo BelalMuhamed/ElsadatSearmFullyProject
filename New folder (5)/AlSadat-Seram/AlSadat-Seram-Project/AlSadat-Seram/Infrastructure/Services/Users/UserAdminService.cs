@@ -15,6 +15,7 @@ using Domain.Entities.Users;
 using Domain.Enums;
 using Infrastructure.Data;
 using Infrastructure.Services.AuthServices;
+using Infrastructure.Services.Parties;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using System.Net;
@@ -117,6 +118,7 @@ public sealed class UserAdminService(
         user.SuspendedBy = callerId;
         var revoked = await EndSessionsAsync(user, RevokedReason.UserDeactivated, cancellationToken);
         LogAuthEvent(AuthEventType.UserDeactivated, user.Id, callerId, $"{revoked} active session(s) revoked");
+        await PlumberAccountSync.ToPlumberAsync(context, user, cancellationToken);
         await context.SaveChangesAsync(cancellationToken);
 
         return Result<UserListItemDto>.SuccessKey("User.Suspended", await ReadAsync(user.Id, cancellationToken));
@@ -140,6 +142,7 @@ public sealed class UserAdminService(
         user.SuspendedAt = null;
         user.SuspendedBy = null;
         LogAuthEvent(AuthEventType.UserReactivated, user.Id, currentUser.RequireUserId(), detail: null);
+        await PlumberAccountSync.ToPlumberAsync(context, user, cancellationToken);
         await context.SaveChangesAsync(cancellationToken);
 
         return Result<UserListItemDto>.SuccessKey("User.Reactivated", await ReadAsync(user.Id, cancellationToken));

@@ -38,4 +38,10 @@ public static class PermissionPolicies
 
     /// <summary>The codes behind <see cref="SupplierWrite"/>.</summary>
     public static readonly string[] SupplierWriteCodes = [PurchasesPermissions.SuppliersCreate, PurchasesPermissions.SuppliersUpdate];
+
+    /// <summary><c>GET /api/plumbers/phone-owner</c>: the add and the edit form (contract M5 §2.3).</summary>
+    public const string PlumberWrite = "Policy.Plumbers.Write";
+
+    /// <summary>The codes behind <see cref="PlumberWrite"/>.</summary>
+    public static readonly string[] PlumberWriteCodes = [LoyaltyPermissions.PlumbersCreate, LoyaltyPermissions.PlumbersUpdate];
 }

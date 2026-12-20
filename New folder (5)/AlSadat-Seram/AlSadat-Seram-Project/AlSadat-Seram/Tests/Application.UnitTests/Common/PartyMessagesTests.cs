@@ -13,6 +13,7 @@ public class PartyMessagesTests
     [
         .. CustomerExportColumns.All.Select(c => $"Customers.Column.{c}"),
         .. SupplierExportColumns.All.Select(c => $"Suppliers.Column.{c}"),
+        .. PlumberExportColumns.All.Select(c => $"Plumbers.Column.{c}"),
         .. Enum.GetNames<CustomerType>().SelectMany(t => new[] { $"CustomerType.{t}", $"Audit.Value.CustomerType.{t}" }),
         .. Enum.GetNames<CustomerBalanceFilter>().Select(b => $"Customers.Balance.{b}"),
         .. Enum.GetNames<SupplierBalanceFilter>().Select(b => $"Suppliers.Balance.{b}"),
