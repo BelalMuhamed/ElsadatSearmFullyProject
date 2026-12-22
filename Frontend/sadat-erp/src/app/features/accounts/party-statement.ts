@@ -23,6 +23,7 @@ import {
   TableColumn,
   TableHead,
   ToastService,
+  firstOfMonth,
   formatDay,
   today,
 } from '../../shared/ui';
@@ -63,8 +64,12 @@ export class PartyStatement {
   readonly canExport = input(false);
 
   protected readonly today = today();
-  private readonly from = computed(() => this.query().get('from'));
   private readonly to = computed(() => this.query().get('to'));
+  /** With «لحد» alone, its own month: the server's default start may be after it, which it refuses. */
+  private readonly from = computed(() => {
+    const to = this.to();
+    return this.query().get('from') || (to ? firstOfMonth(to) : null);
+  });
   protected readonly page = computed(() => this.number('page') ?? 1);
   protected readonly pageSize = computed(() => {
     const size = this.number('pageSize');

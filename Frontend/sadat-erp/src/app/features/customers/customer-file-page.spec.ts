@@ -152,6 +152,15 @@ describe('CustomerFilePage (screen 27)', () => {
     expect(all('tbody b').map(text)).toEqual(['+٢٢١', '−٤٠']);
   });
 
+  it('starts the statement at the month of «لحد» when «من» is cleared', async () => {
+    await open('/sales/customers/7?to=2026-09-30');
+    const call = statementCall();
+    expect(call.request.params.get('from')).toBe('2026-09-01');
+    expect(call.request.params.get('to')).toBe('2026-09-30');
+    call.flush(ok(statement()));
+    await settle();
+  });
+
   it('without the balance permission there is no money and no statement, even from its link', async () => {
     held.delete('Sales.Customers.ViewBalance');
     await open('/sales/customers/7?tab=statement', { ...customer, balance: null });
