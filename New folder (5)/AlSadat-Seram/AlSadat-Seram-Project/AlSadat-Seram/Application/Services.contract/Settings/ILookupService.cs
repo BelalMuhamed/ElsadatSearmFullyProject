@@ -23,4 +23,8 @@ public interface ILookupService
     /// <param name="includeId">The one the form holds.</param>
     /// <param name="cancellationToken">Cancels the query.</param>
     Task<Result<IReadOnlyList<LookupDto>>> DepartmentsAsync(int? includeId, CancellationToken cancellationToken = default);
+
+    /// <summary>The general discounts; zeros before they are set.</summary>
+    /// <param name="cancellationToken">Cancels the query.</param>
+    Task<Result<GeneralDiscountsDto>> GeneralDiscountsAsync(CancellationToken cancellationToken = default);
 }

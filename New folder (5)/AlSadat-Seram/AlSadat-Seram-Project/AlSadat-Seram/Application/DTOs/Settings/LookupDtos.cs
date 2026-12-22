@@ -11,6 +11,12 @@ public sealed record LookupDto(int Id, string Name);
 /// <param name="Cities">Its cities.</param>
 public sealed record RegionLookupDto(int Id, string Name, IReadOnlyList<LookupDto> Cities);
 
+/// <summary>The general discounts, in percent: what a customer without their own gets (contract M5 §2.5).</summary>
+/// <param name="First">The first discount.</param>
+/// <param name="Second">The second discount.</param>
+/// <param name="Third">The third discount.</param>
+public sealed record GeneralDiscountsDto(decimal First, decimal Second, decimal Third);
+
 /// <summary>A leave type to pick.</summary>
 /// <param name="Id">The leave type.</param>
 /// <param name="Name">Its name in the request's language.</param>

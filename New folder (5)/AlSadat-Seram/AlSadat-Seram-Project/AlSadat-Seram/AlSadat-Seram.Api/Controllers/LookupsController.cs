@@ -5,6 +5,7 @@ using Application.Services.contract.Finance;
 using Application.Services.contract.Inventory;
 using Application.Services.contract.LocalizationService;
 using Application.Services.contract.Settings;
+using Domain.Common;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -36,6 +37,12 @@ public sealed class LookupsController(
     [HttpGet("departments")]
     public async Task<IActionResult> Departments([FromQuery] int? includeId, CancellationToken cancellationToken)
         => HandleResult(await lookups.DepartmentsAsync(includeId, cancellationToken));
+
+    /// <summary>The general discounts, for the customer form's empty boxes. Not for a customer's own login.</summary>
+    [HttpGet("general-discounts")]
+    [Authorize(Policy = PermissionPolicies.CustomerWrite)]
+    public async Task<IActionResult> GeneralDiscounts(CancellationToken cancellationToken)
+        => HandleResult(await lookups.GeneralDiscountsAsync(cancellationToken));
 
     /// <summary>Accounts for a form (contract M3 §2.4): <c>purpose</c> = Posting, Payment or Expense.</summary>
     [HttpGet("accounts")]

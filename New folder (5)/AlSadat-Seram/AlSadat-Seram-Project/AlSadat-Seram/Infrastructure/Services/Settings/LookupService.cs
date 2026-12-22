@@ -71,4 +71,20 @@ public sealed class LookupService(AppDbContext context, ILocalizationService loc
             .ToList();
         return Result<IReadOnlyList<LookupDto>>.Success(list, HttpStatusCode.OK);
     }
+
+    /// <inheritdoc />
+    public async Task<Result<GeneralDiscountsDto>> GeneralDiscountsAsync(CancellationToken cancellationToken = default)
+    {
+        var general = await context.BillDiscounts
+            .AsNoTracking()
+            .OrderBy(b => b.Id)
+            .Select(b => new { b.FirstDiscount, b.SecondDiscount, b.ThirdDiscount })
+            .FirstOrDefaultAsync(cancellationToken);
+        return Result<GeneralDiscountsDto>.Success(
+            new GeneralDiscountsDto(
+                (decimal)(general?.FirstDiscount ?? 0),
+                (decimal)(general?.SecondDiscount ?? 0),
+                (decimal)(general?.ThirdDiscount ?? 0)),
+            HttpStatusCode.OK);
+    }
 }
