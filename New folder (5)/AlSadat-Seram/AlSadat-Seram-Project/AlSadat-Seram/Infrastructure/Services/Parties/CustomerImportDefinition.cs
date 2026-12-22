@@ -61,6 +61,10 @@ public sealed class CustomerImportDefinition(
     ];
 
     /// <inheritdoc />
+    public async Task<IReadOnlyList<ImportList>> ListsAsync(string language, CancellationToken cancellationToken)
+        => (await PartyRegions.LoadAsync(context, cancellationToken)).Lists(language);
+
+    /// <inheritdoc />
     public ImportedCustomer? Parse(ImportRowContext row)
     {
         var type = row.Option(TypeColumn)?[TypeKeyPrefix.Length..];

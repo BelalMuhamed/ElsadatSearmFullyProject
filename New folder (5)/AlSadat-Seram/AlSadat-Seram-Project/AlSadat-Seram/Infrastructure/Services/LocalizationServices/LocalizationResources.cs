@@ -335,6 +335,7 @@ namespace Infrastructure.Services.LocalizationServices
             ["Import.TooManyDecimals"] = ("٣ أرقام عشرية بالكتير", "Three decimals at most"),
             ["Import.TooManyMoneyDecimals"] = ("رقمين عشريين بالكتير", "Two decimals at most"),
             ["Import.NotAnOption"] = ("لازم تكون واحدة من: {0}", "Must be one of: {0}"),
+            ["Import.NotInList"] = ("الاسم ده مش في القايمة. اختار منها، أو نزّل النموذج تاني لو الاسم اتضاف قريب.", "This name isn't in the list. Pick one, or download the template again if it was added recently."),
             ["Import.ErrorsHeader"] = ("الأخطاء", "Errors"),
             // Regions (M2 §3.1)
             ["Region.GovernorateNotFound"] = ("المحافظة دي مش موجودة", "Governorate not found"),

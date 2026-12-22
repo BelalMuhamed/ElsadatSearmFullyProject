@@ -46,5 +46,6 @@ public interface IImportService
 
     /// <summary>An empty .xlsx with the headers in the request's language (required ones marked «*») and text-formatted columns.</summary>
     /// <param name="definition">The module's import.</param>
-    Result<FileDownload> Template<TRow>(IImportDefinition<TRow> definition) where TRow : class;
+    /// <param name="cancellationToken">Cancels reading the names the columns offer.</param>
+    Task<Result<FileDownload>> TemplateAsync<TRow>(IImportDefinition<TRow> definition, CancellationToken cancellationToken = default) where TRow : class;
 }

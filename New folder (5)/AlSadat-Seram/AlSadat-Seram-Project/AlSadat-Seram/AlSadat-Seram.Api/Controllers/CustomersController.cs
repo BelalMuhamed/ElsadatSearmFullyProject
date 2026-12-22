@@ -105,7 +105,8 @@ public sealed class CustomersController(
     /// <summary>The empty import sheet.</summary>
     [HttpGet("import/template")]
     [Authorize(Policy = SalesPermissions.CustomersImport)]
-    public IActionResult ImportTemplate() => HandleFile(import.Template(importDefinition));
+    public async Task<IActionResult> ImportTemplate(CancellationToken cancellationToken)
+        => HandleFile(await import.TemplateAsync(importDefinition, cancellationToken));
 
     /// <summary>Checks an uploaded file; nothing is saved (D61).</summary>
     [HttpPost("import/preview")]
@@ -138,7 +139,8 @@ public sealed class CustomersController(
     [HttpGet("opening-balances/import/template")]
     [Authorize(Policy = SalesPermissions.CustomersImport)]
     [Authorize(Policy = SalesPermissions.CustomersViewBalance)]
-    public IActionResult OpeningTemplate() => HandleFile(openingBalances.Template(OpeningBalanceParty.Customers));
+    public async Task<IActionResult> OpeningTemplate(CancellationToken cancellationToken)
+        => HandleFile(await openingBalances.TemplateAsync(OpeningBalanceParty.Customers, cancellationToken));
 
     /// <summary>Checks an opening-balances file and adds it up; nothing is saved (D61).</summary>
     [HttpPost("opening-balances/import/preview")]

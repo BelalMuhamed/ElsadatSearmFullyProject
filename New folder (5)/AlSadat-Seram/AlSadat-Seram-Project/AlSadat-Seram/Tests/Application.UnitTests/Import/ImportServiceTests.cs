@@ -229,7 +229,7 @@ public class ImportServiceTests
     [Fact]
     public async Task Template_has_marked_headers_and_text_columns()
     {
-        var template = _service.Template(_definition).Data!;
+        var template = (await _service.TemplateAsync(_definition)).Data!;
 
         Assert.Equal("customers-template.xlsx", template.FileName);
         using (var workbook = new XLWorkbook(new MemoryStream(template.Content)))
@@ -241,6 +241,30 @@ public class ImportServiceTests
         }
 
         Assert.Equal(ImportErrorCodes.NoRows, (await _service.PreviewAsync(_definition, Upload(template.Content))).Code);
+    }
+
+    [Fact]
+    public async Task Template_and_errors_file_offer_the_names_and_narrow_them_by_group()
+    {
+        _definition.Lists =
+        [
+            new("name", [new("الغربية"), new("المنوفية")]),
+            new("discount", [new("زفتى", "الغربية"), new("طنطا", "الغربية"), new("منوف", "المنوفية")], "name")
+        ];
+        var template = (await _service.TemplateAsync(_definition)).Data!;
+        var errors = (await _service.ErrorsFileAsync(_definition, Upload(Xlsx(Header, ["محلات النجار", "0100", null])))).Data!;
+
+        foreach (var content in new[] { template.Content, errors.Content })
+        {
+            using var workbook = new XLWorkbook(new MemoryStream(content));
+            Assert.Equal("العملاء", workbook.Worksheet(1).Name);
+            Assert.Equal(XLWorksheetVisibility.Hidden, workbook.Worksheet("Lists").Visibility);
+            var rules = workbook.Worksheet(1).DataValidations.ToDictionary(r => r.Ranges.Single().RangeAddress.ToString()!, r => r.MinValue);
+            Assert.Equal("Lists!$B$1:$B$2", rules["A2:A5001"]);
+            Assert.Equal(
+                "IF(TRIM($A2)=\"\",Lists!$D$1:$D$3,OFFSET(Lists!$D$1,MATCH(TRIM($A2),Lists!$C$1:$C$3,0)-1,0,COUNTIF(Lists!$C$1:$C$3,TRIM($A2)),1))",
+                rules["C2:C5001"]);
+        }
     }
 
     [Fact]
@@ -287,6 +311,9 @@ public class ImportServiceTests
         public List<Customer> Saved { get; } = [];
         public bool FailOnSave { get; set; }
         public bool DropSilently { get; set; }
+        public IReadOnlyList<ImportList> Lists { get; set; } = [];
+
+        public Task<IReadOnlyList<ImportList>> ListsAsync(string language, CancellationToken cancellationToken) => Task.FromResult(Lists);
 
         public string FileNamePrefix => "customers";
         public string TitleKey => "T.Customers";

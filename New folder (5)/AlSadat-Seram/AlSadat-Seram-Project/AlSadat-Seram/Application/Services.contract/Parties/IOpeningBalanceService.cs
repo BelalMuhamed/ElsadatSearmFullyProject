@@ -12,7 +12,7 @@ namespace Application.Services.contract.Parties;
 public interface IOpeningBalanceService
 {
     /// <summary>The empty sheet.</summary>
-    Result<FileDownload> Template(OpeningBalanceParty party);
+    Task<Result<FileDownload>> TemplateAsync(OpeningBalanceParty party, CancellationToken cancellationToken = default);
 
     /// <summary>Checks the file and adds up its valid rows; nothing is saved (D61).</summary>
     Task<Result<OpeningBalancePreviewDto>> PreviewAsync(OpeningBalanceParty party, AttachmentUpload file, CancellationToken cancellationToken = default);

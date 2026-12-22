@@ -34,6 +34,12 @@ public interface IImportDefinition<TRow> where TRow : class
     /// <summary>The columns, in the template's order.</summary>
     IReadOnlyList<ImportField> Fields { get; }
 
+    /// <summary>The names the template and the errors file offer from the database; none by default.</summary>
+    /// <param name="language">The file's language, <c>ar</c> or <c>en</c>.</param>
+    /// <param name="cancellationToken">Cancels the database reads.</param>
+    Task<IReadOnlyList<ImportList>> ListsAsync(string language, CancellationToken cancellationToken)
+        => Task.FromResult<IReadOnlyList<ImportList>>([]);
+
     /// <summary>
     /// Reads one row: checks each cell (adding errors to <paramref name="row"/>) and returns the
     /// module's row, or null when the row has errors. No database calls here.

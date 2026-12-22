@@ -26,6 +26,10 @@ public sealed class SupplierImportDefinition(AppDbContext context, IAccountServi
         [PartyImport.Name(Columns), PartyImport.Phone(Columns), .. PartyImport.Place(Columns)];
 
     /// <inheritdoc />
+    public async Task<IReadOnlyList<ImportList>> ListsAsync(string language, CancellationToken cancellationToken)
+        => (await PartyRegions.LoadAsync(context, cancellationToken)).Lists(language);
+
+    /// <inheritdoc />
     public ImportedParty? Parse(ImportRowContext row)
         => PartyImport.Parse(row, PhoneNumbers.IsMobileOrLandline, "Party.InvalidSupplierPhone");
 

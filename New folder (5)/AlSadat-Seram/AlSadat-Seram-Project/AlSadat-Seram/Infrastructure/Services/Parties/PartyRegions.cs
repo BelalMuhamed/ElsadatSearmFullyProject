@@ -1,5 +1,6 @@
 using Application.Common;
 using Application.Common.Import;
+using Application.Services.contract.Import;
 using Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 
@@ -67,12 +68,46 @@ internal sealed class PartyRegions(IReadOnlyList<RegionGovernorate> governorates
             row.AddError(PartyImport.CityColumn, "Party.CityNotFound", cityName);
     }
 
-    /// <summary>The ones with this Arabic name; failing that, with this English one.</summary>
+    /// <summary>
+    /// What the template offers: the governorates with a city to pick, and each one's active cities, so nobody
+    /// has to guess how a name is written.
+    /// </summary>
+    /// <param name="language">The file's language.</param>
+    public IReadOnlyList<ImportList> Lists(string language)
+    {
+        var places = governorates
+            .Select(g => (
+                Name: LocalizedNames.Pick(g.NameAr, g.NameEn, language),
+                Cities: cities.Where(c => c.GovernorateId == g.Id && c.IsActive)
+                    .Select(c => LocalizedNames.Pick(c.NameAr, c.NameEn, language))
+                    .Order(StringComparer.CurrentCulture)
+                    .ToList()))
+            .Where(g => g.Cities.Count > 0)
+            .OrderBy(g => g.Name, StringComparer.CurrentCulture)
+            .ToList();
+        return
+        [
+            new(PartyImport.GovernorateColumn, [.. places.Select(g => new ImportListItem(g.Name))]),
+            new(PartyImport.CityColumn, [.. places.SelectMany(g => g.Cities.Select(c => new ImportListItem(c, g.Name)))], PartyImport.GovernorateColumn)
+        ];
+    }
+
+    /// <summary>
+    /// The ones with this Arabic name; failing that, with this English one; failing both, the same name with
+    /// the letters people swap («زفتي» for «زفتى»).
+    /// </summary>
     private static List<T> Named<T>(IEnumerable<T> all, string name, Func<T, string> nameAr, Func<T, string?> nameEn)
     {
-        var key = NameMatching.Key(name);
-        var arabic = all.Where(x => NameMatching.Key(nameAr(x)) == key).ToList();
-        return arabic.Count > 0 ? arabic : all.Where(x => nameEn(x) is { } en && NameMatching.Key(en) == key).ToList();
+        var list = all.ToList();
+        var exact = Same(NameMatching.Key);
+        return exact.Count > 0 ? exact : Same(NameMatching.Fold);
+
+        List<T> Same(Func<string, string> form)
+        {
+            var key = form(name);
+            var arabic = list.Where(x => form(nameAr(x)) == key).ToList();
+            return arabic.Count > 0 ? arabic : list.Where(x => nameEn(x) is { } en && form(en) == key).ToList();
+        }
     }
 
     private static IEnumerable<string> Names(RegionCity city) => city.NameEn is { } en ? [city.NameAr, en] : [city.NameAr];

@@ -92,7 +92,7 @@ public sealed class StockCountFileService(
     public async Task<Result<FileDownload>> TemplateAsync(int id, CancellationToken cancellationToken = default)
     {
         var definition = await DefinitionAsync(id, cancellationToken);
-        return definition.IsSuccess ? import.Template(definition.Data!) : Result<FileDownload>.FailureFrom(definition);
+        return definition.IsSuccess ? await import.TemplateAsync(definition.Data!, cancellationToken) : Result<FileDownload>.FailureFrom(definition);
     }
 
     /// <inheritdoc />

@@ -89,7 +89,8 @@ public sealed class PlumbersController(
     /// <summary>The empty import sheet.</summary>
     [HttpGet("import/template")]
     [Authorize(Policy = LoyaltyPermissions.PlumbersImport)]
-    public IActionResult ImportTemplate() => HandleFile(import.Template(importDefinition));
+    public async Task<IActionResult> ImportTemplate(CancellationToken cancellationToken)
+        => HandleFile(await import.TemplateAsync(importDefinition, cancellationToken));
 
     /// <summary>Checks an uploaded file; nothing is saved (D61).</summary>
     [HttpPost("import/preview")]

@@ -30,8 +30,11 @@ public static class NameMatching
             .FirstOrDefault();
     }
 
-    /// <summary>Letters people swap when writing Arabic become one: أ إ آ ا, ة ه, ى ي.</summary>
-    private static string Fold(string name)
+    /// <summary>
+    /// <see cref="Key"/> without accents, and with the letters people swap when writing Arabic as one:
+    /// أ إ آ ا, ة ه, ى ي («زفتي» is «زفتى»).
+    /// </summary>
+    public static string Fold(string name)
     {
         var text = new StringBuilder();
         foreach (var c in WithoutMarks(Key(name)))

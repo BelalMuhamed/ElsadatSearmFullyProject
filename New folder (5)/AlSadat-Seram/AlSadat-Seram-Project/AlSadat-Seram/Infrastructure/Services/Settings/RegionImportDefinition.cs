@@ -40,6 +40,18 @@ public sealed class RegionImportDefinition(AppDbContext context, ILocalizationSe
     ];
 
     /// <inheritdoc />
+    public async Task<IReadOnlyList<ImportList>> ListsAsync(string language, CancellationToken cancellationToken)
+    {
+        var governorates = await context.Governrate
+            .AsNoTracking()
+            .Where(g => g.IsActive)
+            .Select(g => new { g.NameAr, g.NameEn })
+            .ToListAsync(cancellationToken);
+        var names = governorates.Select(g => LocalizedNames.Pick(g.NameAr, g.NameEn, language)).Order(StringComparer.CurrentCulture);
+        return [new ImportList(GovernorateColumn, [.. names.Select(name => new ImportListItem(name))])];
+    }
+
+    /// <inheritdoc />
     public ImportedCity? Parse(ImportRowContext row)
     {
         var governorate = row.Text(GovernorateColumn, ILocalizedName.MaxLength);

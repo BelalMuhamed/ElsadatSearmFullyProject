@@ -19,7 +19,8 @@ public class PartyImportTests
             new(11, 1, "الشهداء", null, true),
             new(20, 2, "الشهداء", null, true),
             new(21, 2, "مدينة السادات", "Sadat City", true),
-            new(22, 2, "منوف", "Menouf", false)
+            new(22, 2, "منوف", "Menouf", false),
+            new(12, 1, "زفتى", "Zefta", true)
         ]);
 
     private static ImportRowContext Row(string? phone = "01001234567", string? type = "CustomerType.Merchant", string? discount = null)
@@ -72,6 +73,9 @@ public class PartyImportTests
     [InlineData(null, " tanta ", 10)]
     [InlineData("المنوفية", "الشهداء", 20)]
     [InlineData("gharbia", "الشهداء", 11)]
+    [InlineData("الغربية", "زفتي ", 12)]
+    [InlineData("الغربيه", "زفتى", 12)]
+    [InlineData(null, "مدينه السادات", 21)]
     [InlineData(null, null, null)]
     public void A_city_is_found_by_either_name(string? governorate, string? city, int? expected)
     {
@@ -105,6 +109,18 @@ public class PartyImportTests
     [InlineData("قنا", null)]
     public void The_nearest_name_is_suggested_only_when_near(string typed, string? expected)
         => Assert.Equal(expected, NameMatching.Closest(typed, ["مدينة السادات", "Sadat City", "طنطا"]));
+
+    [Fact]
+    public void The_template_offers_the_active_cities_of_each_governorate_together()
+    {
+        var lists = Regions.Lists("ar");
+
+        Assert.Equal(["الغربية", "المنوفية"], lists[0].Items.Select(i => i.Name));
+        Assert.Equal(PartyImport.GovernorateColumn, lists[1].GroupColumn);
+        Assert.Equal(["الغربية", "الغربية", "الغربية", "المنوفية", "المنوفية"], lists[1].Items.Select(i => i.Group));
+        Assert.DoesNotContain(lists[1].Items, i => i.Name == "منوف");
+        Assert.Contains(Regions.Lists("en")[1].Items, i => i == new Application.Services.contract.Import.ImportListItem("Zefta", "Gharbia"));
+    }
 
     [Fact]
     public void Codes_of_a_batch_follow_each_other()

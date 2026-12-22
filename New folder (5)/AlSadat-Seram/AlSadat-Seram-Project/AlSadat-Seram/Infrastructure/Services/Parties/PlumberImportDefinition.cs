@@ -41,6 +41,10 @@ public sealed class PlumberImportDefinition(AppDbContext context, IAuditTrail au
     ];
 
     /// <inheritdoc />
+    public async Task<IReadOnlyList<ImportList>> ListsAsync(string language, CancellationToken cancellationToken)
+        => (await PartyRegions.LoadAsync(context, cancellationToken)).Lists(language);
+
+    /// <inheritdoc />
     public ImportedPlumber? Parse(ImportRowContext row)
     {
         var specialty = row.Text(SpecialtyColumn, Plumber.SpecialtyMaxLength);

@@ -90,7 +90,8 @@ public sealed class RegionsController(
     /// <summary>An empty Excel file to fill with cities.</summary>
     [HttpGet("import/template")]
     [Authorize(Policy = AdminPermissions.RegionsCreate)]
-    public IActionResult ImportTemplate() => HandleFile(import.Template(importDefinition));
+    public async Task<IActionResult> ImportTemplate(CancellationToken cancellationToken)
+        => HandleFile(await import.TemplateAsync(importDefinition, cancellationToken));
 
     /// <summary>Checks an uploaded file; nothing is saved (D61).</summary>
     [HttpPost("import/preview")]

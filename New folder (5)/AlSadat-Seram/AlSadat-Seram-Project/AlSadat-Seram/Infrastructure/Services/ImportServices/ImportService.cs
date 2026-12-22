@@ -28,6 +28,7 @@ public sealed class ImportService(
     private const string TemplateSuffix = "-template";
     private const string ErrorsSuffix = "-errors-";
     private const string FileStampFormat = "yyyyMMdd-HHmm";
+    private const string NotInListKey = "Import.NotInList";
     private const string RequiredMark = " *";
     private const string FallbackFileName = "file.xlsx";
     private const string Arabic = "ar";
@@ -102,19 +103,27 @@ public sealed class ImportService(
             string.Join(CellLineBreak, row.Errors.Select(e => ErrorLine(definition, e))))).ToList();
 
         var content = ExcelImportWriter.Errors(localization.Resolve(definition.TitleKey), TemplateHeaders(definition),
-            localization.Resolve(ImportErrorCodes.ErrorsHeader), lines, IsArabic);
+            localization.Resolve(ImportErrorCodes.ErrorsHeader), lines, await ChoicesAsync(definition, cancellationToken), IsArabic);
         var stamp = CompanyClock.Now(timeProvider).ToString(FileStampFormat, CultureInfo.InvariantCulture);
         return Result<FileDownload>.Success(new FileDownload(content, $"{definition.FileNamePrefix}{ErrorsSuffix}{stamp}{Extension}", FileDownload.ExcelContentType));
     }
 
     /// <inheritdoc />
-    public Result<FileDownload> Template<TRow>(IImportDefinition<TRow> definition) where TRow : class
+    public async Task<Result<FileDownload>> TemplateAsync<TRow>(IImportDefinition<TRow> definition, CancellationToken cancellationToken = default) where TRow : class
     {
         ArgumentNullException.ThrowIfNull(definition);
         var content = ExcelImportWriter.Template(localization.Resolve(definition.TitleKey), TemplateHeaders(definition),
-            [.. definition.Fields.Select(f => f.OptionKeys?.Select(key => localization.Resolve(key)).ToList())], IsArabic);
+            await ChoicesAsync(definition, cancellationToken), IsArabic);
         return Result<FileDownload>.Success(new FileDownload(content, $"{definition.FileNamePrefix}{TemplateSuffix}{Extension}", FileDownload.ExcelContentType));
     }
+
+    /// <summary>What each column's cells choose from: its fixed words, or the names the module reads.</summary>
+    private async Task<ImportChoices> ChoicesAsync<TRow>(IImportDefinition<TRow> definition, CancellationToken cancellationToken) where TRow : class
+        => new(
+            [.. definition.Fields.Select(f => f.OptionKeys?.Select(key => localization.Resolve(key)).ToList())],
+            [.. definition.Fields.Select(f => f.Key)],
+            await definition.ListsAsync(localization.CurrentLanguage, cancellationToken),
+            localization.Resolve(NotInListKey));
 
     private bool IsArabic => localization.CurrentLanguage == Arabic;
 

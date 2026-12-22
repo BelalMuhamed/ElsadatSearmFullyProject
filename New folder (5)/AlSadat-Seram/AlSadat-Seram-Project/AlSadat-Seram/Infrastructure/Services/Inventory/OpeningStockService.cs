@@ -26,7 +26,7 @@ public sealed class OpeningStockService(
     public async Task<Result<FileDownload>> TemplateAsync(int warehouseId, CancellationToken cancellationToken = default)
     {
         var definition = await DefinitionAsync(warehouseId, cancellationToken);
-        return definition.IsSuccess ? import.Template(definition.Data!) : Result<FileDownload>.FailureFrom(definition);
+        return definition.IsSuccess ? await import.TemplateAsync(definition.Data!, cancellationToken) : Result<FileDownload>.FailureFrom(definition);
     }
 
     /// <inheritdoc />

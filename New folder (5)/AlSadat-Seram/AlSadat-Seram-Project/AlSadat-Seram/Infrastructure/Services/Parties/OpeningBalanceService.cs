@@ -22,7 +22,8 @@ public sealed class OpeningBalanceService(
     TimeProvider clock) : IOpeningBalanceService
 {
     /// <inheritdoc />
-    public Result<FileDownload> Template(OpeningBalanceParty party) => import.Template(Definition(party));
+    public Task<Result<FileDownload>> TemplateAsync(OpeningBalanceParty party, CancellationToken cancellationToken = default)
+        => import.TemplateAsync(Definition(party), cancellationToken);
 
     /// <inheritdoc />
     public async Task<Result<OpeningBalancePreviewDto>> PreviewAsync(
