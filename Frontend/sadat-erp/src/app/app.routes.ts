@@ -1,7 +1,7 @@
 import { isDevMode } from '@angular/core';
 import { Params, Route, Routes } from '@angular/router';
 import { authGuard, guestGuard, permissionGuard } from './core/auth/auth.guards';
-import { AccountingPermissions, AdminPermissions, InventoryPermissions } from './core/permissions/permission-codes';
+import { AccountingPermissions, AdminPermissions, InventoryPermissions, SalesPermissions } from './core/permissions/permission-codes';
 import { navGroups } from './layout/nav/nav-items';
 import { saveBeforeLeavingGuard, unsavedChangesGuard } from './shared/forms/unsaved-changes';
 import { defaultFiltersGuard } from './shared/list/list-query';
@@ -30,6 +30,10 @@ const screens: Readonly<Record<string, Route['loadComponent']>> = {
   'accounts/journal/:id': () => import('./features/journal/entry-page').then((m) => m.EntryPage),
   'accounts/statement/:id': () => import('./features/accounts/statement-page').then((m) => m.StatementPage),
   'accounts/chart': () => import('./features/accounts/chart-page').then((m) => m.ChartPage),
+  'sales/customers': () => import('./features/customers/customers-page').then((m) => m.CustomersPage),
+  'sales/customers/import': () => import('./features/customers/customers-import-page').then((m) => m.CustomersImportPage),
+  'sales/customers/opening-balances': () => import('./features/customers/opening-balances-page').then((m) => m.OpeningBalancesPage),
+  'sales/customers/:id': () => import('./features/customers/customer-file-page').then((m) => m.CustomerFilePage),
   'stores/stock': () => import('./features/stock/stock-matrix-page').then((m) => m.StockMatrixPage),
   'stores/warehouses': () => import('./features/warehouses/warehouses-page').then((m) => m.WarehousesPage),
   'stores/warehouses/:id/opening-stock': () => import('./features/warehouses/opening-stock-page').then((m) => m.OpeningStockPage),
@@ -124,6 +128,9 @@ export const routes: Routes = [
       page('accounts/journal/new', $localize`:@@route.newJournalEntry:قيد يدوي جديد`, AccountingPermissions.journalCreate),
       page('accounts/journal/:id', $localize`:@@route.journalEntry:قيد يومية`, AccountingPermissions.journalView),
       page('accounts/statement/:id', $localize`:@@route.accountStatement:كشف حساب`, AccountingPermissions.accountsView),
+      page('sales/customers/import', $localize`:@@route.customersImport:استيراد عملاء`, SalesPermissions.customersImport),
+      page('sales/customers/opening-balances', $localize`:@@openingBalances.title:أرصدة ونقاط أول التشغيل`, SalesPermissions.customersImport),
+      page('sales/customers/:id', $localize`:@@route.customerFile:ملف العميل`, SalesPermissions.customersView),
       page('stores/products/import', $localize`:@@route.productsImport:استيراد منتجات`, InventoryPermissions.productsImport),
       page('stores/products/:id', $localize`:@@route.productFile:ملف المنتج`, InventoryPermissions.productsView),
       page('stores/warehouses/:id/opening-stock', $localize`:@@route.openingStock:رصيد افتتاحي`, InventoryPermissions.warehousesUpdate),

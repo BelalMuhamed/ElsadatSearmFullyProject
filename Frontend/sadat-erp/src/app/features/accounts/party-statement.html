@@ -1,0 +1,77 @@
+<sr-table
+  [caption]="title()"
+  [columns]="columns"
+  [rows]="rows()"
+  [rowKey]="rowKey"
+  [rowTone]="rowTone"
+  [totals]="totals()"
+  i18n-totalsLabel="@@statement.periodTotal"
+  totalsLabel="إجمالي الفترة"
+  [loading]="loading()"
+  [error]="error()"
+  (retry)="reload()"
+  i18n-errorHeading="@@statement.loadFailed"
+  errorHeading="مقدرناش نجيب كشف الحساب"
+  [page]="page()"
+  [pageSize]="pageSize()"
+  [total]="statement()?.lines?.totalCount ?? null"
+  (pageChange)="setPage($event)"
+  (pageSizeChange)="setPageSize($event)"
+  minWidth="820px"
+>
+  <div srTableHead class="head">
+    <sr-filter-dates
+      i18n-label="@@statement.period"
+      label="الفترة"
+      [maxDate]="today"
+      [from]="shownFrom()"
+      [to]="shownTo()"
+      (fromChange)="setDate('from', $event)"
+      (toChange)="setDate('to', $event)"
+    />
+    @if (statement()) {
+      <span class="actions">
+        @if (canExport()) {
+          <button srButton size="sm" type="button" (click)="export()" i18n="@@export.button">تصدير Excel / PDF</button>
+        }
+        <button srButton size="sm" type="button" [loading]="printing()" (click)="print()" i18n="@@statement.print">اطبع A4</button>
+      </span>
+    }
+  </div>
+
+  <ng-template srCell="entryDate" [srCellOf]="rows()" let-row>
+    <span class="soft">{{ day(row.entryDate) }}</span>
+  </ng-template>
+
+  <ng-template srCell="entryNumber" [srCellOf]="rows()" let-row>
+    @if (row.entryNumber && canOpenEntry()) {
+      <a class="mono gold" [routerLink]="['/accounts/journal', row.entryId]"><bdi>{{ row.entryNumber }}</bdi></a>
+    } @else {
+      <bdi class="mono" [class.faint]="isOpening(row)">{{ row.entryNumber || '—' }}</bdi>
+    }
+  </ng-template>
+
+  <ng-template srCell="description" [srCellOf]="rows()" let-row>
+    <span [class.strong]="isOpening(row)">{{ row.description || '—' }}</span>
+  </ng-template>
+
+  <ng-template srCell="debit" [srCellOf]="rows()" let-row>
+    @if (row.debit) {
+      {{ money(row.debit) }}
+    } @else {
+      <span class="faint">—</span>
+    }
+  </ng-template>
+
+  <ng-template srCell="credit" [srCellOf]="rows()" let-row>
+    @if (row.credit) {
+      <span class="ok">{{ money(row.credit) }}</span>
+    } @else {
+      <span class="faint">—</span>
+    }
+  </ng-template>
+
+  <ng-template srCell="balance" [srCellOf]="rows()" let-row>
+    <bdi [class.strong]="isOpening(row)">{{ money(row.balance) }}</bdi>
+  </ng-template>
+</sr-table>

@@ -310,6 +310,14 @@ describe('ChartPage (screen 39)', () => {
     expect(button('تعديل الاسم')!.getAttribute('aria-disabled')).toBe('true');
     expect(text(root())).toContain('الحساب ده بتاع الحاج سيد، فاسمه بيتغير من ملفه.');
     expect(text(root().querySelector('.panel')!)).toContain('حساب العميل: الحاج سيد');
+    expect(root().querySelector('.panel dd a')).toBeNull(); // no customers permission
+  });
+
+  it('a customer’s account opens their file', async () => {
+    held.add('Sales.Customers.View');
+    details[7] = detail(7, { linkedParty: { kind: 'Customer', id: '12', name: 'الحاج سيد' } });
+    await open('?id=7');
+    expect(root().querySelector('.panel dd a')!.getAttribute('href')).toBe('/sales/customers/12');
   });
 
   it('asks before stopping an account (D115), and restarts a stopped one without asking', async () => {

@@ -186,7 +186,13 @@
           @if (partyText(account); as party) {
             <div class="fact">
               <dt i18n="@@accounts.owner">صاحبه</dt>
-              <dd>{{ party }}</dd>
+              <dd>
+                @if (partyLink(account); as link) {
+                  <a class="gold" [routerLink]="link">{{ party }}</a>
+                } @else {
+                  {{ party }}
+                }
+              </dd>
             </div>
           }
         </dl>

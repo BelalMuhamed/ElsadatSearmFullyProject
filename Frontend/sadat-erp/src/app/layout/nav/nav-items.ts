@@ -54,7 +54,7 @@ export const navGroups: readonly NavGroup[] = [
       { path: 'invoices', label: $localize`:@@nav.sales.invoices:فواتير البيع` },
       { path: 'invoices/new', label: $localize`:@@nav.sales.new:فاتورة جديدة` },
       { path: 'returns', label: $localize`:@@nav.sales.returns:مرتجعات البيع` },
-      { path: 'customers', label: $localize`:@@nav.sales.customers:العملاء` },
+      { path: 'customers', label: $localize`:@@nav.sales.customers:العملاء`, permission: 'Sales.Customers.View' },
       { path: 'discounts', label: $localize`:@@nav.sales.discounts:الخصومات العامة` },
     ],
   },

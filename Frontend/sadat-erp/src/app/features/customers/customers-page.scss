@@ -1,0 +1,27 @@
+// Screen 26 — the customers (Customers.dc.html).
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.name {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    color: var(--sr-gold);
+    text-decoration: underline;
+  }
+
+  // A suspended customer stays in the list, faded.
+  &.off {
+    opacity: 0.6;
+  }
+}
+
+sr-customer-balance {
+  font-weight: 600;
+}

@@ -87,6 +87,20 @@ export const InventoryPermissions = {
   warehousesDeactivate: 'Inventory.Warehouses.Deactivate',
 } as const;
 
+/** Sales codes the screens built so far ask about (`Domain/Common/SalesPermissions.cs`, D156). */
+export const SalesPermissions = {
+  /** The list and the file, without any money. */
+  customersView: 'Sales.Customers.View',
+  /** Balances, statements, and the opening balances with `customersImport`. */
+  customersViewBalance: 'Sales.Customers.ViewBalance',
+  customersCreate: 'Sales.Customers.Create',
+  customersUpdate: 'Sales.Customers.Update',
+  customersImport: 'Sales.Customers.Import',
+  customersExport: 'Sales.Customers.Export',
+  /** Sensitive (▲): suspending and reactivating a customer and their login (D157). */
+  customersDeactivate: 'Sales.Customers.Deactivate',
+} as const;
+
 /** HR codes the screens built so far ask about (`Domain/Common/DepartmentPermissions.cs`, D100). */
 export const HrPermissions = {
   departmentsView: 'HR.Departments.View',

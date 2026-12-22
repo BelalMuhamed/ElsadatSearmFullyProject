@@ -1,0 +1,129 @@
+<sr-page-header [crumbs]="crumbs()" />
+
+@if (error(); as failure) {
+  <sr-state kind="error" i18n-heading="@@customerFile.loadFailed" heading="مقدرناش نفتح ملف العميل" [error]="failure" [retryable]="failure.status !== 404" (retry)="reload()">
+    <a srButton routerLink="/sales/customers" i18n="@@customerFile.back">كل العملاء</a>
+  </sr-state>
+} @else if (customer(); as shown) {
+  <header class="head">
+    <span class="avatar" aria-hidden="true">{{ initials(shown.name) }}</span>
+    <div class="titles">
+      <h1 class="h1">
+        {{ shown.name }}
+        @if (shown.status === 'Suspended') {
+          <sr-chip i18n="@@users.suspendedStatus">موقوف</sr-chip>
+        }
+      </h1>
+      <p class="sub">
+        {{ typeNames[shown.type] }}
+        @if (shown.cityName) {
+          · {{ shown.cityName }}
+        }
+        · <bdi class="mono">{{ shown.phone }}</bdi>
+        @if (discountText()) {
+          · {{ discountText() }}
+        }
+      </p>
+    </div>
+    @if (shown.balance !== null) {
+      <div class="figure">
+        <span class="dim" i18n="@@customers.balance">الرصيد المالي</span>
+        <b><sr-customer-balance [value]="shown.balance" /> <small class="muted" i18n="@@customerFile.currency">ج.م</small></b>
+      </div>
+    }
+    <div class="figure">
+      <span class="dim" i18n="@@products.points">النقاط</span>
+      <b class="pts">{{ shown.points | srNumber }}</b>
+    </div>
+    @if (canUpdate() || canSuspend()) {
+      <div class="actions">
+        @if (canUpdate()) {
+          <button srButton type="button" (click)="edit()" i18n="@@customerFile.edit">عدّل البيانات</button>
+        }
+        @if (canSuspend()) {
+          @if (shown.status === 'Active') {
+            <button srButton variant="ghost" type="button" (click)="setActive(false)" i18n="@@customers.suspend">أوقف العميل</button>
+          } @else {
+            <button srButton type="button" (click)="setActive(true)" i18n="@@customers.reactivate">رجّع العميل</button>
+          }
+        }
+      </div>
+    }
+  </header>
+
+  @if (shown.status === 'Suspended') {
+    <sr-note tone="warn">
+      <ng-container i18n="@@customerFile.suspendedNote">العميل موقوف: مش هيظهر في فاتورة جديدة ومش بيدخل التطبيق. التحصيل منه شغال.</ng-container>
+      @if (shown.suspendedReason) {
+        <br /><ng-container i18n="@@customerFile.suspendedReason">السبب: {{ shown.suspendedReason }}</ng-container>
+      }
+    </sr-note>
+  }
+
+  <div class="columns">
+    <div class="main">
+      <sr-tabs #tabList class="tabs" [ariaLabel]="shown.name" [tabs]="tabs()" [selected]="tab()" (selectedChange)="openTab($event)" />
+      <section role="tabpanel" [id]="tabList.panelId(tab())" [attr.aria-labelledby]="tabList.tabId(tab())">
+        @switch (tab()) {
+          @case ('statement') {
+            <sr-party-statement [path]="'customers/' + shown.id + '/statement'" [name]="shown.name" [canExport]="canExport()" />
+          }
+          @case ('points') {
+            <sr-points-history [path]="'customers/' + shown.id + '/points'" />
+          }
+          @default {
+            <sr-card>
+              <dl>
+                <dt i18n="@@customers.type">النوع</dt>
+                <dd>{{ typeNames[shown.type] }}</dd>
+                <dt i18n="@@customers.phone">الموبايل</dt>
+                <dd><bdi class="mono">{{ shown.phone }}</bdi></dd>
+                <dt i18n="@@customers.governorate">المحافظة</dt>
+                <dd>{{ shown.governorateName ?? '—' }}</dd>
+                <dt i18n="@@customers.city">المدينة</dt>
+                <dd>{{ shown.cityName ?? '—' }}</dd>
+                <dt i18n="@@customers.address">العنوان</dt>
+                <dd>{{ shown.address || '—' }}</dd>
+                <dt i18n="@@customerFile.discountsLabel">الخصومات</dt>
+                <dd>
+                  <ol>
+                    @for (discount of shown.discounts; track discount.order) {
+                      <li>{{ discountLine(discount) }}</li>
+                    }
+                  </ol>
+                </dd>
+                <dt i18n="@@customerFile.lastLogin">آخر دخول للتطبيق</dt>
+                <dd>
+                  @if (shown.lastLoginAt) {
+                    {{ shown.lastLoginAt | srWhen }}
+                  } @else {
+                    <ng-container i18n="@@customerFile.neverLoggedIn">لسه مدخلش</ng-container>
+                  }
+                </dd>
+                <dt i18n="@@customerFile.added">اتضاف</dt>
+                <dd>
+                  {{ shown.createdAt | srDate }}
+                  @if (shown.createdBy) {
+                    · {{ shown.createdBy }}
+                  }
+                </dd>
+              </dl>
+            </sr-card>
+          }
+        }
+      </section>
+    </div>
+
+    @if (invoicePoints(); as points) {
+      <sr-card class="side" i18n-heading="@@customerFile.monthPoints" heading="النقاط الشهر ده">
+        <p class="line">
+          <span i18n="@@customerFile.fromInvoices">من الفواتير</span>
+          <b class="pts" dir="ltr">{{ points }}</b>
+        </p>
+      </sr-card>
+    }
+  </div>
+} @else {
+  <sr-skeleton height="94px" />
+  <sr-skeleton height="360px" />
+}

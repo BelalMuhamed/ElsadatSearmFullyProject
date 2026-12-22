@@ -49,6 +49,7 @@ const sources: readonly { readonly value: JournalSource; readonly label: string 
   { value: 'Custody', label: $localize`:@@journal.source.custody:عهدة` },
   { value: 'StockCount', label: $localize`:@@journal.source.stockCount:جرد` },
   { value: 'OpeningStock', label: $localize`:@@journal.source.openingStock:رصيد افتتاحي` },
+  { value: 'OpeningBalance', label: $localize`:@@journal.source.openingBalance:أرصدة افتتاحية` },
   { value: 'Gifts', label: $localize`:@@journal.source.gifts:هدايا` },
 ];
 

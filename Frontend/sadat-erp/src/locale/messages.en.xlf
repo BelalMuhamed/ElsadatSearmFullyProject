@@ -12834,5 +12834,976 @@
         <target>What will happen</target>
       </segment>
     </unit>
+    <unit id="route.customersImport">
+      <notes>
+        <note category="location">src/app/app.routes.ts:131</note>
+      </notes>
+      <segment>
+        <source>استيراد عملاء</source>
+        <target>Import customers</target>
+      </segment>
+    </unit>
+    <unit id="openingBalances.title">
+      <notes>
+        <note category="location">src/app/app.routes.ts:132</note>
+        <note category="location">src/app/features/customers/opening-balances-page.ts:59</note>
+      </notes>
+      <segment>
+        <source>أرصدة ونقاط أول التشغيل</source>
+        <target>Opening balances and points</target>
+      </segment>
+    </unit>
+    <unit id="route.customerFile">
+      <notes>
+        <note category="location">src/app/app.routes.ts:133</note>
+        <note category="location">src/app/features/customers/customer-file-page.ts:105</note>
+      </notes>
+      <segment>
+        <source>ملف العميل</source>
+        <target>Customer file</target>
+      </segment>
+    </unit>
+    <unit id="statement.periodTotal">
+      <notes>
+        <note category="location">src/app/features/accounts/party-statement.html:9,11</note>
+      </notes>
+      <segment>
+        <source>إجمالي الفترة</source>
+        <target>Period total</target>
+      </segment>
+    </unit>
+    <unit id="customers.suspendTitle">
+      <notes>
+        <note category="location">src/app/features/customers/customer-actions.ts:38</note>
+      </notes>
+      <segment>
+        <source>توقف العميل «<ph id="0" equiv="name" disp="name"/>»؟</source>
+        <target>Suspend customer "<ph id="0" equiv="name" disp="name"/>"?</target>
+      </segment>
+    </unit>
+    <unit id="customers.suspendText">
+      <notes>
+        <note category="location">src/app/features/customers/customer-actions.ts:39</note>
+      </notes>
+      <segment>
+        <source>مش هيظهر في فاتورة جديدة، وهيطلع من التطبيق ومش هيقدر يدخل. كشف حسابه ونقاطه والتحصيل منه يفضلوا شغالين.</source>
+        <target>They won't be offered on a new invoice, and they'll be signed out of the app and unable to sign in. Their statement, points and collecting from them keep working.</target>
+      </segment>
+    </unit>
+    <unit id="customers.suspend">
+      <notes>
+        <note category="location">src/app/features/customers/customer-actions.ts:42</note>
+        <note category="location">src/app/features/customers/customer-file-page.html:45,47</note>
+        <note category="location">src/app/features/customers/customers-page.ts:146</note>
+      </notes>
+      <segment>
+        <source>أوقف العميل</source>
+        <target>Suspend customer</target>
+      </segment>
+    </unit>
+    <unit id="customers.suspended">
+      <notes>
+        <note category="location">src/app/features/customers/customer-actions.ts:45</note>
+      </notes>
+      <segment>
+        <source>العميل «<ph id="0" equiv="name" disp="name"/>» اتوقف.</source>
+        <target>Customer "<ph id="0" equiv="name" disp="name"/>" suspended.</target>
+      </segment>
+    </unit>
+    <unit id="customers.reactivateTitle">
+      <notes>
+        <note category="location">src/app/features/customers/customer-actions.ts:50</note>
+      </notes>
+      <segment>
+        <source>ترجّع العميل «<ph id="0" equiv="name" disp="name"/>»؟</source>
+        <target>Reactivate customer "<ph id="0" equiv="name" disp="name"/>"?</target>
+      </segment>
+    </unit>
+    <unit id="customers.reactivateText">
+      <notes>
+        <note category="location">src/app/features/customers/customer-actions.ts:51</note>
+      </notes>
+      <segment>
+        <source>هيظهر في الفواتير الجديدة، ويقدر يدخل التطبيق بنفس كلمة المرور.</source>
+        <target>They'll be offered on new invoices and can sign in to the app with the same password.</target>
+      </segment>
+    </unit>
+    <unit id="customers.reactivate">
+      <notes>
+        <note category="location">src/app/features/customers/customer-actions.ts:52</note>
+        <note category="location">src/app/features/customers/customer-file-page.html:47,50</note>
+        <note category="location">src/app/features/customers/customers-page.ts:147</note>
+      </notes>
+      <segment>
+        <source>رجّع العميل</source>
+        <target>Reactivate customer</target>
+      </segment>
+    </unit>
+    <unit id="customers.reactivated">
+      <notes>
+        <note category="location">src/app/features/customers/customer-actions.ts:54</note>
+      </notes>
+      <segment>
+        <source>العميل «<ph id="0" equiv="name" disp="name"/>» رجع.</source>
+        <target>Customer "<ph id="0" equiv="name" disp="name"/>" reactivated.</target>
+      </segment>
+    </unit>
+    <unit id="customers.zero">
+      <notes>
+        <note category="location">src/app/features/customers/customer-balance.ts:21</note>
+        <note category="location">src/app/features/customers/customers-page.ts:82</note>
+      </notes>
+      <segment>
+        <source>صفر</source>
+        <target>Zero</target>
+      </segment>
+    </unit>
+    <unit id="customers.owes">
+      <notes>
+        <note category="location">src/app/features/customers/customer-balance.ts:24</note>
+      </notes>
+      <segment>
+        <source>عليه <ph id="0" equiv="amount" disp="amount"/></source>
+        <target>Owes <ph id="0" equiv="amount" disp="amount"/></target>
+      </segment>
+    </unit>
+    <unit id="customers.credit">
+      <notes>
+        <note category="location">src/app/features/customers/customer-balance.ts:24</note>
+      </notes>
+      <segment>
+        <source>ليه <ph id="0" equiv="amount" disp="amount"/></source>
+        <target>In credit <ph id="0" equiv="amount" disp="amount"/></target>
+      </segment>
+    </unit>
+    <unit id="customers.name">
+      <notes>
+        <note category="location">src/app/features/customers/customer-drawer.html:14,15</note>
+        <note category="location">src/app/features/customers/customers-page.ts:114</note>
+      </notes>
+      <segment>
+        <source>الاسم</source>
+        <target>Name</target>
+      </segment>
+    </unit>
+    <unit id="customer.nameHint">
+      <notes>
+        <note category="location">src/app/features/customers/customer-drawer.html:16,17</note>
+      </notes>
+      <segment>
+        <source>بيتكتب زي ما هو — مفيش نسخة إنجليزي للأسامي</source>
+        <target>Written as it is — names have no English version</target>
+      </segment>
+    </unit>
+    <unit id="customers.phone">
+      <notes>
+        <note category="location">src/app/features/customers/customer-drawer.html:25,27</note>
+        <note category="location">src/app/features/customers/customer-file-page.html:79,80</note>
+        <note category="location">src/app/features/customers/customers-page.ts:116</note>
+      </notes>
+      <segment>
+        <source>الموبايل</source>
+        <target>Mobile</target>
+      </segment>
+    </unit>
+    <unit id="customer.phoneHint">
+      <notes>
+        <note category="location">src/app/features/customers/customer-drawer.html:28,29</note>
+      </notes>
+      <segment>
+        <source>هو اسم الدخول على التطبيق</source>
+        <target>It is their sign-in name on the app</target>
+      </segment>
+    </unit>
+    <unit id="customer.openOwner">
+      <notes>
+        <note category="location">src/app/features/customers/customer-drawer.html:34,38</note>
+      </notes>
+      <segment>
+        <source>افتح ملفه</source>
+        <target>Open their file</target>
+      </segment>
+    </unit>
+    <unit id="customers.type">
+      <notes>
+        <note category="location">src/app/features/customers/customer-drawer.html:39</note>
+        <note category="location">src/app/features/customers/customer-drawer.html:40</note>
+        <note category="location">src/app/features/customers/customer-file-page.html:77,78</note>
+        <note category="location">src/app/features/customers/customers-page.html:23,24</note>
+        <note category="location">src/app/features/customers/customers-page.ts:115</note>
+      </notes>
+      <segment>
+        <source>النوع</source>
+        <target>Type</target>
+      </segment>
+    </unit>
+    <unit id="customers.governorate">
+      <notes>
+        <note category="location">src/app/features/customers/customer-drawer.html:47,48</note>
+        <note category="location">src/app/features/customers/customer-file-page.html:81,82</note>
+        <note category="location">src/app/features/customers/customers-page.html:30,32</note>
+        <note category="location">src/app/features/customers/customers-page.ts:128</note>
+      </notes>
+      <segment>
+        <source>المحافظة</source>
+        <target>Governorate</target>
+      </segment>
+    </unit>
+    <unit id="customers.city">
+      <notes>
+        <note category="location">src/app/features/customers/customer-drawer.html:55</note>
+        <note category="location">src/app/features/customers/customer-file-page.html:83,84</note>
+        <note category="location">src/app/features/customers/customers-page.html:40,41</note>
+        <note category="location">src/app/features/customers/customers-page.ts:117</note>
+      </notes>
+      <segment>
+        <source>المدينة</source>
+        <target>City</target>
+      </segment>
+    </unit>
+    <unit id="customers.address">
+      <notes>
+        <note category="location">src/app/features/customers/customer-drawer.html:65</note>
+        <note category="location">src/app/features/customers/customer-file-page.html:85,86</note>
+        <note category="location">src/app/features/customers/customers-page.ts:130</note>
+      </notes>
+      <segment>
+        <source>العنوان</source>
+        <target>Address</target>
+      </segment>
+    </unit>
+    <unit id="customer.discounts">
+      <notes>
+        <note category="location">src/app/features/customers/customer-drawer.html:70,71</note>
+      </notes>
+      <segment>
+        <source>خصومات خاصة بالعميل ده</source>
+        <target>This customer's own discounts</target>
+      </segment>
+    </unit>
+    <unit id="customer.first">
+      <notes>
+        <note category="location">src/app/features/customers/customer-drawer.html:72</note>
+      </notes>
+      <segment>
+        <source>الأول</source>
+        <target>First</target>
+      </segment>
+    </unit>
+    <unit id="customer.second">
+      <notes>
+        <note category="location">src/app/features/customers/customer-drawer.html:75</note>
+      </notes>
+      <segment>
+        <source>التاني</source>
+        <target>Second</target>
+      </segment>
+    </unit>
+    <unit id="customer.third">
+      <notes>
+        <note category="location">src/app/features/customers/customer-drawer.html:78</note>
+      </notes>
+      <segment>
+        <source>التالت</source>
+        <target>Third</target>
+      </segment>
+    </unit>
+    <unit id="customer.discountsHint">
+      <notes>
+        <note category="location">src/app/features/customers/customer-drawer.html:82,84</note>
+      </notes>
+      <segment>
+        <source>الخانة الفاضية بتاخد الخصم العام تلقائي، و٠ يعني من غير خصم</source>
+        <target>An empty box takes the general discount; 0 means no discount</target>
+      </segment>
+    </unit>
+    <unit id="customer.save">
+      <notes>
+        <note category="location">src/app/features/customers/customer-drawer.html:86,87</note>
+      </notes>
+      <segment>
+        <source>احفظ العميل</source>
+        <target>Save customer</target>
+      </segment>
+    </unit>
+    <unit id="customer.editTitle">
+      <notes>
+        <note category="location">src/app/features/customers/customer-drawer.ts:49</note>
+      </notes>
+      <segment>
+        <source>تعديل العميل</source>
+        <target>Edit customer</target>
+      </segment>
+    </unit>
+    <unit id="customer.newTitle">
+      <notes>
+        <note category="location">src/app/features/customers/customer-drawer.ts:49</note>
+      </notes>
+      <segment>
+        <source>عميل جديد</source>
+        <target>New customer</target>
+      </segment>
+    </unit>
+    <unit id="customer.general">
+      <notes>
+        <note category="location">src/app/features/customers/customer-drawer.ts:91</note>
+      </notes>
+      <segment>
+        <source>العام</source>
+        <target>General</target>
+      </segment>
+    </unit>
+    <unit id="customer.generalPercent">
+      <notes>
+        <note category="location">src/app/features/customers/customer-drawer.ts:92</note>
+      </notes>
+      <segment>
+        <source>العام <ph id="0" equiv="percent" disp="formatNumber(this.language.intlLocale(), percent)"/>٪</source>
+        <target>General <ph id="0" equiv="percent" disp="formatNumber(this.language.intlLocale(), percent)"/>%</target>
+      </segment>
+    </unit>
+    <unit id="customer.leaveText">
+      <notes>
+        <note category="location">src/app/features/customers/customer-drawer.ts:111</note>
+      </notes>
+      <segment>
+        <source>اللي كتبته في العميل ده هيروح.</source>
+        <target>What you typed for this customer will be lost.</target>
+      </segment>
+    </unit>
+    <unit id="customer.phoneTaken">
+      <notes>
+        <note category="location">src/app/features/customers/customer-drawer.ts:145</note>
+      </notes>
+      <segment>
+        <source>الرقم ده متسجل قبل كده باسم «<ph id="0" equiv="name" disp="owner.name"/>».</source>
+        <target>This number is already registered to "<ph id="0" equiv="name" disp="owner.name"/>".</target>
+      </segment>
+    </unit>
+    <unit id="customer.phoneInUse">
+      <notes>
+        <note category="location">src/app/features/customers/customer-drawer.ts:146</note>
+      </notes>
+      <segment>
+        <source>الرقم ده متسجل لحساب تاني.</source>
+        <target>This number belongs to another account.</target>
+      </segment>
+    </unit>
+    <unit id="customer.created">
+      <notes>
+        <note category="location">src/app/features/customers/customer-drawer.ts:164</note>
+      </notes>
+      <segment>
+        <source>اتضاف العميل. يدخل التطبيق بموبايله، وكلمة المرور الأولى الموبايل وبعده أول حرف من اسمه.</source>
+        <target>Customer added. They sign in with their mobile number; the first password is the number followed by the first letter of their name.</target>
+      </segment>
+    </unit>
+    <unit id="customer.saved">
+      <notes>
+        <note category="location">src/app/features/customers/customer-drawer.ts:167</note>
+      </notes>
+      <segment>
+        <source>اتحفظ العميل.</source>
+        <target>Customer saved.</target>
+      </segment>
+    </unit>
+    <unit id="customer.savedPhone">
+      <notes>
+        <note category="location">src/app/features/customers/customer-drawer.ts:168</note>
+      </notes>
+      <segment>
+        <source>اتحفظ، واسم الدخول بقى الرقم الجديد.</source>
+        <target>Saved. They now sign in with the new number.</target>
+      </segment>
+    </unit>
+    <unit id="customerFile.loadFailed">
+      <notes>
+        <note category="location">src/app/features/customers/customer-file-page.html:4</note>
+      </notes>
+      <segment>
+        <source>مقدرناش نفتح ملف العميل</source>
+        <target>We couldn't open the customer's file</target>
+      </segment>
+    </unit>
+    <unit id="customerFile.back">
+      <notes>
+        <note category="location">src/app/features/customers/customer-file-page.html:5,7</note>
+      </notes>
+      <segment>
+        <source>كل العملاء</source>
+        <target>All customers</target>
+      </segment>
+    </unit>
+    <unit id="customers.balance">
+      <notes>
+        <note category="location">src/app/features/customers/customer-file-page.html:30,31</note>
+        <note category="location">src/app/features/customers/customers-page.html:55,57</note>
+        <note category="location">src/app/features/customers/customers-page.ts:111</note>
+      </notes>
+      <segment>
+        <source>الرصيد المالي</source>
+        <target>Balance</target>
+      </segment>
+    </unit>
+    <unit id="customerFile.currency">
+      <notes>
+        <note category="location">src/app/features/customers/customer-file-page.html:31,34</note>
+      </notes>
+      <segment>
+        <source>ج.م</source>
+        <target>EGP</target>
+      </segment>
+    </unit>
+    <unit id="customerFile.edit">
+      <notes>
+        <note category="location">src/app/features/customers/customer-file-page.html:41,43</note>
+      </notes>
+      <segment>
+        <source>عدّل البيانات</source>
+        <target>Edit details</target>
+      </segment>
+    </unit>
+    <unit id="customerFile.suspendedNote">
+      <notes>
+        <note category="location">src/app/features/customers/customer-file-page.html:56,57</note>
+      </notes>
+      <segment>
+        <source>العميل موقوف: مش هيظهر في فاتورة جديدة ومش بيدخل التطبيق. التحصيل منه شغال.</source>
+        <target>This customer is suspended: they aren't offered on a new invoice and can't sign in to the app. Collecting from them still works.</target>
+      </segment>
+    </unit>
+    <unit id="customerFile.suspendedReason">
+      <notes>
+        <note category="location">src/app/features/customers/customer-file-page.html:58,59</note>
+      </notes>
+      <segment>
+        <source>السبب: <ph id="0" equiv="INTERPOLATION" disp="{{ shown.suspendedReason }}"/></source>
+        <target>Reason: <ph id="0" equiv="INTERPOLATION" disp="{{ shown.suspendedReason }}"/></target>
+      </segment>
+    </unit>
+    <unit id="customerFile.discountsLabel">
+      <notes>
+        <note category="location">src/app/features/customers/customer-file-page.html:87,89</note>
+      </notes>
+      <segment>
+        <source>الخصومات</source>
+        <target>Discounts</target>
+      </segment>
+    </unit>
+    <unit id="customerFile.lastLogin">
+      <notes>
+        <note category="location">src/app/features/customers/customer-file-page.html:95,97</note>
+      </notes>
+      <segment>
+        <source>آخر دخول للتطبيق</source>
+        <target>Last app sign-in</target>
+      </segment>
+    </unit>
+    <unit id="customerFile.neverLoggedIn">
+      <notes>
+        <note category="location">src/app/features/customers/customer-file-page.html:100,102</note>
+      </notes>
+      <segment>
+        <source>لسه مدخلش</source>
+        <target>Never signed in</target>
+      </segment>
+    </unit>
+    <unit id="customerFile.added">
+      <notes>
+        <note category="location">src/app/features/customers/customer-file-page.html:103,105</note>
+      </notes>
+      <segment>
+        <source>اتضاف</source>
+        <target>Added</target>
+      </segment>
+    </unit>
+    <unit id="customerFile.monthPoints">
+      <notes>
+        <note category="location">src/app/features/customers/customer-file-page.html:118,120</note>
+      </notes>
+      <segment>
+        <source>النقاط الشهر ده</source>
+        <target>Points this month</target>
+      </segment>
+    </unit>
+    <unit id="customerFile.fromInvoices">
+      <notes>
+        <note category="location">src/app/features/customers/customer-file-page.html:120,121</note>
+      </notes>
+      <segment>
+        <source>من الفواتير</source>
+        <target>From invoices</target>
+      </segment>
+    </unit>
+    <unit id="customerFile.notFound">
+      <notes>
+        <note category="location">src/app/features/customers/customer-file-page.ts:79</note>
+      </notes>
+      <segment>
+        <source>العميل ده مش موجود.</source>
+        <target>Customer not found.</target>
+      </segment>
+    </unit>
+    <unit id="points.title">
+      <notes>
+        <note category="location">src/app/features/customers/customer-file-page.ts:110</note>
+        <note category="location">src/app/features/loyalty/points-history.ts:41,42</note>
+      </notes>
+      <segment>
+        <source>حركة النقاط</source>
+        <target>Points history</target>
+      </segment>
+    </unit>
+    <unit id="customerFile.details">
+      <notes>
+        <note category="location">src/app/features/customers/customer-file-page.ts:111</note>
+      </notes>
+      <segment>
+        <source>البيانات</source>
+        <target>Details</target>
+      </segment>
+    </unit>
+    <unit id="customerFile.discounts">
+      <notes>
+        <note category="location">src/app/features/customers/customer-file-page.ts:125</note>
+      </notes>
+      <segment>
+        <source>خصمه <ph id="0" equiv="percents" disp="percents.join(&apos; + &apos;)"/></source>
+        <target>discounts <ph id="0" equiv="percents" disp="percents.join(&apos; + &apos;)"/></target>
+      </segment>
+    </unit>
+    <unit id="customerFile.generalDiscount">
+      <notes>
+        <note category="location">src/app/features/customers/customer-file-page.ts:132</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="percent" disp="percent"/> من الخصم العام</source>
+        <target><ph id="0" equiv="percent" disp="percent"/> from the general discount</target>
+      </segment>
+    </unit>
+    <unit id="customerFile.ownDiscount">
+      <notes>
+        <note category="location">src/app/features/customers/customer-file-page.ts:133</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="percent" disp="percent"/> خاص بيه</source>
+        <target><ph id="0" equiv="percent" disp="percent"/> their own</target>
+      </segment>
+    </unit>
+    <unit id="customerFile.percent">
+      <notes>
+        <note category="location">src/app/features/customers/customer-file-page.ts:137</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="value" disp="formatNumber(this.language.intlLocale(), value)"/>٪</source>
+        <target><ph id="0" equiv="value" disp="formatNumber(this.language.intlLocale(), value)"/>%</target>
+      </segment>
+    </unit>
+    <unit id="customer.nameRequired">
+      <notes>
+        <note category="location">src/app/features/customers/customer-form.ts:68</note>
+      </notes>
+      <segment>
+        <source>اكتب اسم العميل.</source>
+        <target>Enter the customer's name.</target>
+      </segment>
+    </unit>
+    <unit id="customer.phoneInvalid">
+      <notes>
+        <note category="location">src/app/features/customers/customer-form.ts:76</note>
+      </notes>
+      <segment>
+        <source>الموبايل لازم ١١ رقم ويبدأ بـ 010 أو 011 أو 012 أو 015.</source>
+        <target>The mobile number must be 11 digits starting with 010, 011, 012 or 015.</target>
+      </segment>
+    </unit>
+    <unit id="customer.typeRequired">
+      <notes>
+        <note category="location">src/app/features/customers/customer-form.ts:79</note>
+      </notes>
+      <segment>
+        <source>اختار النوع.</source>
+        <target>Choose the type.</target>
+      </segment>
+    </unit>
+    <unit id="customer.cityRequired">
+      <notes>
+        <note category="location">src/app/features/customers/customer-form.ts:83</note>
+      </notes>
+      <segment>
+        <source>اختار المدينة كمان، المحافظة لوحدها مش بتتسجل.</source>
+        <target>Choose the city too; a governorate alone isn't saved.</target>
+      </segment>
+    </unit>
+    <unit id="customer.discountInvalid">
+      <notes>
+        <note category="location">src/app/features/customers/customer-form.ts:94</note>
+      </notes>
+      <segment>
+        <source>من ٠ لـ ١٠٠.</source>
+        <target>From 0 to 100.</target>
+      </segment>
+    </unit>
+    <unit id="customersImport.sub">
+      <notes>
+        <note category="location">src/app/features/customers/customers-import-page.ts:17,19</note>
+      </notes>
+      <segment>
+        <source>كل عميل بيتضاف بحسابه في الشجرة ودخوله على التطبيق: الموبايل، وكلمة المرور الأولى الموبايل وبعده أول حرف من اسمه.</source>
+        <target>Each customer is added with their account in the chart and their app sign-in: the mobile number, and a first password of the number followed by the first letter of their name.</target>
+      </segment>
+    </unit>
+    <unit id="customersImport.note">
+      <notes>
+        <note category="location">src/app/features/customers/customers-import-page.ts:19,20</note>
+      </notes>
+      <segment>
+        <source>المدينة لازم تكون موجودة في شاشة المناطق، والموبايل المتسجل قبل كده صفه بيبقى غلط. الملف الكبير ممكن ياخد كام دقيقة، فسيب الصفحة مفتوحة.</source>
+        <target>The city must exist on the Regions screen, and a row with an already registered mobile number is an error. A big file can take a few minutes, so keep the page open.</target>
+      </segment>
+    </unit>
+    <unit id="customersImport.title">
+      <notes>
+        <note category="location">src/app/features/customers/customers-import-page.ts:35</note>
+      </notes>
+      <segment>
+        <source>استيراد عملاء من Excel</source>
+        <target>Import customers from Excel</target>
+      </segment>
+    </unit>
+    <unit id="customers.new">
+      <notes>
+        <note category="location">src/app/features/customers/customers-page.html:9,11</note>
+      </notes>
+      <segment>
+        <source>+ عميل جديد</source>
+        <target>+ New customer</target>
+      </segment>
+    </unit>
+    <unit id="customers.filters">
+      <notes>
+        <note category="location">src/app/features/customers/customers-page.html:13,15</note>
+      </notes>
+      <segment>
+        <source>فلاتر العملاء</source>
+        <target>Customer filters</target>
+      </segment>
+    </unit>
+    <unit id="customers.search">
+      <notes>
+        <note category="location">src/app/features/customers/customers-page.html:16,17</note>
+      </notes>
+      <segment>
+        <source>اسم العميل أو الموبايل</source>
+        <target>Customer name or mobile</target>
+      </segment>
+    </unit>
+    <unit id="customers.loadFailed">
+      <notes>
+        <note category="location">src/app/features/customers/customers-page.html:71,72</note>
+      </notes>
+      <segment>
+        <source>مقدرناش نجيب العملاء</source>
+        <target>We couldn't load the customers</target>
+      </segment>
+    </unit>
+    <unit id="customers.empty">
+      <notes>
+        <note category="location">src/app/features/customers/customers-page.html:73,74</note>
+      </notes>
+      <segment>
+        <source>مفيش عملاء</source>
+        <target>No customers</target>
+      </segment>
+    </unit>
+    <unit id="customers.emptyHint">
+      <notes>
+        <note category="location">src/app/features/customers/customers-page.html:75,77</note>
+      </notes>
+      <segment>
+        <source>ضيف عميل جديد أو ارفع ملف عملاء، أو غيّر البحث والفلاتر.</source>
+        <target>Add a customer or upload a customers file, or change the search and filters.</target>
+      </segment>
+    </unit>
+    <unit id="customers.filterOwes">
+      <notes>
+        <note category="location">src/app/features/customers/customers-page.ts:80</note>
+      </notes>
+      <segment>
+        <source>عليه</source>
+        <target>Owes us</target>
+      </segment>
+    </unit>
+    <unit id="customers.filterCredit">
+      <notes>
+        <note category="location">src/app/features/customers/customers-page.ts:81</note>
+      </notes>
+      <segment>
+        <source>ليه</source>
+        <target>In credit</target>
+      </segment>
+    </unit>
+    <unit id="customers.importFile">
+      <notes>
+        <note category="location">src/app/features/customers/customers-page.ts:136</note>
+      </notes>
+      <segment>
+        <source>ارفع ملف عملاء</source>
+        <target>Upload a customers file</target>
+      </segment>
+    </unit>
+    <unit id="customers.importBalances">
+      <notes>
+        <note category="location">src/app/features/customers/customers-page.ts:138</note>
+      </notes>
+      <segment>
+        <source>أرصدة ونقاط أول التشغيل</source>
+        <target>Opening balances and points</target>
+      </segment>
+    </unit>
+    <unit id="customers.type.distributor">
+      <notes>
+        <note category="location">src/app/features/customers/customers.models.ts:93</note>
+      </notes>
+      <segment>
+        <source>موزّع</source>
+        <target>Distributor</target>
+      </segment>
+    </unit>
+    <unit id="customers.type.agent">
+      <notes>
+        <note category="location">src/app/features/customers/customers.models.ts:94</note>
+      </notes>
+      <segment>
+        <source>وكيل</source>
+        <target>Agent</target>
+      </segment>
+    </unit>
+    <unit id="customers.type.merchant">
+      <notes>
+        <note category="location">src/app/features/customers/customers.models.ts:95</note>
+      </notes>
+      <segment>
+        <source>تاجر</source>
+        <target>Merchant</target>
+      </segment>
+    </unit>
+    <unit id="openingBalances.sub">
+      <notes>
+        <note category="location">src/app/features/customers/opening-balances-page.ts:25,28</note>
+      </notes>
+      <segment>
+        <source>الملف فيه موبايل العميل، والمبلغ وعليه ولا ليه، ونقاطه.</source>
+        <target>The file holds the customer's mobile, the amount and who owes it, and their points.</target>
+      </segment>
+    </unit>
+    <unit id="openingBalances.note">
+      <notes>
+        <note category="location">src/app/features/customers/opening-balances-page.ts:28,29</note>
+      </notes>
+      <segment>
+        <source>العميل لازم يكون متضاف، ومعليهوش قيود ولا حركة نقاط قبل كده. الأرصدة بتتسجل بتاريخ النهارده. راجع الإجمالي كويس: عكس القيد بيرجّع الفلوس بس، والنقاط بتفضل.</source>
+        <target>The customer must already be added, with no entries and no points history. Balances are dated today. Check the totals carefully: reversing the entry only takes back the money, the points stay.</target>
+      </segment>
+    </unit>
+    <unit id="openingBalances.owes">
+      <notes>
+        <note category="location">src/app/features/customers/opening-balances-page.ts:32</note>
+      </notes>
+      <segment>
+        <source>إجمالي عليهم (ج.م)</source>
+        <target>Total they owe (EGP)</target>
+      </segment>
+    </unit>
+    <unit id="openingBalances.credit">
+      <notes>
+        <note category="location">src/app/features/customers/opening-balances-page.ts:33</note>
+      </notes>
+      <segment>
+        <source>إجمالي ليهم (ج.م)</source>
+        <target>Total in credit (EGP)</target>
+      </segment>
+    </unit>
+    <unit id="openingBalances.points">
+      <notes>
+        <note category="location">src/app/features/customers/opening-balances-page.ts:34</note>
+      </notes>
+      <segment>
+        <source>إجمالي النقاط</source>
+        <target>Total points</target>
+      </segment>
+    </unit>
+    <unit id="openingBalances.entry">
+      <notes>
+        <note category="location">src/app/features/customers/opening-balances-page.ts:76</note>
+      </notes>
+      <segment>
+        <source>اتسجلت الأرصدة بالقيد <ph id="0" equiv="number" disp="journalEntryNumber"/>.</source>
+        <target>Balances recorded in entry <ph id="0" equiv="number" disp="journalEntryNumber"/>.</target>
+      </segment>
+    </unit>
+    <unit id="openingBalances.pointsOnly">
+      <notes>
+        <note category="location">src/app/features/customers/opening-balances-page.ts:77</note>
+      </notes>
+      <segment>
+        <source>اتسجلت النقاط. الملف مفيهوش مبالغ، فمفيش قيد.</source>
+        <target>Points recorded. The file has no amounts, so there is no entry.</target>
+      </segment>
+    </unit>
+    <unit id="journal.source.openingBalance">
+      <notes>
+        <note category="location">src/app/features/journal/journal-list-page.ts:52</note>
+      </notes>
+      <segment>
+        <source>أرصدة افتتاحية</source>
+        <target>Opening balances</target>
+      </segment>
+    </unit>
+    <unit id="points.reason.opening">
+      <notes>
+        <note category="location">src/app/features/loyalty/points-history.ts:25</note>
+      </notes>
+      <segment>
+        <source>رصيد افتتاحي</source>
+        <target>Opening balance</target>
+      </segment>
+    </unit>
+    <unit id="points.reason.invoice">
+      <notes>
+        <note category="location">src/app/features/loyalty/points-history.ts:26</note>
+      </notes>
+      <segment>
+        <source>فاتورة بيع</source>
+        <target>Sales invoice</target>
+      </segment>
+    </unit>
+    <unit id="points.reason.cancelled">
+      <notes>
+        <note category="location">src/app/features/loyalty/points-history.ts:27</note>
+      </notes>
+      <segment>
+        <source>إلغاء فاتورة</source>
+        <target>Invoice cancelled</target>
+      </segment>
+    </unit>
+    <unit id="points.loadFailed">
+      <notes>
+        <note category="location">src/app/features/loyalty/points-history.ts:48,49</note>
+      </notes>
+      <segment>
+        <source>مقدرناش نجيب حركة النقاط</source>
+        <target>We couldn't load the points history</target>
+      </segment>
+    </unit>
+    <unit id="points.empty">
+      <notes>
+        <note category="location">src/app/features/loyalty/points-history.ts:50,51</note>
+      </notes>
+      <segment>
+        <source>مفيش حركة نقاط في الفترة دي</source>
+        <target>No points entries in this period</target>
+      </segment>
+    </unit>
+    <unit id="points.emptyHint">
+      <notes>
+        <note category="location">src/app/features/loyalty/points-history.ts:52,54</note>
+      </notes>
+      <segment>
+        <source>وسّع الفترة، أو شيل فلتر السبب.</source>
+        <target>Widen the period, or clear the reason filter.</target>
+      </segment>
+    </unit>
+    <unit id="points.reason">
+      <notes>
+        <note category="location">src/app/features/loyalty/points-history.ts:70</note>
+        <note category="location">src/app/features/loyalty/points-history.ts:141</note>
+      </notes>
+      <segment>
+        <source>السبب</source>
+        <target>Reason</target>
+      </segment>
+    </unit>
+    <unit id="points.pending">
+      <notes>
+        <note category="location">src/app/features/loyalty/points-history.ts:76,77</note>
+      </notes>
+      <segment>
+        <source>مستنية</source>
+        <target>Pending</target>
+      </segment>
+    </unit>
+    <unit id="points.cancelled">
+      <notes>
+        <note category="location">src/app/features/loyalty/points-history.ts:78,80</note>
+      </notes>
+      <segment>
+        <source>اتلغت</source>
+        <target>Cancelled</target>
+      </segment>
+    </unit>
+    <unit id="points.note">
+      <notes>
+        <note category="location">src/app/features/loyalty/points-history.ts:143</note>
+      </notes>
+      <segment>
+        <source>ملاحظات</source>
+        <target>Notes</target>
+      </segment>
+    </unit>
+    <unit id="points.after">
+      <notes>
+        <note category="location">src/app/features/loyalty/points-history.ts:145</note>
+      </notes>
+      <segment>
+        <source>الرصيد بعدها</source>
+        <target>Balance after</target>
+      </segment>
+    </unit>
+    <unit id="count.customers.zero">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:89</note>
+      </notes>
+      <segment>
+        <source>مفيش عملاء</source>
+        <target>No customers</target>
+      </segment>
+    </unit>
+    <unit id="count.customers.one">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:90</note>
+      </notes>
+      <segment>
+        <source>عميل واحد</source>
+        <target>1 customer</target>
+      </segment>
+    </unit>
+    <unit id="count.customers.two">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:91</note>
+      </notes>
+      <segment>
+        <source>عميلين</source>
+        <target>2 customers</target>
+      </segment>
+    </unit>
+    <unit id="count.customers.few">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:92</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="count" disp="n"/> عملاء</source>
+        <target><ph id="0" equiv="count" disp="n"/> customers</target>
+      </segment>
+    </unit>
+    <unit id="count.customers.other">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:93</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="count" disp="n"/> عميل</source>
+        <target><ph id="0" equiv="count" disp="n"/> customers</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

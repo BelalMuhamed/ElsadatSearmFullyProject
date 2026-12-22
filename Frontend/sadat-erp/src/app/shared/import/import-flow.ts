@@ -24,7 +24,8 @@ export interface ImportSource {
 /**
  * The three steps of an import (screen 74): upload, review, done. The screen gives its endpoints
  * (`source`) and how its rows are counted («١٢ مدينة»); this keeps the file between the steps and
- * sends it again for each call, since the server keeps nothing (D61).
+ * sends it again for each call, since the server keeps nothing (D61). What is marked
+ * `srImportReview` shows above the review (an opening-balances file's totals).
  *
  * ```html
  * <sr-import-flow [source]="source" [count]="countCities" (finished)="back()" />
@@ -47,6 +48,7 @@ export interface ImportSource {
       }
       @case (2) {
         @if (preview(); as file) {
+          <ng-content select="[srImportReview]" />
           <sr-import-review
             [preview]="file"
             [adding]="adding()"

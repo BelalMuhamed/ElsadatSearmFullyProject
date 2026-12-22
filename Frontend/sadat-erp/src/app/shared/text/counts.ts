@@ -83,6 +83,17 @@ export function countProducts(locale: string, count: number): string {
   });
 }
 
+/** «١٩ عميل». */
+export function countCustomers(locale: string, count: number): string {
+  return counted(locale, count, {
+    zero: $localize`:@@count.customers.zero:مفيش عملاء`,
+    one: $localize`:@@count.customers.one:عميل واحد`,
+    two: $localize`:@@count.customers.two:عميلين`,
+    few: (n) => $localize`:@@count.customers.few:${n}:count: عملاء`,
+    other: (n) => $localize`:@@count.customers.other:${n}:count: عميل`,
+  });
+}
+
 /** «٣ أصناف». */
 export function countItems(locale: string, count: number): string {
   return counted(locale, count, {
