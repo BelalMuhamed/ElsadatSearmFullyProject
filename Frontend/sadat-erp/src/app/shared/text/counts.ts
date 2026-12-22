@@ -94,6 +94,17 @@ export function countCustomers(locale: string, count: number): string {
   });
 }
 
+/** «١٤ مورد». */
+export function countSuppliers(locale: string, count: number): string {
+  return counted(locale, count, {
+    zero: $localize`:@@count.suppliers.zero:مفيش موردين`,
+    one: $localize`:@@count.suppliers.one:مورد واحد`,
+    two: $localize`:@@count.suppliers.two:موردين اتنين`,
+    few: (n) => $localize`:@@count.suppliers.few:${n}:count: موردين`,
+    other: (n) => $localize`:@@count.suppliers.other:${n}:count: مورد`,
+  });
+}
+
 /** «٣ أصناف». */
 export function countItems(locale: string, count: number): string {
   return counted(locale, count, {

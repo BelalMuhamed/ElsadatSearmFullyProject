@@ -2,7 +2,8 @@ import { Injectable, inject } from '@angular/core';
 import { Observable, map } from 'rxjs';
 import { ApiClient, DownloadedFile } from '../../core/api/api-client';
 import { ImportPreview, ImportResult, ImportSource } from '../../shared/import';
-import { CustomerDetails, GeneralDiscounts, PhoneOwner, RegionChoice, SaveCustomer } from './customers.models';
+import { RegionChoice } from '../../shared/regions/region-choice';
+import { CustomerDetails, GeneralDiscounts, PhoneOwner, SaveCustomer } from './customers.models';
 
 const customers = 'customers';
 

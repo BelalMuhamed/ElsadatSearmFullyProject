@@ -28,6 +28,7 @@ import {
   ToastService,
   DEFAULT_PAGE_SIZE,
   PAGE_SIZES,
+  firstOfMonth,
   formatDay,
   today,
 } from '../../shared/ui';
@@ -68,8 +69,12 @@ export class StatementPage {
 
   private readonly query = toSignal(this.route.queryParamMap, { requireSync: true });
   private readonly accountId = computed(() => positive(this.id()));
-  protected readonly from = computed(() => this.query().get('from') || null);
   protected readonly to = computed(() => this.query().get('to') || null);
+  /** With «لحد» alone, its own month: the server's default start may be after it, which it refuses. */
+  protected readonly from = computed(() => {
+    const to = this.to();
+    return this.query().get('from') || (to ? firstOfMonth(to) : null);
+  });
   protected readonly page = computed(() => positive(this.query().get('page')) ?? 1);
   protected readonly pageSize = computed(() => {
     const size = positive(this.query().get('pageSize'));

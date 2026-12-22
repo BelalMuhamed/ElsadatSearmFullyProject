@@ -1,7 +1,7 @@
 import { isDevMode } from '@angular/core';
 import { Params, Route, Routes } from '@angular/router';
 import { authGuard, guestGuard, permissionGuard } from './core/auth/auth.guards';
-import { AccountingPermissions, AdminPermissions, InventoryPermissions, SalesPermissions } from './core/permissions/permission-codes';
+import { AccountingPermissions, AdminPermissions, InventoryPermissions, PurchasesPermissions, SalesPermissions } from './core/permissions/permission-codes';
 import { navGroups } from './layout/nav/nav-items';
 import { saveBeforeLeavingGuard, unsavedChangesGuard } from './shared/forms/unsaved-changes';
 import { defaultFiltersGuard } from './shared/list/list-query';
@@ -34,6 +34,10 @@ const screens: Readonly<Record<string, Route['loadComponent']>> = {
   'sales/customers/import': () => import('./features/customers/customers-import-page').then((m) => m.CustomersImportPage),
   'sales/customers/opening-balances': () => import('./features/customers/opening-balances-page').then((m) => m.OpeningBalancesPage),
   'sales/customers/:id': () => import('./features/customers/customer-file-page').then((m) => m.CustomerFilePage),
+  'purchases/suppliers': () => import('./features/suppliers/suppliers-page').then((m) => m.SuppliersPage),
+  'purchases/suppliers/import': () => import('./features/suppliers/suppliers-import-page').then((m) => m.SuppliersImportPage),
+  'purchases/suppliers/opening-balances': () => import('./features/suppliers/supplier-balances-page').then((m) => m.SupplierBalancesPage),
+  'purchases/suppliers/:id': () => import('./features/suppliers/supplier-file-page').then((m) => m.SupplierFilePage),
   'stores/stock': () => import('./features/stock/stock-matrix-page').then((m) => m.StockMatrixPage),
   'stores/warehouses': () => import('./features/warehouses/warehouses-page').then((m) => m.WarehousesPage),
   'stores/warehouses/:id/opening-stock': () => import('./features/warehouses/opening-stock-page').then((m) => m.OpeningStockPage),
@@ -131,6 +135,9 @@ export const routes: Routes = [
       page('sales/customers/import', $localize`:@@route.customersImport:استيراد عملاء`, SalesPermissions.customersImport),
       page('sales/customers/opening-balances', $localize`:@@openingBalances.title:أرصدة ونقاط أول التشغيل`, SalesPermissions.customersImport),
       page('sales/customers/:id', $localize`:@@route.customerFile:ملف العميل`, SalesPermissions.customersView),
+      page('purchases/suppliers/import', $localize`:@@route.suppliersImport:استيراد موردين`, PurchasesPermissions.suppliersImport),
+      page('purchases/suppliers/opening-balances', $localize`:@@supplierBalances.title:أرصدة الموردين أول التشغيل`, PurchasesPermissions.suppliersImport),
+      page('purchases/suppliers/:id', $localize`:@@route.supplierFile:ملف المورد`, PurchasesPermissions.suppliersView),
       page('stores/products/import', $localize`:@@route.productsImport:استيراد منتجات`, InventoryPermissions.productsImport),
       page('stores/products/:id', $localize`:@@route.productFile:ملف المنتج`, InventoryPermissions.productsView),
       page('stores/warehouses/:id/opening-stock', $localize`:@@route.openingStock:رصيد افتتاحي`, InventoryPermissions.warehousesUpdate),

@@ -1,0 +1,87 @@
+<sr-page-header [crumbs]="crumbs()" />
+
+@if (error(); as failure) {
+  <sr-state kind="error" i18n-heading="@@supplierFile.loadFailed" heading="مقدرناش نفتح ملف المورد" [error]="failure" [retryable]="failure.status !== 404" (retry)="reload()">
+    <a srButton routerLink="/purchases/suppliers" i18n="@@supplierFile.back">كل الموردين</a>
+  </sr-state>
+} @else if (supplier(); as shown) {
+  <header class="head">
+    <span class="avatar" aria-hidden="true">{{ initials(shown.name) }}</span>
+    <div class="titles">
+      <h1 class="h1">
+        {{ shown.name }}
+        @if (!shown.isActive) {
+          <sr-chip i18n="@@users.suspendedStatus">موقوف</sr-chip>
+        }
+      </h1>
+      <p class="sub">
+        @if (shown.cityName) {
+          {{ shown.cityName }} ·
+        }
+        <bdi class="mono">{{ shown.phone }}</bdi>
+      </p>
+    </div>
+    @if (shown.balance !== null) {
+      <div class="figure">
+        @if (shown.balance > 0) {
+          <span class="dim" i18n="@@supplierFile.payable">علينا ليه</span>
+        } @else if (shown.balance < 0) {
+          <span class="dim" i18n="@@supplierFile.receivable">لينا عنده</span>
+        } @else {
+          <span class="dim" i18n="@@customers.balance">الرصيد المالي</span>
+        }
+        <b [class.ok]="shown.balance < 0">{{ amount(shown.balance) | srMoney }} <small class="muted" i18n="@@customerFile.currency">ج.م</small></b>
+      </div>
+    }
+    @if (canUpdate() || canDeactivate()) {
+      <div class="actions">
+        @if (canUpdate()) {
+          <button srButton type="button" (click)="edit()" i18n="@@customerFile.edit">عدّل البيانات</button>
+        }
+        @if (canDeactivate()) {
+          @if (shown.isActive) {
+            <button srButton variant="ghost" type="button" (click)="setActive(false)" i18n="@@suppliers.deactivate">أوقف المورد</button>
+          } @else {
+            <button srButton type="button" (click)="setActive(true)" i18n="@@suppliers.activate">رجّع المورد</button>
+          }
+        }
+      </div>
+    }
+  </header>
+
+  @if (!shown.isActive) {
+    <sr-note tone="warn" i18n="@@supplierFile.inactiveNote">المورد موقوف: مش هيظهر في فاتورة شراء جديدة. الدفع ليه شغال.</sr-note>
+  }
+
+  <div class="main">
+    <sr-tabs #tabList class="tabs" [ariaLabel]="shown.name" [tabs]="tabs()" [selected]="tab()" (selectedChange)="openTab($event)" />
+    <section role="tabpanel" [id]="tabList.panelId(tab())" [attr.aria-labelledby]="tabList.tabId(tab())">
+      @if (tab() === 'statement') {
+        <sr-party-statement [path]="'suppliers/' + shown.id + '/statement'" [name]="shown.name" [canExport]="canExport()" />
+      } @else {
+        <sr-card>
+          <dl>
+            <dt i18n="@@customers.phone">الموبايل</dt>
+            <dd><bdi class="mono">{{ shown.phone }}</bdi></dd>
+            <dt i18n="@@customers.governorate">المحافظة</dt>
+            <dd>{{ shown.governorateName ?? '—' }}</dd>
+            <dt i18n="@@customers.city">المدينة</dt>
+            <dd>{{ shown.cityName ?? '—' }}</dd>
+            <dt i18n="@@customers.address">العنوان</dt>
+            <dd>{{ shown.address || '—' }}</dd>
+            <dt i18n="@@customerFile.added">اتضاف</dt>
+            <dd>
+              {{ shown.createdAt | srDate }}
+              @if (shown.createdBy) {
+                · {{ shown.createdBy }}
+              }
+            </dd>
+          </dl>
+        </sr-card>
+      }
+    </section>
+  </div>
+} @else {
+  <sr-skeleton height="94px" />
+  <sr-skeleton height="360px" />
+}

@@ -13805,5 +13805,470 @@
         <target><ph id="0" equiv="count" disp="n"/> customers</target>
       </segment>
     </unit>
+    <unit id="route.suppliersImport">
+      <notes>
+        <note category="location">src/app/app.routes.ts:138</note>
+      </notes>
+      <segment>
+        <source>استيراد موردين</source>
+        <target>Import suppliers</target>
+      </segment>
+    </unit>
+    <unit id="supplierBalances.title">
+      <notes>
+        <note category="location">src/app/app.routes.ts:139</note>
+        <note category="location">src/app/features/suppliers/supplier-balances-page.ts:58</note>
+      </notes>
+      <segment>
+        <source>أرصدة الموردين أول التشغيل</source>
+        <target>Suppliers’ opening balances</target>
+      </segment>
+    </unit>
+    <unit id="route.supplierFile">
+      <notes>
+        <note category="location">src/app/app.routes.ts:140</note>
+        <note category="location">src/app/features/suppliers/supplier-file-page.ts:79</note>
+      </notes>
+      <segment>
+        <source>ملف المورد</source>
+        <target>Supplier file</target>
+      </segment>
+    </unit>
+    <unit id="suppliers.deactivateTitle">
+      <notes>
+        <note category="location">src/app/features/suppliers/supplier-actions.ts:35</note>
+      </notes>
+      <segment>
+        <source>توقف المورد «<ph id="0" equiv="name" disp="name"/>»؟</source>
+        <target>Deactivate supplier “<ph id="0" equiv="name" disp="name"/>”?</target>
+      </segment>
+    </unit>
+    <unit id="suppliers.deactivateText">
+      <notes>
+        <note category="location">src/app/features/suppliers/supplier-actions.ts:36</note>
+      </notes>
+      <segment>
+        <source>مش هيظهر في فاتورة شراء جديدة. كشف حسابه والدفع ليه يفضلوا شغالين.</source>
+        <target>They won’t show in a new purchase invoice. Their statement and paying them keep working.</target>
+      </segment>
+    </unit>
+    <unit id="suppliers.deactivate">
+      <notes>
+        <note category="location">src/app/features/suppliers/supplier-actions.ts:37</note>
+        <note category="location">src/app/features/suppliers/supplier-file-page.html:43,45</note>
+        <note category="location">src/app/features/suppliers/suppliers-page.ts:147</note>
+      </notes>
+      <segment>
+        <source>أوقف المورد</source>
+        <target>Deactivate supplier</target>
+      </segment>
+    </unit>
+    <unit id="suppliers.deactivated">
+      <notes>
+        <note category="location">src/app/features/suppliers/supplier-actions.ts:40</note>
+      </notes>
+      <segment>
+        <source>المورد «<ph id="0" equiv="name" disp="name"/>» اتوقف.</source>
+        <target>Supplier “<ph id="0" equiv="name" disp="name"/>” was deactivated.</target>
+      </segment>
+    </unit>
+    <unit id="suppliers.activateTitle">
+      <notes>
+        <note category="location">src/app/features/suppliers/supplier-actions.ts:45</note>
+      </notes>
+      <segment>
+        <source>ترجّع المورد «<ph id="0" equiv="name" disp="name"/>»؟</source>
+        <target>Reactivate supplier “<ph id="0" equiv="name" disp="name"/>”?</target>
+      </segment>
+    </unit>
+    <unit id="suppliers.activateText">
+      <notes>
+        <note category="location">src/app/features/suppliers/supplier-actions.ts:46</note>
+      </notes>
+      <segment>
+        <source>هيظهر في فواتير الشراء الجديدة.</source>
+        <target>They will show in new purchase invoices.</target>
+      </segment>
+    </unit>
+    <unit id="suppliers.activate">
+      <notes>
+        <note category="location">src/app/features/suppliers/supplier-actions.ts:47</note>
+        <note category="location">src/app/features/suppliers/supplier-file-page.html:45,48</note>
+        <note category="location">src/app/features/suppliers/suppliers-page.ts:148</note>
+      </notes>
+      <segment>
+        <source>رجّع المورد</source>
+        <target>Reactivate supplier</target>
+      </segment>
+    </unit>
+    <unit id="suppliers.activated">
+      <notes>
+        <note category="location">src/app/features/suppliers/supplier-actions.ts:49</note>
+      </notes>
+      <segment>
+        <source>المورد «<ph id="0" equiv="name" disp="name"/>» رجع.</source>
+        <target>Supplier “<ph id="0" equiv="name" disp="name"/>” is active again.</target>
+      </segment>
+    </unit>
+    <unit id="suppliers.payable">
+      <notes>
+        <note category="location">src/app/features/suppliers/supplier-balance.ts:24</note>
+      </notes>
+      <segment>
+        <source>علينا <ph id="0" equiv="amount" disp="amount"/></source>
+        <target>We owe <ph id="0" equiv="amount" disp="amount"/></target>
+      </segment>
+    </unit>
+    <unit id="suppliers.receivable">
+      <notes>
+        <note category="location">src/app/features/suppliers/supplier-balance.ts:24</note>
+      </notes>
+      <segment>
+        <source>لينا <ph id="0" equiv="amount" disp="amount"/></source>
+        <target>Owes us <ph id="0" equiv="amount" disp="amount"/></target>
+      </segment>
+    </unit>
+    <unit id="supplierBalances.sub">
+      <notes>
+        <note category="location">src/app/features/suppliers/supplier-balances-page.ts:25,28</note>
+      </notes>
+      <segment>
+        <source>الملف فيه موبايل المورد، والمبلغ، وعلينا ولا لينا.</source>
+        <target>The file has the supplier’s phone, the amount, and whether we owe them or they owe us.</target>
+      </segment>
+    </unit>
+    <unit id="supplierBalances.note">
+      <notes>
+        <note category="location">src/app/features/suppliers/supplier-balances-page.ts:28,29</note>
+      </notes>
+      <segment>
+        <source>المورد لازم يكون متضاف، ومعليهوش قيود قبل كده. الأرصدة بتتسجل بتاريخ النهارده في قيد واحد، فراجع الإجمالي كويس قبل ما تأكد.</source>
+        <target>The supplier must already be added and have no entries yet. Balances are recorded with today’s date in one entry, so check the totals carefully before confirming.</target>
+      </segment>
+    </unit>
+    <unit id="supplierBalances.payable">
+      <notes>
+        <note category="location">src/app/features/suppliers/supplier-balances-page.ts:32</note>
+      </notes>
+      <segment>
+        <source>إجمالي علينا ليهم (ج.م)</source>
+        <target>Total we owe (EGP)</target>
+      </segment>
+    </unit>
+    <unit id="supplierBalances.receivable">
+      <notes>
+        <note category="location">src/app/features/suppliers/supplier-balances-page.ts:33,34</note>
+      </notes>
+      <segment>
+        <source>إجمالي لينا عندهم (ج.م)</source>
+        <target>Total owed to us (EGP)</target>
+      </segment>
+    </unit>
+    <unit id="supplier.phoneHint">
+      <notes>
+        <note category="location">src/app/features/suppliers/supplier-drawer.html:28,29</note>
+      </notes>
+      <segment>
+        <source>موبايل، أو أرضي بكود المحافظة</source>
+        <target>A mobile, or a landline with its area code</target>
+      </segment>
+    </unit>
+    <unit id="supplier.save">
+      <notes>
+        <note category="location">src/app/features/suppliers/supplier-drawer.html:62,63</note>
+      </notes>
+      <segment>
+        <source>احفظ المورد</source>
+        <target>Save supplier</target>
+      </segment>
+    </unit>
+    <unit id="supplier.editTitle">
+      <notes>
+        <note category="location">src/app/features/suppliers/supplier-drawer.ts:46</note>
+      </notes>
+      <segment>
+        <source>تعديل المورد</source>
+        <target>Edit supplier</target>
+      </segment>
+    </unit>
+    <unit id="supplier.newTitle">
+      <notes>
+        <note category="location">src/app/features/suppliers/supplier-drawer.ts:46</note>
+      </notes>
+      <segment>
+        <source>مورد جديد</source>
+        <target>New supplier</target>
+      </segment>
+    </unit>
+    <unit id="supplier.leaveText">
+      <notes>
+        <note category="location">src/app/features/suppliers/supplier-drawer.ts:96</note>
+      </notes>
+      <segment>
+        <source>اللي كتبته في المورد ده هيروح.</source>
+        <target>What you typed for this supplier will be lost.</target>
+      </segment>
+    </unit>
+    <unit id="supplier.saved">
+      <notes>
+        <note category="location">src/app/features/suppliers/supplier-drawer.ts:140</note>
+      </notes>
+      <segment>
+        <source>اتحفظ المورد.</source>
+        <target>Supplier saved.</target>
+      </segment>
+    </unit>
+    <unit id="supplier.created">
+      <notes>
+        <note category="location">src/app/features/suppliers/supplier-drawer.ts:140</note>
+      </notes>
+      <segment>
+        <source>اتضاف المورد، واتعمله حساب في الشجرة.</source>
+        <target>Supplier added, with an account in the chart.</target>
+      </segment>
+    </unit>
+    <unit id="supplierFile.loadFailed">
+      <notes>
+        <note category="location">src/app/features/suppliers/supplier-file-page.html:4</note>
+      </notes>
+      <segment>
+        <source>مقدرناش نفتح ملف المورد</source>
+        <target>We couldn’t open the supplier’s file</target>
+      </segment>
+    </unit>
+    <unit id="supplierFile.back">
+      <notes>
+        <note category="location">src/app/features/suppliers/supplier-file-page.html:5,7</note>
+      </notes>
+      <segment>
+        <source>كل الموردين</source>
+        <target>All suppliers</target>
+      </segment>
+    </unit>
+    <unit id="supplierFile.payable">
+      <notes>
+        <note category="location">src/app/features/suppliers/supplier-file-page.html:27,28</note>
+      </notes>
+      <segment>
+        <source>علينا ليه</source>
+        <target>We owe them</target>
+      </segment>
+    </unit>
+    <unit id="supplierFile.receivable">
+      <notes>
+        <note category="location">src/app/features/suppliers/supplier-file-page.html:29,31</note>
+      </notes>
+      <segment>
+        <source>لينا عنده</source>
+        <target>They owe us</target>
+      </segment>
+    </unit>
+    <unit id="supplierFile.inactiveNote">
+      <notes>
+        <note category="location">src/app/features/suppliers/supplier-file-page.html:53,57</note>
+      </notes>
+      <segment>
+        <source>المورد موقوف: مش هيظهر في فاتورة شراء جديدة. الدفع ليه شغال.</source>
+        <target>This supplier is inactive: they won’t show in a new purchase invoice. Paying them still works.</target>
+      </segment>
+    </unit>
+    <unit id="supplierFile.notFound">
+      <notes>
+        <note category="location">src/app/features/suppliers/supplier-file-page.ts:67</note>
+      </notes>
+      <segment>
+        <source>المورد ده مش موجود.</source>
+        <target>This supplier doesn’t exist.</target>
+      </segment>
+    </unit>
+    <unit id="supplier.nameRequired">
+      <notes>
+        <note category="location">src/app/features/suppliers/supplier-form.ts:42</note>
+      </notes>
+      <segment>
+        <source>اكتب اسم المورد.</source>
+        <target>Enter the supplier’s name.</target>
+      </segment>
+    </unit>
+    <unit id="supplier.phoneInvalid">
+      <notes>
+        <note category="location">src/app/features/suppliers/supplier-form.ts:50</note>
+      </notes>
+      <segment>
+        <source>اكتب موبايل ١١ رقم، أو أرضي بكود المحافظة.</source>
+        <target>Enter an 11-digit mobile, or a landline with its area code.</target>
+      </segment>
+    </unit>
+    <unit id="suppliersImport.sub">
+      <notes>
+        <note category="location">src/app/features/suppliers/suppliers-import-page.ts:17,19</note>
+      </notes>
+      <segment>
+        <source>كل مورد بيتضاف بحسابه في الشجرة. الأرصدة بتترفع بعدها من ملف تاني.</source>
+        <target>Each supplier is added with an account in the chart. Balances are uploaded afterwards from another file.</target>
+      </segment>
+    </unit>
+    <unit id="suppliersImport.note">
+      <notes>
+        <note category="location">src/app/features/suppliers/suppliers-import-page.ts:19,20</note>
+      </notes>
+      <segment>
+        <source>المدينة لازم تكون موجودة في شاشة المناطق، والرقم المتسجل لمورد قبل كده صفه بيبقى غلط. الموبايل أو الأرضي بكود المحافظة الاتنين ينفعوا.</source>
+        <target>The city must already be on the regions screen, and a row whose number belongs to another supplier is wrong. A mobile or a landline with its area code both work.</target>
+      </segment>
+    </unit>
+    <unit id="suppliersImport.title">
+      <notes>
+        <note category="location">src/app/features/suppliers/suppliers-import-page.ts:35</note>
+      </notes>
+      <segment>
+        <source>استيراد موردين من Excel</source>
+        <target>Import suppliers from Excel</target>
+      </segment>
+    </unit>
+    <unit id="suppliers.new">
+      <notes>
+        <note category="location">src/app/features/suppliers/suppliers-page.html:9,11</note>
+      </notes>
+      <segment>
+        <source>+ مورد جديد</source>
+        <target>+ New supplier</target>
+      </segment>
+    </unit>
+    <unit id="suppliers.filters">
+      <notes>
+        <note category="location">src/app/features/suppliers/suppliers-page.html:13,15</note>
+      </notes>
+      <segment>
+        <source>فلاتر الموردين</source>
+        <target>Supplier filters</target>
+      </segment>
+    </unit>
+    <unit id="suppliers.search">
+      <notes>
+        <note category="location">src/app/features/suppliers/suppliers-page.html:16,17</note>
+      </notes>
+      <segment>
+        <source>اسم المورد أو الموبايل</source>
+        <target>Supplier name or phone</target>
+      </segment>
+    </unit>
+    <unit id="suppliers.payableOnly">
+      <notes>
+        <note category="location">src/app/features/suppliers/suppliers-page.html:48,49</note>
+      </notes>
+      <segment>
+        <source>علينا ليهم بس</source>
+        <target>Only those we owe</target>
+      </segment>
+    </unit>
+    <unit id="suppliers.loadFailed">
+      <notes>
+        <note category="location">src/app/features/suppliers/suppliers-page.html:63,64</note>
+      </notes>
+      <segment>
+        <source>مقدرناش نجيب الموردين</source>
+        <target>We couldn’t load the suppliers</target>
+      </segment>
+    </unit>
+    <unit id="suppliers.empty">
+      <notes>
+        <note category="location">src/app/features/suppliers/suppliers-page.html:65,66</note>
+      </notes>
+      <segment>
+        <source>مفيش موردين</source>
+        <target>No suppliers</target>
+      </segment>
+    </unit>
+    <unit id="suppliers.emptyHint">
+      <notes>
+        <note category="location">src/app/features/suppliers/suppliers-page.html:67,69</note>
+      </notes>
+      <segment>
+        <source>ضيف مورد جديد أو ارفع ملف موردين، أو غيّر البحث والفلاتر.</source>
+        <target>Add a supplier or upload a suppliers file, or change the search and filters.</target>
+      </segment>
+    </unit>
+    <unit id="suppliers.summary">
+      <notes>
+        <note category="location">src/app/features/suppliers/suppliers-page.ts:72</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="count" disp="count"/> · علينا ليهم <ph id="1" equiv="total" disp="formatMoney(locale, summary.totalPayable)"/> ج.م</source>
+        <target><ph id="0" equiv="count" disp="count"/> · We owe <ph id="1" equiv="total" disp="formatMoney(locale, summary.totalPayable)"/> EGP</target>
+      </segment>
+    </unit>
+    <unit id="suppliers.name">
+      <notes>
+        <note category="location">src/app/features/suppliers/suppliers-page.ts:118</note>
+      </notes>
+      <segment>
+        <source>المورد</source>
+        <target>Supplier</target>
+      </segment>
+    </unit>
+    <unit id="suppliers.importFile">
+      <notes>
+        <note category="location">src/app/features/suppliers/suppliers-page.ts:138</note>
+      </notes>
+      <segment>
+        <source>ارفع ملف موردين</source>
+        <target>Upload a suppliers file</target>
+      </segment>
+    </unit>
+    <unit id="suppliers.importBalances">
+      <notes>
+        <note category="location">src/app/features/suppliers/suppliers-page.ts:140</note>
+      </notes>
+      <segment>
+        <source>أرصدة أول التشغيل</source>
+        <target>Opening balances</target>
+      </segment>
+    </unit>
+    <unit id="count.suppliers.zero">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:100</note>
+      </notes>
+      <segment>
+        <source>مفيش موردين</source>
+        <target>No suppliers</target>
+      </segment>
+    </unit>
+    <unit id="count.suppliers.one">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:101</note>
+      </notes>
+      <segment>
+        <source>مورد واحد</source>
+        <target>1 supplier</target>
+      </segment>
+    </unit>
+    <unit id="count.suppliers.two">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:102</note>
+      </notes>
+      <segment>
+        <source>موردين اتنين</source>
+        <target>2 suppliers</target>
+      </segment>
+    </unit>
+    <unit id="count.suppliers.few">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:103</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="count" disp="n"/> موردين</source>
+        <target><ph id="0" equiv="count" disp="n"/> suppliers</target>
+      </segment>
+    </unit>
+    <unit id="count.suppliers.other">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:104</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="count" disp="n"/> مورد</source>
+        <target><ph id="0" equiv="count" disp="n"/> suppliers</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

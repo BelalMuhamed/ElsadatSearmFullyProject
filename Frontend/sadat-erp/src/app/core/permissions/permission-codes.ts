@@ -101,6 +101,20 @@ export const SalesPermissions = {
   customersDeactivate: 'Sales.Customers.Deactivate',
 } as const;
 
+/** Purchases codes the screens built so far ask about (`Domain/Common/PurchasesPermissions.cs`, D156). */
+export const PurchasesPermissions = {
+  /** The list and the file, without any money. */
+  suppliersView: 'Purchases.Suppliers.View',
+  /** Balances, statements, and the opening balances with `suppliersImport`. */
+  suppliersViewBalance: 'Purchases.Suppliers.ViewBalance',
+  suppliersCreate: 'Purchases.Suppliers.Create',
+  suppliersUpdate: 'Purchases.Suppliers.Update',
+  suppliersImport: 'Purchases.Suppliers.Import',
+  suppliersExport: 'Purchases.Suppliers.Export',
+  /** Sensitive (▲): deactivating and activating. */
+  suppliersDeactivate: 'Purchases.Suppliers.Deactivate',
+} as const;
+
 /** HR codes the screens built so far ask about (`Domain/Common/DepartmentPermissions.cs`, D100). */
 export const HrPermissions = {
   departmentsView: 'HR.Departments.View',

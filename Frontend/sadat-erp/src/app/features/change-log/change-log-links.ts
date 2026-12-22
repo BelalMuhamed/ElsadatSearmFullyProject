@@ -1,5 +1,5 @@
 import { Params } from '@angular/router';
-import { AccountingPermissions, AdminPermissions, HrPermissions, InventoryPermissions, SalesPermissions } from '../../core/permissions/permission-codes';
+import { AccountingPermissions, AdminPermissions, HrPermissions, InventoryPermissions, PurchasesPermissions, SalesPermissions } from '../../core/permissions/permission-codes';
 import { ChangeLogLink } from './change-log.models';
 
 /** Where «افتح» goes: the route and its query. */
@@ -16,8 +16,7 @@ interface Opener {
 
 /**
  * The page of each audited entity (D78: the server sends `{ kind, id }`). A module adds its own
- * entities here when it builds their screens (suppliers in M5-S5);
- * until then their lines have no «افتح».
+ * entities here when it builds their screens; until then their lines have no «افتح».
  */
 const openers: Readonly<Record<string, Opener>> = {
   ApplicationUser: { permission: AdminPermissions.userPermissionsView, target: (id) => ({ commands: ['/admin/users', id] }) },
@@ -35,6 +34,7 @@ const openers: Readonly<Record<string, Opener>> = {
   // With the inactive ones, so the line's warehouse is on the page whatever its status.
   Warehouse: { permission: InventoryPermissions.warehousesView, target: () => ({ commands: ['/stores/warehouses'], queryParams: { inactive: 'true' } }) },
   Customer: { permission: SalesPermissions.customersView, target: (id) => ({ commands: ['/sales/customers', id] }) },
+  Supplier: { permission: PurchasesPermissions.suppliersView, target: (id) => ({ commands: ['/purchases/suppliers', id] }) },
   ApprovalRequest: { permission: null, target: () => ({ commands: ['/approvals'] }) },
 };
 

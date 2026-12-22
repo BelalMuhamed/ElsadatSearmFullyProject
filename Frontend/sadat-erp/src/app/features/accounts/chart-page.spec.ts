@@ -320,6 +320,13 @@ describe('ChartPage (screen 39)', () => {
     expect(root().querySelector('.panel dd a')!.getAttribute('href')).toBe('/sales/customers/12');
   });
 
+  it('a supplier’s account opens their file', async () => {
+    held.add('Purchases.Suppliers.View');
+    details[7] = detail(7, { linkedParty: { kind: 'Supplier', id: '12', name: 'الحاج سيد' } });
+    await open('?id=7');
+    expect(root().querySelector('.panel dd a')!.getAttribute('href')).toBe('/purchases/suppliers/12');
+  });
+
   it('asks before stopping an account (D115), and restarts a stopped one without asking', async () => {
     await open('?id=51');
     expect(await panelMenu()).toEqual(['رجّع الحساب']);

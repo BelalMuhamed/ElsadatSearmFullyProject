@@ -1,0 +1,98 @@
+// Screen 29 — the supplier's file (SupplierProfile.dc.html).
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 28px;
+  padding: 18px 20px;
+  border: 1px solid var(--sr-surface-hi-border);
+  border-radius: var(--sr-radius-card);
+  background: var(--sr-surface-hi);
+}
+
+.avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 56px;
+  block-size: 56px;
+  margin-inline-end: -14px;
+  border-radius: 16px;
+  background: var(--sr-gold-bg);
+  color: var(--sr-gold);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.titles {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-inline-size: 240px;
+}
+
+.h1 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.figure {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+
+  b {
+    font-size: 19px;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+  }
+
+  small {
+    font-size: 12px;
+    font-weight: 500;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-inline-size: 0;
+}
+
+.tabs {
+  padding: 0;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: minmax(110px, 180px) minmax(0, 1fr);
+  gap: 12px 16px;
+  margin: 0;
+}
+
+dt {
+  color: var(--sr-text-dim);
+}
+
+dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}

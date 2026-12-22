@@ -19,7 +19,7 @@ import { ApiError } from '../../core/api/api.models';
 import { resourceError } from '../../core/api/resource-error';
 import { AuthService } from '../../core/auth/auth.service';
 import { LanguageService } from '../../core/i18n/language.service';
-import { AccountingPermissions, SalesPermissions } from '../../core/permissions/permission-codes';
+import { AccountingPermissions, PurchasesPermissions, SalesPermissions } from '../../core/permissions/permission-codes';
 import { ExportDialog, ExportRequest } from '../../shared/export/export-dialog';
 import { formatMoney, formatNumber } from '../../shared/pipes/format.pipes';
 import {
@@ -240,10 +240,17 @@ export class ChartPage {
     return party ? `${this.partyNames[party.kind]}: ${party.name}` : null;
   }
 
-  /** The party's file: customers so far; suppliers and sales reps come with their screens. */
+  /** The party's file, for who may see it; sales reps come with their screens. */
   protected partyLink(account: AccountDetail): readonly string[] | null {
     const party = account.linkedParty;
-    return party?.kind === 'Customer' && this.auth.can(SalesPermissions.customersView) ? ['/sales/customers', party.id] : null;
+    switch (party?.kind) {
+      case 'Customer':
+        return this.auth.can(SalesPermissions.customersView) ? ['/sales/customers', party.id] : null;
+      case 'Supplier':
+        return this.auth.can(PurchasesPermissions.suppliersView) ? ['/purchases/suppliers', party.id] : null;
+      default:
+        return null;
+    }
   }
 
   /** The tree's amount: «٣١٢٬٤٠٠», «٢٫٨٤ مليون»; a negative one keeps its minus sign. */

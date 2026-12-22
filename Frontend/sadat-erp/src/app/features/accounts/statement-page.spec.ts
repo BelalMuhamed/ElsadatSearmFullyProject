@@ -106,6 +106,10 @@ describe('StatementPage («عرض الحركة», D120)', () => {
     expect(text(root())).toContain('اطبع A4');
   });
 
+  it('starts at the month of «لحد» when «من» is cleared', async () => {
+    await open('/accounts/statement/31?to=2026-09-30', 'from=2026-09-01&to=2026-09-30&page=1&pageSize=25', statement(true));
+  });
+
   it('a page change keeps the dates', async () => {
     await open('/accounts/statement/31?from=2026-10-01', 'from=2026-10-01&page=1&pageSize=25', statement(true));
     await TestBed.inject(Router).navigateByUrl('/accounts/statement/31?from=2026-10-01&page=2');

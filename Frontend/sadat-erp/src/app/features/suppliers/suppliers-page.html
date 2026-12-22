@@ -1,0 +1,103 @@
+<sr-page-header [crumbs]="crumbs" [heading]="title" [sub]="summary()">
+  @if (canExport()) {
+    <sr-export-button [title]="title" path="suppliers/export" fileNamePrefix="suppliers" [columns]="exportColumns()" [list]="list" [selection]="picked()" />
+  }
+  @if (canImport()) {
+    <sr-menu-button i18n-label="@@regions.import" label="استيراد ▾" [items]="importItems()" (picked)="openImport($event)" />
+  }
+  @if (canCreate()) {
+    <button srButton variant="primary" type="button" (click)="add()" i18n="@@suppliers.new">+ مورد جديد</button>
+  }
+</sr-page-header>
+
+<sr-filter-bar i18n-label="@@suppliers.filters" label="فلاتر الموردين">
+  <sr-search
+    i18n-label="@@suppliers.search"
+    label="اسم المورد أو الموبايل"
+    [value]="list.filter('search')"
+    (searched)="list.setFilter('search', $event)"
+  />
+  @if (governorates().length) {
+    <sr-filter-select
+      i18n-label="@@customers.governorate"
+      label="المحافظة"
+      [options]="governorates()"
+      [value]="list.filter('governorateId') || null"
+      (valueChange)="pickGovernorate($event)"
+    />
+  }
+  @if (cities().length) {
+    <sr-filter-select
+      i18n-label="@@customers.city"
+      label="المدينة"
+      [options]="cities()"
+      [value]="list.filter('cityId') || null"
+      (valueChange)="list.setFilter('cityId', $event)"
+    />
+  }
+  <sr-filter-select
+    i18n-label="@@users.status"
+    label="الحالة"
+    [options]="statuses"
+    [value]="list.filter('isActive') || null"
+    (valueChange)="list.setFilter('isActive', $event)"
+  />
+  @if (canSeeBalance()) {
+    <sr-filter-toggle
+      i18n-label="@@suppliers.payableOnly"
+      label="علينا ليهم بس"
+      [on]="list.filter('balance') === 'Payable'"
+      (onChange)="list.setFilter('balance', $event ? 'Payable' : null)"
+    />
+  }
+</sr-filter-bar>
+
+<sr-table
+  [caption]="title"
+  [columns]="columns()"
+  [rows]="list.items()"
+  [loading]="list.loading()"
+  [error]="list.error()"
+  (retry)="list.reload()"
+  i18n-errorHeading="@@suppliers.loadFailed"
+  errorHeading="مقدرناش نجيب الموردين"
+  i18n-emptyHeading="@@suppliers.empty"
+  emptyHeading="مفيش موردين"
+  i18n-emptyMessage="@@suppliers.emptyHint"
+  emptyMessage="ضيف مورد جديد أو ارفع ملف موردين، أو غيّر البحث والفلاتر."
+  [page]="list.page()"
+  [pageSize]="list.pageSize()"
+  [total]="list.total()"
+  (pageChange)="list.setPage($event)"
+  (pageSizeChange)="list.setPageSize($event)"
+  [selectable]="canExport()"
+  [(selection)]="picked"
+  [rowName]="rowName"
+  minWidth="800px"
+>
+  <ng-template srCell="name" [srCellOf]="list.items()" let-row>
+    <a class="name" [class.off]="!row.isActive" [routerLink]="['/purchases/suppliers', row.id]">{{ row.name }}</a>
+  </ng-template>
+
+  <ng-template srCell="balance" [srCellOf]="list.items()" let-row>
+    @if (row.balance !== null) {
+      <sr-supplier-balance [value]="row.balance" />
+    }
+  </ng-template>
+
+  <ng-template srCell="isActive" [srCellOf]="list.items()" let-row>
+    @if (row.isActive) {
+      <sr-chip tone="ok" i18n="@@users.active">نشط</sr-chip>
+    } @else {
+      <sr-chip i18n="@@users.suspendedStatus">موقوف</sr-chip>
+    }
+  </ng-template>
+
+  <ng-template srCell="actions" [srCellOf]="list.items()" let-row>
+    @if (rowActions(row); as items) {
+      @if (items.length) {
+        <sr-menu-button compact i18n-label="@@products.more" label="إجراءات على {{ row.name }}" [items]="items" (picked)="run($event, row)" />
+      }
+    }
+  </ng-template>
+</sr-table>

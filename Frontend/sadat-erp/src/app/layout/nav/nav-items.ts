@@ -66,7 +66,7 @@ export const navGroups: readonly NavGroup[] = [
       { path: 'invoices', label: $localize`:@@nav.purchases.invoices:فواتير الشراء` },
       { path: 'invoices/new', label: $localize`:@@nav.purchases.new:فاتورة شراء جديدة` },
       { path: 'returns', label: $localize`:@@nav.purchases.returns:مرتجعات الشراء` },
-      { path: 'suppliers', label: $localize`:@@nav.purchases.suppliers:الموردين` },
+      { path: 'suppliers', label: $localize`:@@nav.purchases.suppliers:الموردين`, permission: 'Purchases.Suppliers.View' },
     ],
   },
   {

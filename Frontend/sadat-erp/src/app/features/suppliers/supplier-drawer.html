@@ -1,0 +1,65 @@
+<form [formRoot]="form">
+  <sr-dialog-header [heading]="heading" [leave]="leave" />
+  <sr-dialog-body>
+    @if (error(); as failure) {
+      <sr-note tone="bad" role="alert">{{ failure.message }}</sr-note>
+    }
+    @if (regionsError(); as failure) {
+      <sr-note tone="bad" role="alert">{{ failure.message }}</sr-note>
+    }
+
+    <sr-field
+      i18n-label="@@customers.name"
+      label="الاسم"
+      required
+      i18n-hint="@@customer.nameHint"
+      hint="بيتكتب زي ما هو — مفيش نسخة إنجليزي للأسامي"
+      [error]="errorOf(form.name)"
+    >
+      <input srInput type="text" cdkFocusInitial autocomplete="off" [formField]="form.name" />
+    </sr-field>
+
+    <div class="phone">
+      <sr-field
+        i18n-label="@@customers.phone"
+        label="الموبايل"
+        required
+        i18n-hint="@@supplier.phoneHint"
+        hint="موبايل، أو أرضي بكود المحافظة"
+        [error]="errorOf(form.phone)"
+      >
+        <input srInput ltr type="tel" inputmode="tel" autocomplete="off" [formField]="form.phone" (blur)="checkPhone()" />
+      </sr-field>
+      @if (ownerId(); as id) {
+        <a [routerLink]="['/purchases/suppliers', id]" target="_blank" i18n="@@customer.openOwner">افتح ملفه</a>
+      }
+    </div>
+
+    <div class="pair">
+      <sr-field i18n-label="@@customers.governorate" label="المحافظة">
+        <select srInput [formField]="form.governorateId" (change)="governoratePicked()">
+          <option value="" i18n="@@product.pickCategory">اختار</option>
+          @for (governorate of governorates(); track governorate.id) {
+            <option [value]="governorate.id">{{ governorate.name }}</option>
+          }
+        </select>
+      </sr-field>
+      <sr-field i18n-label="@@customers.city" label="المدينة" [error]="errorOf(form.cityId)">
+        <select srInput [formField]="form.cityId">
+          <option value="" i18n="@@product.pickCategory">اختار</option>
+          @for (city of cities(); track city.id) {
+            <option [value]="city.id">{{ city.name }}</option>
+          }
+        </select>
+      </sr-field>
+    </div>
+
+    <sr-field i18n-label="@@customers.address" label="العنوان" [error]="errorOf(form.address)">
+      <input srInput type="text" autocomplete="off" [formField]="form.address" />
+    </sr-field>
+  </sr-dialog-body>
+  <sr-dialog-footer>
+    <button class="main" srButton size="lg" variant="primary" type="submit" [loading]="form().submitting()" i18n="@@supplier.save">احفظ المورد</button>
+    <button srButton size="lg" variant="ghost" type="button" (click)="leave()" i18n="@@regions.cancelRow">إلغاء</button>
+  </sr-dialog-footer>
+</form>

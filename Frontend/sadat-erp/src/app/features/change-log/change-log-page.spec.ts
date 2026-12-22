@@ -125,12 +125,14 @@ describe('ChangeLogPage (screen 78)', () => {
       item(3, { link: { kind: 'Department', id: '4' } }),
       item(4, { link: null }), // deleted
       item(5, { link: { kind: 'ChartOfAccounts', id: '31' } }),
+      item(6, { link: { kind: 'Supplier', id: '3' } }),
     ];
     held.add('Admin.UserPermissions.View');
     held.add('Accounting.Accounts.View');
+    held.add('Purchases.Suppliers.View');
     await open(lines);
     const opens = all('tbody tr').map((row) => row.querySelector('a')?.getAttribute('href') ?? null);
-    expect(opens).toEqual([null, '/admin/users/u-9', null, null, '/accounts/chart?id=31']);
+    expect(opens).toEqual([null, '/admin/users/u-9', null, null, '/accounts/chart?id=31', '/purchases/suppliers/3']);
   });
 
   it('a filter goes into the URL and back to page 1', async () => {
