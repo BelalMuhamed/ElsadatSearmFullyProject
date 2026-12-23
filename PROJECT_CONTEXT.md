@@ -2,9 +2,9 @@
 _Last updated: 2026-12-23 (M5 closed, M6-S1 being explained) · Read this first in any new session · Update it with `/handoff` at the end of every session._
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
-- **Step:** M6-S1 (purchases: breakdown, contract, D15) — not started; M5 is closed (Belal tested M5-S6).
+- **Step:** M6-S1 (purchases: breakdown, contract, D15) — explained to Belal 2026-12-23, no code; M5 is closed.
 - **Done in this step:** nothing yet.
-- **In progress / next part:** explain M6-S1 to Belal with its decisions, wait for the answers, then write `Docs/docs/contracts/M6.md`.
+- **In progress / next part:** wait for Belal's 5 answers (listed in README › M6-S1: order, `PUR-` number timing, return cost difference, who confirms, splitting M6-S3), record them (D15, D164…), then write `Docs/docs/contracts/M6.md`.
 - **Demo data on the dev DB (D139):** products `NL-200` (min 20) and `SF-110` (min 10), warehouses مخزن السادات and مخزن القاهرة, opening stock `JE-0002`, transfer `TR-0001`, plus what Belal added while testing.
 - **Uncommitted changes:** none, except Belal's `Frontend/sadat-erp/angular.json` (`analytics: false`) — never commit it.
 - **Decisions taken in this step:** none yet.
