@@ -1,13 +1,13 @@
 # Sadat Searm ERP — Project Context
-_Last updated: 2026-12-23 (M5-S6 coded, waiting for Belal to test) · Read this first in any new session · Update it with `/handoff` at the end of every session._
+_Last updated: 2026-12-23 (M5 closed, M6-S1 being explained) · Read this first in any new session · Update it with `/handoff` at the end of every session._
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
-- **Step:** M5-S6 (plumbers list, basic part of file 46, import, bulk logins) — all parts coded; Belal tests in the browser.
-- **Done in this step:** `POST /api/plumbers/accounts` (D163) · `features/plumbers` (list, drawer, file, import) · links, permissions, «+ مستخدم جديد» for customer and plumber (`shared/list/open-new.ts`). Backend 561/561, frontend 425/425, lint, build ar+en.
-- **In progress / next part:** fix what Belal finds, then close M5-S6 and M5 (tracker, README, session log) and explain M6's first session before any code.
+- **Step:** M6-S1 (purchases: breakdown, contract, D15) — not started; M5 is closed (Belal tested M5-S6).
+- **Done in this step:** nothing yet.
+- **In progress / next part:** explain M6-S1 to Belal with its decisions, wait for the answers, then write `Docs/docs/contracts/M6.md`.
 - **Demo data on the dev DB (D139):** products `NL-200` (min 20) and `SF-110` (min 10), warehouses مخزن السادات and مخزن القاهرة, opening stock `JE-0002`, transfer `TR-0001`, plus what Belal added while testing.
 - **Uncommitted changes:** none, except Belal's `Frontend/sadat-erp/angular.json` (`analytics: false`) — never commit it.
-- **Decisions taken in this step:** D162 a, D163 b (2026-12-22).
+- **Decisions taken in this step:** none yet.
 - **Gotcha:** run the frontend test suite alone: next to `dotnet test` its specs hit the 5 s timeout and dozens fail. An API on 5036 locks the Debug `bin`: build/test with `--artifacts-path <scratchpad>/artifacts`; `dotnet test` on the `.slnx` does not build `AlSadat-Seram.Api`, so run `dotnet build` too. Migrations with `--configuration Release`. `dotnet run` without a launch profile is Production → old DB; use `--launch-profile http`. Frontend: `npx ng serve --port 4400 --host 127.0.0.1`. Dev DB = `SadatSearmErp` on `.\SQLEXPRESS` (Windows login; `sqlcmd -I` for writes, filtered indexes). `Category.*` message keys belong to permission categories — product categories use `ProductCategory.*`. A DB check without a harness: a temporary xunit test on the dev DB inside a rolled-back transaction (fake `ICurrentUserService`/`ILocalizationService`), deleted after.
 - **Open questions:** Sales-invoice confirm/cancel points were never run on a database (the old flow stops at the posted-entry guard, D112) — test in M7. Hosting: Huawei Cloud Egypt instead of Azure — not decided, revisit at the deploy session. `TaxCard` = "14" stays on purpose (D102). Draft vs confirm numbering for invoices — decide in M6/M7. The design writes account codes without dots (`1101`); we keep D9 (dotted).
 
@@ -377,3 +377,4 @@ Order: F0 → F1 → F2+F3 → F4+F5+F6 → F7+F8 → (F9 in M1; F10–F15 wired
 - 2026-12-20 (Claude Code) — M5-S3 closed (backend): plumbers, points wallets and ledger, `api/plumbers`, points endpoints, imports of customers/suppliers/plumbers and opening balances. Build 0 errors, 552/552; services checked on a scratch DB (dropped), no signed-in request tried. Commits `99a034e`…`c11fc2c`. Next: M5-S4.
 - 2026-12-22 (Claude Code) — M5-S4 done and confirmed by Belal: customers list, file, imports; swapped Arabic letters accepted and governorate/city lists in the import templates (`features/customers`, `ImportList.cs`, `PartyRegions.cs`). Backend 557/557, frontend 398/398. Next: M5-S5.
 - 2026-12-22 (Claude Code) — M5-S5 closed and confirmed by Belal: screens 28 and 29, suppliers and balances imports (`features/suppliers`). Frontend 413/413, backend unchanged. Commit `dee96a8`. Next: M5-S6.
+- 2026-12-23 (Claude Code) — M5-S6 closed and confirmed by Belal, and M5 with it: plumbers list, file, import, bulk logins (`features/plumbers`, `POST /api/plumbers/accounts`), «+ مستخدم جديد» for customer and plumber. Backend 561/561, frontend 425/425. Commit `da8b361`. Next: M6-S1.
