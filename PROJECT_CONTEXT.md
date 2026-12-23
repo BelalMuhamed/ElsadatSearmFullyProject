@@ -1,15 +1,15 @@
 # Sadat Searm ERP — Project Context
-_Last updated: 2026-12-23 (M5 closed, M6-S1 being explained) · Read this first in any new session · Update it with `/handoff` at the end of every session._
+_Last updated: 2026-12-23 (M6-S1: contract written, waiting for Belal's review) · Read this first in any new session · Update it with `/handoff` at the end of every session._
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
-- **Step:** M6-S1 (purchases: breakdown, contract, D15) — explained to Belal 2026-12-23, no code; M5 is closed.
-- **Done in this step:** nothing yet.
-- **In progress / next part:** wait for Belal's 5 answers (listed in README › M6-S1: order, `PUR-` number timing, return cost difference, who confirms, splitting M6-S3), record them (D15, D164…), then write `Docs/docs/contracts/M6.md`.
+- **Step:** M6-S1 (purchases contract) — `Docs/docs/contracts/M6.md` written, no code.
+- **Done in this step:** decisions D15, D164–D169 recorded; M6 re-planned as 7 sessions (S2–S4 backend, S5–S7 frontend); `CLAUDE.md` rule: after any code, list every change and why for Belal's review.
+- **In progress / next part:** Belal answers the 6 review points in M6.md §4 → fix the contract, mark it approved, close M6-S1, then explain M6-S2 (tables + draft) before coding.
 - **Demo data on the dev DB (D139):** products `NL-200` (min 20) and `SF-110` (min 10), warehouses مخزن السادات and مخزن القاهرة, opening stock `JE-0002`, transfer `TR-0001`, plus what Belal added while testing.
 - **Uncommitted changes:** none, except Belal's `Frontend/sadat-erp/angular.json` (`analytics: false`) — never commit it.
-- **Decisions taken in this step:** none yet.
+- **Decisions taken in this step:** D15 a, D164 b, D165 a, D166 a, D167 a, D168, D169 (2026-12-23).
 - **Gotcha:** run the frontend test suite alone: next to `dotnet test` its specs hit the 5 s timeout and dozens fail. An API on 5036 locks the Debug `bin`: build/test with `--artifacts-path <scratchpad>/artifacts`; `dotnet test` on the `.slnx` does not build `AlSadat-Seram.Api`, so run `dotnet build` too. Migrations with `--configuration Release`. `dotnet run` without a launch profile is Production → old DB; use `--launch-profile http`. Frontend: `npx ng serve --port 4400 --host 127.0.0.1`. Dev DB = `SadatSearmErp` on `.\SQLEXPRESS` (Windows login; `sqlcmd -I` for writes, filtered indexes). `Category.*` message keys belong to permission categories — product categories use `ProductCategory.*`. A DB check without a harness: a temporary xunit test on the dev DB inside a rolled-back transaction (fake `ICurrentUserService`/`ILocalizationService`), deleted after.
-- **Open questions:** Sales-invoice confirm/cancel points were never run on a database (the old flow stops at the posted-entry guard, D112) — test in M7. Hosting: Huawei Cloud Egypt instead of Azure — not decided, revisit at the deploy session. `TaxCard` = "14" stays on purpose (D102). Draft vs confirm numbering for invoices — decide in M6/M7. The design writes account codes without dots (`1101`); we keep D9 (dotted).
+- **Open questions:** Sales-invoice confirm/cancel points were never run on a database (the old flow stops at the posted-entry guard, D112) — test in M7. Hosting: Huawei Cloud Egypt instead of Azure — not decided, revisit at the deploy session. `TaxCard` = "14" stays on purpose (D102). The design writes account codes without dots (`1101`); we keep D9 (dotted).
 
 ## Overview
 ERP for Sadat Searm (sanitary-ware / plumbing products manufacturer & distributor): sales/purchase invoices, stock & warehouses,
@@ -225,6 +225,13 @@ Plan: `Docs/docs/refactor/PLAN.md` (online original: https://claude.ai/artifact/
 | 2026-12-22 | **D161** (M5-S5) suppliers imports ship with the suppliers screens (a) | statements are tested with real balances | in M5-S6 with the plumbers |
 | 2026-12-22 | **D162** (M5-S6) a new plumber's login is made from their file (a) | nobody gets a login by mistake | also a switch in the add form |
 | 2026-12-22 | **D163** (M5-S6) logins for the picked plumbers from the list (b) | imported plumbers come without logins | one by one until the plumber app |
+| 2026-12-23 | **D15** (M6-S1) purchases before sales (a) | costs are right before selling, simpler cycle first | sales first |
+| 2026-12-23 | **D164** (M6-S1) `PUR-` number at confirmation, drafts really deleted (b); same for `INV-` | gapless numbers, no dead drafts | number at first save, as in the design |
+| 2026-12-23 | **D165** (M6-S1) return/cancel cost difference on its own account (a) | the inventory account keeps matching the goods | goods leave at the purchase price |
+| 2026-12-23 | **D166** (M6-S1) confirming is sensitive, in no category at first (a) | someone reviews before stock and debt move | give it to the accountant |
+| 2026-12-23 | **D167** (M6-S1) M6-S3 split in two (a) | each money/stock part reviewed alone | one big session |
+| 2026-12-23 | **D168** (M6-S1) supplier invoice number optional, repeated = warning | not every supplier numbers his papers | required and unique |
+| 2026-12-23 | **D169** (M6-S1) one invoice into several warehouses, fully allocated | goods go where they are needed; a short delivery is fixed in the draft | one warehouse per invoice |
 
 ## Pending decisions (decide when their module comes)
 D6 BackgroundService jobs · D12 HR questions · D13 loyalty cash expense account · D14 warranty duration · D15 purchases before sales.
