@@ -2009,18 +2009,20 @@ SELECT name FROM sys.tables WHERE name LIKE 'AspNet%Role%';   -- فاضي
 
 **قاعدة جديدة في `CLAUDE.md`:** بعد أي كود، الرد فيه كل ملف اتغير وسببه، عشان بلال يراجعه.
 
-### M6-S2 — الجداول والمسودة (باك) · مخطط، مستني موافقة بلال · 2026-12-23
+### M6-S2 — الجداول والمسودة (باك) · خلصت · 2026-12-23
 
 **الـ business:** المحاسب يسجّل فاتورة المورد مسودة، يعدّلها أو يمسحها، ويشوف كل الفواتير. مفيش مخزون ولا قيد بيتحرك هنا.
 
-**الوضع الحالي:** `PurchaseInvoiceService` بيعمل الفاتورة والقيد مع بعض، وبيقف عند حارس القيود (D112).
+**اللي اتعمل (العقد §1.1–§1.4، §1.9، §2.1، §2.2، §2.6، §2.9، §2.11):**
+1. **الجداول:** `PurchaseInvoices`، `PurchaseInvoiceLines`، `PurchaseInvoiceReceipts` (`Domain/Entities/Purchases`، `PurchaseConfiguration.cs`)، و migration `M6PurchaseInvoices` بتقف لو الجداول القديمة فيها صفوف. صلاحيات `Purchases.Invoices` (7 أكواد؛ `Confirm`▲ و`Approve`▲ من غير فئة، D166).
+2. **الحساب:** `PurchaseTotals` (الأرقام) و`PurchaseDraftRules` (الرفض) في `Application/Common`، pure.
+3. **المسودة والقايمة:** `PurchaseInvoicesController` + `PurchaseInvoiceService` + `PurchaseInvoiceQueries`: قايمة بملخصها، تصدير، إضافة، تعديل بـ `rowVersion`، مسح، تنبيه رقم المورد، آخر أسعار.
+4. **الاستيراد:** `PurchaseLineImportDefinition`، بيقرا بس ومبيحفظش.
+5. **الموردين:** `GET /api/lookups/suppliers` في `ISupplierService.LookupAsync`.
+6. **اتمسح:** `PurchaseInvoiceController`، `IPurchaseInvoiceContract`، `PurchaseInvoiceService` و`PurchaseInvoiceDtos` القدام، `PurchaseInvoicePdfDocument`، الـ entities القديمة، و enum `PurchaseInvoivceStoresStatus`.
 
-**التعديلات (العقد §1.1–§1.4، §1.9، §2.1، §2.2، §2.6، §2.9، §2.11):**
-1. الجداول والـ migration: `PurchaseInvoices`، `PurchaseInvoiceLines`، `PurchaseInvoiceReceipts`، وصلاحيات `Purchases.Invoices`.
-2. `PurchaseTotals` والـ tests بتاعته.
-3. إضافة وتعديل ومسح المسودة، وتنبيه رقم المورد المتكرر، وآخر سعر شراء.
-4. القايمة والملخص والتصدير، و`lookups/suppliers`.
-5. استيراد السطور من Excel.
-6. مسح القديم (§2.11).
+**اللي اتغير عن العقد (اتعدل فيه):** توزيع قروش خصم الفاتورة، الأربع حالات مبيتداخلوش في الملخص، آخر سعر بيتجاهل الهدايا، 3 رسايل جديدة، وحدث `Audit.PurchaseDraftEdited`.
 
-**بعدها:** التأكيد والإلغاء والتفاصيل في M6-S3.
+**معروف:** مسح مسودة بيكتب سطرين في السجل: حدث باسم المورد، وسطر المسح العام بتاع `[Audited]` من غير مرجع لأن المسودة ملهاش رقم.
+
+**إزاي اتأكدنا:** build 0 errors و618 test. الـ migration اشتغلت على قاعدة التطوير مع تشغيل الـ API، والخدمة كلها اتجربت عليها بـ test مؤقت جوه transaction اتلغت (اتمسح بعدها، ومفيش صفوف فضلت). مسكت غلطة: `page` و`pageSize` كانوا متبدلين في القايمة. الـ endpoints من غير دخول بترد 401؛ التجربة بالدخول مع شاشات M6-S5.

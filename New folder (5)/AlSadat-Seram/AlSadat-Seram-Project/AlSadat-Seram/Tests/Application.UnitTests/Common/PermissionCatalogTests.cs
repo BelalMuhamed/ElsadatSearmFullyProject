@@ -181,4 +181,17 @@ public class PermissionCatalogTests
             .Where(p => p.Definition.SeedCategories?.Contains(SeedPermissionCategory.Accountant) != true)
             .Select(p => p.Code));
     }
+
+    [Fact]
+    public void Confirming_and_cancelling_a_purchase_start_in_no_category() // contract M6 §1.9, D166
+    {
+        var codes = Catalog.AllPermissions.Where(p => p.ScreenCode == PurchasesPermissions.InvoicesScreen).ToList();
+        string[] sensitive = [PurchasesPermissions.InvoicesConfirm, PurchasesPermissions.InvoicesApprove];
+
+        Assert.Equal(7, codes.Count);
+        Assert.Equal(sensitive, codes.Where(p => p.Definition.IsSensitive).Select(p => p.Code));
+        Assert.Equal(sensitive, codes.Where(p => p.Definition.SeedCategories is null).Select(p => p.Code));
+        Assert.All(codes.Where(p => p.Definition.SeedCategories is not null),
+            p => Assert.Equal([SeedPermissionCategory.Accountant], p.Definition.SeedCategories!));
+    }
 }

@@ -93,6 +93,36 @@ public sealed class SaveSupplierRequest
 /// <summary>The supplier who already has a phone number.</summary>
 public sealed record SupplierPhoneOwnerDto(string Name, int SupplierId);
 
+/// <summary>Which suppliers a form may pick (contract M6 §2.9).</summary>
+public enum SupplierLookupPurpose
+{
+    /// <summary>A new purchase: active suppliers.</summary>
+    Purchase = 1,
+
+    /// <summary>Filters: every supplier, the inactive ones too.</summary>
+    Any = 2
+}
+
+/// <summary>The suppliers picker's query.</summary>
+public sealed class SupplierLookupQuery
+{
+    /// <summary>The most suppliers one answer holds.</summary>
+    public const int MaxItems = 50;
+
+    public SupplierLookupPurpose Purpose { get; set; } = SupplierLookupPurpose.Any;
+
+    /// <summary>Part of the name or of the phone number.</summary>
+    [StringLength(PartyListQuery.SearchMaxLength, ErrorMessage = "Common.TooLong")]
+    public string? Search { get; set; }
+
+    /// <summary>The supplier the form already holds, listed even if they no longer fit.</summary>
+    public int? IncludeId { get; set; }
+}
+
+/// <summary>A supplier in a picker.</summary>
+/// <param name="Balance">As in the list; null without <c>Purchases.Suppliers.ViewBalance</c>.</param>
+public sealed record SupplierLookupDto(int Id, string Name, string Phone, decimal? Balance);
+
 /// <summary>The keys of the suppliers export columns.</summary>
 public static class SupplierExportColumns
 {

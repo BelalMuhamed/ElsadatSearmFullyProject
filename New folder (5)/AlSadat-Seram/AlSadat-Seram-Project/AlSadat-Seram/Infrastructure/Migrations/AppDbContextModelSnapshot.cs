@@ -1753,127 +1753,6 @@ namespace Infrastructure.Migrations
                     b.ToTable("CompanyExpensesInvoices");
                 });
 
-            modelBuilder.Entity("Domain.Entities.Invoices.PurchaseInvoice", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<DateTime?>("CreateAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("CreateBy")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<int?>("DeleteStatus")
-                        .HasColumnType("int");
-
-                    b.Property<string>("InvoiceNumber")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<int?>("JournalEntryId")
-                        .HasColumnType("int");
-
-                    b.Property<decimal?>("PrecentageRival")
-                        .HasColumnType("decimal(18,2)");
-
-                    b.Property<decimal?>("RivalValue")
-                        .HasColumnType("decimal(18,2)");
-
-                    b.Property<byte[]>("RowVersion")
-                        .IsConcurrencyToken()
-                        .IsRequired()
-                        .ValueGeneratedOnAddOrUpdate()
-                        .HasColumnType("rowversion");
-
-                    b.Property<int?>("SetteledStoreId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("SettledStatus")
-                        .HasColumnType("int");
-
-                    b.Property<int>("SupplierId")
-                        .HasColumnType("int");
-
-                    b.Property<decimal?>("TaxPrecentage")
-                        .HasColumnType("decimal(18,2)");
-
-                    b.Property<decimal?>("TaxValue")
-                        .HasColumnType("decimal(18,2)");
-
-                    b.Property<decimal?>("TotalGrowthAmount")
-                        .HasColumnType("money");
-
-                    b.Property<decimal?>("TotalNetAmount")
-                        .HasColumnType("decimal(18,2)");
-
-                    b.Property<decimal?>("TotalRivalValue")
-                        .HasColumnType("decimal(18,2)");
-
-                    b.Property<DateTime?>("UpdateAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("UpdateBy")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("JournalEntryId");
-
-                    b.HasIndex("SetteledStoreId");
-
-                    b.HasIndex("SupplierId");
-
-                    b.ToTable("PurchaseInvoice");
-                });
-
-            modelBuilder.Entity("Domain.Entities.Invoices.PurchaseInvoiceItems", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<decimal>("BuyingPricePerUnit")
-                        .HasColumnType("money");
-
-                    b.Property<decimal?>("PrecentageRival")
-                        .HasColumnType("decimal(18,2)");
-
-                    b.Property<int?>("ProductId")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("PurchaseInvoiceId")
-                        .HasColumnType("int");
-
-                    b.Property<decimal>("Quantity")
-                        .HasColumnType("decimal(18,3)");
-
-                    b.Property<decimal?>("RivalValue")
-                        .HasColumnType("decimal(18,2)");
-
-                    b.Property<decimal?>("TotalGrowthAmount")
-                        .HasColumnType("decimal(18,2)");
-
-                    b.Property<decimal>("TotalNetAmount")
-                        .HasColumnType("decimal(18,2)");
-
-                    b.Property<decimal?>("TotalRivalValue")
-                        .HasColumnType("decimal(18,2)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("ProductId");
-
-                    b.HasIndex("PurchaseInvoiceId");
-
-                    b.ToTable("PurchaseInvoiceItems");
-                });
-
             modelBuilder.Entity("Domain.Entities.Invoices.SalesInvoiceItemStoresQuantities", b =>
                 {
                     b.Property<int>("Id")
@@ -2642,6 +2521,179 @@ namespace Infrastructure.Migrations
                         .IsUnique();
 
                     b.ToTable("Products");
+                });
+
+            modelBuilder.Entity("Domain.Entities.Purchases.PurchaseInvoice", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("CancelReason")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<DateTime?>("CancelledAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CancelledBy")
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime?>("ConfirmedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ConfirmedBy")
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<decimal>("DiscountAmount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<byte?>("DiscountType")
+                        .HasColumnType("tinyint");
+
+                    b.Property<decimal?>("DiscountValue")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int?>("JournalEntryId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("LinesTotal")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("NetAmount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("Note")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("Number")
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<byte>("Status")
+                        .HasColumnType("tinyint");
+
+                    b.Property<int>("SupplierId")
+                        .HasColumnType("int");
+
+                    b.Property<DateOnly?>("SupplierInvoiceDate")
+                        .HasColumnType("date");
+
+                    b.Property<string>("SupplierInvoiceNumber")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<decimal>("TotalAmount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<decimal>("VatAmount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("VatRate")
+                        .HasColumnType("decimal(5,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("JournalEntryId");
+
+                    b.HasIndex("Number")
+                        .IsUnique()
+                        .HasFilter("[Number] IS NOT NULL");
+
+                    b.HasIndex("Status", "CreatedAt");
+
+                    b.HasIndex("SupplierId", "ConfirmedAt");
+
+                    b.HasIndex("SupplierId", "SupplierInvoiceNumber");
+
+                    b.ToTable("PurchaseInvoices", (string)null);
+                });
+
+            modelBuilder.Entity("Domain.Entities.Purchases.PurchaseInvoiceLine", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("DiscountAmount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<byte?>("DiscountType")
+                        .HasColumnType("tinyint");
+
+                    b.Property<decimal?>("DiscountValue")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("LineTotal")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("NetAmount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("PurchaseInvoiceId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("Quantity")
+                        .HasColumnType("decimal(18,3)");
+
+                    b.Property<decimal>("UnitPrice")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProductId");
+
+                    b.HasIndex("PurchaseInvoiceId");
+
+                    b.ToTable("PurchaseInvoiceLines", (string)null);
+                });
+
+            modelBuilder.Entity("Domain.Entities.Purchases.PurchaseInvoiceReceipt", b =>
+                {
+                    b.Property<int>("PurchaseInvoiceLineId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("WarehouseId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("Quantity")
+                        .HasColumnType("decimal(18,3)");
+
+                    b.HasKey("PurchaseInvoiceLineId", "WarehouseId");
+
+                    b.HasIndex("WarehouseId");
+
+                    b.ToTable("PurchaseInvoiceReceipts", (string)null);
                 });
 
             modelBuilder.Entity("Domain.Entities.Settings.CompanyProfile", b =>
@@ -4109,44 +4161,6 @@ namespace Infrastructure.Migrations
                     b.Navigation("Representatives");
                 });
 
-            modelBuilder.Entity("Domain.Entities.Invoices.PurchaseInvoice", b =>
-                {
-                    b.HasOne("Domain.Entities.Finance.JournalEntries", "journalEntry")
-                        .WithMany()
-                        .HasForeignKey("JournalEntryId");
-
-                    b.HasOne("Domain.Entities.Warehouse", "Warehouse")
-                        .WithMany()
-                        .HasForeignKey("SetteledStoreId");
-
-                    b.HasOne("Domain.Entities.Supplier", "supplier")
-                        .WithMany()
-                        .HasForeignKey("SupplierId")
-                        .OnDelete(DeleteBehavior.ClientCascade)
-                        .IsRequired();
-
-                    b.Navigation("Warehouse");
-
-                    b.Navigation("journalEntry");
-
-                    b.Navigation("supplier");
-                });
-
-            modelBuilder.Entity("Domain.Entities.Invoices.PurchaseInvoiceItems", b =>
-                {
-                    b.HasOne("Domain.Entities.Products", "Product")
-                        .WithMany("PurchaseInvoiceItems")
-                        .HasForeignKey("ProductId");
-
-                    b.HasOne("Domain.Entities.Invoices.PurchaseInvoice", "PurchaseInvoice")
-                        .WithMany("PurchaseInvoiceItems")
-                        .HasForeignKey("PurchaseInvoiceId");
-
-                    b.Navigation("Product");
-
-                    b.Navigation("PurchaseInvoice");
-                });
-
             modelBuilder.Entity("Domain.Entities.Invoices.SalesInvoiceItemStoresQuantities", b =>
                 {
                     b.HasOne("Domain.Entities.Invoices.SalesInvoices", "SalesInvoice")
@@ -4361,6 +4375,62 @@ namespace Infrastructure.Migrations
                         .IsRequired();
 
                     b.Navigation("Category");
+                });
+
+            modelBuilder.Entity("Domain.Entities.Purchases.PurchaseInvoice", b =>
+                {
+                    b.HasOne("Domain.Entities.Finance.JournalEntries", "JournalEntry")
+                        .WithMany()
+                        .HasForeignKey("JournalEntryId")
+                        .OnDelete(DeleteBehavior.NoAction);
+
+                    b.HasOne("Domain.Entities.Supplier", "Supplier")
+                        .WithMany()
+                        .HasForeignKey("SupplierId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("JournalEntry");
+
+                    b.Navigation("Supplier");
+                });
+
+            modelBuilder.Entity("Domain.Entities.Purchases.PurchaseInvoiceLine", b =>
+                {
+                    b.HasOne("Domain.Entities.Products", "Product")
+                        .WithMany()
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("Domain.Entities.Purchases.PurchaseInvoice", "PurchaseInvoice")
+                        .WithMany("Lines")
+                        .HasForeignKey("PurchaseInvoiceId")
+                        .OnDelete(DeleteBehavior.ClientCascade)
+                        .IsRequired();
+
+                    b.Navigation("Product");
+
+                    b.Navigation("PurchaseInvoice");
+                });
+
+            modelBuilder.Entity("Domain.Entities.Purchases.PurchaseInvoiceReceipt", b =>
+                {
+                    b.HasOne("Domain.Entities.Purchases.PurchaseInvoiceLine", "Line")
+                        .WithMany("Receipts")
+                        .HasForeignKey("PurchaseInvoiceLineId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("Domain.Entities.Warehouse", "Warehouse")
+                        .WithMany()
+                        .HasForeignKey("WarehouseId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("Line");
+
+                    b.Navigation("Warehouse");
                 });
 
             modelBuilder.Entity("Domain.Entities.Settings.CompanyProfile", b =>
@@ -4776,11 +4846,6 @@ namespace Infrastructure.Migrations
                     b.Navigation("Payments");
                 });
 
-            modelBuilder.Entity("Domain.Entities.Invoices.PurchaseInvoice", b =>
-                {
-                    b.Navigation("PurchaseInvoiceItems");
-                });
-
             modelBuilder.Entity("Domain.Entities.Invoices.SalesInvoices", b =>
                 {
                     b.Navigation("SalesInvoiceItems");
@@ -4803,9 +4868,17 @@ namespace Infrastructure.Migrations
 
             modelBuilder.Entity("Domain.Entities.Products", b =>
                 {
-                    b.Navigation("PurchaseInvoiceItems");
-
                     b.Navigation("SalesInvoiceItems");
+                });
+
+            modelBuilder.Entity("Domain.Entities.Purchases.PurchaseInvoice", b =>
+                {
+                    b.Navigation("Lines");
+                });
+
+            modelBuilder.Entity("Domain.Entities.Purchases.PurchaseInvoiceLine", b =>
+                {
+                    b.Navigation("Receipts");
                 });
 
             modelBuilder.Entity("Domain.Entities.StockCount", b =>

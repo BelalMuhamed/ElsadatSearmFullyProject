@@ -46,7 +46,6 @@ namespace Application.Services.contract
         public IRepresentativeService _RepresentativeService { get; }
         public IRepresentativeAttendanceService RepresentativeAttendanceService { get; }
 
-        public IPurchaseInvoiceContract purchaseInvoiceService { get; }
         public IFinancialReportsService financialReports { get; }
         public ISystemAccountGuard systemAccountGuard { get; }
         /// <summary>Plumber master-data service (no chart-of-accounts integration).</summary>

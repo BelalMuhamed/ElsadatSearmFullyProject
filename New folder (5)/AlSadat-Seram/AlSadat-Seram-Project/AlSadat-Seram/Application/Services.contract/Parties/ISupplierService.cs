@@ -15,6 +15,9 @@ public interface ISupplierService
     /// <summary>One page of suppliers, by name, and what we owe all of them.</summary>
     Task<Result<SupplierListDto>> ListAsync(SupplierListQuery query, CancellationToken cancellationToken = default);
 
+    /// <summary>Suppliers for a form or a filter (contract M6 §2.9): by name, at most 50, plus the one it already holds.</summary>
+    Task<Result<IReadOnlyList<SupplierLookupDto>>> LookupAsync(SupplierLookupQuery query, CancellationToken cancellationToken = default);
+
     /// <summary>One supplier's file.</summary>
     Task<Result<SupplierDetailsDto>> GetAsync(int id, CancellationToken cancellationToken = default);
 

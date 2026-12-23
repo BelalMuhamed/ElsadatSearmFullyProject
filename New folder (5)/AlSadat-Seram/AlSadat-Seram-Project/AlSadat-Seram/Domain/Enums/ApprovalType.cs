@@ -7,10 +7,10 @@ namespace Domain.Enums;
 /// </summary>
 public enum ApprovalType : byte
 {
-    /// <summary>Cancel a sales invoice (M6): a draft is deleted, a confirmed one reversed.</summary>
+    /// <summary>Cancel a sales invoice (M7): a draft is deleted, a confirmed one reversed.</summary>
     SalesInvoiceCancel = 1,
 
-    /// <summary>Cancel a purchase invoice (M7).</summary>
+    /// <summary>Cancel a confirmed purchase invoice (M6, D166).</summary>
     PurchaseInvoiceCancel = 2,
 
     /// <summary>Move a merchant's points to a plumber after an accepted inspection (M5).</summary>

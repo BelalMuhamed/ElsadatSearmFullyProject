@@ -124,6 +124,7 @@ internal class Program
         builder.Services.AddScoped<Infrastructure.Services.Parties.CustomerImportDefinition>();
         builder.Services.AddScoped<Infrastructure.Services.Parties.SupplierImportDefinition>();
         builder.Services.AddScoped<Infrastructure.Services.Parties.PlumberImportDefinition>();
+        builder.Services.AddScoped<Application.Services.contract.Purchases.IPurchaseInvoiceService, Infrastructure.Services.Purchases.PurchaseInvoiceService>();
         builder.Services.AddScoped<IWarehouseService, WarehouseService>();
         builder.Services.AddScoped<IStockLedger, StockLedger>();
         builder.Services.AddScoped<Application.Services.contract.Loyalty.ILoyaltyLedger, Infrastructure.Services.Loyalty.LoyaltyLedger>();
@@ -183,6 +184,10 @@ internal class Program
                 policy.Requirements.Add(new Infrastructure.Authorization.PermissionRequirement(Domain.Common.PermissionPolicies.SupplierWriteCodes)));
             options.AddPolicy(Domain.Common.PermissionPolicies.PlumberWrite, policy =>
                 policy.Requirements.Add(new Infrastructure.Authorization.PermissionRequirement(Domain.Common.PermissionPolicies.PlumberWriteCodes)));
+            options.AddPolicy(Domain.Common.PermissionPolicies.PurchaseInvoiceWrite, policy =>
+                policy.Requirements.Add(new Infrastructure.Authorization.PermissionRequirement(Domain.Common.PermissionPolicies.PurchaseInvoiceWriteCodes)));
+            options.AddPolicy(Domain.Common.PermissionPolicies.SupplierLookup, policy =>
+                policy.Requirements.Add(new Infrastructure.Authorization.PermissionRequirement(Domain.Common.PermissionPolicies.SupplierLookupCodes)));
         });
         builder.Services.AddSingleton<IAuthorizationHandler, Infrastructure.Authorization.PermissionAuthorizationHandler>();
         builder.Services.AddSingleton<IAuthorizationHandler, Infrastructure.Authorization.SuperAdminRolesHandler>();

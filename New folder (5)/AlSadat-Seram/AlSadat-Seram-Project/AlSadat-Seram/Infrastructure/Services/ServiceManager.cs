@@ -79,7 +79,6 @@ public class ServiceManager : IServiceManager
 
     private readonly Lazy<IRepresentativeService> _RepresentativeService;
     private readonly Lazy<IRepresentativeAttendanceService> _RepresentativeAttendanceService;
-    private readonly Lazy<IPurchaseInvoiceContract> _purchaseInvoiceService;
 
     private readonly Lazy<IFinancialReportsService> _financialReports;
     private readonly Lazy<ISystemAccountGuard> _systemGuard;
@@ -109,7 +108,6 @@ public class ServiceManager : IServiceManager
             _systemGuard = new Lazy<ISystemAccountGuard>(() => new SystemAccountGuard(UnitOfWork));
             _financialReports = new Lazy<IFinancialReportsService>(
                 () => new FinancialReportsService(UnitOfWork, _systemGuard.Value));
-            _purchaseInvoiceService = new Lazy<IPurchaseInvoiceContract>(() => new PurchaseInvoiceService(UnitOfWork, _CurrentUserService.Value, stockLedger));
 
             _CoponCollectionRepresentiveRateService = new Lazy<ICoponCollectionRepresentiveRateService>(() => new CoponCollectionRepresentiveRateService(UnitOfWork, _CurrentUserService.Value));
             _EmployeeAttendanceService = new Lazy<IEmployeeAttendanceService>(() => new EmployeeAttendanceService(UnitOfWork, _CurrentUserService.Value, UserManager));
@@ -136,7 +134,6 @@ public class ServiceManager : IServiceManager
     public IBillDiscount BillService => _BillDiscountService.Value;
     public IEmployeeService EmployeeService => _EmployeeService.Value;
     public ICollectionRepresentiveRateService CollectionRepresentiveRateService => _CollectionRepresentiveRateService.Value;
-    public IPurchaseInvoiceContract purchaseInvoiceService => _purchaseInvoiceService.Value;
 
 
 

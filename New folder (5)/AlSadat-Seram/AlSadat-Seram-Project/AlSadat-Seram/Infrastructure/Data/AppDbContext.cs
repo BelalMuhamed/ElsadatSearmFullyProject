@@ -12,6 +12,7 @@ using Domain.Entities.Files;
 using Domain.Entities.HR;
 using Domain.Entities.Invoices;
 using Domain.Entities.Loyalty;
+using Domain.Entities.Purchases;
 using Domain.Entities.Transactions;
 using Domain.Entities.Users;
 using Domain.Enums;
@@ -47,8 +48,9 @@ namespace Infrastructure.Data
         #endregion
         #region Invoices
         public DbSet<CompanyExpensesInvoices> CompanyExpensesInvoices { get; set; }
-        public DbSet<PurchaseInvoice> PurchaseInvoice { get; set; }
-        public DbSet<PurchaseInvoiceItems> PurchaseInvoiceItems { get; set; }
+        public DbSet<PurchaseInvoice> PurchaseInvoices { get; set; }
+        public DbSet<PurchaseInvoiceLine> PurchaseInvoiceLines { get; set; }
+        public DbSet<PurchaseInvoiceReceipt> PurchaseInvoiceReceipts { get; set; }
         public DbSet<SalesInvoiceItems> SalesInvoiceItems { get; set; }
         public DbSet<SalesInvoices> SalesInvoices { get; set; }
         #endregion
@@ -336,6 +338,9 @@ namespace Infrastructure.Data
             builder.ApplyConfiguration(new PlumberConfiguration());
             builder.ApplyConfiguration(new LoyaltyWalletConfiguration());
             builder.ApplyConfiguration(new LoyaltyLedgerEntryConfiguration());
+            builder.ApplyConfiguration(new PurchaseInvoiceConfiguration());
+            builder.ApplyConfiguration(new PurchaseInvoiceLineConfiguration());
+            builder.ApplyConfiguration(new PurchaseInvoiceReceiptConfiguration());
             PartyAccountLinks.Configure(builder);
 
             // Keep last: it must see every relationship configured above.

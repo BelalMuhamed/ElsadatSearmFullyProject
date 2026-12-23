@@ -1,13 +1,13 @@
 # Sadat Searm ERP — Project Context
-_Last updated: 2026-12-23 (M6-S1 closed, M6-S2 explained) · Read this first in any new session · Update it with `/handoff` at the end of every session._
+_Last updated: 2026-12-23 (M6-S2 done, M6-S3 explained) · Read this first in any new session · Update it with `/handoff` at the end of every session._
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
-- **Step:** M6-S2 (purchase tables and draft, backend) — explained, not started; the contract `Docs/docs/contracts/M6.md` is approved.
+- **Step:** M6-S3 (confirm, cancel and details of a purchase invoice, backend) — explained, not started. M6-S2 is done.
 - **Done in this step:** nothing yet.
-- **In progress / next part:** wait for Belal's OK on M6-S2 (README › M6-S2 lists its 6 parts), then part 1: entities + migration + permissions. Stop the API on 5036 first. After coding, list every changed file and why (CLAUDE.md rule).
+- **In progress / next part:** wait for Belal's OK on M6-S3 (contract §1.5, §1.6, §2.3–§2.5), then write its README section and start with the confirmation. Reuse `PurchaseTotals.UnitCost` and `PurchaseInvoiceQueries`; `PagedResult<T>` takes `(items, totalCount, page, pageSize)` (all ints, so a swap compiles).
 - **Demo data on the dev DB (D139):** products `NL-200` (min 20) and `SF-110` (min 10), warehouses مخزن السادات and مخزن القاهرة, opening stock `JE-0002`, transfer `TR-0001`, plus what Belal added while testing.
 - **Uncommitted changes:** none, except Belal's `Frontend/sadat-erp/angular.json` (`analytics: false`) — never commit it.
-- **Decisions taken in this step:** none yet (M6-S1: D15, D164–D173).
+- **Decisions taken in this step:** none (M6-S2 changed five details of the contract, listed in its README section).
 - **Gotcha:** run the frontend test suite alone: next to `dotnet test` its specs hit the 5 s timeout and dozens fail. An API on 5036 locks the Debug `bin`: build/test with `--artifacts-path <scratchpad>/artifacts`; `dotnet test` on the `.slnx` does not build `AlSadat-Seram.Api`, so run `dotnet build` too. Migrations with `--configuration Release`. `dotnet run` without a launch profile is Production → old DB; use `--launch-profile http`. Frontend: `npx ng serve --port 4400 --host 127.0.0.1`. Dev DB = `SadatSearmErp` on `.\SQLEXPRESS` (Windows login; `sqlcmd -I` for writes, filtered indexes). `Category.*` message keys belong to permission categories — product categories use `ProductCategory.*`. A DB check without a harness: a temporary xunit test on the dev DB inside a rolled-back transaction (fake `ICurrentUserService`/`ILocalizationService`), deleted after.
 - **Open questions:** Sales-invoice confirm/cancel points were never run on a database (the old flow stops at the posted-entry guard, D112) — test in M7. Hosting: Huawei Cloud Egypt instead of Azure — not decided, revisit at the deploy session. `TaxCard` = "14" stays on purpose (D102). The design writes account codes without dots (`1101`); we keep D9 (dotted).
 
@@ -390,3 +390,4 @@ Order: F0 → F1 → F2+F3 → F4+F5+F6 → F7+F8 → (F9 in M1; F10–F15 wired
 - 2026-12-22 (Claude Code) — M5-S5 closed and confirmed by Belal: screens 28 and 29, suppliers and balances imports (`features/suppliers`). Frontend 413/413, backend unchanged. Commit `dee96a8`. Next: M5-S6.
 - 2026-12-23 (Claude Code) — M5-S6 closed and confirmed by Belal, and M5 with it: plumbers list, file, import, bulk logins (`features/plumbers`, `POST /api/plumbers/accounts`), «+ مستخدم جديد» for customer and plumber. Backend 561/561, frontend 425/425. Commit `da8b361`. Next: M6-S1.
 - 2026-12-23 (Claude Code) — M6-S1 closed: purchases contract approved (`Docs/docs/contracts/M6.md`, D15, D164–D173), M6 in 7 sessions, return-screen prototype (`Docs/docs/ui/added/PurchaseReturn.html`). No code. Next: M6-S2.
+- 2026-12-23 (Claude Code) — M6-S2 done: purchase tables (migration `M6PurchaseInvoices`), draft, list, export, line import, supplier lookup; old purchase code deleted; 618 tests, checked on the dev DB in a rolled-back transaction.

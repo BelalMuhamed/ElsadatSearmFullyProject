@@ -6,11 +6,6 @@ using System.Threading.Tasks;
 
 namespace Domain.Enums
 {
-    public enum PurchaseInvoivceStoresStatus
-    {
-        Settled,
-        NotSettled
-    }
     public enum PurchaseInvoivceDeleteStatus
     {
       AskedToDelete,

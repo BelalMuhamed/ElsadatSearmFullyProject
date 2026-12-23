@@ -39,7 +39,6 @@ namespace Domain.Entities
         [Column(TypeName = "decimal(18,3)")]
         public decimal MinStockPerWarehouse { get; set; }
 
-        public virtual ICollection<PurchaseInvoiceItems> PurchaseInvoiceItems { get; set; } = [];
         public virtual ICollection<SalesInvoiceItems> SalesInvoiceItems { get; set; } = [];
     }
 }

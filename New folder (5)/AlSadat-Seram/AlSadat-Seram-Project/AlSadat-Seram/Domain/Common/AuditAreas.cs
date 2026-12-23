@@ -10,6 +10,9 @@ public static class AuditAreas
     public const string Products = "Products";
     public const string Suppliers = "Suppliers";
 
+    /// <summary>Purchase invoices and returns (contract M6 §2.10).</summary>
+    public const string Purchases = "Purchases";
+
     /// <summary>Customers (contract M5 §1.9).</summary>
     public const string Customers = "Customers";
 

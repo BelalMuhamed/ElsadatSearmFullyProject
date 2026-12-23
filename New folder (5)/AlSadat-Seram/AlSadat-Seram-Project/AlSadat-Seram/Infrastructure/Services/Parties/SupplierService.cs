@@ -50,6 +50,24 @@ public sealed class SupplierService(
     }
 
     /// <inheritdoc />
+    public async Task<Result<IReadOnlyList<SupplierLookupDto>>> LookupAsync(SupplierLookupQuery query, CancellationToken cancellationToken = default)
+    {
+        var includeId = query.IncludeId;
+        var suppliers = Filtered(new SupplierFilters(
+            query.Search, null, null, query.Purpose == SupplierLookupPurpose.Purchase ? true : null, null));
+        var rows = await Rows(suppliers)
+            .Take(SupplierLookupQuery.MaxItems)
+            .Select(r => new SupplierLookupDto(r.Id, r.Name, r.Phone, r.Balance))
+            .ToListAsync(cancellationToken);
+        // The held one may be inactive, past the limit, or not match the search.
+        if (includeId is not null && rows.TrueForAll(r => r.Id != includeId))
+            rows.InsertRange(0, await Rows(context.Suppliers.AsNoTracking().Where(s => s.Id == includeId))
+                .Select(r => new SupplierLookupDto(r.Id, r.Name, r.Phone, r.Balance))
+                .ToListAsync(cancellationToken));
+        return Result<IReadOnlyList<SupplierLookupDto>>.Success(rows);
+    }
+
+    /// <inheritdoc />
     public async Task<Result<SupplierDetailsDto>> GetAsync(int id, CancellationToken cancellationToken = default)
     {
         var showBalance = CanSeeBalance;

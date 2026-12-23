@@ -19,8 +19,8 @@ public abstract class PartyListQuery : PageRequest
     public int? CityId { get; set; }
 }
 
-/// <summary>A party list as Excel or PDF (D59): the list filters, the columns, and the picked ids or one page.</summary>
-public abstract class PartyExportQuery
+/// <summary>A party list as Excel or PDF (D59), with the list's filters.</summary>
+public abstract class PartyExportQuery : ListExportQuery
 {
     [StringLength(PartyListQuery.SearchMaxLength, ErrorMessage = "Common.TooLong")]
     public string? Search { get; set; }
@@ -28,17 +28,4 @@ public abstract class PartyExportQuery
     public int? GovernorateId { get; set; }
 
     public int? CityId { get; set; }
-
-    public ExportFormat Format { get; set; } = ExportFormat.Excel;
-
-    /// <summary>Column keys separated by commas; empty = all.</summary>
-    public string? Columns { get; set; }
-
-    /// <summary>Picked ids separated by commas.</summary>
-    public string? Ids { get; set; }
-
-    /// <summary>With <see cref="PageSize"/>: that page of the list only.</summary>
-    public int? Page { get; set; }
-
-    public int? PageSize { get; set; }
 }

@@ -1,9 +1,11 @@
 using Application.DTOs.FinanceDtos;
 using Application.DTOs.Inventory;
+using Application.DTOs.Parties;
 using Application.Services.contract.CurrentUserService;
 using Application.Services.contract.Finance;
 using Application.Services.contract.Inventory;
 using Application.Services.contract.LocalizationService;
+using Application.Services.contract.Parties;
 using Application.Services.contract.Settings;
 using Domain.Common;
 using Microsoft.AspNetCore.Authorization;
@@ -20,6 +22,7 @@ public sealed class LookupsController(
     ILookupService lookups,
     IAccountService accounts,
     IInventoryLookupService inventory,
+    ISupplierService suppliers,
     ILocalizationService localization,
     ICurrentUserService currentUser) : BaseApiController(localization, currentUser)
 {
@@ -64,6 +67,12 @@ public sealed class LookupsController(
     public async Task<IActionResult> Warehouses([FromQuery] WarehouseLookupPurpose purpose, [FromQuery] int? includeId,
         CancellationToken cancellationToken)
         => HandleResult(await inventory.WarehousesAsync(purpose == 0 ? WarehouseLookupPurpose.Movement : purpose, includeId, cancellationToken));
+
+    /// <summary>Suppliers (contract M6 §2.9): <c>purpose</c> = Purchase (active only) or Any. Holds phones, so it needs a permission.</summary>
+    [HttpGet("suppliers")]
+    [Authorize(Policy = PermissionPolicies.SupplierLookup)]
+    public async Task<IActionResult> Suppliers([FromQuery] SupplierLookupQuery query, CancellationToken cancellationToken)
+        => HandleResult(await suppliers.LookupAsync(query, cancellationToken));
 
     /// <summary>Users for a role (contract M4 §2.8): <c>purpose</c> = Keeper.</summary>
     [HttpGet("users")]

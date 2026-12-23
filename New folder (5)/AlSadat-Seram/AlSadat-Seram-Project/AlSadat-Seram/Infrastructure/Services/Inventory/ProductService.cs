@@ -63,7 +63,7 @@ public sealed class ProductService(
                 p.MinStockPerWarehouse,
                 p.IsActive,
                 HasImage = context.Attachments.Any(a => a.OwnerType == Products.AttachmentOwner && a.OwnerId == ownerId),
-                Moved = context.Stocks.Any(s => s.ProductId == p.Id) || p.PurchaseInvoiceItems.Any() || p.SalesInvoiceItems.Any()
+                Moved = context.Stocks.Any(s => s.ProductId == p.Id) || context.PurchaseInvoiceLines.Any(l => l.ProductId == p.Id) || p.SalesInvoiceItems.Any()
             })
             .FirstOrDefaultAsync(cancellationToken);
         if (product is null)
@@ -347,7 +347,7 @@ public sealed class ProductService(
     /// </summary>
     private Task<bool> HasMovedAsync(int id, CancellationToken cancellationToken)
         => context.Products.AnyAsync(p => p.Id == id
-            && (context.StockMovements.Any(m => m.ProductId == id) || p.PurchaseInvoiceItems.Any() || p.SalesInvoiceItems.Any()), cancellationToken);
+            && (context.StockMovements.Any(m => m.ProductId == id) || context.PurchaseInvoiceLines.Any(l => l.ProductId == id) || p.SalesInvoiceItems.Any()), cancellationToken);
 
     /// <summary>The newest image (the list is newest first), or null.</summary>
     private async Task<AttachmentDto?> CurrentImageAsync(int id, CancellationToken cancellationToken)

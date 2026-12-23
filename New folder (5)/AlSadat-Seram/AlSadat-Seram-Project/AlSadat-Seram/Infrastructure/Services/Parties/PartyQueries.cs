@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Services.Parties;
 
-/// <summary>What the customers and suppliers services share.</summary>
+/// <summary>What the customers, suppliers and purchases services share.</summary>
 internal static class PartyQueries
 {
     /// <summary>
@@ -24,7 +24,7 @@ internal static class PartyQueries
     /// <param name="query">The export request.</param>
     /// <param name="all">Every key the list has.</param>
     /// <param name="unknown">A key the list doesn't have, or null.</param>
-    public static List<string> Columns(PartyExportQuery query, IReadOnlyList<string> all, out string? unknown)
+    public static List<string> Columns(ListExportQuery query, IReadOnlyList<string> all, out string? unknown)
     {
         var keys = Split(query.Columns).Distinct(StringComparer.Ordinal).ToList();
         if (keys.Count == 0)
@@ -34,11 +34,14 @@ internal static class PartyQueries
     }
 
     /// <summary>The picked ids; empty when the export isn't of picked rows.</summary>
-    public static List<int> Ids(PartyExportQuery query)
-        => Split(query.Ids).Select(text => int.TryParse(text, out var id) ? id : (int?)null).OfType<int>().ToList();
+    public static List<int> Ids(ListExportQuery query) => Ids(query.Ids);
+
+    /// <summary>The numbers of a comma-separated list; anything else in it is skipped.</summary>
+    public static List<int> Ids(string? list)
+        => Split(list).Select(text => int.TryParse(text, out var id) ? id : (int?)null).OfType<int>().ToList();
 
     /// <summary>The asked page of <paramref name="rows"/>, or all of them when no page is asked.</summary>
-    public static IQueryable<T> PageOf<T>(IQueryable<T> rows, PartyExportQuery query)
+    public static IQueryable<T> PageOf<T>(IQueryable<T> rows, ListExportQuery query)
     {
         if (query.Page is not { } page || query.PageSize is not { } size)
             return rows;
