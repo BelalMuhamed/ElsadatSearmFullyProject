@@ -95,11 +95,14 @@ describe('Button', () => {
     <sr-card id="bare"><p>من غير عنوان</p></sr-card>
     <sr-kpi id="kpi" label="مبيعات الشهر" sub="١٤٢ فاتورة" link="/sales">١٫٢٨ مليون</sr-kpi>
     <sr-kpi id="kpi2" label="مستني موافقتك" gold>٧</sr-kpi>
+    <sr-kpi id="kpi3" label="مسودة" [pressed]="on()" (picked)="on.set(!on())">٣</sr-kpi>
     <sr-note id="note" tone="bad">مينفعش</sr-note>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-class BasicsHost {}
+class BasicsHost {
+  readonly on = signal(false);
+}
 
 describe('Chip, Card, Kpi, Note', () => {
   async function render() {
@@ -108,6 +111,16 @@ describe('Chip, Card, Kpi, Note', () => {
     await fixture.whenStable();
     return fixture.nativeElement as HTMLElement;
   }
+
+  it('a kpi with `pressed` is a filter button', async () => {
+    const element = await render();
+    const button = element.querySelector<HTMLButtonElement>('#kpi3 button')!;
+    expect(button.getAttribute('aria-pressed')).toBe('false');
+    button.click();
+    await new Promise((done) => setTimeout(done));
+    expect(button.getAttribute('aria-pressed')).toBe('true');
+    expect(element.querySelector('#kpi2 button')).toBeNull();
+  });
 
   it('chip takes its tone as a class, neutral by default', async () => {
     const el = await render();

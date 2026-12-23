@@ -89,7 +89,7 @@ const NOTE_KEY = '#note';
 
     <div class="actions">
       <span class="secondary">
-        @if (preview().invalidCount) {
+        @if (preview().invalidCount && errorsFile()) {
           <button srButton type="button" (click)="downloadErrors.emit()" i18n="@@import.downloadErrors">حمّل ملف الأخطاء</button>
         }
         <sr-import-upload compact [busy]="reading()" (picked)="uploadFixed.emit($event)" />
@@ -165,6 +165,9 @@ export class ImportReview {
   readonly adding = input(false, { transform: booleanAttribute });
   /** A fixed file is being read. */
   readonly reading = input(false, { transform: booleanAttribute });
+
+  /** False when the module has no errors file to download (an invoice's lines, contract M6 §2.6). */
+  readonly errorsFile = input(true, { transform: booleanAttribute });
 
   /** «ضيف الـ ١١٤ السليمين». */
   readonly add = output<void>();

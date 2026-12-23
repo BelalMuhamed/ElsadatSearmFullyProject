@@ -1,0 +1,364 @@
+<sr-page-header
+  [crumbs]="crumbs()"
+  [heading]="title()"
+  i18n-sub="@@purchase.formSub"
+  sub="مفيش اختيار مخزن هنا، البضاعة ممكن تكون لسه موصلتش. المخزن بيتحدد وقت التأكيد."
+>
+  @if (ready()) {
+    @if (isNew() || dirty()) {
+      <sr-chip tone="warn" i18n="@@purchase.unsavedDraft">مسودة · لسه متحفظتش</sr-chip>
+    } @else {
+      <sr-chip i18n="@@journal.draft">مسودة</sr-chip>
+    }
+  }
+</sr-page-header>
+
+@if (loadError(); as failure) {
+  <sr-state
+    kind="error"
+    i18n-heading="@@purchase.loadFailed"
+    heading="مقدرناش نفتح الفاتورة"
+    [error]="failure"
+    [retryable]="failure.status !== 404"
+    (retry)="reload()"
+  >
+    <a srButton routerLink="/purchases/invoices" i18n="@@purchase.back">كل فواتير الشراء</a>
+  </sr-state>
+} @else if (locked()) {
+  <sr-note tone="warn" role="alert">
+    <span i18n="@@purchase.lockedNote">الفاتورة دي مبقتش مسودة، فمينفعش تتعدل.</span>
+    {{ invoice()?.actions?.editBlockedReason }}
+  </sr-note>
+  <div>
+    <a srButton routerLink="/purchases/invoices" i18n="@@purchase.back">كل فواتير الشراء</a>
+  </div>
+} @else if (!ready()) {
+  <sr-card><sr-skeleton [lines]="6" /></sr-card>
+} @else {
+  <form class="invoice" novalidate (submit)="$event.preventDefault()">
+    @if (error(); as failure) {
+      <sr-note tone="bad" role="alert">{{ failure.message }}</sr-note>
+    }
+
+    <sr-card i18n-heading="@@purchase.supplierCard" heading="المورد وفاتورته الورقية">
+      <div class="head-grid">
+        <div class="supplier">
+          <sr-field
+            i18n-label="@@suppliers.name"
+            label="المورد"
+            required
+            [error]="errorOf(form.supplier)"
+          >
+            <sr-combobox
+              [formField]="form.supplier"
+              [search]="searchSuppliers"
+              i18n-placeholder="@@purchase.supplierPlaceholder"
+              placeholder="اكتب اسم أو موبايل المورد"
+            />
+          </sr-field>
+          @if (balance() !== null) {
+            <span class="hint"
+              ><ng-container i18n="@@purchase.supplierBalance">رصيده دلوقتي:</ng-container
+              >&ngsp;<sr-supplier-balance [value]="balance()!"
+            /></span>
+          }
+        </div>
+        <sr-field
+          i18n-label="@@purchase.supplierNumber"
+          label="رقم فاتورة المورد · اختياري"
+          i18n-hint="@@purchase.supplierNumberHint"
+          hint="للمطابقة مع الورقة"
+          [error]="errorOf(form.supplierInvoiceNumber)"
+        >
+          <input
+            srInput
+            ltr
+            type="text"
+            autocomplete="off"
+            [formField]="form.supplierInvoiceNumber"
+          />
+        </sr-field>
+        <sr-field
+          i18n-label="@@purchase.supplierDate"
+          label="تاريخ فاتورة المورد · اختياري"
+          [error]="errorOf(form.supplierInvoiceDate)"
+        >
+          <sr-date [formField]="form.supplierInvoiceDate" [maxDate]="today" />
+        </sr-field>
+      </div>
+      @if (repeatedNumber(); as warning) {
+        <sr-note class="number-note" tone="warn" role="status">{{ warning }}</sr-note>
+      }
+    </sr-card>
+
+    <div class="body">
+      <div class="main">
+        <sr-card class="lines" flush>
+          <div class="lines-head">
+            <h2 class="lines-title">{{ linesHeading() }}</h2>
+            <button
+              srButton
+              size="sm"
+              type="button"
+              [disabledReason]="fullReason()"
+              (click)="importLines()"
+              i18n="@@purchase.importTitle"
+            >استيراد سطور من Excel</button>
+          </div>
+
+          @if (model().lines.length) {
+            <div class="scroll">
+              <div
+                class="grid"
+                role="table"
+                i18n-aria-label="@@purchase.products"
+                aria-label="المنتجات"
+              >
+                <div class="row header" role="row">
+                  <span role="columnheader" i18n="@@purchase.product">المنتج</span>
+                  <span role="columnheader" i18n="@@transfer.quantity">الكمية</span>
+                  <span role="columnheader" i18n="@@purchase.unitPrice">سعر الشراء</span>
+                  <span role="columnheader" i18n="@@purchase.lineDiscount">خصم السطر</span>
+                  <span role="columnheader" class="num" i18n="@@purchase.lastPrice"
+                    >آخر سعر شراء</span
+                  >
+                  <span role="columnheader" class="num" i18n="@@journal.total">الإجمالي</span>
+                  <span role="columnheader"
+                    ><span class="sr-only" i18n="@@journal.remove">حذف</span></span
+                  >
+                </div>
+                @for (line of model().lines; track line.key; let index = $index) {
+                  @let row = form.lines[index];
+                  @let rowError =
+                    errorOf(row.quantity) || errorOf(row.unitPrice) || errorOf(row.discount);
+                  <div class="row" role="row">
+                    <span role="cell" class="product">
+                      <span>{{ line.name }}</span>
+                      <span class="code">
+                        <bdi>{{ line.code }}</bdi>
+                        @if (!line.isActive) {
+                          <sr-chip i18n="@@users.suspendedStatus">موقوف</sr-chip>
+                        }
+                      </span>
+                    </span>
+                    <span role="cell">
+                      <input
+                        srInput
+                        ltr
+                        type="text"
+                        inputmode="decimal"
+                        autocomplete="off"
+                        [attr.data-quantity]="line.key"
+                        [formField]="row.quantity"
+                        i18n-aria-label="@@purchase.quantityOf"
+                        aria-label="كمية {{ line.name }}"
+                      />
+                    </span>
+                    <span role="cell">
+                      <input
+                        srInput
+                        ltr
+                        type="text"
+                        inputmode="decimal"
+                        autocomplete="off"
+                        placeholder="0.00"
+                        [formField]="row.unitPrice"
+                        i18n-aria-label="@@purchase.priceOf"
+                        aria-label="سعر شراء {{ line.name }}"
+                      />
+                    </span>
+                    <span role="cell" class="discount">
+                      <input
+                        srInput
+                        ltr
+                        type="text"
+                        inputmode="decimal"
+                        autocomplete="off"
+                        placeholder="0"
+                        [formField]="row.discount"
+                        i18n-aria-label="@@purchase.discountOf"
+                        aria-label="خصم {{ line.name }}"
+                      />
+                      <select
+                        srInput
+                        [formField]="row.discountType"
+                        i18n-aria-label="@@purchase.discountTypeOf"
+                        aria-label="نوع خصم {{ line.name }}"
+                      >
+                        @for (type of discountTypes; track type.value) {
+                          <option [value]="type.value">{{ type.label }}</option>
+                        }
+                      </select>
+                    </span>
+                    <span role="cell" class="num last" [class.dearer]="isDearer(line)">
+                      @if (lastPrice(line); as last) {
+                        {{ last.unitPrice | srMoney }}
+                        @if (isDearer(line)) {
+                          <span aria-hidden="true">▲</span
+                          ><span class="sr-only" i18n="@@purchase.dearerMark"
+                            >السعر أعلى من آخر مرة</span
+                          >
+                        }
+                      } @else {
+                        —
+                      }
+                    </span>
+                    <span role="cell" class="num total">{{
+                      totals().lines[index]?.total ?? 0 | srMoney
+                    }}</span>
+                    <span role="cell">
+                      <button
+                        type="button"
+                        class="remove"
+                        i18n-aria-label="@@purchase.removeLine"
+                        aria-label="شيل {{ line.name }}"
+                        i18n-title="@@journal.removeLineTitle"
+                        title="امسح السطر"
+                        (click)="removeLine(index)"
+                      >
+                        <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M6 6l12 12M18 6 6 18" />
+                        </svg>
+                      </button>
+                    </span>
+                  </div>
+                  @if (rowError) {
+                    <p class="row-error" role="alert">{{ rowError }}</p>
+                  }
+                }
+              </div>
+            </div>
+          }
+
+          <div class="add">
+            <sr-combobox
+              #adder
+              required
+              i18n-ariaLabel="@@transfer.addProduct"
+              ariaLabel="ضيف منتج"
+              i18n-placeholder="@@purchase.addPlaceholder"
+              placeholder="ضيف منتج بالاسم أو الكود…"
+              [disabled]="full()"
+              [search]="searchProducts"
+              (valueChange)="addProduct($event)"
+            />
+            @if (fullReason() || errorOf(form.lines); as message) {
+              <p class="add-error" role="alert">{{ message }}</p>
+            }
+          </div>
+        </sr-card>
+        <sr-card>
+          <sr-field
+            i18n-label="@@purchase.note"
+            label="ملاحظة · اختياري"
+            [error]="errorOf(form.note)"
+          >
+            <textarea srInput rows="2" [formField]="form.note"></textarea>
+          </sr-field>
+        </sr-card>
+      </div>
+
+      <aside class="side">
+        <sr-card highlight i18n-heading="@@purchase.account" heading="الحساب">
+          <dl class="sums">
+            <div>
+              <dt i18n="@@purchase.linesTotal">إجمالي السطور</dt>
+              <dd>{{ totals().linesTotal | srMoney }}</dd>
+            </div>
+          </dl>
+          <div class="inline">
+            <sr-field
+              i18n-label="@@purchase.discount"
+              label="خصم على الفاتورة"
+              [error]="errorOf(form.discount)"
+            >
+              <input
+                srInput
+                ltr
+                type="text"
+                inputmode="decimal"
+                autocomplete="off"
+                placeholder="0"
+                [formField]="form.discount"
+              />
+            </sr-field>
+            <sr-seg
+              i18n-ariaLabel="@@purchase.discountType"
+              ariaLabel="نوع خصم الفاتورة"
+              [options]="discountTypes"
+              [value]="model().discountType"
+              (valueChange)="setDiscountType($event)"
+            />
+          </div>
+          <sr-field
+            i18n-label="@@purchase.vat"
+            label="ضريبة المشتريات ٪"
+            required
+            [error]="errorOf(form.vatRate)"
+          >
+            <input
+              srInput
+              ltr
+              type="text"
+              inputmode="decimal"
+              autocomplete="off"
+              [formField]="form.vatRate"
+            />
+          </sr-field>
+          <dl class="sums">
+            @if (totals().discount) {
+              <div>
+                <dt i18n="@@purchase.discountAmount">الخصم</dt>
+                <dd>{{ -totals().discount | srMoney }}</dd>
+              </div>
+            }
+            <div>
+              <dt i18n="@@purchase.vatAmount">الضريبة</dt>
+              <dd>{{ totals().vat | srMoney }}</dd>
+            </div>
+            <div class="net">
+              <dt i18n="@@purchase.net">الصافي</dt>
+              <dd aria-live="polite">
+                {{ totals().total | srMoney }} <small i18n="@@customerFile.currency">ج.م</small>
+              </dd>
+            </div>
+          </dl>
+        </sr-card>
+
+        @if (dearerNote(); as warning) {
+          <sr-note tone="warn" role="status">{{ warning }}</sr-note>
+        }
+        @if (repeatedNote(); as warning) {
+          <sr-note tone="warn" role="status">{{ warning }}</sr-note>
+        }
+        @if (pricesFailed()) {
+          <sr-note i18n="@@purchase.pricesFailed"
+            >مقدرناش نجيب آخر أسعار شراء، فمش هنقدر ننبهك لو السعر أعلى.</sr-note
+          >
+        }
+
+        <button
+          srButton
+          variant="primary"
+          size="lg"
+          block
+          type="button"
+          [loading]="busy() === 'save'"
+          (click)="save()"
+          i18n="@@journal.saveDraft"
+        >احفظ كمسودة</button>
+        @if (canDelete()) {
+          <button
+            srButton
+            variant="text"
+            block
+            type="button"
+            [loading]="busy() === 'delete'"
+            (click)="remove()"
+            i18n="@@journal.deleteConfirm"
+          >امسح المسودة</button>
+        }
+      </aside>
+    </div>
+  </form>
+}

@@ -14,6 +14,11 @@ export interface DialogOptions<D> {
   dismissible?: boolean;
 }
 
+export interface ModalOptions<D> extends DialogOptions<D> {
+  /** 960px instead of 500px: a modal with a table in it (the review of an invoice's lines file). */
+  wide?: boolean;
+}
+
 let nextTitleId = 0;
 
 /** Shared setup of drawers and modals: backdrop, Esc, focus kept inside and given back, page scroll locked. */
@@ -68,11 +73,11 @@ export class DrawerService {
 export class ModalService {
   private readonly dialog = inject(Dialog);
 
-  open<R = unknown, D = unknown, C = unknown>(component: ComponentType<C>, options: DialogOptions<D> = {}): DialogRef<R, C> {
+  open<R = unknown, D = unknown, C = unknown>(component: ComponentType<C>, options: ModalOptions<D> = {}): DialogRef<R, C> {
     return this.dialog.open<R, D, C>(component, {
       ...baseConfig<R, D, C>(options),
       panelClass: 'sr-modal-panel',
-      width: '500px',
+      width: options.wide ? '960px' : '500px',
       maxWidth: 'calc(100vw - 32px)',
       maxHeight: 'calc(100vh - 32px)',
     });

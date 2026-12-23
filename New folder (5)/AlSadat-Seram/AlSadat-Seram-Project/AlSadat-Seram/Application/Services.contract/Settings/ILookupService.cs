@@ -27,4 +27,8 @@ public interface ILookupService
     /// <summary>The general discounts; zeros before they are set.</summary>
     /// <param name="cancellationToken">Cancels the query.</param>
     Task<Result<GeneralDiscountsDto>> GeneralDiscountsAsync(CancellationToken cancellationToken = default);
+
+    /// <summary>The company's VAT rate, for whoever writes invoices without seeing the company's details.</summary>
+    /// <param name="cancellationToken">Cancels the query.</param>
+    Task<Result<VatRateDto>> VatRateAsync(CancellationToken cancellationToken = default);
 }

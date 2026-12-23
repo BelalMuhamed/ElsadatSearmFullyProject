@@ -4746,8 +4746,8 @@
         <note category="location">src/app/shared/import/import-upload.ts:28,29</note>
       </notes>
       <segment>
-        <source>ملف .xlsx بس · <ph id="0" equiv="INTERPOLATION" disp="{{ maxMb() }}"/> ميجا بالكتير · <ph id="1" equiv="INTERPOLATION_1" disp="{{ maxRows() }}"/> صف بالكتير</source>
-        <target>.xlsx only · up to <ph id="0" equiv="INTERPOLATION" disp="{{ maxMb() }}"/> MB · up to <ph id="1" equiv="INTERPOLATION_1" disp="{{ maxRows() }}"/> rows</target>
+        <source>ملف .xlsx بس · <ph id="0" equiv="INTERPOLATION" disp="{{ maxMb() }}"/> ميجا بالكتير · <ph id="1" equiv="INTERPOLATION_1" disp="{{ maxRowsText() }}"/> صف بالكتير</source>
+        <target>.xlsx only · up to <ph id="0" equiv="INTERPOLATION" disp="{{ maxMb() }}"/> MB · up to <ph id="1" equiv="INTERPOLATION_1" disp="{{ maxRowsText() }}"/> rows</target>
       </segment>
     </unit>
     <unit id="import.pick">
@@ -14771,6 +14771,742 @@
       <segment>
         <source><ph id="0" equiv="count" disp="n"/> سبّاك</source>
         <target><ph id="0" equiv="count" disp="n"/> plumbers</target>
+      </segment>
+    </unit>
+    <unit id="route.purchaseEdit">
+      <notes>
+        <note category="location">src/app/app.routes.ts:146</note>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.ts:170</note>
+      </notes>
+      <segment>
+        <source>تعديل مسودة شراء</source>
+        <target>Edit a purchase draft</target>
+      </segment>
+    </unit>
+    <unit id="purchase.importTitle">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/lines-import-dialog.ts:24,25</note>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.html:78,81</note>
+      </notes>
+      <segment>
+        <source>استيراد سطور من Excel</source>
+        <target>Import lines from Excel</target>
+      </segment>
+    </unit>
+    <unit id="purchase.importSub">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/lines-import-dialog.ts:25,27</note>
+      </notes>
+      <segment>
+        <source>السطور بتتضاف على الفاتورة اللي قدامك، ومفيش حاجة بتتحفظ غير لما تحفظ المسودة.</source>
+        <target>The lines are added to the invoice in front of you. Nothing is saved until you save the draft.</target>
+      </segment>
+    </unit>
+    <unit id="purchase.maxLines">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/lines-import-dialog.ts:61</note>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.ts:347</note>
+      </notes>
+      <segment>
+        <source>الفاتورة بتاخد <ph id="0" equiv="max" disp="MAX_PURCHASE_LINES"/> سطر بالكتير.</source>
+        <target>An invoice takes <ph id="0" equiv="max" disp="MAX_PURCHASE_LINES"/> lines at most.</target>
+      </segment>
+    </unit>
+    <unit id="purchase.deleteTitle">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-draft-actions.ts:17</note>
+      </notes>
+      <segment>
+        <source>تمسح مسودة «<ph id="0" equiv="supplier" disp="supplierName"/>»؟</source>
+        <target>Delete the draft for “<ph id="0" equiv="supplier" disp="supplierName"/>”?</target>
+      </segment>
+    </unit>
+    <unit id="purchase.deleteText">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-draft-actions.ts:18</note>
+      </notes>
+      <segment>
+        <source>هتتمسح بسطورها خالص ومش هترجع. المخزون والحسابات مش هيتغير فيهم حاجة، لأنها لسه متأكدتش.</source>
+        <target>It is deleted with its lines for good. Stock and accounts don’t change, because it was never confirmed.</target>
+      </segment>
+    </unit>
+    <unit id="purchase.deleted">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-draft-actions.ts:34</note>
+      </notes>
+      <segment>
+        <source>المسودة اتمسحت.</source>
+        <target>The draft was deleted.</target>
+      </segment>
+    </unit>
+    <unit id="purchase.formSub">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.html:5,8</note>
+      </notes>
+      <segment>
+        <source>مفيش اختيار مخزن هنا، البضاعة ممكن تكون لسه موصلتش. المخزن بيتحدد وقت التأكيد.</source>
+        <target>There is no warehouse to pick here, the goods may not have arrived yet. The warehouse is set when you confirm.</target>
+      </segment>
+    </unit>
+    <unit id="purchase.unsavedDraft">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.html:9,11</note>
+      </notes>
+      <segment>
+        <source>مسودة · لسه متحفظتش</source>
+        <target>Draft · not saved yet</target>
+      </segment>
+    </unit>
+    <unit id="purchase.loadFailed">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.html:20,22</note>
+      </notes>
+      <segment>
+        <source>مقدرناش نفتح الفاتورة</source>
+        <target>We couldn’t open the invoice</target>
+      </segment>
+    </unit>
+    <unit id="purchase.back">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.html:25,27</note>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.html:32,33</note>
+      </notes>
+      <segment>
+        <source>كل فواتير الشراء</source>
+        <target>All purchase invoices</target>
+      </segment>
+    </unit>
+    <unit id="purchase.lockedNote">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.html:29,30</note>
+      </notes>
+      <segment>
+        <source>الفاتورة دي مبقتش مسودة، فمينفعش تتعدل.</source>
+        <target>This invoice is no longer a draft, so it can’t be edited.</target>
+      </segment>
+    </unit>
+    <unit id="purchase.supplierCard">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.html:41,43</note>
+      </notes>
+      <segment>
+        <source>المورد وفاتورته الورقية</source>
+        <target>The supplier and their paper invoice</target>
+      </segment>
+    </unit>
+    <unit id="purchase.supplierPlaceholder">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.html:49,52</note>
+      </notes>
+      <segment>
+        <source>اكتب اسم أو موبايل المورد</source>
+        <target>Type the supplier’s name or phone</target>
+      </segment>
+    </unit>
+    <unit id="purchase.supplierBalance">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.html:53</note>
+      </notes>
+      <segment>
+        <source>رصيده دلوقتي:</source>
+        <target>Balance now:</target>
+      </segment>
+    </unit>
+    <unit id="purchase.supplierNumber">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.html:58,59</note>
+      </notes>
+      <segment>
+        <source>رقم فاتورة المورد · اختياري</source>
+        <target>Supplier’s invoice number · optional</target>
+      </segment>
+    </unit>
+    <unit id="purchase.supplierNumberHint">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.html:60,61</note>
+      </notes>
+      <segment>
+        <source>للمطابقة مع الورقة</source>
+        <target>To match it with the paper</target>
+      </segment>
+    </unit>
+    <unit id="purchase.supplierDate">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.html:65</note>
+      </notes>
+      <segment>
+        <source>تاريخ فاتورة المورد · اختياري</source>
+        <target>Supplier’s invoice date · optional</target>
+      </segment>
+    </unit>
+    <unit id="purchase.products">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.html:83,84</note>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.ts:321</note>
+      </notes>
+      <segment>
+        <source>المنتجات</source>
+        <target>Products</target>
+      </segment>
+    </unit>
+    <unit id="purchase.product">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.html:85,86</note>
+      </notes>
+      <segment>
+        <source>المنتج</source>
+        <target>Product</target>
+      </segment>
+    </unit>
+    <unit id="purchase.unitPrice">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.html:87,88</note>
+      </notes>
+      <segment>
+        <source>سعر الشراء</source>
+        <target>Purchase price</target>
+      </segment>
+    </unit>
+    <unit id="purchase.lineDiscount">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.html:88,89</note>
+      </notes>
+      <segment>
+        <source>خصم السطر</source>
+        <target>Line discount</target>
+      </segment>
+    </unit>
+    <unit id="purchase.lastPrice">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.html:89,90</note>
+      </notes>
+      <segment>
+        <source>آخر سعر شراء</source>
+        <target>Last purchase price</target>
+      </segment>
+    </unit>
+    <unit id="purchase.quantityOf">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.html:116,117</note>
+      </notes>
+      <segment>
+        <source>كمية <ph id="0" equiv="INTERPOLATION" disp="{{ line.name }}"/></source>
+        <target>Quantity of <ph id="0" equiv="INTERPOLATION" disp="{{ line.name }}"/></target>
+      </segment>
+    </unit>
+    <unit id="purchase.priceOf">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.html:129,130</note>
+      </notes>
+      <segment>
+        <source>سعر شراء <ph id="0" equiv="INTERPOLATION" disp="{{ line.name }}"/></source>
+        <target>Purchase price of <ph id="0" equiv="INTERPOLATION" disp="{{ line.name }}"/></target>
+      </segment>
+    </unit>
+    <unit id="purchase.discountOf">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.html:142,143</note>
+      </notes>
+      <segment>
+        <source>خصم <ph id="0" equiv="INTERPOLATION" disp="{{ line.name }}"/></source>
+        <target>Discount on <ph id="0" equiv="INTERPOLATION" disp="{{ line.name }}"/></target>
+      </segment>
+    </unit>
+    <unit id="purchase.discountTypeOf">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.html:144,145</note>
+      </notes>
+      <segment>
+        <source>نوع خصم <ph id="0" equiv="INTERPOLATION" disp="{{ line.name }}"/></source>
+        <target>Discount type for <ph id="0" equiv="INTERPOLATION" disp="{{ line.name }}"/></target>
+      </segment>
+    </unit>
+    <unit id="purchase.dearerMark">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.html:154,156</note>
+      </notes>
+      <segment>
+        <source>السعر أعلى من آخر مرة</source>
+        <target>The price is higher than last time</target>
+      </segment>
+    </unit>
+    <unit id="purchase.removeLine">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.html:166,167</note>
+      </notes>
+      <segment>
+        <source>شيل <ph id="0" equiv="INTERPOLATION" disp="{{ line.name }}"/></source>
+        <target>Remove <ph id="0" equiv="INTERPOLATION" disp="{{ line.name }}"/></target>
+      </segment>
+    </unit>
+    <unit id="purchase.addPlaceholder">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.html:190,192</note>
+      </notes>
+      <segment>
+        <source>ضيف منتج بالاسم أو الكود…</source>
+        <target>Add a product by name or code…</target>
+      </segment>
+    </unit>
+    <unit id="purchase.account">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.html:203,204</note>
+      </notes>
+      <segment>
+        <source>الحساب</source>
+        <target>Totals</target>
+      </segment>
+    </unit>
+    <unit id="purchase.linesTotal">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.html:205,206</note>
+      </notes>
+      <segment>
+        <source>إجمالي السطور</source>
+        <target>Lines total</target>
+      </segment>
+    </unit>
+    <unit id="purchase.discount">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.html:210</note>
+      </notes>
+      <segment>
+        <source>خصم على الفاتورة</source>
+        <target>Invoice discount</target>
+      </segment>
+    </unit>
+    <unit id="purchase.discountType">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.html:215,216</note>
+      </notes>
+      <segment>
+        <source>نوع خصم الفاتورة</source>
+        <target>Invoice discount type</target>
+      </segment>
+    </unit>
+    <unit id="purchase.vat">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.html:221</note>
+      </notes>
+      <segment>
+        <source>ضريبة المشتريات ٪</source>
+        <target>Purchase VAT %</target>
+      </segment>
+    </unit>
+    <unit id="purchase.discountAmount">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.html:227,228</note>
+      </notes>
+      <segment>
+        <source>الخصم</source>
+        <target>Discount</target>
+      </segment>
+    </unit>
+    <unit id="purchase.vatAmount">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.html:232,233</note>
+      </notes>
+      <segment>
+        <source>الضريبة</source>
+        <target>VAT</target>
+      </segment>
+    </unit>
+    <unit id="purchase.net">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.html:236,237</note>
+        <note category="location">src/app/features/purchase-invoices/purchase-invoices-page.ts:181</note>
+      </notes>
+      <segment>
+        <source>الصافي</source>
+        <target>Net total</target>
+      </segment>
+    </unit>
+    <unit id="purchase.pricesFailed">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.html:249,252</note>
+      </notes>
+      <segment>
+        <source>مقدرناش نجيب آخر أسعار شراء، فمش هنقدر ننبهك لو السعر أعلى.</source>
+        <target>We couldn’t get the last purchase prices, so we can’t warn you about a higher one.</target>
+      </segment>
+    </unit>
+    <unit id="purchase.note">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.html:252</note>
+      </notes>
+      <segment>
+        <source>ملاحظة · اختياري</source>
+        <target>Note · optional</target>
+      </segment>
+    </unit>
+    <unit id="purchase.notFound">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.ts:159</note>
+      </notes>
+      <segment>
+        <source>الفاتورة دي مش موجودة.</source>
+        <target>This invoice doesn’t exist.</target>
+      </segment>
+    </unit>
+    <unit id="purchase.supplierRequired">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.ts:198</note>
+      </notes>
+      <segment>
+        <source>اختار المورد.</source>
+        <target>Pick the supplier.</target>
+      </segment>
+    </unit>
+    <unit id="purchase.noLines">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.ts:205</note>
+      </notes>
+      <segment>
+        <source>ضيف منتج واحد على الأقل.</source>
+        <target>Add at least one product.</target>
+      </segment>
+    </unit>
+    <unit id="purchase.percentInvalid">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.ts:222</note>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.ts:530</note>
+      </notes>
+      <segment>
+        <source>نسبة من صفر لـ ١٠٠.</source>
+        <target>A percentage from 0 to 100.</target>
+      </segment>
+    </unit>
+    <unit id="purchase.percent">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.ts:227</note>
+      </notes>
+      <segment>
+        <source>٪</source>
+        <target>%</target>
+      </segment>
+    </unit>
+    <unit id="purchase.numberUsed">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.ts:272</note>
+      </notes>
+      <segment>
+        <source>الرقم ده متسجل لنفس المورد على الفاتورة <ph id="0" equiv="number" disp="use.number"/> بتاريخ <ph id="1" equiv="date" disp="date"/>. اتأكد إنها مش نفس الورقة.</source>
+        <target>This number is already on invoice <ph id="0" equiv="number" disp="use.number"/> of <ph id="1" equiv="date" disp="date"/> for the same supplier. Make sure it isn’t the same paper.</target>
+      </segment>
+    </unit>
+    <unit id="purchase.numberUsedDraft">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.ts:273</note>
+      </notes>
+      <segment>
+        <source>الرقم ده متسجل لنفس المورد على مسودة بتاريخ <ph id="0" equiv="date" disp="date"/>. اتأكد إنها مش نفس الورقة.</source>
+        <target>This number is already on a draft of <ph id="0" equiv="date" disp="date"/> for the same supplier. Make sure it isn’t the same paper.</target>
+      </segment>
+    </unit>
+    <unit id="purchase.dearer.one">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.ts:304</note>
+      </notes>
+      <segment>
+        <source>سعر واحد أعلى من آخر مرة اشترينا بيها (▲). مش غلط، بس اتأكد إنه زي الورقة.</source>
+        <target>One price is higher than the last time we bought (▲). It isn’t an error, just check it matches the paper.</target>
+      </segment>
+    </unit>
+    <unit id="purchase.dearer.two">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.ts:305</note>
+      </notes>
+      <segment>
+        <source>سعرين أعلى من آخر مرة اشترينا بيها (▲). مش غلط، بس اتأكد إنهم زي الورقة.</source>
+        <target>Two prices are higher than the last time we bought (▲). It isn’t an error, just check they match the paper.</target>
+      </segment>
+    </unit>
+    <unit id="purchase.dearer.few">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.ts:306</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="count" disp="n"/> أسعار أعلى من آخر مرة اشترينا بيها (▲). مش غلط، بس اتأكد إنهم زي الورقة.</source>
+        <target><ph id="0" equiv="count" disp="n"/> prices are higher than the last time we bought (▲). It isn’t an error, just check they match the paper.</target>
+      </segment>
+    </unit>
+    <unit id="purchase.dearer.other">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.ts:307</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="count" disp="n"/> سعر أعلى من آخر مرة اشترينا بيها (▲). مش غلط، بس اتأكد إنهم زي الورقة.</source>
+        <target><ph id="0" equiv="count" disp="n"/> prices are higher than the last time we bought (▲). It isn’t an error, just check they match the paper.</target>
+      </segment>
+    </unit>
+    <unit id="purchase.repeated">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.ts:342</note>
+      </notes>
+      <segment>
+        <source>مكرر في أكتر من سطر: <ph id="0" equiv="products" disp="joined(this.language.intlLocale(), names)"/>. لو مقصود كمّل عادي.</source>
+        <target>On more than one line: <ph id="0" equiv="products" disp="joined(this.language.intlLocale(), names)"/>. If you meant it, carry on.</target>
+      </segment>
+    </unit>
+    <unit id="purchase.linesAdded">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.ts:388</note>
+      </notes>
+      <segment>
+        <source>اتضاف <ph id="0" equiv="lines" disp="added"/> من الملف. راجعهم واحفظ المسودة.</source>
+        <target>Added <ph id="0" equiv="lines" disp="added"/> from the file. Check them and save the draft.</target>
+      </segment>
+    </unit>
+    <unit id="purchase.saved">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.ts:449</note>
+      </notes>
+      <segment>
+        <source>المسودة اتحفظت. المخزون والحسابات متغيّروش لحد ما تتأكد.</source>
+        <target>The draft was saved. Stock and accounts don’t change until it is confirmed.</target>
+      </segment>
+    </unit>
+    <unit id="purchase.conflictTitle">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.ts:486</note>
+      </notes>
+      <segment>
+        <source>حد تاني غيّر المسودة دي</source>
+        <target>Someone else changed this draft</target>
+      </segment>
+    </unit>
+    <unit id="purchase.conflictText">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.ts:487</note>
+      </notes>
+      <segment>
+        <source>اتعدّلت أو اتأكدت بعد ما فتحتها. حمّل النسخة الجديدة؛ تعديلاتك اللي متحفظتش هتروح.</source>
+        <target>It was edited or confirmed after you opened it. Load the new version; your unsaved changes will be lost.</target>
+      </segment>
+    </unit>
+    <unit id="purchase.quantityInvalid">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.ts:521</note>
+      </notes>
+      <segment>
+        <source>اكتب كمية أكبر من صفر، و٣ أرقام بعد العلامة بالكتير.</source>
+        <target>Enter a quantity above zero, with 3 decimals at most.</target>
+      </segment>
+    </unit>
+    <unit id="purchase.priceInvalid">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.ts:522</note>
+      </notes>
+      <segment>
+        <source>اكتب سعر الشراء، ورقمين بعد العلامة بالكتير. البضاعة المجانية سعرها صفر.</source>
+        <target>Enter the purchase price, with 2 decimals at most. Free goods cost zero.</target>
+      </segment>
+    </unit>
+    <unit id="purchase.discountTooBig">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.ts:535</note>
+      </notes>
+      <segment>
+        <source>الخصم أكبر من المبلغ نفسه.</source>
+        <target>The discount is more than the amount itself.</target>
+      </segment>
+    </unit>
+    <unit id="purchase.newButton">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-invoices-page.html:6,10</note>
+      </notes>
+      <segment>
+        <source>+ فاتورة شراء جديدة</source>
+        <target>+ New purchase invoice</target>
+      </segment>
+    </unit>
+    <unit id="purchase.filters">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-invoices-page.html:18,20</note>
+      </notes>
+      <segment>
+        <source>فلاتر فواتير الشراء</source>
+        <target>Purchase invoice filters</target>
+      </segment>
+    </unit>
+    <unit id="purchase.search">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-invoices-page.html:21,22</note>
+      </notes>
+      <segment>
+        <source>رقمنا أو رقم فاتورة المورد</source>
+        <target>Our number or the supplier’s</target>
+      </segment>
+    </unit>
+    <unit id="purchase.supplierFilter">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-invoices-page.html:38,40</note>
+      </notes>
+      <segment>
+        <source>المورد: الكل</source>
+        <target>Supplier: all</target>
+      </segment>
+    </unit>
+    <unit id="purchase.listFailed">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-invoices-page.html:71,72</note>
+      </notes>
+      <segment>
+        <source>مقدرناش نجيب فواتير الشراء</source>
+        <target>We couldn’t get the purchase invoices</target>
+      </segment>
+    </unit>
+    <unit id="purchase.listEmpty">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-invoices-page.html:73,74</note>
+      </notes>
+      <segment>
+        <source>مفيش فواتير شراء</source>
+        <target>No purchase invoices</target>
+      </segment>
+    </unit>
+    <unit id="purchase.listEmptyHint">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-invoices-page.html:75,77</note>
+      </notes>
+      <segment>
+        <source>اعمل فاتورة شراء جديدة، أو غيّر البحث والفلاتر.</source>
+        <target>Create a purchase invoice, or change the search and filters.</target>
+      </segment>
+    </unit>
+    <unit id="purchase.listNote">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-invoices-page.html:126,128</note>
+      </notes>
+      <segment>
+        <source>التعديل والمسح للمسودة بس. المؤكدة رقمها ثابت ومبتتعدلش.</source>
+        <target>Only drafts can be edited or deleted. A confirmed invoice keeps its number and never changes.</target>
+      </segment>
+    </unit>
+    <unit id="purchase.confirmed">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-invoices-page.ts:51</note>
+      </notes>
+      <segment>
+        <source>مؤكدة</source>
+        <target>Confirmed</target>
+      </segment>
+    </unit>
+    <unit id="purchase.cancelled">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-invoices-page.ts:53</note>
+      </notes>
+      <segment>
+        <source>ملغاة</source>
+        <target>Cancelled</target>
+      </segment>
+    </unit>
+    <unit id="purchase.pounds">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-invoices-page.ts:117</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="amount" disp="this.money(of.total)"/> ج.م</source>
+        <target>EGP <ph id="0" equiv="amount" disp="this.money(of.total)"/></target>
+      </segment>
+    </unit>
+    <unit id="purchase.tileDraft">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-invoices-page.ts:120</note>
+      </notes>
+      <segment>
+        <source>مسودة · لسه متسكّنتش</source>
+        <target>Drafts · not received yet</target>
+      </segment>
+    </unit>
+    <unit id="purchase.tileConfirmed">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-invoices-page.ts:121</note>
+      </notes>
+      <segment>
+        <source>مؤكدة ومتسكّنة</source>
+        <target>Confirmed and received</target>
+      </segment>
+    </unit>
+    <unit id="purchase.draftOf">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-invoices-page.ts:167</note>
+      </notes>
+      <segment>
+        <source>مسودة <ph id="0" equiv="supplier" disp="row.supplierName"/></source>
+        <target>Draft for <ph id="0" equiv="supplier" disp="row.supplierName"/></target>
+      </segment>
+    </unit>
+    <unit id="purchase.supplierPaper">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-invoices-page.ts:175</note>
+      </notes>
+      <segment>
+        <source>فاتورة المورد</source>
+        <target>Supplier invoice</target>
+      </segment>
+    </unit>
+    <unit id="purchase.receivedIn">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-invoices-page.ts:182</note>
+      </notes>
+      <segment>
+        <source>اتسكّنت في</source>
+        <target>Received in</target>
+      </segment>
+    </unit>
+    <unit id="purchase.lastChange">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-invoices-page.ts:184</note>
+      </notes>
+      <segment>
+        <source>آخر تعديل</source>
+        <target>Last change</target>
+      </segment>
+    </unit>
+    <unit id="count.lines.zero">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:133</note>
+      </notes>
+      <segment>
+        <source>مفيش سطور</source>
+        <target>No lines</target>
+      </segment>
+    </unit>
+    <unit id="count.lines.one">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:134</note>
+      </notes>
+      <segment>
+        <source>سطر واحد</source>
+        <target>1 line</target>
+      </segment>
+    </unit>
+    <unit id="count.lines.two">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:135</note>
+      </notes>
+      <segment>
+        <source>سطرين</source>
+        <target>2 lines</target>
+      </segment>
+    </unit>
+    <unit id="count.lines.few">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:136</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="count" disp="n"/> سطور</source>
+        <target><ph id="0" equiv="count" disp="n"/> lines</target>
+      </segment>
+    </unit>
+    <unit id="count.lines.other">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:137</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="count" disp="n"/> سطر</source>
+        <target><ph id="0" equiv="count" disp="n"/> lines</target>
       </segment>
     </unit>
   </file>

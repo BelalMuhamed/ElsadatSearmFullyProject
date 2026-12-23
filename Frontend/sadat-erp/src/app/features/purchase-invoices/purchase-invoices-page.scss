@@ -1,0 +1,32 @@
+// Screen 22 — the purchase invoices (PurchaseInvoices.dc.html).
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.supplier {
+  inline-size: 220px;
+}
+
+.number {
+  font-family: var(--sr-font-mono);
+  font-weight: 600;
+}
+
+.none {
+  color: var(--sr-text-faint);
+}
+
+.change {
+  color: var(--sr-text-dim);
+  font-size: 12.5px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}

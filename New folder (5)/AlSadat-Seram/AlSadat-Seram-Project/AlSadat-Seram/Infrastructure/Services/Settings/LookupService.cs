@@ -3,6 +3,7 @@ using Application.DTOs.Settings;
 using Application.Services.contract.LocalizationService;
 using Application.Services.contract.Settings;
 using Domain.Common;
+using Domain.Entities.Settings;
 using Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 using System.Net;
@@ -86,5 +87,16 @@ public sealed class LookupService(AppDbContext context, ILocalizationService loc
                 (decimal)(general?.SecondDiscount ?? 0),
                 (decimal)(general?.ThirdDiscount ?? 0)),
             HttpStatusCode.OK);
+    }
+
+    /// <inheritdoc />
+    public async Task<Result<VatRateDto>> VatRateAsync(CancellationToken cancellationToken = default)
+    {
+        var rate = await context.CompanyProfiles
+            .AsNoTracking()
+            .Where(p => p.Id == CompanyProfile.SingleId)
+            .Select(p => (decimal?)p.VatRate)
+            .FirstOrDefaultAsync(cancellationToken);
+        return Result<VatRateDto>.Success(new VatRateDto(rate ?? CompanyProfile.DefaultVatRate), HttpStatusCode.OK);
     }
 }

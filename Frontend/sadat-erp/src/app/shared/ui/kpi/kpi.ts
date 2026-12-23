@@ -1,11 +1,14 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component, booleanAttribute, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, booleanAttribute, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 /**
  * A key number (`.kpi`): label, the value (projected, already formatted with the `sr*` pipes),
  * and a small line under it. With `link` the whole card opens that page. Put several inside a
  * `.sr-kpis` row.
+ *
+ * With `pressed` set (true or false) the card is a button that filters the list under it (screen 22):
+ * it stands out while its filter is on, `picked` says it was clicked, and `tone` colours its label and number.
  *
  * ```html
  * <sr-kpi label="مبيعات الشهر" sub="١٤٢ فاتورة مؤكدة" link="/sales/invoices">{{ total() | srMoney }}</sr-kpi>
@@ -24,6 +27,8 @@ import { RouterLink } from '@angular/router';
     </ng-template>
     @if (link()) {
       <a class="box" [routerLink]="link()"><ng-container [ngTemplateOutlet]="body" /></a>
+    } @else if (pressed() !== undefined) {
+      <button type="button" class="box" [attr.aria-pressed]="pressed()" (click)="picked.emit()"><ng-container [ngTemplateOutlet]="body" /></button>
     } @else {
       <div class="box"><ng-container [ngTemplateOutlet]="body" /></div>
     }
@@ -46,7 +51,14 @@ import { RouterLink } from '@angular/router';
       color: inherit;
       text-decoration: none;
     }
-    a.box:hover {
+    button.box {
+      inline-size: 100%;
+      font: inherit;
+      text-align: start;
+      cursor: pointer;
+    }
+    a.box:hover,
+    button.box:hover {
       border-color: var(--sr-line-strong);
     }
     :host(.gold) .box {
@@ -80,8 +92,26 @@ import { RouterLink } from '@angular/router';
     :host(.bad) .value {
       color: var(--sr-bad);
     }
+    /* A filter: the tone names the status, the edge says it is on. */
+    :host(.filter) .box {
+      border-color: var(--sr-surface-border);
+    }
+    :host(.filter) .box[aria-pressed='true'] {
+      border-color: var(--sr-gold-border);
+      background: var(--sr-gold-bg);
+    }
+    :host(.filter.ok) .label {
+      color: var(--sr-ok);
+    }
+    :host(.filter.warn) .label,
+    :host(.filter.warn) .value {
+      color: var(--sr-warn);
+    }
+    :host(.filter.bad) .label {
+      color: var(--sr-bad);
+    }
   `,
-  host: { '[class.gold]': 'gold()', '[class.ok]': "tone() === 'ok'", '[class.bad]': "tone() === 'bad'" },
+  host: { '[class.gold]': 'gold()', '[class.ok]': "tone() === 'ok'", '[class.bad]': "tone() === 'bad'", '[class.warn]': "tone() === 'warn'", '[class.filter]': 'pressed() !== undefined' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Kpi {
@@ -92,6 +122,10 @@ export class Kpi {
   readonly link = input('');
   /** The highlighted (gold) KPI. */
   readonly gold = input(false, { transform: booleanAttribute });
-  /** Colours the value and the edge: `ok` good news, `bad` a problem; '' neutral. */
-  readonly tone = input<'ok' | 'bad' | ''>('');
+  /** Colours the value and the edge: `ok` good news, `bad` a problem; '' neutral. `warn` shows on a filter card only. */
+  readonly tone = input<'ok' | 'warn' | 'bad' | ''>('');
+  /** Set = the card is a filter button, on or off. */
+  readonly pressed = input<boolean>();
+  /** The filter card was clicked. */
+  readonly picked = output<void>();
 }

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, booleanAttribute, computed, inject, input, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, booleanAttribute, computed, inject, input, numberAttribute, output, signal } from '@angular/core';
 import { LanguageService } from '../../core/i18n/language.service';
 import { formatNumber } from '../pipes/format.pipes';
 import { Button } from '../ui';
@@ -25,7 +25,7 @@ const XLSX_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.s
       <div class="zone" [class.over]="over()" (dragover)="dragOver($event)" (dragleave)="over.set(false)" (drop)="dropped($event)">
         <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4M5 20h14" /></svg>
         <p class="title" i18n="@@import.dropTitle">اسحب ملف Excel هنا</p>
-        <p class="rules" i18n="@@import.rules">ملف .xlsx بس · {{ maxMb() }} ميجا بالكتير · {{ maxRows() }} صف بالكتير</p>
+        <p class="rules" i18n="@@import.rules">ملف .xlsx بس · {{ maxMb() }} ميجا بالكتير · {{ maxRowsText() }} صف بالكتير</p>
         <div class="actions">
           <button srButton variant="primary" type="button" [loading]="busy()" (click)="input.click()" i18n="@@import.pick">
             اختار ملف
@@ -97,6 +97,8 @@ export class ImportUpload {
   readonly compact = input(false, { transform: booleanAttribute });
   /** The compact button's text. */
   readonly label = input('');
+  /** The most rows the module takes from one file (an invoice's lines: 500). */
+  readonly maxRows = input(IMPORT_MAX_ROWS, { transform: numberAttribute });
   /** The file is being read on the server. */
   readonly busy = input(false, { transform: booleanAttribute });
 
@@ -108,7 +110,7 @@ export class ImportUpload {
   private readonly language = inject(LanguageService);
   protected readonly xlsxType = XLSX_TYPE;
   protected readonly maxMb = computed(() => formatNumber(this.language.intlLocale(), IMPORT_MAX_BYTES / 1024 / 1024, 0));
-  protected readonly maxRows = computed(() => formatNumber(this.language.intlLocale(), IMPORT_MAX_ROWS, 0));
+  protected readonly maxRowsText = computed(() => formatNumber(this.language.intlLocale(), this.maxRows(), 0));
   protected readonly defaultFixedLabel = $localize`:@@import.uploadFixed:ارفع ملف متصلّح`;
   protected readonly over = signal(false);
   protected readonly error = signal('');

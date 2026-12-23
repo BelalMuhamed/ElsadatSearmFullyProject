@@ -47,6 +47,11 @@ public sealed class LookupsController(
     public async Task<IActionResult> GeneralDiscounts(CancellationToken cancellationToken)
         => HandleResult(await lookups.GeneralDiscountsAsync(cancellationToken));
 
+    /// <summary>The VAT rate a new invoice starts with (contract M6 §2.9). Any signed-in user: the company's own page needs a permission the accountant doesn't have.</summary>
+    [HttpGet("vat-rate")]
+    public async Task<IActionResult> VatRate(CancellationToken cancellationToken)
+        => HandleResult(await lookups.VatRateAsync(cancellationToken));
+
     /// <summary>Accounts for a form (contract M3 §2.4): <c>purpose</c> = Posting, Payment or Expense.</summary>
     [HttpGet("accounts")]
     public async Task<IActionResult> Accounts([FromQuery] AccountLookupQuery query, CancellationToken cancellationToken)

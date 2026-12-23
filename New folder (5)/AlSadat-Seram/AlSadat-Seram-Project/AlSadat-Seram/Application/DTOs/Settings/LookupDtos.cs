@@ -17,6 +17,10 @@ public sealed record RegionLookupDto(int Id, string Name, IReadOnlyList<LookupDt
 /// <param name="Third">The third discount.</param>
 public sealed record GeneralDiscountsDto(decimal First, decimal Second, decimal Third);
 
+/// <summary>The VAT rate a new invoice starts with (contract M6 §2.9, D10).</summary>
+/// <param name="VatRate">In percent, 0–100.</param>
+public sealed record VatRateDto(decimal VatRate);
+
 /// <summary>A leave type to pick.</summary>
 /// <param name="Id">The leave type.</param>
 /// <param name="Name">Its name in the request's language.</param>

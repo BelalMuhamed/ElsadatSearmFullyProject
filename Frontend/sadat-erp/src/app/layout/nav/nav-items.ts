@@ -63,9 +63,9 @@ export const navGroups: readonly NavGroup[] = [
     label: $localize`:@@nav.purchases:المشتريات`,
     icon: 'M3 4h2l2.4 11h10.2L20 7H6.2M9 18a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM17 18a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z',
     items: [
-      { path: 'invoices', label: $localize`:@@nav.purchases.invoices:فواتير الشراء` },
-      { path: 'invoices/new', label: $localize`:@@nav.purchases.new:فاتورة شراء جديدة` },
-      { path: 'returns', label: $localize`:@@nav.purchases.returns:مرتجعات الشراء` },
+      { path: 'invoices', label: $localize`:@@nav.purchases.invoices:فواتير الشراء`, permission: 'Purchases.Invoices.View' },
+      { path: 'invoices/new', label: $localize`:@@nav.purchases.new:فاتورة شراء جديدة`, permission: 'Purchases.Invoices.Create' },
+      { path: 'returns', label: $localize`:@@nav.purchases.returns:مرتجعات الشراء`, permission: 'Purchases.Returns.View' },
       { path: 'suppliers', label: $localize`:@@nav.purchases.suppliers:الموردين`, permission: 'Purchases.Suppliers.View' },
     ],
   },

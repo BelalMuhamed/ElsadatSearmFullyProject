@@ -127,6 +127,17 @@ export function countItems(locale: string, count: number): string {
   });
 }
 
+/** «٣ سطور»: an invoice's lines; the same product may be on two. */
+export function countLines(locale: string, count: number): string {
+  return counted(locale, count, {
+    zero: $localize`:@@count.lines.zero:مفيش سطور`,
+    one: $localize`:@@count.lines.one:سطر واحد`,
+    two: $localize`:@@count.lines.two:سطرين`,
+    few: (n) => $localize`:@@count.lines.few:${n}:count: سطور`,
+    other: (n) => $localize`:@@count.lines.other:${n}:count: سطر`,
+  });
+}
+
 /** «٦٠ قطعة»; a quantity may have decimals. */
 export function countUnits(locale: string, count: number): string {
   return counted(locale, count, {
