@@ -106,6 +106,12 @@ public sealed class PurchaseCancellationService(
             .Select(i => new { i.Id, i.Status })
             .ToListAsync(cancellationToken);
         var confirmed = statuses.Where(i => i.Status == PurchaseInvoiceStatus.Confirmed).Select(i => i.Id).ToList();
+        // What went back is no longer there to take out; a cancelled or draft return doesn't count (contract M6 §1.6).
+        var withReturns = (await context.PurchaseReturns
+                .Where(r => confirmed.Contains(r.PurchaseInvoiceId) && r.Status == PurchaseReturnStatus.Confirmed)
+                .Select(r => r.PurchaseInvoiceId)
+                .ToListAsync(cancellationToken))
+            .ToHashSet();
         var received = await Received(confirmed).ToListAsync(cancellationToken);
 
         var warehouseIds = received.Select(r => r.WarehouseId).Distinct().ToList();
@@ -142,9 +148,14 @@ public sealed class PurchaseCancellationService(
         var byInvoice = received.ToLookup(r => r.InvoiceId);
         return statuses.ToDictionary(
             i => i.Id,
-            i => i.Status != PurchaseInvoiceStatus.Confirmed
-                ? new PurchaseCancelRefusal("Purchase.NotConfirmed", [])
-                : byInvoice[i.Id].OrderBy(r => r.WarehouseId).ThenBy(r => r.ProductId).Select(RefusalOf).FirstOrDefault(r => r is not null));
+            i =>
+            {
+                if (i.Status != PurchaseInvoiceStatus.Confirmed)
+                    return new PurchaseCancelRefusal("Purchase.NotConfirmed", []);
+                return withReturns.Contains(i.Id)
+                    ? new PurchaseCancelRefusal("Purchase.HasReturns", [])
+                    : byInvoice[i.Id].OrderBy(r => r.WarehouseId).ThenBy(r => r.ProductId).Select(RefusalOf).FirstOrDefault(r => r is not null);
+            });
     }
 
     /// <summary>What each warehouse received of each product; a product on several lines is one row.</summary>

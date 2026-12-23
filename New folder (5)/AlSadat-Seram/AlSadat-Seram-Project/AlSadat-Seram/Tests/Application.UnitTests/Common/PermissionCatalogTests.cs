@@ -182,11 +182,13 @@ public class PermissionCatalogTests
             .Select(p => p.Code));
     }
 
-    [Fact]
-    public void Confirming_and_cancelling_a_purchase_start_in_no_category() // contract M6 §1.9, D166
+    [Theory] // contract M6 §1.9, D166
+    [InlineData(PurchasesPermissions.InvoicesScreen, PurchasesPermissions.InvoicesConfirm, PurchasesPermissions.InvoicesApprove)]
+    [InlineData(PurchasesPermissions.ReturnsScreen, PurchasesPermissions.ReturnsConfirm, PurchasesPermissions.ReturnsApprove)]
+    public void Confirming_and_cancelling_purchases_and_returns_start_in_no_category(string screen, string confirm, string approve)
     {
-        var codes = Catalog.AllPermissions.Where(p => p.ScreenCode == PurchasesPermissions.InvoicesScreen).ToList();
-        string[] sensitive = [PurchasesPermissions.InvoicesConfirm, PurchasesPermissions.InvoicesApprove];
+        var codes = Catalog.AllPermissions.Where(p => p.ScreenCode == screen).ToList();
+        string[] sensitive = [confirm, approve];
 
         Assert.Equal(7, codes.Count);
         Assert.Equal(sensitive, codes.Where(p => p.Definition.IsSensitive).Select(p => p.Code));

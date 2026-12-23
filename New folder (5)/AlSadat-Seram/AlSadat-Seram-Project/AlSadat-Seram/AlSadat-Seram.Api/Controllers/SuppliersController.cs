@@ -5,6 +5,7 @@ using Application.Services.contract.CurrentUserService;
 using Application.Services.contract.Import;
 using Application.Services.contract.LocalizationService;
 using Application.Services.contract.Parties;
+using Application.Services.contract.Purchases;
 using Domain.Common;
 using Infrastructure.Services.Parties;
 using Microsoft.AspNetCore.Authorization;
@@ -18,6 +19,7 @@ namespace AlSadat_Seram.Api.Controllers;
 public sealed class SuppliersController(
     ISupplierService suppliers,
     IOpeningBalanceService openingBalances,
+    ISupplierPurchasesService purchases,
     IImportService import,
     SupplierImportDefinition importDefinition,
     ILocalizationService localization,
@@ -46,6 +48,12 @@ public sealed class SuppliersController(
     [Authorize(Policy = PurchasesPermissions.SuppliersView)]
     public async Task<IActionResult> Get(int id, CancellationToken cancellationToken)
         => HandleResult(await suppliers.GetAsync(id, cancellationToken));
+
+    /// <summary>What we bought from them this year, since when, and what the most (contract M6 §2.9).</summary>
+    [HttpGet("{id:int}/purchases-summary")]
+    [Authorize(Policy = PurchasesPermissions.InvoicesView)]
+    public async Task<IActionResult> PurchasesSummary(int id, CancellationToken cancellationToken)
+        => HandleResult(await purchases.SummaryAsync(id, cancellationToken));
 
     /// <summary>New supplier → 201 <c>{ id }</c>.</summary>
     [HttpPost]

@@ -10,7 +10,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace AlSadat_Seram.Api.Controllers;
 
-/// <summary>Purchase invoices, screens 22–24 (contract M6 §2.1–§2.6).</summary>
+/// <summary>Purchase invoices, screens 22–24 (contract M6 §2.1–§2.8).</summary>
 [Route("api/purchase-invoices")]
 public sealed class PurchaseInvoicesController(
     IPurchaseInvoiceService invoices,
@@ -18,6 +18,8 @@ public sealed class PurchaseInvoicesController(
     IPurchaseConfirmationService confirmation,
     IPurchaseCancellationService cancellation,
     IPurchaseCancelRequestService cancelRequests,
+    IPurchaseReturnService returns,
+    IPurchasePrintService prints,
     ILocalizationService localization,
     ICurrentUserService currentUser) : BaseApiController(localization, currentUser)
 {
@@ -81,6 +83,24 @@ public sealed class PurchaseInvoicesController(
     [Authorize]
     public async Task<IActionResult> Receipt(int id, int warehouseId, CancellationToken cancellationToken)
         => HandleResult(await details.ReceiptAsync(id, warehouseId, cancellationToken));
+
+    /// <summary>What can go back of it now, and from which warehouses, for the return form.</summary>
+    [HttpGet("{id:int}/returnable")]
+    [Authorize(Policy = PermissionPolicies.PurchaseReturnWrite)]
+    public async Task<IActionResult> Returnable(int id, CancellationToken cancellationToken)
+        => HandleResult(await returns.ReturnableAsync(id, cancellationToken));
+
+    /// <summary>The invoice as an A4 PDF, with prices.</summary>
+    [HttpGet("{id:int}/print")]
+    [Authorize(Policy = PurchasesPermissions.InvoicesView)]
+    public async Task<IActionResult> Print(int id, CancellationToken cancellationToken)
+        => HandleFile(await prints.InvoiceAsync(id, cancellationToken));
+
+    /// <summary>The receipt slip of one warehouse as an A4 PDF; open to whoever may read it.</summary>
+    [HttpGet("{id:int}/receipts/{warehouseId:int}/print")]
+    [Authorize]
+    public async Task<IActionResult> PrintReceipt(int id, int warehouseId, CancellationToken cancellationToken)
+        => HandleFile(await prints.ReceiptAsync(id, warehouseId, cancellationToken));
 
     /// <summary>New draft → 201 <c>{ id }</c>.</summary>
     [HttpPost]

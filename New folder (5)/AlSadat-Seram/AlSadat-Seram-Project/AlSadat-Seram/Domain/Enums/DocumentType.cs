@@ -36,5 +36,8 @@ public enum DocumentType : byte
     /// <summary>An account's statement (كشف حساب): printed and logged by account id, never numbered (no sequence row).</summary>
     AccountStatement = 10,
 
-    StockCard = 11
+    StockCard = 11,
+
+    /// <summary>Return to a supplier — <c>RET-P-0012</c> (M6).</summary>
+    PurchaseReturn = 12
 }

@@ -1,18 +1,15 @@
 using Application.Common;
-using Application.DTOs.FinanceDtos;
 using Application.DTOs.Purchases;
 using Application.Services.contract.CurrentUserService;
 using Application.Services.contract.LocalizationService;
 using Application.Services.contract.Purchases;
 using Domain.Common;
-using Domain.Entities.Approvals;
 using Domain.Entities.Purchases;
 using Domain.Enums;
 using Infrastructure.Data;
 using Infrastructure.Printing;
 using Infrastructure.Services.Inventory;
 using Microsoft.EntityFrameworkCore;
-using System.Globalization;
 using System.Net;
 
 namespace Infrastructure.Services.Purchases;
@@ -25,7 +22,6 @@ public sealed class PurchaseInvoiceDetailsService(
     ILocalizationService localization) : IPurchaseInvoiceDetailsService
 {
     private const string NotFound = "Purchase.NotFound";
-    private const string JournalEntryKind = "JournalEntry";
 
     /// <inheritdoc />
     public async Task<Result<PurchaseInvoiceDetailsDto>> GetAsync(int id, CancellationToken cancellationToken = default)
@@ -40,13 +36,8 @@ public sealed class PurchaseInvoiceDetailsService(
         if (invoice is null)
             return Result<PurchaseInvoiceDetailsDto>.FailureKey(NotFound, HttpStatusCode.NotFound);
 
-        var requests = await context.ApprovalRequests
-            .AsNoTracking()
-            .Where(a => a.Type == ApprovalType.PurchaseInvoiceCancel && a.SubjectId == id)
-            .OrderBy(a => a.Id)
-            .ToListAsync(cancellationToken);
-        var names = await UserNamesAsync(invoice, requests, cancellationToken);
-        var pending = requests.Find(r => r.Status == ApprovalStatus.Pending);
+        var history = await PurchaseHistory.LoadAsync(
+            context, id, PurchaseStamps.Of(invoice), ApprovalType.PurchaseInvoiceCancel, JournalSourceType.PurchaseInvoice, cancellationToken);
 
         return Result<PurchaseInvoiceDetailsDto>.Success(new PurchaseInvoiceDetailsDto(
             invoice.Id,
@@ -66,11 +57,12 @@ public sealed class PurchaseInvoiceDetailsService(
             invoice.TotalAmount,
             invoice.Note,
             invoice.CancelReason,
-            pending is null ? null : new PurchaseCancelPendingDto(pending.Id, pending.Reason, Name(names, pending.CreatedBy), Utc(pending.CreatedAt)),
+            history.CancelPending,
             invoice.Lines.OrderBy(l => l.Id).Select(LineDto).ToList(),
-            await EntriesAsync(id, cancellationToken),
-            Timeline(invoice, requests, names),
-            await ActionsAsync(invoice, pending is not null, cancellationToken),
+            history.Entries,
+            await ReturnsAsync(id, cancellationToken),
+            history.Timeline,
+            await ActionsAsync(invoice, history.CancelPending is not null, cancellationToken),
             RowVersions.ToText(invoice.RowVersion)));
     }
 
@@ -114,7 +106,7 @@ public sealed class PurchaseInvoiceDetailsService(
             .ToList();
         return Result<PurchaseReceiptSlipDto>.Success(new PurchaseReceiptSlipDto(
             id, head.Number!, warehouseId, LocalizedNames.Pick(head.Warehouse.NameAr, head.Warehouse.NameEn, language),
-            head.Supplier, head.SupplierInvoiceNumber, Utc(head.ConfirmedAt!.Value), head.ConfirmedBy,
+            head.Supplier, head.SupplierInvoiceNumber, PurchaseHistory.Utc(head.ConfirmedAt!.Value), head.ConfirmedBy,
             head.Status == PurchaseInvoiceStatus.Cancelled, lines.Sum(l => l.Quantity), lines));
     }
 
@@ -138,47 +130,28 @@ public sealed class PurchaseInvoiceDetailsService(
                 r.WarehouseId, LocalizedNames.Pick(r.Warehouse.NameAr, r.Warehouse.NameEn, localization.CurrentLanguage), r.Quantity))
             .ToList());
 
-    private async Task<IReadOnlyList<PurchaseEntryRefDto>> EntriesAsync(int id, CancellationToken cancellationToken)
+    /// <summary>Its returns, newest first; empty for a reader who may not see returns.</summary>
+    private async Task<IReadOnlyList<PurchaseInvoiceReturnDto>> ReturnsAsync(int id, CancellationToken cancellationToken)
     {
-        var entries = await context.journalEntries
+        if (!currentUser.HasPermission(PurchasesPermissions.ReturnsView))
+            return [];
+        var rows = await context.PurchaseReturns
             .AsNoTracking()
-            .Where(e => e.SourceType == JournalSourceType.PurchaseInvoice && e.SourceId == id && e.EntryNumber != null)
-            .OrderBy(e => e.Id)
-            .Select(e => new { e.Id, e.EntryNumber, e.EntryDate, e.Desc })
+            .Where(r => r.PurchaseInvoiceId == id)
+            .OrderByDescending(r => r.Id)
+            .Select(r => new { r.Id, r.Number, At = r.ConfirmedAt ?? r.CreatedAt, r.Status, r.TotalAmount })
             .ToListAsync(cancellationToken);
-        return entries.ConvertAll(e => new PurchaseEntryRefDto(e.EntryNumber!, DateOnly.FromDateTime(e.EntryDate), e.Desc ?? string.Empty,
-            new JournalLinkDto(JournalEntryKind, e.Id.ToString(CultureInfo.InvariantCulture))));
+        return rows.ConvertAll(r => new PurchaseInvoiceReturnDto(
+            r.Id, r.Number, DateOnly.FromDateTime(CompanyClock.ToLocal(r.At)), r.Status.ToString(), r.TotalAmount));
     }
 
-    private async Task<Dictionary<string, string>> UserNamesAsync(PurchaseInvoice invoice, List<ApprovalRequest> requests, CancellationToken cancellationToken)
+    /// <summary>Why nothing of it can go back, whatever the stock holds; null when something can.</summary>
+    private async Task<string?> ReturnRefusalAsync(int id, CancellationToken cancellationToken)
     {
-        var ids = new[] { invoice.CreatedBy, invoice.UpdatedBy, invoice.ConfirmedBy, invoice.CancelledBy }
-            .Concat(requests.SelectMany(r => new[] { r.CreatedBy, r.DecidedBy }))
-            .OfType<string>()
-            .Distinct()
-            .ToList();
-        return await context.Users
-            .Where(u => ids.Contains(u.Id))
-            .ToDictionaryAsync(u => u.Id, u => u.FullName, cancellationToken);
-    }
-
-    private static List<PurchaseTimelineItemDto> Timeline(PurchaseInvoice invoice, List<ApprovalRequest> requests, Dictionary<string, string> names)
-    {
-        var items = new List<PurchaseTimelineItemDto> { new("Created", Utc(invoice.CreatedAt), Name(names, invoice.CreatedBy), null) };
-        // Confirming and cancelling also touch UpdatedAt, so it means an edit only while the invoice is a draft.
-        if (invoice.Status == PurchaseInvoiceStatus.Draft && invoice.UpdatedAt is { } editedAt)
-            items.Add(new PurchaseTimelineItemDto("Edited", Utc(editedAt), Name(names, invoice.UpdatedBy), null));
-        if (invoice.ConfirmedAt is { } confirmedAt)
-            items.Add(new PurchaseTimelineItemDto("Confirmed", Utc(confirmedAt), Name(names, invoice.ConfirmedBy), null));
-        foreach (var request in requests.Where(r => r.Status != ApprovalStatus.Withdrawn))
-        {
-            items.Add(new PurchaseTimelineItemDto("CancelRequested", Utc(request.CreatedAt), Name(names, request.CreatedBy), request.Reason));
-            if (request is { Status: ApprovalStatus.Rejected, DecidedAt: { } decidedAt })
-                items.Add(new PurchaseTimelineItemDto("CancelRejected", Utc(decidedAt), Name(names, request.DecidedBy), request.DecisionReason));
-        }
-        if (invoice.CancelledAt is { } cancelledAt)
-            items.Add(new PurchaseTimelineItemDto("Cancelled", Utc(cancelledAt), Name(names, invoice.CancelledBy), invoice.CancelReason));
-        return [.. items.OrderBy(i => i.At)];
+        var source = await PurchaseReturnChecks.LoadAsync(context, id, cancellationToken);
+        if (PurchaseReturnChecks.InvoiceRefusal(source) is { } refusal)
+            return localization.Resolve(refusal.Key, refusal.Args);
+        return source!.Lines.All(l => l.Left == 0) ? localization.Resolve("PurchaseReturn.NothingLeft") : null;
     }
 
     private async Task<PurchaseInvoiceActionsDto> ActionsAsync(PurchaseInvoice invoice, bool cancelPending, CancellationToken cancellationToken)
@@ -202,11 +175,9 @@ public sealed class PurchaseInvoiceDetailsService(
         confirm = Reason(PurchasesPermissions.InvoicesConfirm, confirm);
         var cancelNow = Reason(PurchasesPermissions.InvoicesApprove, cancel);
         var request = Reason(PurchasesPermissions.InvoicesUpdate, cancel);
+        var goBack = Reason(PurchasesPermissions.ReturnsCreate, await ReturnRefusalAsync(invoice.Id, cancellationToken));
         return new PurchaseInvoiceActionsDto(
-            edit is null, edit, delete is null, delete, confirm is null, confirm, cancelNow is null, cancelNow, request is null, request);
+            edit is null, edit, delete is null, delete, confirm is null, confirm, cancelNow is null, cancelNow, request is null, request,
+            goBack is null, goBack);
     }
-
-    private static string? Name(Dictionary<string, string> names, string? id) => id is null ? null : names.GetValueOrDefault(id);
-
-    private static DateTime Utc(DateTime time) => DateTime.SpecifyKind(time, DateTimeKind.Utc);
 }

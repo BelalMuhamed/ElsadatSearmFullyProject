@@ -28,7 +28,8 @@ public class DocumentSequence
         New(DocumentType.StockCount, "CNT"),
         New(DocumentType.Inspection, "INS"),
         New(DocumentType.Warranty, "W"),
-        New(DocumentType.JournalEntry, "JE")
+        New(DocumentType.JournalEntry, "JE"),
+        New(DocumentType.PurchaseReturn, "RET-P")
     ];
 
     /// <summary>Primary key.</summary>

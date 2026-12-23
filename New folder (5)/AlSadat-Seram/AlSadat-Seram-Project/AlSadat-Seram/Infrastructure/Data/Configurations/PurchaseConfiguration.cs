@@ -68,3 +68,47 @@ public sealed class PurchaseInvoiceReceiptConfiguration : IEntityTypeConfigurati
         b.HasOne(r => r.Warehouse).WithMany().HasForeignKey(r => r.WarehouseId).OnDelete(DeleteBehavior.NoAction);
     }
 }
+
+/// <summary>Purchase returns (contract M6 §1.7).</summary>
+public sealed class PurchaseReturnConfiguration : IEntityTypeConfiguration<PurchaseReturn>
+{
+    public void Configure(EntityTypeBuilder<PurchaseReturn> b)
+    {
+        b.ToTable("PurchaseReturns");
+        b.Property(r => r.Number).HasMaxLength(PurchaseReturn.NumberMaxLength);
+        b.Property(r => r.Reason).HasMaxLength(PurchaseReturn.ReasonMaxLength);
+        b.Property(r => r.NetAmount).HasColumnType("decimal(18,2)");
+        b.Property(r => r.VatAmount).HasColumnType("decimal(18,2)");
+        b.Property(r => r.TotalAmount).HasColumnType("decimal(18,2)");
+        b.Property(r => r.CostDifference).HasColumnType("decimal(18,2)");
+        b.Property(r => r.CancelReason).HasMaxLength(PurchaseReturn.CancelReasonMaxLength);
+        b.Property(r => r.ConfirmedBy).HasMaxLength(450);
+        b.Property(r => r.CancelledBy).HasMaxLength(450);
+        b.Property(r => r.CreatedBy).HasMaxLength(450);
+        b.Property(r => r.UpdatedBy).HasMaxLength(450);
+
+        b.HasOne(r => r.PurchaseInvoice).WithMany().HasForeignKey(r => r.PurchaseInvoiceId).OnDelete(DeleteBehavior.NoAction);
+        b.HasOne(r => r.JournalEntry).WithMany().HasForeignKey(r => r.JournalEntryId).OnDelete(DeleteBehavior.NoAction);
+
+        b.HasIndex(r => r.Number).IsUnique().HasFilter("[Number] IS NOT NULL");
+        b.HasIndex(r => new { r.PurchaseInvoiceId, r.Status });
+        b.HasIndex(r => new { r.Status, r.CreatedAt });
+    }
+}
+
+/// <summary>What leaves each warehouse in a purchase return (contract M6 §1.7, D172).</summary>
+public sealed class PurchaseReturnLineConfiguration : IEntityTypeConfiguration<PurchaseReturnLine>
+{
+    public void Configure(EntityTypeBuilder<PurchaseReturnLine> b)
+    {
+        b.ToTable("PurchaseReturnLines");
+        b.HasKey(l => new { l.PurchaseReturnId, l.PurchaseInvoiceLineId, l.WarehouseId });
+        b.Property(l => l.Quantity).HasColumnType("decimal(18,3)");
+        b.Property(l => l.NetAmount).HasColumnType("decimal(18,2)");
+        b.Property(l => l.UnitCost).HasColumnType("money");
+
+        b.HasOne(l => l.PurchaseReturn).WithMany(r => r.Lines).HasForeignKey(l => l.PurchaseReturnId).OnDelete(DeleteBehavior.ClientCascade);
+        b.HasOne(l => l.InvoiceLine).WithMany().HasForeignKey(l => l.PurchaseInvoiceLineId).OnDelete(DeleteBehavior.NoAction);
+        b.HasOne(l => l.Warehouse).WithMany().HasForeignKey(l => l.WarehouseId).OnDelete(DeleteBehavior.NoAction);
+    }
+}

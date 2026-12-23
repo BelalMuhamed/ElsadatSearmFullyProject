@@ -51,6 +51,8 @@ namespace Infrastructure.Data
         public DbSet<PurchaseInvoice> PurchaseInvoices { get; set; }
         public DbSet<PurchaseInvoiceLine> PurchaseInvoiceLines { get; set; }
         public DbSet<PurchaseInvoiceReceipt> PurchaseInvoiceReceipts { get; set; }
+        public DbSet<PurchaseReturn> PurchaseReturns { get; set; }
+        public DbSet<PurchaseReturnLine> PurchaseReturnLines { get; set; }
         public DbSet<SalesInvoiceItems> SalesInvoiceItems { get; set; }
         public DbSet<SalesInvoices> SalesInvoices { get; set; }
         #endregion
@@ -341,6 +343,8 @@ namespace Infrastructure.Data
             builder.ApplyConfiguration(new PurchaseInvoiceConfiguration());
             builder.ApplyConfiguration(new PurchaseInvoiceLineConfiguration());
             builder.ApplyConfiguration(new PurchaseInvoiceReceiptConfiguration());
+            builder.ApplyConfiguration(new PurchaseReturnConfiguration());
+            builder.ApplyConfiguration(new PurchaseReturnLineConfiguration());
             PartyAccountLinks.Configure(builder);
 
             // Keep last: it must see every relationship configured above.

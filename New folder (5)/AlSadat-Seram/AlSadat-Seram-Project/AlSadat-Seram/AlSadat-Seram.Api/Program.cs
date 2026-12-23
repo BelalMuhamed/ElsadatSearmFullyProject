@@ -129,6 +129,12 @@ internal class Program
         builder.Services.AddScoped<Application.Services.contract.Purchases.IPurchaseCancellationService, Infrastructure.Services.Purchases.PurchaseCancellationService>();
         builder.Services.AddScoped<Application.Services.contract.Purchases.IPurchaseCancelRequestService, Infrastructure.Services.Purchases.PurchaseCancelRequestService>();
         builder.Services.AddScoped<Application.Services.contract.Purchases.IPurchaseInvoiceDetailsService, Infrastructure.Services.Purchases.PurchaseInvoiceDetailsService>();
+        builder.Services.AddScoped<Application.Services.contract.Purchases.IPurchaseReturnService, Infrastructure.Services.Purchases.PurchaseReturnService>();
+        builder.Services.AddScoped<Application.Services.contract.Purchases.IPurchaseReturnReadService, Infrastructure.Services.Purchases.PurchaseReturnReadService>();
+        builder.Services.AddScoped<Application.Services.contract.Purchases.IPurchaseReturnCancellationService, Infrastructure.Services.Purchases.PurchaseReturnCancellationService>();
+        builder.Services.AddScoped<Application.Services.contract.Purchases.IPurchaseReturnCancelRequestService, Infrastructure.Services.Purchases.PurchaseReturnCancelRequestService>();
+        builder.Services.AddScoped<Application.Services.contract.Purchases.IPurchasePrintService, Infrastructure.Services.Purchases.PurchasePrintService>();
+        builder.Services.AddScoped<Application.Services.contract.Purchases.ISupplierPurchasesService, Infrastructure.Services.Purchases.SupplierPurchasesService>();
         builder.Services.AddScoped<IWarehouseService, WarehouseService>();
         builder.Services.AddScoped<IStockLedger, StockLedger>();
         builder.Services.AddScoped<Application.Services.contract.Loyalty.ILoyaltyLedger, Infrastructure.Services.Loyalty.LoyaltyLedger>();
@@ -190,6 +196,8 @@ internal class Program
                 policy.Requirements.Add(new Infrastructure.Authorization.PermissionRequirement(Domain.Common.PermissionPolicies.PlumberWriteCodes)));
             options.AddPolicy(Domain.Common.PermissionPolicies.PurchaseInvoiceWrite, policy =>
                 policy.Requirements.Add(new Infrastructure.Authorization.PermissionRequirement(Domain.Common.PermissionPolicies.PurchaseInvoiceWriteCodes)));
+            options.AddPolicy(Domain.Common.PermissionPolicies.PurchaseReturnWrite, policy =>
+                policy.Requirements.Add(new Infrastructure.Authorization.PermissionRequirement(Domain.Common.PermissionPolicies.PurchaseReturnWriteCodes)));
             options.AddPolicy(Domain.Common.PermissionPolicies.SupplierLookup, policy =>
                 policy.Requirements.Add(new Infrastructure.Authorization.PermissionRequirement(Domain.Common.PermissionPolicies.SupplierLookupCodes)));
         });
@@ -351,6 +359,7 @@ internal class Program
         builder.Services.AddScoped<IApprovalHandler, PasswordResetHandler>();
         builder.Services.AddScoped<IApprovalHandler, StockTransferRequestHandler>();
         builder.Services.AddScoped<IApprovalHandler, Infrastructure.Services.Purchases.PurchaseCancelRequestHandler>();
+        builder.Services.AddScoped<IApprovalHandler, Infrastructure.Services.Purchases.PurchaseReturnCancelRequestHandler>();
         builder.Services.AddScoped<IPasswordResetService, PasswordResetService>();
         builder.Services.AddScoped<IMeService, MeService>();
         builder.Services.AddScoped<IBadgeService, BadgeService>();

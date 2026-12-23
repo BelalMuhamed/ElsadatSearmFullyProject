@@ -32,7 +32,10 @@ public enum ApprovalType : byte
     PasswordReset = 8,
 
     /// <summary>Goods asked out of a warehouse someone else keeps (M4, D146).</summary>
-    StockTransfer = 9
+    StockTransfer = 9,
+
+    /// <summary>Cancel a confirmed purchase return (M6, D171).</summary>
+    PurchaseReturnCancel = 10
 }
 
 /// <summary>The tabs of the approvals center (screen 9); bulk approve works inside one type.</summary>
@@ -79,7 +82,7 @@ public static class ApprovalTypes
     /// <summary>The tab a type is shown under.</summary>
     public static ApprovalGroup GroupOf(ApprovalType type) => type switch
     {
-        ApprovalType.SalesInvoiceCancel or ApprovalType.PurchaseInvoiceCancel => ApprovalGroup.InvoiceCancellations,
+        ApprovalType.SalesInvoiceCancel or ApprovalType.PurchaseInvoiceCancel or ApprovalType.PurchaseReturnCancel => ApprovalGroup.InvoiceCancellations,
         ApprovalType.PointsToPlumber => ApprovalGroup.PointsTransfers,
         ApprovalType.TreasuryConfirmation => ApprovalGroup.TreasuryConfirmations,
         ApprovalType.Leave or ApprovalType.Loan => ApprovalGroup.LeavesAndLoans,

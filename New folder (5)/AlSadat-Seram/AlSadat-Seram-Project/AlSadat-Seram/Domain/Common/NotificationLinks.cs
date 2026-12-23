@@ -20,4 +20,10 @@ public static class NotificationLinks
 
     /// <summary>What a warehouse received of a purchase (M6 §2.5); <c>LinkId</c> is <c>{invoiceId}-{warehouseId}</c>.</summary>
     public const string PurchaseReceipt = "PurchaseReceipt";
+
+    /// <summary>A purchase return (M6 §2.7); <c>LinkId</c> is its id.</summary>
+    public const string PurchaseReturn = "PurchaseReturn";
+
+    /// <summary>What leaves a warehouse in a purchase return (M6 §2.5); <c>LinkId</c> is <c>{returnId}-{warehouseId}</c>.</summary>
+    public const string PurchaseReturnSlip = "PurchaseReturnSlip";
 }

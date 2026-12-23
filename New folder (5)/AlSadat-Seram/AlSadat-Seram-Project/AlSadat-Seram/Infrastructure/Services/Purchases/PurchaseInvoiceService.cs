@@ -38,7 +38,6 @@ public sealed class PurchaseInvoiceService(
     private const string Deleted = "Purchase.Deleted";
     private const string FileNamePrefix = "purchase-invoices";
     private const string NameSeparator = "، ";
-    private const string DateFormat = "yyyy-MM-dd";
 
     /// <inheritdoc />
     public async Task<Result<PurchaseInvoiceListDto>> ListAsync(PurchaseInvoiceListQuery query, CancellationToken cancellationToken = default)
@@ -86,7 +85,9 @@ public sealed class PurchaseInvoiceService(
             FileNamePrefix,
             keys.Select(key => new ExportColumn(ColumnText(key), KindOf(key))).ToList(),
             rows.Select(row => (IReadOnlyList<object?>)keys.Select(key => Cell(row, warehouses, key)).ToList()).ToList(),
-            await ExportFiltersAsync(filters, cancellationToken));
+            await PurchaseExportFilters.ListAsync(context, localization, filters.Search,
+                filters.Status is { } status ? StatusText(status) : null,
+                filters.SupplierId, filters.WarehouseId, filters.From, filters.To, cancellationToken));
         return await export.ExportAsync(table, query.Format, cancellationToken);
     }
 
@@ -356,29 +357,6 @@ public sealed class PurchaseInvoiceService(
     };
 
     private string StatusText(PurchaseInvoiceStatusFilter status) => localization.Resolve($"Purchases.Status.{status}");
-
-    /// <summary>The filters printed above the table.</summary>
-    private async Task<IReadOnlyList<ExportFilter>> ExportFiltersAsync(PurchaseInvoiceFilters filters, CancellationToken cancellationToken)
-    {
-        var list = new List<ExportFilter>();
-        if (PartyQueries.Clean(filters.Search) is { } search)
-            list.Add(new ExportFilter(localization.Resolve("Parties.Filter.Search"), search));
-        if (filters.Status is { } status)
-            list.Add(new ExportFilter(ColumnText(PurchaseInvoiceExportColumns.Status), StatusText(status)));
-        if (filters.SupplierId is { } supplierId
-            && await context.Suppliers.Where(s => s.Id == supplierId).Select(s => s.Name).FirstOrDefaultAsync(cancellationToken) is { } supplier)
-            list.Add(new ExportFilter(ColumnText(PurchaseInvoiceExportColumns.Supplier), supplier));
-        if (filters.WarehouseId is { } warehouseId
-            && await context.Warehouses.Where(w => w.Id == warehouseId).Select(w => new { w.NameAr, w.NameEn })
-                .FirstOrDefaultAsync(cancellationToken) is { } warehouse)
-            list.Add(new ExportFilter(ColumnText(PurchaseInvoiceExportColumns.Warehouses),
-                LocalizedNames.Pick(warehouse.NameAr, warehouse.NameEn, localization.CurrentLanguage)));
-        if (filters.From is { } from)
-            list.Add(new ExportFilter(localization.Resolve("ChangeLog.Filter.From"), from.ToString(DateFormat, CultureInfo.InvariantCulture)));
-        if (filters.To is { } to)
-            list.Add(new ExportFilter(localization.Resolve("ChangeLog.Filter.To"), to.ToString(DateFormat, CultureInfo.InvariantCulture)));
-        return list;
-    }
 
     private static string IdText(int number) => number.ToString(CultureInfo.InvariantCulture);
 

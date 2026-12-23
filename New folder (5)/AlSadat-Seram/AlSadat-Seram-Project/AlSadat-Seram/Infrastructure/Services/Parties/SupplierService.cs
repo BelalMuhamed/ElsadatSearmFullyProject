@@ -5,11 +5,13 @@ using Application.DTOs.Export;
 using Application.DTOs.Files;
 using Application.DTOs.FinanceDtos;
 using Application.DTOs.Parties;
+using Application.DTOs.Purchases;
 using Application.Services.contract.CurrentUserService;
 using Application.Services.contract.Export;
 using Application.Services.contract.Finance;
 using Application.Services.contract.LocalizationService;
 using Application.Services.contract.Parties;
+using Application.Services.contract.Purchases;
 using Domain.Common;
 using Domain.Entities;
 using Domain.Enums;
@@ -24,14 +26,18 @@ public sealed class SupplierService(
     AppDbContext context,
     IAccountService accounts,
     IExportService export,
+    ISupplierPurchasesService purchases,
     ICurrentUserService currentUser,
     ILocalizationService localization) : ISupplierService
 {
     private const string NotFound = "Supplier.NotFound";
     private const string Saved = "Supplier.Saved";
     private const string FileNamePrefix = "suppliers";
+    private const string NameSeparator = "، ";
 
     private bool CanSeeBalance => currentUser.HasPermission(PurchasesPermissions.SuppliersViewBalance);
+
+    private bool CanSeePurchases => currentUser.HasPermission(PurchasesPermissions.InvoicesView);
 
     /// <inheritdoc />
     public async Task<Result<SupplierListDto>> ListAsync(SupplierListQuery query, CancellationToken cancellationToken = default)
@@ -41,12 +47,20 @@ public sealed class SupplierService(
             return Result<SupplierListDto>.FailureKey(ErrorCodes.PermissionDenied, HttpStatusCode.Forbidden);
 
         var page = await Rows(Filtered(filters))
-            .Select(r => new SupplierListItemDto(r.Id, r.Name, r.Phone, r.City, r.Balance, r.IsActive))
             .ToPagedResultAsync(query, cancellationToken);
+        var bought = CanSeePurchases ? await purchases.RowsAsync(page.Items.Select(r => r.Id).ToList(), cancellationToken) : null;
+        var items = page.Items
+            .Select(r =>
+            {
+                var row = bought is null ? null : bought.GetValueOrDefault(r.Id, SupplierPurchasesRowDto.Empty);
+                return new SupplierListItemDto(r.Id, r.Name, r.Phone, r.City, r.Balance, r.IsActive, row?.Supplies, row?.LastInvoiceAt);
+            })
+            .ToList();
         var summary = new SupplierSummaryDto(
             await context.Suppliers.CountAsync(cancellationToken),
             CanSeeBalance ? await TotalPayableAsync(cancellationToken) : null);
-        return Result<SupplierListDto>.Success(new SupplierListDto(page, summary), HttpStatusCode.OK);
+        return Result<SupplierListDto>.Success(new SupplierListDto(
+            new PagedResult<SupplierListItemDto>(items, page.TotalCount, page.Page, page.PageSize), summary), HttpStatusCode.OK);
     }
 
     /// <inheritdoc />
@@ -206,6 +220,8 @@ public sealed class SupplierService(
             return Result<FileDownload>.FailureKey("Export.UnknownColumn", HttpStatusCode.BadRequest, unknown);
         if (!CanSeeBalance)
             keys.Remove(SupplierExportColumns.Balance);
+        if (!CanSeePurchases)
+            keys.RemoveAll(key => key is SupplierExportColumns.Supplies or SupplierExportColumns.LastInvoice);
 
         var ids = PartyQueries.Ids(query);
         var suppliers = Filtered(filters);
@@ -214,26 +230,39 @@ public sealed class SupplierService(
             : PartyQueries.PageOf(Rows(suppliers), query);
         // One row past the limit is enough for the export service to refuse (D45).
         var rows = await rowsQuery.Take(ExportLimits.MaxRows + 1).ToListAsync(cancellationToken);
+        var bought = keys.Exists(key => key is SupplierExportColumns.Supplies or SupplierExportColumns.LastInvoice)
+            ? await purchases.RowsAsync(rows.ConvertAll(r => r.Id), cancellationToken)
+            : new Dictionary<int, SupplierPurchasesRowDto>();
 
         var table = new ExportTable(
             localization.Resolve("Suppliers.Title"),
             FileNamePrefix,
             keys.Select(key => new ExportColumn(
                 localization.Resolve($"Suppliers.Column.{key}"),
-                key == SupplierExportColumns.Balance ? ExportColumnKind.Money : ExportColumnKind.Text)).ToList(),
-            rows.Select(row => (IReadOnlyList<object?>)keys.Select(key => Cell(row, key)).ToList()).ToList(),
+                KindOf(key))).ToList(),
+            rows.Select(row => (IReadOnlyList<object?>)keys
+                .Select(key => Cell(row, bought.GetValueOrDefault(row.Id, SupplierPurchasesRowDto.Empty), key)).ToList()).ToList(),
             await ExportFiltersAsync(filters, cancellationToken));
         return await export.ExportAsync(table, query.Format, cancellationToken);
     }
 
-    private object? Cell(Row row, string key) => key switch
+    private static ExportColumnKind KindOf(string key) => key switch
+    {
+        SupplierExportColumns.Balance => ExportColumnKind.Money,
+        SupplierExportColumns.LastInvoice => ExportColumnKind.Date,
+        _ => ExportColumnKind.Text
+    };
+
+    private object? Cell(Row row, SupplierPurchasesRowDto bought, string key) => key switch
     {
         SupplierExportColumns.Name => row.Name,
         SupplierExportColumns.Phone => row.Phone,
         SupplierExportColumns.Governorate => row.Governorate,
         SupplierExportColumns.City => row.City,
         SupplierExportColumns.Address => row.Address,
+        SupplierExportColumns.Supplies => string.Join(NameSeparator, bought.Supplies),
         SupplierExportColumns.Balance => row.Balance,
+        SupplierExportColumns.LastInvoice => bought.LastInvoiceAt,
         SupplierExportColumns.IsActive => ActiveName(row.IsActive),
         _ => throw new ArgumentOutOfRangeException(nameof(key), key, "Unknown export column.")
     };

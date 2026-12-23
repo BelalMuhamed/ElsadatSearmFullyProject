@@ -45,11 +45,19 @@ public static class PermissionPolicies
     /// <summary>The codes behind <see cref="PurchaseInvoiceWrite"/>.</summary>
     public static readonly string[] PurchaseInvoiceWriteCodes = [PurchasesPermissions.InvoicesCreate, PurchasesPermissions.InvoicesUpdate];
 
+    /// <summary>What the return form reads while it is filled in (contract M6 §2.7).</summary>
+    public const string PurchaseReturnWrite = "Policy.PurchaseReturns.Write";
+
+    /// <summary>The codes behind <see cref="PurchaseReturnWrite"/>.</summary>
+    public static readonly string[] PurchaseReturnWriteCodes =
+        [PurchasesPermissions.ReturnsCreate, PurchasesPermissions.ReturnsUpdate, PurchasesPermissions.ReturnsConfirm];
+
     /// <summary><c>GET /api/lookups/suppliers</c>: the purchase form and the supplier filters (contract M6 §2.9).</summary>
     public const string SupplierLookup = "Policy.Suppliers.Lookup";
 
     /// <summary>The codes behind <see cref="SupplierLookup"/>.</summary>
-    public static readonly string[] SupplierLookupCodes = [PurchasesPermissions.SuppliersView, PurchasesPermissions.InvoicesView];
+    public static readonly string[] SupplierLookupCodes =
+        [PurchasesPermissions.SuppliersView, PurchasesPermissions.InvoicesView, PurchasesPermissions.ReturnsView];
 
     /// <summary><c>GET /api/plumbers/phone-owner</c>: the add and the edit form (contract M5 §2.3).</summary>
     public const string PlumberWrite = "Policy.Plumbers.Write";

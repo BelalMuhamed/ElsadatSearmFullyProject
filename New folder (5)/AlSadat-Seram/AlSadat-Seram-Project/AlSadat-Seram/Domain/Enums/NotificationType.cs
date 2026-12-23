@@ -41,7 +41,13 @@ public enum NotificationType : byte
     StockCountReady = 11,
 
     /// <summary>A purchase was received in a warehouse the recipient keeps (M6, D150).</summary>
-    PurchaseReceived = 12
+    PurchaseReceived = 12,
+
+    /// <summary>Goods leave a warehouse the recipient keeps, back to their supplier (M6, D172).</summary>
+    PurchaseReturned = 13,
+
+    /// <summary>A purchase return was prepared; it waits for the recipient to confirm it (M6, D173).</summary>
+    PurchaseReturnReady = 14
 }
 
 /// <summary>The tabs of «كل الإشعارات» (screen 66).</summary>
@@ -74,8 +80,8 @@ public static class NotificationTypes
     {
         NotificationType.ApprovalRequested or NotificationType.ApprovalDecided => NotificationCategory.Approvals,
         NotificationType.StockLow or NotificationType.StockTransferReceived or NotificationType.StockCountReady
-            or NotificationType.PurchaseReceived => NotificationCategory.Stock,
-        NotificationType.InvoiceConfirmed => NotificationCategory.Invoices,
+            or NotificationType.PurchaseReceived or NotificationType.PurchaseReturned => NotificationCategory.Stock,
+        NotificationType.InvoiceConfirmed or NotificationType.PurchaseReturnReady => NotificationCategory.Invoices,
         NotificationType.Message => NotificationCategory.Messages,
         NotificationType.ExportReady => NotificationCategory.Exports,
         NotificationType.PermissionsChanged or NotificationType.Offer or NotificationType.Inspection => NotificationCategory.Other,

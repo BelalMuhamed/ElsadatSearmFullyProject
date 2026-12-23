@@ -45,7 +45,10 @@ public sealed record SupplierFilters(string? Search, int? GovernorateId, int? Ci
 
 /// <summary>A row of the suppliers list (screen 28).</summary>
 /// <param name="Balance">Credit − debit: positive = we owe them. Null without <c>Purchases.Suppliers.ViewBalance</c>.</param>
-public sealed record SupplierListItemDto(int Id, string Name, string Phone, string? CityName, decimal? Balance, bool IsActive);
+/// <param name="Supplies">Up to three product categories from their invoices, the most frequent first (contract M6 §2.9). Null without <c>Purchases.Invoices.View</c>.</param>
+/// <param name="LastInvoiceAt">The date of their latest invoice, a draft included. Null when none, and without <c>Purchases.Invoices.View</c>.</param>
+public sealed record SupplierListItemDto(
+    int Id, string Name, string Phone, string? CityName, decimal? Balance, bool IsActive, IReadOnlyList<string>? Supplies, DateOnly? LastInvoiceAt);
 
 /// <summary>The line above the suppliers list, over every supplier whatever the filters.</summary>
 /// <param name="TotalPayable">What we owe; a supplier who owes us isn't subtracted. Null without <c>Purchases.Suppliers.ViewBalance</c>.</param>
@@ -132,8 +135,10 @@ public static class SupplierExportColumns
     public const string City = "city";
     public const string Address = "address";
     public const string Balance = "balance";
+    public const string Supplies = "supplies";
+    public const string LastInvoice = "lastInvoice";
     public const string IsActive = "isActive";
 
     /// <summary>Every column, in the table's order.</summary>
-    public static readonly IReadOnlyList<string> All = [Name, Phone, Governorate, City, Address, Balance, IsActive];
+    public static readonly IReadOnlyList<string> All = [Name, Phone, Governorate, City, Address, Supplies, Balance, LastInvoice, IsActive];
 }

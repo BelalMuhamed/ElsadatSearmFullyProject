@@ -45,7 +45,7 @@ public sealed class PurchaseConfirmationService(
         var invoice = await LoadAsync(context.PurchaseInvoices.AsNoTracking(), id, cancellationToken);
         var receipts = request.Shares();
         if (Refusal(invoice, receipts) is { } refusal)
-            return Fail<PurchaseConfirmPreviewDto>(refusal);
+            return refusal.ToResult<PurchaseConfirmPreviewDto>();
 
         var lines = Receivable(invoice!);
         var costed = PurchaseReceiving.Cost(lines, receipts);
@@ -68,7 +68,9 @@ public sealed class PurchaseConfirmationService(
             isComplete,
             lineDtos,
             await StockPreviewAsync(costed, warehouses, cancellationToken),
-            isComplete && invoice.TotalAmount > 0 ? await EntryPreviewAsync(invoice, costed, warehouses, cancellationToken) : null,
+            isComplete && invoice.TotalAmount > 0 
+                ? await PurchaseEntryPreview.OfAsync(context, EntryLines(invoice, costed, warehouses), localization.CurrentLanguage, cancellationToken)
+                : null,
             duplicate.Data));
     }
 
@@ -83,7 +85,7 @@ public sealed class PurchaseConfirmationService(
         var invoice = await LoadAsync(context.PurchaseInvoices, id, cancellationToken);
         var receipts = request.Shares();
         if ((Refusal(invoice, receipts) ?? ConfirmRefusal(invoice!, receipts)) is { } refusal)
-            return Fail<ConfirmedPurchaseInvoiceDto>(refusal);
+            return refusal.ToResult<ConfirmedPurchaseInvoiceDto>();
 
         var costed = PurchaseReceiving.Cost(Receivable(invoice!), receipts);
         var warehouses = await WarehousesAsync(costed, cancellationToken);
@@ -206,27 +208,6 @@ public sealed class PurchaseConfirmationService(
         return lines;
     }
 
-    private async Task<PurchaseEntryPreviewDto> EntryPreviewAsync(
-        PurchaseInvoice invoice, IReadOnlyList<CostedReceipt> costed, Dictionary<int, WarehouseRow> warehouses, CancellationToken cancellationToken)
-    {
-        var lines = EntryLines(invoice, costed, warehouses);
-        var codes = lines.Select(l => l.SystemAccount).OfType<SystemAccountCode>().Distinct().ToList();
-        var accounts = await context.Accounts
-            .AsNoTracking()
-            .Where(a => a.Id == invoice.Supplier.AccountId || (a.SystemCode != null && codes.Contains(a.SystemCode.Value)))
-            .Select(a => new { a.Id, a.SystemCode, a.NameAr, a.NameEn })
-            .ToListAsync(cancellationToken);
-        return new PurchaseEntryPreviewDto(
-            lines.ConvertAll(l =>
-            {
-                var account = accounts.Single(a => l.SystemAccount is { } code ? a.SystemCode == code : a.Id == l.AccountId);
-                return new PurchaseEntryLineDto(LocalizedNames.Pick(account.NameAr, account.NameEn, localization.CurrentLanguage),
-                    l.Description, l.Debit > 0 ? l.Debit : null, l.Credit > 0 ? l.Credit : null);
-            }),
-            lines.Sum(l => l.Debit),
-            lines.Sum(l => l.Credit));
-    }
-
     /// <summary>The warehouses of the split, or null when one doesn't exist.</summary>
     private async Task<Dictionary<int, WarehouseRow>?> WarehousesAsync(IReadOnlyList<CostedReceipt> costed, CancellationToken cancellationToken)
     {
@@ -307,10 +288,11 @@ public sealed class PurchaseConfirmationService(
     private string ProductName(PurchaseInvoiceLine line)
         => LocalizedNames.Pick(line.Product.NameAr, line.Product.NameEn, localization.CurrentLanguage);
 
-    private static Result<T> Fail<T>(PurchaseRefusal refusal) => Result<T>.FailureKey(refusal.Key, refusal.Status, refusal.Args);
-
     private sealed record WarehouseRow(int Id, WarehouseState State, List<string> Keepers);
 }
 
-/// <summary>Why an invoice is refused: the message key, its status code and its arguments.</summary>
-internal sealed record PurchaseRefusal(string Key, HttpStatusCode Status, params object[] Args);
+/// <summary>Why an invoice or a return is refused: the message key, its status code and its arguments.</summary>
+internal sealed record PurchaseRefusal(string Key, HttpStatusCode Status, params object[] Args)
+{
+    public Result<T> ToResult<T>() => Result<T>.FailureKey(Key, Status, Args);
+}

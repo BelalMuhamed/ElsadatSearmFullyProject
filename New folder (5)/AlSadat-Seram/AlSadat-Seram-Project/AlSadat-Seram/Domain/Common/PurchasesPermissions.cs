@@ -3,8 +3,8 @@ using Domain.Enums;
 namespace Domain.Common;
 
 /// <summary>
-/// The Purchases module (contract M5 §1.9, D156): the suppliers, and the purchase invoices (contract M6 §1.9, D166);
-/// the returns come with M6-S4. «محاسب» starts with every code that isn't sensitive.
+/// The Purchases module (contract M5 §1.9, D156): the suppliers, and the purchase invoices and returns (contract M6 §1.9,
+/// D166). «محاسب» starts with every code that isn't sensitive.
 /// </summary>
 public static class PurchasesPermissions
 {
@@ -55,6 +55,29 @@ public static class PurchasesPermissions
     /// <summary>Cancel a confirmed invoice, or decide a request to. No category starts with it.</summary>
     public const string InvoicesApprove = "Purchases.Invoices.Approve";
 
+    public const string ReturnsScreen = "Purchases.Returns";
+
+    /// <summary>The purchase returns with their prices, and printing them.</summary>
+    public const string ReturnsView = "Purchases.Returns.View";
+
+    /// <summary>Prepare a new return.</summary>
+    public const string ReturnsCreate = "Purchases.Returns.Create";
+
+    /// <summary>Edit a draft, and ask to cancel a confirmed return.</summary>
+    public const string ReturnsUpdate = "Purchases.Returns.Update";
+
+    /// <summary>Delete a draft.</summary>
+    public const string ReturnsDelete = "Purchases.Returns.Delete";
+
+    /// <summary>Export the returns list.</summary>
+    public const string ReturnsExport = "Purchases.Returns.Export";
+
+    /// <summary>Confirm a return: the goods leave and the supplier's balance drops. No category starts with it.</summary>
+    public const string ReturnsConfirm = "Purchases.Returns.Confirm";
+
+    /// <summary>Cancel a confirmed return, or decide a request to. No category starts with it.</summary>
+    public const string ReturnsApprove = "Purchases.Returns.Approve";
+
     private static readonly SeedPermissionCategory[] Accountant = [SeedPermissionCategory.Accountant];
 
     public static readonly ModulePermissions Module = new()
@@ -76,6 +99,16 @@ public static class PurchasesPermissions
                 new(PermissionAction.Deactivate, IsSensitive: true),
             ]),
             new(InvoicesScreen, "فواتير الشراء", "Purchase invoices", 20,
+            [
+                new(PermissionAction.View, SeedCategories: Accountant),
+                new(PermissionAction.Create, SeedCategories: Accountant),
+                new(PermissionAction.Update, SeedCategories: Accountant),
+                new(PermissionAction.Delete, SeedCategories: Accountant),
+                new(PermissionAction.Export, SeedCategories: Accountant),
+                new(PermissionAction.Confirm, IsSensitive: true),
+                new(PermissionAction.Approve, IsSensitive: true),
+            ]),
+            new(ReturnsScreen, "مرتجعات الشراء", "Purchase returns", 30,
             [
                 new(PermissionAction.View, SeedCategories: Accountant),
                 new(PermissionAction.Create, SeedCategories: Accountant),

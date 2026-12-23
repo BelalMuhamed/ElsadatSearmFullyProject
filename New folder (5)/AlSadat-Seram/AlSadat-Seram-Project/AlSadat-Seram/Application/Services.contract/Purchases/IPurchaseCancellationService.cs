@@ -11,7 +11,7 @@ public interface IPurchaseCancellationService
 {
     /// <summary>
     /// Cancels it at once. 400 <c>Purchase.CancelReasonRequired</c>; 404 <c>Purchase.NotFound</c>; 409 <c>Purchase.NotConfirmed</c>,
-    /// <c>Purchase.CancelPending</c> (the request must be answered first), <c>Purchase.CancelInsufficient</c>, <c>Warehouse.*</c>.
+    /// <c>Purchase.HasReturns</c>, <c>Purchase.CancelPending</c> (the request must be answered first), <c>Purchase.CancelInsufficient</c>, <c>Warehouse.*</c>.
     /// </summary>
     Task<Result<CancelledPurchaseInvoiceDto>> CancelAsync(int id, string? reason, CancellationToken cancellationToken = default);
 
@@ -20,8 +20,8 @@ public interface IPurchaseCancellationService
     Task<Result<CancelledPurchaseInvoiceDto>> CancelInTransactionAsync(int id, string reason, CancellationToken cancellationToken = default);
 
     /// <summary>
-    /// Why each of these invoices can't be cancelled now, null when it can: not confirmed, or a warehouse that is
-    /// inactive, being counted, or no longer holds everything it received. An unknown id is absent.
+    /// Why each of these invoices can't be cancelled now, null when it can: not confirmed, with a confirmed
+    /// return, or a warehouse that is inactive, being counted, or no longer holds everything it received. An unknown id is absent.
     /// </summary>
     Task<IReadOnlyDictionary<int, PurchaseCancelRefusal?>> RefusalsAsync(IReadOnlyCollection<int> ids, CancellationToken cancellationToken = default);
 }

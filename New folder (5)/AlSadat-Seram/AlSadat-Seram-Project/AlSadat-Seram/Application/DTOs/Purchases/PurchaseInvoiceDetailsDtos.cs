@@ -8,6 +8,7 @@ namespace Application.DTOs.Purchases;
 /// <param name="Status"><c>Draft</c>, <c>Confirmed</c> or <c>Cancelled</c>.</param>
 /// <param name="CancelPending">The waiting cancellation request, or null.</param>
 /// <param name="Entries">Its journal entries, oldest first: the confirmation's, and a cancellation's.</param>
+/// <param name="Returns">Its returns, newest first; empty without <c>Purchases.Returns.View</c>.</param>
 /// <param name="Actions">What the reader can do now.</param>
 public sealed record PurchaseInvoiceDetailsDto(
     int Id,
@@ -30,6 +31,7 @@ public sealed record PurchaseInvoiceDetailsDto(
     PurchaseCancelPendingDto? CancelPending,
     IReadOnlyList<PurchaseInvoiceLineDto> Lines,
     IReadOnlyList<PurchaseEntryRefDto> Entries,
+    IReadOnlyList<PurchaseInvoiceReturnDto> Returns,
     IReadOnlyList<PurchaseTimelineItemDto> Timeline,
     PurchaseInvoiceActionsDto Actions,
     string RowVersion);
@@ -61,10 +63,15 @@ public sealed record PurchaseInvoiceLineDto(
 /// <summary>How much of the line a warehouse received.</summary>
 public sealed record PurchaseLineReceiptDto(int WarehouseId, string WarehouseName, decimal Quantity);
 
-/// <summary>A journal entry of the invoice.</summary>
+/// <summary>A return of the invoice.</summary>
+/// <param name="Number">Null while it is a draft.</param>
+/// <param name="Status"><c>Draft</c>, <c>Confirmed</c> or <c>Cancelled</c>.</param>
+public sealed record PurchaseInvoiceReturnDto(int Id, string? Number, DateOnly Date, string Status, decimal TotalAmount);
+
+/// <summary>A journal entry of the invoice or the return.</summary>
 public sealed record PurchaseEntryRefDto(string Number, DateOnly Date, string Description, JournalLinkDto Link);
 
-/// <summary>Something that happened to the invoice.</summary>
+/// <summary>Something that happened to the invoice or the return.</summary>
 /// <param name="Event"><c>Created</c>, <c>Edited</c>, <c>Confirmed</c>, <c>CancelRequested</c>, <c>CancelRejected</c> or <c>Cancelled</c>.</param>
 /// <param name="Note">The reason, when it has one.</param>
 public sealed record PurchaseTimelineItemDto(string Event, DateTime At, string? By, string? Note);
@@ -75,7 +82,8 @@ public sealed record PurchaseInvoiceActionsDto(
     bool CanDelete, string? DeleteBlockedReason,
     bool CanConfirm, string? ConfirmBlockedReason,
     bool CanCancel, string? CancelBlockedReason,
-    bool CanRequestCancel, string? RequestCancelBlockedReason);
+    bool CanRequestCancel, string? RequestCancelBlockedReason,
+    bool CanReturn, string? ReturnBlockedReason);
 
 /// <summary>What one warehouse received of an invoice, for its keeper: no prices (contract M6 §2.5, D170).</summary>
 public sealed record PurchaseReceiptSlipDto(

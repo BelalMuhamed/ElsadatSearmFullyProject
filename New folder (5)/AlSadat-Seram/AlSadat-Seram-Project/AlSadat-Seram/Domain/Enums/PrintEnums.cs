@@ -32,5 +32,17 @@ public enum PrintTemplate : byte
     StockTransfer = 5,
 
     /// <summary>ورقة العدّ: a count's products with empty boxes, without the book quantity (M4 §1.9).</summary>
-    StockCountSheet = 6
+    StockCountSheet = 6,
+
+    /// <summary>فاتورة شراء, with prices (M6 §2.8).</summary>
+    PurchaseInvoice = 7,
+
+    /// <summary>إذن استلام: what one warehouse received of a purchase, without prices (M6 §2.8).</summary>
+    PurchaseReceipt = 8,
+
+    /// <summary>مرتجع شراء, with prices (M6 §2.8).</summary>
+    PurchaseReturn = 9,
+
+    /// <summary>إذن صرف: what leaves one warehouse in a purchase return, without prices (M6 §2.8).</summary>
+    PurchaseReturnSlip = 10
 }

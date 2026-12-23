@@ -51,7 +51,10 @@ public enum ApprovalLinkKind : byte
     User = 1,
 
     /// <summary>A purchase invoice's page (M6).</summary>
-    PurchaseInvoice = 2
+    PurchaseInvoice = 2,
+
+    /// <summary>A purchase return's page (M6).</summary>
+    PurchaseReturn = 3
 }
 
 /// <summary>
