@@ -65,5 +65,6 @@ internal static class SystemAccountSeeds
         new(25, "5.4.1", SystemAccountCode.LoyaltyCouponsExpense, "مصروف كوبونات الولاء", "Loyalty coupons", AccountTypes.Expenses, SystemAccountCode.SellingExpenses, false),
         new(26, "5.5", SystemAccountCode.GiftsExpense, "هدايا", "Gifts", AccountTypes.Expenses, SystemAccountCode.ExpensesRoot, false),
         new(27, "5.6", SystemAccountCode.StockCountDifferences, "فروقات الجرد", "Stock count differences", AccountTypes.Expenses, SystemAccountCode.ExpensesRoot, false),
+        new(28, "5.7", SystemAccountCode.PurchaseReturnDifferences, "فروقات مرتجعات الشراء", "Purchase return differences", AccountTypes.Expenses, SystemAccountCode.ExpensesRoot, false),
     ];
 }

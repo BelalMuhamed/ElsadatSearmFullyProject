@@ -38,7 +38,10 @@ public enum NotificationType : byte
     StockTransferReceived = 10,
 
     /// <summary>Every line of a stock count is counted; it waits for the recipient's approval (M4, D136).</summary>
-    StockCountReady = 11
+    StockCountReady = 11,
+
+    /// <summary>A purchase was received in a warehouse the recipient keeps (M6, D150).</summary>
+    PurchaseReceived = 12
 }
 
 /// <summary>The tabs of «كل الإشعارات» (screen 66).</summary>
@@ -70,7 +73,8 @@ public static class NotificationTypes
     public static NotificationCategory CategoryOf(NotificationType type) => type switch
     {
         NotificationType.ApprovalRequested or NotificationType.ApprovalDecided => NotificationCategory.Approvals,
-        NotificationType.StockLow or NotificationType.StockTransferReceived or NotificationType.StockCountReady => NotificationCategory.Stock,
+        NotificationType.StockLow or NotificationType.StockTransferReceived or NotificationType.StockCountReady
+            or NotificationType.PurchaseReceived => NotificationCategory.Stock,
         NotificationType.InvoiceConfirmed => NotificationCategory.Invoices,
         NotificationType.Message => NotificationCategory.Messages,
         NotificationType.ExportReady => NotificationCategory.Exports,

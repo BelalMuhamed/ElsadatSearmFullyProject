@@ -125,6 +125,10 @@ internal class Program
         builder.Services.AddScoped<Infrastructure.Services.Parties.SupplierImportDefinition>();
         builder.Services.AddScoped<Infrastructure.Services.Parties.PlumberImportDefinition>();
         builder.Services.AddScoped<Application.Services.contract.Purchases.IPurchaseInvoiceService, Infrastructure.Services.Purchases.PurchaseInvoiceService>();
+        builder.Services.AddScoped<Application.Services.contract.Purchases.IPurchaseConfirmationService, Infrastructure.Services.Purchases.PurchaseConfirmationService>();
+        builder.Services.AddScoped<Application.Services.contract.Purchases.IPurchaseCancellationService, Infrastructure.Services.Purchases.PurchaseCancellationService>();
+        builder.Services.AddScoped<Application.Services.contract.Purchases.IPurchaseCancelRequestService, Infrastructure.Services.Purchases.PurchaseCancelRequestService>();
+        builder.Services.AddScoped<Application.Services.contract.Purchases.IPurchaseInvoiceDetailsService, Infrastructure.Services.Purchases.PurchaseInvoiceDetailsService>();
         builder.Services.AddScoped<IWarehouseService, WarehouseService>();
         builder.Services.AddScoped<IStockLedger, StockLedger>();
         builder.Services.AddScoped<Application.Services.contract.Loyalty.ILoyaltyLedger, Infrastructure.Services.Loyalty.LoyaltyLedger>();
@@ -346,6 +350,7 @@ internal class Program
         builder.Services.AddScoped<IApprovalHandler, PermissionRequestHandler>();
         builder.Services.AddScoped<IApprovalHandler, PasswordResetHandler>();
         builder.Services.AddScoped<IApprovalHandler, StockTransferRequestHandler>();
+        builder.Services.AddScoped<IApprovalHandler, Infrastructure.Services.Purchases.PurchaseCancelRequestHandler>();
         builder.Services.AddScoped<IPasswordResetService, PasswordResetService>();
         builder.Services.AddScoped<IMeService, MeService>();
         builder.Services.AddScoped<IBadgeService, BadgeService>();

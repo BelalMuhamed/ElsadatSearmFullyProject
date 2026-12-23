@@ -8,10 +8,11 @@ namespace Domain.Entities.Purchases;
 
 /// <summary>
 /// A supplier's invoice (contract M6 §1.2): draft → confirmed → cancelled. Every amount is computed by the
-/// server. «A cancellation is waiting» isn't a status: it is read from the approval requests.
+/// server. «A cancellation is waiting» isn't a status: it is read from the approval requests. The change log gets
+/// the status from its own events (confirmed, cancelled), so <c>Status</c> isn't diffed too.
 /// </summary>
 [Audited(AuditAreas.Purchases, ReferenceProperty = nameof(Number), Only =
-    [nameof(SupplierInvoiceNumber), nameof(SupplierInvoiceDate), nameof(Status), nameof(DiscountType), nameof(DiscountValue),
+    [nameof(SupplierInvoiceNumber), nameof(SupplierInvoiceDate), nameof(DiscountType), nameof(DiscountValue),
      nameof(VatRate), nameof(Note)])]
 public class PurchaseInvoice : BaseEntity, IAuditedEntity
 {

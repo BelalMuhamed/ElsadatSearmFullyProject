@@ -48,7 +48,10 @@ public sealed record ApprovalLink(
 public enum ApprovalLinkKind : byte
 {
     /// <summary>A user's page (screen 11).</summary>
-    User = 1
+    User = 1,
+
+    /// <summary>A purchase invoice's page (M6).</summary>
+    PurchaseInvoice = 2
 }
 
 /// <summary>

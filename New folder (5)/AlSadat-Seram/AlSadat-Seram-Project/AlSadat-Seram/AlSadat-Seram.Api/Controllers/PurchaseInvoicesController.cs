@@ -10,10 +10,14 @@ using System.ComponentModel.DataAnnotations;
 
 namespace AlSadat_Seram.Api.Controllers;
 
-/// <summary>Purchase invoices, screens 22 and 23 (contract M6 §2.1, §2.2, §2.6).</summary>
+/// <summary>Purchase invoices, screens 22–24 (contract M6 §2.1–§2.6).</summary>
 [Route("api/purchase-invoices")]
 public sealed class PurchaseInvoicesController(
     IPurchaseInvoiceService invoices,
+    IPurchaseInvoiceDetailsService details,
+    IPurchaseConfirmationService confirmation,
+    IPurchaseCancellationService cancellation,
+    IPurchaseCancelRequestService cancelRequests,
     ILocalizationService localization,
     ICurrentUserService currentUser) : BaseApiController(localization, currentUser)
 {
@@ -41,6 +45,42 @@ public sealed class PurchaseInvoicesController(
     [Authorize(Policy = PermissionPolicies.PurchaseInvoiceWrite)]
     public async Task<IActionResult> LastPrices([FromQuery] string? productIds, CancellationToken cancellationToken)
         => HandleResult(await invoices.LastPricesAsync(productIds, cancellationToken));
+
+    /// <summary>One invoice, for its page and its edit form.</summary>
+    [HttpGet("{id:int}")]
+    [Authorize(Policy = PurchasesPermissions.InvoicesView)]
+    public async Task<IActionResult> Get(int id, CancellationToken cancellationToken)
+        => HandleResult(await details.GetAsync(id, cancellationToken));
+
+    /// <summary>What confirming with this split would do; writes nothing.</summary>
+    [HttpPost("{id:int}/confirm-preview")]
+    [Authorize(Policy = PurchasesPermissions.InvoicesConfirm)]
+    public async Task<IActionResult> ConfirmPreview(int id, [FromBody] PurchaseReceiptsRequest body, CancellationToken cancellationToken)
+        => HandleResult(await confirmation.PreviewAsync(id, body, cancellationToken));
+
+    /// <summary>Confirms it: number, stock, entry and notifications together.</summary>
+    [HttpPost("{id:int}/confirm")]
+    [Authorize(Policy = PurchasesPermissions.InvoicesConfirm)]
+    public async Task<IActionResult> Confirm(int id, [FromBody] ConfirmPurchaseInvoiceRequest body, CancellationToken cancellationToken)
+        => HandleResult(await confirmation.ConfirmAsync(id, body, cancellationToken));
+
+    /// <summary>Cancels a confirmed invoice at once.</summary>
+    [HttpPost("{id:int}/cancel")]
+    [Authorize(Policy = PurchasesPermissions.InvoicesApprove)]
+    public async Task<IActionResult> Cancel(int id, [FromBody] CancelPurchaseInvoiceRequest body, CancellationToken cancellationToken)
+        => HandleResult(await cancellation.CancelAsync(id, body.Reason, cancellationToken));
+
+    /// <summary>Asks for a cancellation → 201 with the request's id.</summary>
+    [HttpPost("{id:int}/cancel-requests")]
+    [Authorize(Policy = PurchasesPermissions.InvoicesUpdate)]
+    public async Task<IActionResult> RequestCancel(int id, [FromBody] CancelPurchaseInvoiceRequest body, CancellationToken cancellationToken)
+        => HandleResult(await cancelRequests.SubmitAsync(id, body.Reason, cancellationToken));
+
+    /// <summary>What one warehouse received, without prices. No code needed for its keepers (D170), so the service checks who asks.</summary>
+    [HttpGet("{id:int}/receipts/{warehouseId:int}")]
+    [Authorize]
+    public async Task<IActionResult> Receipt(int id, int warehouseId, CancellationToken cancellationToken)
+        => HandleResult(await details.ReceiptAsync(id, warehouseId, cancellationToken));
 
     /// <summary>New draft → 201 <c>{ id }</c>.</summary>
     [HttpPost]

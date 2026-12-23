@@ -17,4 +17,7 @@ public static class NotificationLinks
 
     /// <summary>A stock count (M4, D136); <c>LinkId</c> is its id.</summary>
     public const string StockCount = "StockCount";
+
+    /// <summary>What a warehouse received of a purchase (M6 §2.5); <c>LinkId</c> is <c>{invoiceId}-{warehouseId}</c>.</summary>
+    public const string PurchaseReceipt = "PurchaseReceipt";
 }

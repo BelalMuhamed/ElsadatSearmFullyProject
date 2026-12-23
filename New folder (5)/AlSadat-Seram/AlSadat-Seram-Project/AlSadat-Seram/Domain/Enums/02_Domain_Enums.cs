@@ -39,7 +39,10 @@ namespace Domain.Enums
         SellingExpenses = 39,       // مصروفات بيع وتوزيع (parent)
         LoyaltyCouponsExpense = 40, // مصروف كوبونات الولاء
         GiftsExpense = 41,          // هدايا
-        StockCountDifferences = 42  // فروقات الجرد
+        StockCountDifferences = 42, // فروقات الجرد
+
+        // Added in M6 (contract M6 §1.8, D165).
+        PurchaseReturnDifferences = 43 // فروقات مرتجعات الشراء
     }
 }
 
