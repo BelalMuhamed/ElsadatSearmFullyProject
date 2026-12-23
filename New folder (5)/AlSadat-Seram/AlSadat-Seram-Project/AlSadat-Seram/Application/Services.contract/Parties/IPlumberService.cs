@@ -36,6 +36,12 @@ public interface IPlumberService
     /// </summary>
     Task<Result<CreatedIdDto>> CreateAccountAsync(int id, CancellationToken cancellationToken = default);
 
+    /// <summary>
+    /// «اعملهم حسابات» (D163): a login for each picked plumber who can have one, all in one transaction. The
+    /// rest come back with the refusal of <see cref="CreateAccountAsync"/>; they don't stop the others.
+    /// </summary>
+    Task<Result<IReadOnlyList<PlumberAccountResultDto>>> CreateAccountsAsync(IReadOnlyCollection<int> ids, CancellationToken cancellationToken = default);
+
     /// <summary>Deactivates a plumber, and suspends their login with the reason if they have one.</summary>
     Task<Result<CreatedIdDto>> DeactivateAsync(int id, DeactivatePlumberRequest request, CancellationToken cancellationToken = default);
 

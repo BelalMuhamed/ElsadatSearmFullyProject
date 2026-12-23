@@ -6,6 +6,7 @@ import { LanguageService } from '../../core/i18n/language.service';
 import { SalesPermissions } from '../../core/permissions/permission-codes';
 import { ExportButton } from '../../shared/export';
 import { createListQuery } from '../../shared/list/list-query';
+import { openNewOnArrival } from '../../shared/list/open-new';
 import { SrNumberPipe } from '../../shared/pipes/format.pipes';
 import { countCustomers } from '../../shared/text/counts';
 import {
@@ -149,6 +150,10 @@ export class CustomersPage {
       ...(this.canUpdate() ? [{ id: 'edit' as const, label: $localize`:@@regions.edit:تعديل` }] : []),
       ...(this.canSuspend() ? [suspend] : []),
     ];
+  }
+
+  constructor() {
+    openNewOnArrival(() => this.canCreate() && this.add());
   }
 
   protected async add(): Promise<void> {

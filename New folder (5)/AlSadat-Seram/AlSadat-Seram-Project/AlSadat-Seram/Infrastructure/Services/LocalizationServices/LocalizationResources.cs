@@ -746,6 +746,7 @@ namespace Infrastructure.Services.LocalizationServices
             ["Plumber.LicenseTaken"] = ("رقم الرخصة ده متسجل باسم «{0}»", "This licence number is registered to \"{0}\""),
             ["Plumber.HasAccount"] = ("السبّاك ده ليه حساب أصلًا", "This plumber already has an account"),
             ["Plumber.PhoneHasAccount"] = ("الموبايل ده عليه حساب تاني، فمينفعش نعمله حساب بيه", "Another account uses this number, so it can't get an account with it"),
+            ["Plumber.TooManyAccounts"] = ("اختار 500 سبّاك بالكتير في المرة", "Pick at most 500 plumbers at a time"),
             ["Plumber.Inactive"] = ("السبّاك «{0}» موقوف", "Plumber \"{0}\" is inactive"),
             ["Plumber.AlreadyInactive"] = ("السبّاك ده موقوف أصلًا", "This plumber is already inactive"),
             ["Plumber.AlreadyActive"] = ("السبّاك ده شغال أصلًا", "This plumber is already active"),

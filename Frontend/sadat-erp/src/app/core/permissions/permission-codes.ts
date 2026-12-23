@@ -115,6 +115,19 @@ export const PurchasesPermissions = {
   suppliersDeactivate: 'Purchases.Suppliers.Deactivate',
 } as const;
 
+/** Loyalty codes the screens built so far ask about (`Domain/Common/LoyaltyPermissions.cs`, D156). */
+export const LoyaltyPermissions = {
+  /** The list and the file, points included. */
+  plumbersView: 'Loyalty.Plumbers.View',
+  plumbersCreate: 'Loyalty.Plumbers.Create',
+  /** Editing, and making their login accounts. */
+  plumbersUpdate: 'Loyalty.Plumbers.Update',
+  plumbersImport: 'Loyalty.Plumbers.Import',
+  plumbersExport: 'Loyalty.Plumbers.Export',
+  /** Sensitive (▲): deactivating and activating, with their login. */
+  plumbersDeactivate: 'Loyalty.Plumbers.Deactivate',
+} as const;
+
 /** HR codes the screens built so far ask about (`Domain/Common/DepartmentPermissions.cs`, D100). */
 export const HrPermissions = {
   departmentsView: 'HR.Departments.View',

@@ -1,7 +1,7 @@
 import { isDevMode } from '@angular/core';
 import { Params, Route, Routes } from '@angular/router';
 import { authGuard, guestGuard, permissionGuard } from './core/auth/auth.guards';
-import { AccountingPermissions, AdminPermissions, InventoryPermissions, PurchasesPermissions, SalesPermissions } from './core/permissions/permission-codes';
+import { AccountingPermissions, AdminPermissions, InventoryPermissions, LoyaltyPermissions, PurchasesPermissions, SalesPermissions } from './core/permissions/permission-codes';
 import { navGroups } from './layout/nav/nav-items';
 import { saveBeforeLeavingGuard, unsavedChangesGuard } from './shared/forms/unsaved-changes';
 import { defaultFiltersGuard } from './shared/list/list-query';
@@ -38,6 +38,9 @@ const screens: Readonly<Record<string, Route['loadComponent']>> = {
   'purchases/suppliers/import': () => import('./features/suppliers/suppliers-import-page').then((m) => m.SuppliersImportPage),
   'purchases/suppliers/opening-balances': () => import('./features/suppliers/supplier-balances-page').then((m) => m.SupplierBalancesPage),
   'purchases/suppliers/:id': () => import('./features/suppliers/supplier-file-page').then((m) => m.SupplierFilePage),
+  'loyalty/plumbers': () => import('./features/plumbers/plumbers-page').then((m) => m.PlumbersPage),
+  'loyalty/plumbers/import': () => import('./features/plumbers/plumbers-import-page').then((m) => m.PlumbersImportPage),
+  'loyalty/plumbers/:id': () => import('./features/plumbers/plumber-file-page').then((m) => m.PlumberFilePage),
   'stores/stock': () => import('./features/stock/stock-matrix-page').then((m) => m.StockMatrixPage),
   'stores/warehouses': () => import('./features/warehouses/warehouses-page').then((m) => m.WarehousesPage),
   'stores/warehouses/:id/opening-stock': () => import('./features/warehouses/opening-stock-page').then((m) => m.OpeningStockPage),
@@ -138,6 +141,8 @@ export const routes: Routes = [
       page('purchases/suppliers/import', $localize`:@@route.suppliersImport:استيراد موردين`, PurchasesPermissions.suppliersImport),
       page('purchases/suppliers/opening-balances', $localize`:@@supplierBalances.title:أرصدة الموردين أول التشغيل`, PurchasesPermissions.suppliersImport),
       page('purchases/suppliers/:id', $localize`:@@route.supplierFile:ملف المورد`, PurchasesPermissions.suppliersView),
+      page('loyalty/plumbers/import', $localize`:@@plumbersImport.title:استيراد سبّاكين من Excel`, LoyaltyPermissions.plumbersImport),
+      page('loyalty/plumbers/:id', $localize`:@@route.plumberFile:ملف السبّاك`, LoyaltyPermissions.plumbersView),
       page('stores/products/import', $localize`:@@route.productsImport:استيراد منتجات`, InventoryPermissions.productsImport),
       page('stores/products/:id', $localize`:@@route.productFile:ملف المنتج`, InventoryPermissions.productsView),
       page('stores/warehouses/:id/opening-stock', $localize`:@@route.openingStock:رصيد افتتاحي`, InventoryPermissions.warehousesUpdate),

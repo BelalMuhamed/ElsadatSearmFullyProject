@@ -1,0 +1,94 @@
+<sr-page-header [crumbs]="crumbs()" />
+
+@if (error(); as failure) {
+  <sr-state kind="error" i18n-heading="@@plumberFile.loadFailed" heading="مقدرناش نفتح ملف السبّاك" [error]="failure" [retryable]="failure.status !== 404" (retry)="reload()">
+    <a srButton routerLink="/loyalty/plumbers" i18n="@@plumberFile.back">كل السبّاكين</a>
+  </sr-state>
+} @else if (plumber(); as shown) {
+  <header class="head">
+    <span class="avatar" aria-hidden="true">{{ initials(shown.name) }}</span>
+    <div class="titles">
+      <h1 class="h1">
+        {{ shown.name }}
+        @if (shown.hasAccount) {
+          <sr-chip tone="ok" i18n="@@plumberFile.hasAccount">ليه حساب على التطبيق</sr-chip>
+        } @else {
+          <sr-chip i18n="@@plumbers.noAccount">من غير حساب</sr-chip>
+        }
+        @if (!shown.isActive) {
+          <sr-chip i18n="@@users.suspendedStatus">موقوف</sr-chip>
+        }
+      </h1>
+      <p class="sub">
+        @if (shown.specialty) {
+          {{ shown.specialty }} ·
+        }
+        @if (shown.cityName) {
+          {{ shown.cityName }} ·
+        }
+        <bdi class="mono">{{ shown.phone }}</bdi>
+      </p>
+    </div>
+    <div class="figure">
+      <span class="dim" i18n="@@products.points">النقاط</span>
+      <b class="pts">{{ shown.points | srNumber }}</b>
+    </div>
+    @if (canUpdate() || canDeactivate()) {
+      <div class="actions">
+        @if (canUpdate()) {
+          @if (!shown.hasAccount) {
+            <button srButton variant="primary" type="button" [disabledReason]="shown.canCreateAccount ? '' : (shown.createAccountBlockedReason ?? '')" (click)="createAccount()" i18n="@@plumbers.createAccount">اعمله حساب</button>
+          }
+          <button srButton type="button" (click)="edit()" i18n="@@customerFile.edit">عدّل البيانات</button>
+        }
+        @if (canDeactivate()) {
+          @if (shown.isActive) {
+            <button srButton variant="ghost" type="button" (click)="setActive(false)" i18n="@@plumbers.deactivate">أوقف السبّاك</button>
+          } @else {
+            <button srButton type="button" (click)="setActive(true)" i18n="@@plumbers.activate">رجّع السبّاك</button>
+          }
+        }
+      </div>
+    }
+  </header>
+
+  @if (!shown.isActive) {
+    <sr-note tone="warn" i18n="@@plumberFile.inactiveNote">السبّاك موقوف: مش هيظهر في معاينة جديدة، ولو ليه حساب مش بيدخل التطبيق. نقاطه زي ما هي.</sr-note>
+  }
+
+  <div class="main">
+    <sr-tabs #tabList class="tabs" [ariaLabel]="shown.name" [tabs]="tabs" [selected]="tab()" (selectedChange)="openTab($event)" />
+    <section role="tabpanel" [id]="tabList.panelId(tab())" [attr.aria-labelledby]="tabList.tabId(tab())">
+      @if (tab() === 'points') {
+        <sr-points-history [path]="'plumbers/' + shown.id + '/points'" />
+      } @else {
+        <sr-card>
+          <dl>
+            <dt i18n="@@customers.phone">الموبايل</dt>
+            <dd><bdi class="mono">{{ shown.phone }}</bdi></dd>
+            <dt i18n="@@plumber.specialty">التخصص</dt>
+            <dd>{{ shown.specialty || '—' }}</dd>
+            <dt i18n="@@plumber.license">رقم الرخصة</dt>
+            <dd><bdi>{{ shown.licenseNumber || '—' }}</bdi></dd>
+            <dt i18n="@@customers.governorate">المحافظة</dt>
+            <dd>{{ shown.governorateName ?? '—' }}</dd>
+            <dt i18n="@@customers.city">المدينة</dt>
+            <dd>{{ shown.cityName ?? '—' }}</dd>
+            <dt i18n="@@customers.address">العنوان</dt>
+            <dd>{{ shown.address || '—' }}</dd>
+            <dt i18n="@@customerFile.added">اتضاف</dt>
+            <dd>
+              {{ shown.createdAt | srDate }}
+              @if (shown.createdBy) {
+                · {{ shown.createdBy }}
+              }
+            </dd>
+          </dl>
+        </sr-card>
+      }
+    </section>
+  </div>
+} @else {
+  <sr-skeleton height="94px" />
+  <sr-skeleton height="360px" />
+}

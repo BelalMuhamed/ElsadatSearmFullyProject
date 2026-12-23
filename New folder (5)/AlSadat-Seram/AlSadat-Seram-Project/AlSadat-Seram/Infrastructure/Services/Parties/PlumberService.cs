@@ -168,8 +168,7 @@ public sealed class PlumberService(
         if (await AccountRefusalAsync(plumber, cancellationToken) is { } refusal)
             return Result<CreatedIdDto>.FailureKey(refusal, HttpStatusCode.Conflict, plumber.Name);
 
-        var user = PhoneLogins.New(
-            userManager, UserType.Plumber, SeedPermissionCategory.Plumber, plumber.Name, plumber.Phone, plumber.CityId, plumber.Address);
+        var user = NewLogin(plumber);
         await using var transaction = await context.Database.BeginTransactionAsync(cancellationToken);
         try
         {
@@ -191,6 +190,60 @@ public sealed class PlumberService(
             throw;
         }
     }
+
+    /// <inheritdoc />
+    public async Task<Result<IReadOnlyList<PlumberAccountResultDto>>> CreateAccountsAsync(
+        IReadOnlyCollection<int> ids, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            return await TryCreateAccountsAsync(ids, cancellationToken);
+        }
+        catch (DbUpdateException ex) when (SqlErrors.IsUniqueViolation(ex))
+        {
+            // Someone took one of the numbers since the check. A second look refuses that one alone.
+            context.ChangeTracker.Clear();
+            return await TryCreateAccountsAsync(ids, cancellationToken);
+        }
+    }
+
+    /// <summary>One attempt: everyone who can have a login gets it, or nobody does when a save fails.</summary>
+    private async Task<Result<IReadOnlyList<PlumberAccountResultDto>>> TryCreateAccountsAsync(
+        IReadOnlyCollection<int> ids, CancellationToken cancellationToken)
+    {
+        var picked = ids.Distinct().ToList();
+        var plumbers = await context.Plumbers.Where(p => picked.Contains(p.Id)).ToDictionaryAsync(p => p.Id, cancellationToken);
+        var used = await PhoneLogins.UsedAsync(context, plumbers.Values.Select(p => p.Phone).ToList(), cancellationToken);
+        var results = picked.Select(id => plumbers.TryGetValue(id, out var plumber)
+            ? AccountResult(plumber, AccountRefusal(plumber, used.Contains(plumber.Phone)))
+            : new PlumberAccountResultDto(id, null, false, NotFound, localization.Resolve(NotFound))).ToList();
+
+        var allowed = results.Where(r => r.Succeeded).Select(r => plumbers[r.Id]).ToList();
+        if (allowed.Count == 0)
+            return Result<IReadOnlyList<PlumberAccountResultDto>>.Success(results);
+
+        // Hashing a password is slow on purpose: all of them before the first write, on every core, so
+        // nothing in the database stays locked meanwhile.
+        var users = allowed.AsParallel().AsOrdered().WithCancellation(cancellationToken).Select(NewLogin).ToList();
+        await using var transaction = await context.Database.BeginTransactionAsync(cancellationToken);
+        context.Users.AddRange(users);
+        await context.SaveChangesAsync(cancellationToken);
+        foreach (var (plumber, user) in allowed.Zip(users))
+        {
+            plumber.UserId = user.Id;
+            Record("Audit.PlumberAccountCreated", plumber);
+        }
+        await context.SaveChangesAsync(cancellationToken);
+        await transaction.CommitAsync(cancellationToken);
+        return Result<IReadOnlyList<PlumberAccountResultDto>>.Success(results);
+    }
+
+    private PlumberAccountResultDto AccountResult(Plumber plumber, string? refusal)
+        => new(plumber.Id, plumber.Name, refusal is null, refusal, refusal is null ? null : localization.Resolve(refusal, plumber.Name));
+
+    /// <summary>The plumber's login, not added to the context.</summary>
+    private ApplicationUser NewLogin(Plumber plumber) => PhoneLogins.New(
+        userManager, UserType.Plumber, SeedPermissionCategory.Plumber, plumber.Name, plumber.Phone, plumber.CityId, plumber.Address);
 
     /// <inheritdoc />
     public Task<Result<CreatedIdDto>> DeactivateAsync(int id, DeactivatePlumberRequest request, CancellationToken cancellationToken = default)
@@ -334,13 +387,16 @@ public sealed class PlumberService(
 
     /// <summary>Why the plumber can't get a login now, as a message key (its text may take the name), or null.</summary>
     private async Task<string?> AccountRefusalAsync(Plumber plumber, CancellationToken cancellationToken)
+        => AccountRefusal(plumber, phoneIsUsed: false)
+           ?? AccountRefusal(plumber, await PhoneLogins.Owners(context, plumber.Phone, exceptUserId: null).AnyAsync(cancellationToken));
+
+    /// <summary>The rule itself, the same for one plumber and for many.</summary>
+    internal static string? AccountRefusal(Plumber plumber, bool phoneIsUsed) => plumber switch
     {
-        if (plumber.UserId is not null)
-            return HasAccount;
-        if (!plumber.IsActive)
-            return Inactive;
-        return await PhoneLogins.Owners(context, plumber.Phone, exceptUserId: null).AnyAsync(cancellationToken) ? PhoneHasAccount : null;
-    }
+        { UserId: not null } => HasAccount,
+        { IsActive: false } => Inactive,
+        _ => phoneIsUsed ? PhoneHasAccount : null
+    };
 
     private static void Apply(Plumber plumber, SavePlumberRequest request, string phone)
     {

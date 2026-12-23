@@ -82,6 +82,15 @@ public class PlumberAccountSyncTests
         => await PlumberAccountSync.ToAccountAsync(
             context: null!, Users, new Plumber { Name = "أحمد", Phone = Phone }, DateTime.UtcNow, ipAddress: null, CancellationToken.None);
 
+    [Theory]
+    [InlineData(null, true, false, null)]
+    [InlineData(null, true, true, "Plumber.PhoneHasAccount")]
+    [InlineData(null, false, false, "Plumber.Inactive")]
+    [InlineData("u-1", true, true, "Plumber.HasAccount")]
+    public void A_login_is_refused_for_the_same_reasons_one_by_one_or_together(string? userId, bool isActive, bool phoneIsUsed, string? refusal)
+        => Assert.Equal(refusal, PlumberService.AccountRefusal(
+            new Plumber { Name = "أحمد", Phone = Phone, UserId = userId, IsActive = isActive }, phoneIsUsed));
+
     /// <summary>The manager needs a store; these tests only hash and normalize.</summary>
     private sealed class NoStore : IUserStore<ApplicationUser>
     {

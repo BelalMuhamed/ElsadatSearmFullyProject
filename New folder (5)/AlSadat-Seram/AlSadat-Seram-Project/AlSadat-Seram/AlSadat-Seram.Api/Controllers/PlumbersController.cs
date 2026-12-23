@@ -73,6 +73,12 @@ public sealed class PlumbersController(
     public async Task<IActionResult> CreateAccount(int id, CancellationToken cancellationToken)
         => HandleResult(await plumbers.CreateAccountAsync(id, cancellationToken));
 
+    /// <summary>«اعملهم حسابات»: logins for the picked plumbers, with what happened to each (D163).</summary>
+    [HttpPost("accounts")]
+    [Authorize(Policy = LoyaltyPermissions.PlumbersUpdate)]
+    public async Task<IActionResult> CreateAccounts([FromBody] CreatePlumberAccountsRequest body, CancellationToken cancellationToken)
+        => HandleResult(await plumbers.CreateAccountsAsync(body.Ids, cancellationToken));
+
     /// <summary>Deactivates a plumber; the reason is required when they have a login.</summary>
     [HttpPost("{id:int}/deactivate")]
     [Authorize(Policy = LoyaltyPermissions.PlumbersDeactivate)]

@@ -68,6 +68,19 @@ internal static class PhoneLogins
             .AsNoTracking()
             .Where(u => u.Id != exceptUserId && (u.PhoneNumber == phone || u.NormalizedUserName == phone));
 
+    /// <summary>
+    /// Which of the numbers an account already uses as phone or username: <see cref="Owners"/> for many at once.
+    /// Two lookups, each on its own index; one query with both conditions scans the table.
+    /// </summary>
+    public static async Task<HashSet<string>> UsedAsync(AppDbContext context, IReadOnlyCollection<string> phones, CancellationToken cancellationToken)
+    {
+        var used = await context.Users.AsNoTracking()
+            .Where(u => phones.Contains(u.PhoneNumber!)).Select(u => u.PhoneNumber!).ToListAsync(cancellationToken);
+        var userNames = await context.Users.AsNoTracking()
+            .Where(u => phones.Contains(u.NormalizedUserName!)).Select(u => u.NormalizedUserName!).ToListAsync(cancellationToken);
+        return [.. used, .. userNames];
+    }
+
     /// <summary>The phone is also the login id (D17).</summary>
     private static void SetPhone(UserManager<ApplicationUser> userManager, ApplicationUser user, string phone)
     {

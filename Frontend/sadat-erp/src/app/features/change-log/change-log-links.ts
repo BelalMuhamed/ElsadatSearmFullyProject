@@ -1,5 +1,5 @@
 import { Params } from '@angular/router';
-import { AccountingPermissions, AdminPermissions, HrPermissions, InventoryPermissions, PurchasesPermissions, SalesPermissions } from '../../core/permissions/permission-codes';
+import { AccountingPermissions, AdminPermissions, HrPermissions, InventoryPermissions, LoyaltyPermissions, PurchasesPermissions, SalesPermissions } from '../../core/permissions/permission-codes';
 import { ChangeLogLink } from './change-log.models';
 
 /** Where «افتح» goes: the route and its query. */
@@ -35,6 +35,7 @@ const openers: Readonly<Record<string, Opener>> = {
   Warehouse: { permission: InventoryPermissions.warehousesView, target: () => ({ commands: ['/stores/warehouses'], queryParams: { inactive: 'true' } }) },
   Customer: { permission: SalesPermissions.customersView, target: (id) => ({ commands: ['/sales/customers', id] }) },
   Supplier: { permission: PurchasesPermissions.suppliersView, target: (id) => ({ commands: ['/purchases/suppliers', id] }) },
+  Plumber: { permission: LoyaltyPermissions.plumbersView, target: (id) => ({ commands: ['/loyalty/plumbers', id] }) },
   ApprovalRequest: { permission: null, target: () => ({ commands: ['/approvals'] }) },
 };
 

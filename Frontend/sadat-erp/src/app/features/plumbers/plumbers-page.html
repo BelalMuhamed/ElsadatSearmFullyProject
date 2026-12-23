@@ -1,0 +1,131 @@
+<sr-page-header [crumbs]="crumbs" [heading]="title" [sub]="summary()">
+  @if (canExport()) {
+    <sr-export-button [title]="title" path="plumbers/export" fileNamePrefix="plumbers" [columns]="exportColumns" [list]="list" [selection]="picked()" />
+  }
+  @if (canImport()) {
+    <a srButton routerLink="/loyalty/plumbers/import" i18n="@@plumbers.import">استيراد من Excel</a>
+  }
+  @if (canCreate()) {
+    <button srButton variant="primary" type="button" (click)="add()" i18n="@@plumbers.new">+ سبّاك جديد</button>
+  }
+</sr-page-header>
+
+<sr-filter-bar i18n-label="@@plumbers.filters" label="فلاتر السبّاكين">
+  <sr-search
+    i18n-label="@@plumbers.search"
+    label="اسم السبّاك أو الموبايل"
+    [value]="list.filter('search')"
+    (searched)="list.setFilter('search', $event)"
+  />
+  @if (governorates().length) {
+    <sr-filter-select
+      i18n-label="@@customers.governorate"
+      label="المحافظة"
+      [options]="governorates()"
+      [value]="list.filter('governorateId') || null"
+      (valueChange)="pickGovernorate($event)"
+    />
+  }
+  @if (cities().length) {
+    <sr-filter-select
+      i18n-label="@@customers.city"
+      label="المدينة"
+      [options]="cities()"
+      [value]="list.filter('cityId') || null"
+      (valueChange)="list.setFilter('cityId', $event)"
+    />
+  }
+  <sr-filter-select
+    i18n-label="@@plumbers.account"
+    label="الحساب"
+    [options]="accountOptions"
+    [value]="list.filter('hasAccount') || null"
+    (valueChange)="list.setFilter('hasAccount', $event)"
+  />
+  <sr-filter-select
+    i18n-label="@@users.status"
+    label="الحالة"
+    [options]="statuses"
+    [value]="list.filter('isActive') || null"
+    (valueChange)="list.setFilter('isActive', $event)"
+  />
+</sr-filter-bar>
+
+@if (failures().length) {
+  <sr-note class="failures" tone="warn" role="alert">
+    <b i18n="@@plumbers.accountsFailed">دول متعملهمش حسابات:</b>
+    <ul>
+      @for (failure of failures(); track $index) {
+        <li>{{ failure.name }}: {{ failure.message }}</li>
+      }
+    </ul>
+  </sr-note>
+}
+
+<sr-table
+  [caption]="title"
+  [columns]="columns"
+  [rows]="list.items()"
+  [loading]="list.loading()"
+  [error]="list.error()"
+  (retry)="list.reload()"
+  i18n-errorHeading="@@plumbers.loadFailed"
+  errorHeading="مقدرناش نجيب السبّاكين"
+  i18n-emptyHeading="@@plumbers.empty"
+  emptyHeading="مفيش سبّاكين"
+  i18n-emptyMessage="@@plumbers.emptyHint"
+  emptyMessage="ضيف سبّاك جديد أو استورد من Excel، أو غيّر البحث والفلاتر."
+  [page]="list.page()"
+  [pageSize]="list.pageSize()"
+  [total]="list.total()"
+  (pageChange)="list.setPage($event)"
+  (pageSizeChange)="list.setPageSize($event)"
+  [selectable]="canExport() || canUpdate()"
+  [(selection)]="picked"
+  [rowName]="rowName"
+  minWidth="980px"
+>
+  @if (picked().length) {
+    <div class="bulk" srTableHead>
+      <span aria-live="polite">{{ pickedLabel() }}</span>
+      <span class="buttons">
+        <button srButton size="sm" type="button" variant="ghost" (click)="picked.set([])" i18n="@@approvals.unpick">شيل التعليم</button>
+        @if (canUpdate()) {
+          <button srButton size="sm" type="button" variant="primary" [loading]="makingAccounts()" [disabledReason]="accountsLock()" (click)="createAccounts()" i18n="@@plumbers.createAccounts">اعملهم حسابات</button>
+        }
+      </span>
+    </div>
+  }
+
+  <ng-template srCell="name" [srCellOf]="list.items()" let-row>
+    <a class="name" [class.off]="!row.isActive" [routerLink]="['/loyalty/plumbers', row.id]">{{ row.name }}</a>
+  </ng-template>
+
+  <ng-template srCell="points" [srCellOf]="list.items()" let-row>
+    <span class="pts">{{ row.points | srNumber }}</span>
+  </ng-template>
+
+  <ng-template srCell="hasAccount" [srCellOf]="list.items()" let-row>
+    @if (row.hasAccount) {
+      <sr-chip tone="ok" i18n="@@plumbers.hasAccount">ليه حساب</sr-chip>
+    } @else {
+      <sr-chip i18n="@@plumbers.noAccount">من غير حساب</sr-chip>
+    }
+  </ng-template>
+
+  <ng-template srCell="isActive" [srCellOf]="list.items()" let-row>
+    @if (row.isActive) {
+      <sr-chip tone="ok" i18n="@@users.active">نشط</sr-chip>
+    } @else {
+      <sr-chip i18n="@@users.suspendedStatus">موقوف</sr-chip>
+    }
+  </ng-template>
+
+  <ng-template srCell="actions" [srCellOf]="list.items()" let-row>
+    @if (rowActions(row); as items) {
+      @if (items.length) {
+        <sr-menu-button compact i18n-label="@@products.more" label="إجراءات على {{ row.name }}" [items]="items" (picked)="run($event, row)" />
+      }
+    }
+  </ng-template>
+</sr-table>

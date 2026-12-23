@@ -2,7 +2,7 @@
   @if (canExport()) {
     <sr-export-button [title]="title" path="users/export" fileNamePrefix="users" [columns]="exportColumns" [list]="list" />
   }
-  <sr-menu-button variant="primary" i18n-label="@@users.new" label="+ مستخدم جديد" [items]="newUserItems" />
+  <sr-menu-button variant="primary" i18n-label="@@users.new" label="+ مستخدم جديد" [items]="newUserItems()" (picked)="addUser($event)" />
 </sr-page-header>
 
 <sr-filter-bar i18n-label="@@users.filters" label="فلاتر المستخدمين">

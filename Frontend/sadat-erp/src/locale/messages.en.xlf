@@ -3667,24 +3667,6 @@
         <target>Comes with the reps screen</target>
       </segment>
     </unit>
-    <unit id="users.newCustomerLater">
-      <notes>
-        <note category="location">src/app/features/users/users-page.ts:148</note>
-      </notes>
-      <segment>
-        <source>هيشتغل مع شاشة العملاء</source>
-        <target>Comes with the customers screen</target>
-      </segment>
-    </unit>
-    <unit id="users.newPlumberLater">
-      <notes>
-        <note category="location">src/app/features/users/users-page.ts:149</note>
-      </notes>
-      <segment>
-        <source>هيشتغل مع شاشة السبّاكين</source>
-        <target>Comes with the plumbers screen</target>
-      </segment>
-    </unit>
     <unit id="users.tempPassword">
       <notes>
         <note category="location">src/app/features/users/users-page.ts:182</note>
@@ -14268,6 +14250,527 @@
       <segment>
         <source><ph id="0" equiv="count" disp="n"/> مورد</source>
         <target><ph id="0" equiv="count" disp="n"/> suppliers</target>
+      </segment>
+    </unit>
+    <unit id="plumbersImport.title">
+      <notes>
+        <note category="location">src/app/app.routes.ts:144</note>
+        <note category="location">src/app/features/plumbers/plumbers-import-page.ts:35</note>
+      </notes>
+      <segment>
+        <source>استيراد سبّاكين من Excel</source>
+        <target>Import plumbers from Excel</target>
+      </segment>
+    </unit>
+    <unit id="route.plumberFile">
+      <notes>
+        <note category="location">src/app/app.routes.ts:145</note>
+        <note category="location">src/app/features/plumbers/plumber-file-page.ts:64</note>
+      </notes>
+      <segment>
+        <source>ملف السبّاك</source>
+        <target>Plumber file</target>
+      </segment>
+    </unit>
+    <unit id="plumbers.firstPassword">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-actions.ts:16</note>
+      </notes>
+      <segment>
+        <source>الدخول بالموبايل، وكلمة المرور الأولى الموبايل وبعده أول حرف من الاسم، ولازم تتغير أول مرة.</source>
+        <target>They sign in with their mobile number. The first password is the number followed by the first letter of the name, and must be changed the first time.</target>
+      </segment>
+    </unit>
+    <unit id="plumbers.accountTitle">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-actions.ts:46</note>
+      </notes>
+      <segment>
+        <source>تعمل حساب للسبّاك «<ph id="0" equiv="name" disp="name"/>»؟</source>
+        <target>Create an account for "<ph id="0" equiv="name" disp="name"/>"?</target>
+      </segment>
+    </unit>
+    <unit id="plumbers.createAccount">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-actions.ts:48</note>
+        <note category="location">src/app/features/plumbers/plumber-file-page.html:40,42</note>
+        <note category="location">src/app/features/plumbers/plumbers-page.ts:147</note>
+      </notes>
+      <segment>
+        <source>اعمله حساب</source>
+        <target>Create account</target>
+      </segment>
+    </unit>
+    <unit id="plumbers.accountCreated">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-actions.ts:50</note>
+      </notes>
+      <segment>
+        <source>السبّاك «<ph id="0" equiv="name" disp="name"/>» بقى ليه حساب.</source>
+        <target>"<ph id="0" equiv="name" disp="name"/>" has an account now.</target>
+      </segment>
+    </unit>
+    <unit id="plumbers.accountsTitle">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-actions.ts:57</note>
+      </notes>
+      <segment>
+        <source>تعمل حسابات للمتحددين (<ph id="0" equiv="count" disp="count"/>)؟</source>
+        <target>Create accounts for the selected (<ph id="0" equiv="count" disp="count"/>)?</target>
+      </segment>
+    </unit>
+    <unit id="plumbers.accountsSkipped">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-actions.ts:59</note>
+      </notes>
+      <segment>
+        <source>اللي ليه حساب أو موقوف أو رقمه عليه حساب تاني مش هيتعمله، والباقي هيكمّل.</source>
+        <target>Anyone who has an account, is inactive, or whose number belongs to another account is skipped; the rest go ahead.</target>
+      </segment>
+    </unit>
+    <unit id="plumbers.createAccounts">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-actions.ts:60</note>
+        <note category="location">src/app/features/plumbers/plumbers-page.html:94,97</note>
+      </notes>
+      <segment>
+        <source>اعملهم حسابات</source>
+        <target>Create accounts</target>
+      </segment>
+    </unit>
+    <unit id="plumbers.deactivateTitle">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-actions.ts:75</note>
+      </notes>
+      <segment>
+        <source>توقف السبّاك «<ph id="0" equiv="name" disp="name"/>»؟</source>
+        <target>Deactivate the plumber "<ph id="0" equiv="name" disp="name"/>"?</target>
+      </segment>
+    </unit>
+    <unit id="plumbers.deactivate">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-actions.ts:76</note>
+        <note category="location">src/app/features/plumbers/plumber-file-page.html:46,48</note>
+        <note category="location">src/app/features/plumbers/plumbers-page.ts:142</note>
+      </notes>
+      <segment>
+        <source>أوقف السبّاك</source>
+        <target>Deactivate plumber</target>
+      </segment>
+    </unit>
+    <unit id="plumbers.deactivateLoginText">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-actions.ts:81</note>
+      </notes>
+      <segment>
+        <source>مش هيظهر في معاينة جديدة، وهيطلع من التطبيق ومش هيقدر يدخل. نقاطه بتفضل.</source>
+        <target>They won't appear in new inspections, and they'll be signed out of the app and unable to sign in. Their points stay.</target>
+      </segment>
+    </unit>
+    <unit id="plumbers.deactivateText">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-actions.ts:93</note>
+      </notes>
+      <segment>
+        <source>مش هيظهر في معاينة جديدة. نقاطه بتفضل.</source>
+        <target>They won't appear in new inspections. Their points stay.</target>
+      </segment>
+    </unit>
+    <unit id="plumbers.deactivated">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-actions.ts:100</note>
+      </notes>
+      <segment>
+        <source>السبّاك «<ph id="0" equiv="name" disp="name"/>» اتوقف.</source>
+        <target>Plumber "<ph id="0" equiv="name" disp="name"/>" is inactive.</target>
+      </segment>
+    </unit>
+    <unit id="plumbers.activateTitle">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-actions.ts:105</note>
+      </notes>
+      <segment>
+        <source>ترجّع السبّاك «<ph id="0" equiv="name" disp="name"/>»؟</source>
+        <target>Bring back the plumber "<ph id="0" equiv="name" disp="name"/>"?</target>
+      </segment>
+    </unit>
+    <unit id="plumbers.activateLoginText">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-actions.ts:107</note>
+      </notes>
+      <segment>
+        <source>هيظهر في المعاينات الجديدة، ويقدر يدخل التطبيق بنفس كلمة المرور.</source>
+        <target>They'll appear in new inspections, and can sign in to the app with the same password.</target>
+      </segment>
+    </unit>
+    <unit id="plumbers.activateText">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-actions.ts:108</note>
+      </notes>
+      <segment>
+        <source>هيظهر في المعاينات الجديدة.</source>
+        <target>They'll appear in new inspections.</target>
+      </segment>
+    </unit>
+    <unit id="plumbers.activate">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-actions.ts:109</note>
+        <note category="location">src/app/features/plumbers/plumber-file-page.html:48,51</note>
+        <note category="location">src/app/features/plumbers/plumbers-page.ts:143</note>
+      </notes>
+      <segment>
+        <source>رجّع السبّاك</source>
+        <target>Bring plumber back</target>
+      </segment>
+    </unit>
+    <unit id="plumbers.activated">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-actions.ts:111</note>
+      </notes>
+      <segment>
+        <source>السبّاك «<ph id="0" equiv="name" disp="name"/>» رجع.</source>
+        <target>Plumber "<ph id="0" equiv="name" disp="name"/>" is back.</target>
+      </segment>
+    </unit>
+    <unit id="plumber.specialty">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-drawer.html:60</note>
+        <note category="location">src/app/features/plumbers/plumber-file-page.html:69,70</note>
+        <note category="location">src/app/features/plumbers/plumbers-page.ts:122</note>
+      </notes>
+      <segment>
+        <source>التخصص</source>
+        <target>Specialty</target>
+      </segment>
+    </unit>
+    <unit id="plumber.license">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-drawer.html:63</note>
+        <note category="location">src/app/features/plumbers/plumber-file-page.html:71,72</note>
+        <note category="location">src/app/features/plumbers/plumbers-page.ts:132</note>
+      </notes>
+      <segment>
+        <source>رقم الرخصة</source>
+        <target>Licence number</target>
+      </segment>
+    </unit>
+    <unit id="plumber.save">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-drawer.html:69,70</note>
+      </notes>
+      <segment>
+        <source>احفظ السبّاك</source>
+        <target>Save plumber</target>
+      </segment>
+    </unit>
+    <unit id="plumber.editTitle">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-drawer.ts:46</note>
+      </notes>
+      <segment>
+        <source>تعديل السبّاك</source>
+        <target>Edit plumber</target>
+      </segment>
+    </unit>
+    <unit id="plumber.newTitle">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-drawer.ts:46</note>
+      </notes>
+      <segment>
+        <source>سبّاك جديد</source>
+        <target>New plumber</target>
+      </segment>
+    </unit>
+    <unit id="plumber.leaveText">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-drawer.ts:96</note>
+      </notes>
+      <segment>
+        <source>اللي كتبته في السبّاك ده هيروح.</source>
+        <target>What you typed for this plumber will be lost.</target>
+      </segment>
+    </unit>
+    <unit id="plumber.saved">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-drawer.ts:146</note>
+      </notes>
+      <segment>
+        <source>اتحفظ السبّاك.</source>
+        <target>Plumber saved.</target>
+      </segment>
+    </unit>
+    <unit id="plumber.created">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-drawer.ts:146</note>
+      </notes>
+      <segment>
+        <source>اتضاف السبّاك من غير حساب. «اعمله حساب» في ملفه.</source>
+        <target>Plumber added without an account. "Create account" is in their file.</target>
+      </segment>
+    </unit>
+    <unit id="plumberFile.loadFailed">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-file-page.html:4</note>
+      </notes>
+      <segment>
+        <source>مقدرناش نفتح ملف السبّاك</source>
+        <target>We couldn't open the plumber's file</target>
+      </segment>
+    </unit>
+    <unit id="plumberFile.back">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-file-page.html:5,7</note>
+      </notes>
+      <segment>
+        <source>كل السبّاكين</source>
+        <target>All plumbers</target>
+      </segment>
+    </unit>
+    <unit id="plumberFile.hasAccount">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-file-page.html:14,16</note>
+      </notes>
+      <segment>
+        <source>ليه حساب على التطبيق</source>
+        <target>Has an app account</target>
+      </segment>
+    </unit>
+    <unit id="plumbers.noAccount">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-file-page.html:16,18</note>
+        <note category="location">src/app/features/plumbers/plumbers-page.html:112,114</note>
+        <note category="location">src/app/features/plumbers/plumbers-page.ts:91</note>
+      </notes>
+      <segment>
+        <source>من غير حساب</source>
+        <target>No account</target>
+      </segment>
+    </unit>
+    <unit id="plumberFile.inactiveNote">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-file-page.html:56,60</note>
+      </notes>
+      <segment>
+        <source>السبّاك موقوف: مش هيظهر في معاينة جديدة، ولو ليه حساب مش بيدخل التطبيق. نقاطه زي ما هي.</source>
+        <target>This plumber is inactive: they won't appear in new inspections, and can't sign in to the app if they have an account. Their points are unchanged.</target>
+      </segment>
+    </unit>
+    <unit id="plumberFile.notFound">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-file-page.ts:54</note>
+      </notes>
+      <segment>
+        <source>السبّاك ده مش موجود.</source>
+        <target>This plumber doesn't exist.</target>
+      </segment>
+    </unit>
+    <unit id="plumber.nameRequired">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-form.ts:50</note>
+      </notes>
+      <segment>
+        <source>اكتب اسم السبّاك.</source>
+        <target>Enter the plumber's name.</target>
+      </segment>
+    </unit>
+    <unit id="plumbersImport.sub">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumbers-import-page.ts:17,19</note>
+      </notes>
+      <segment>
+        <source>السبّاكين بيتضافوا من غير حسابات. بعدها حددهم من القايمة ودوس «اعملهم حسابات».</source>
+        <target>Plumbers are added without accounts. Afterwards, select them in the list and press "Create accounts".</target>
+      </segment>
+    </unit>
+    <unit id="plumbersImport.note">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumbers-import-page.ts:19,20</note>
+      </notes>
+      <segment>
+        <source>المدينة لازم تكون موجودة في شاشة المناطق، والموبايل أو رقم الرخصة المتسجل لسبّاك قبل كده صفه بيبقى غلط.</source>
+        <target>The city must exist on the regions screen. A row whose mobile or licence number belongs to an existing plumber is an error.</target>
+      </segment>
+    </unit>
+    <unit id="plumbers.import">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumbers-page.html:6,8</note>
+      </notes>
+      <segment>
+        <source>استيراد من Excel</source>
+        <target>Import from Excel</target>
+      </segment>
+    </unit>
+    <unit id="plumbers.new">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumbers-page.html:9,11</note>
+      </notes>
+      <segment>
+        <source>+ سبّاك جديد</source>
+        <target>+ New plumber</target>
+      </segment>
+    </unit>
+    <unit id="plumbers.filters">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumbers-page.html:13,15</note>
+      </notes>
+      <segment>
+        <source>فلاتر السبّاكين</source>
+        <target>Plumber filters</target>
+      </segment>
+    </unit>
+    <unit id="plumbers.search">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumbers-page.html:16,17</note>
+      </notes>
+      <segment>
+        <source>اسم السبّاك أو الموبايل</source>
+        <target>Plumber name or mobile</target>
+      </segment>
+    </unit>
+    <unit id="plumbers.account">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumbers-page.html:41</note>
+        <note category="location">src/app/features/plumbers/plumbers-page.ts:125</note>
+      </notes>
+      <segment>
+        <source>الحساب</source>
+        <target>Account</target>
+      </segment>
+    </unit>
+    <unit id="plumbers.accountsFailed">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumbers-page.html:56,58</note>
+      </notes>
+      <segment>
+        <source>دول متعملهمش حسابات:</source>
+        <target>No account was created for:</target>
+      </segment>
+    </unit>
+    <unit id="plumbers.loadFailed">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumbers-page.html:73,74</note>
+      </notes>
+      <segment>
+        <source>مقدرناش نجيب السبّاكين</source>
+        <target>We couldn't load the plumbers</target>
+      </segment>
+    </unit>
+    <unit id="plumbers.empty">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumbers-page.html:75,76</note>
+      </notes>
+      <segment>
+        <source>مفيش سبّاكين</source>
+        <target>No plumbers</target>
+      </segment>
+    </unit>
+    <unit id="plumbers.emptyHint">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumbers-page.html:77,79</note>
+      </notes>
+      <segment>
+        <source>ضيف سبّاك جديد أو استورد من Excel، أو غيّر البحث والفلاتر.</source>
+        <target>Add a plumber or import from Excel, or change the search and filters.</target>
+      </segment>
+    </unit>
+    <unit id="plumbers.hasAccount">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumbers-page.html:110,112</note>
+        <note category="location">src/app/features/plumbers/plumbers-page.ts:90</note>
+      </notes>
+      <segment>
+        <source>ليه حساب</source>
+        <target>Has an account</target>
+      </segment>
+    </unit>
+    <unit id="plumbers.name">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumbers-page.ts:120</note>
+      </notes>
+      <segment>
+        <source>السبّاك</source>
+        <target>Plumber</target>
+      </segment>
+    </unit>
+    <unit id="plumbers.picked">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumbers-page.ts:186</note>
+      </notes>
+      <segment>
+        <source>متحدد <ph id="0" equiv="count" disp="countPlumbers(this.language.intlLocale(), this.picked().length)"/></source>
+        <target><ph id="0" equiv="count" disp="countPlumbers(this.language.intlLocale(), this.picked().length)"/> selected</target>
+      </segment>
+    </unit>
+    <unit id="plumbers.tooMany">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumbers-page.ts:190</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="max" disp="formatNumber(this.language.intlLocale(), MAX_ACCOUNTS, 0)"/> سبّاك بالكتير في المرة</source>
+        <target>At most <ph id="0" equiv="max" disp="formatNumber(this.language.intlLocale(), MAX_ACCOUNTS, 0)"/> plumbers at a time</target>
+      </segment>
+    </unit>
+    <unit id="plumbers.accountsCreated">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumbers-page.ts:209</note>
+      </notes>
+      <segment>
+        <source>اتعملت حسابات لـ <ph id="0" equiv="count" disp="countPlumbers(this.language.intlLocale(), created)"/>.</source>
+        <target>Accounts created for <ph id="0" equiv="count" disp="countPlumbers(this.language.intlLocale(), created)"/>.</target>
+      </segment>
+    </unit>
+    <unit id="users.newNotAllowed">
+      <notes>
+        <note category="location">src/app/features/users/users-page.ts:148</note>
+      </notes>
+      <segment>
+        <source>مش معاك صلاحية تضيفه</source>
+        <target>You don't have permission to add one</target>
+      </segment>
+    </unit>
+    <unit id="count.plumbers.zero">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:111</note>
+      </notes>
+      <segment>
+        <source>مفيش سبّاكين</source>
+        <target>No plumbers</target>
+      </segment>
+    </unit>
+    <unit id="count.plumbers.one">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:112</note>
+      </notes>
+      <segment>
+        <source>سبّاك واحد</source>
+        <target>1 plumber</target>
+      </segment>
+    </unit>
+    <unit id="count.plumbers.two">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:113</note>
+      </notes>
+      <segment>
+        <source>سبّاكين اتنين</source>
+        <target>2 plumbers</target>
+      </segment>
+    </unit>
+    <unit id="count.plumbers.few">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:114</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="count" disp="n"/> سبّاكين</source>
+        <target><ph id="0" equiv="count" disp="n"/> plumbers</target>
+      </segment>
+    </unit>
+    <unit id="count.plumbers.other">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:115</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="count" disp="n"/> سبّاك</source>
+        <target><ph id="0" equiv="count" disp="n"/> plumbers</target>
       </segment>
     </unit>
   </file>

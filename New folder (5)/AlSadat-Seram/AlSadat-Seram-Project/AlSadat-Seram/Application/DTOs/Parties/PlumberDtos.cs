@@ -91,6 +91,25 @@ public sealed class DeactivatePlumberRequest
     public string? Reason { get; set; }
 }
 
+/// <summary>Body of <c>POST /api/plumbers/accounts</c>: «اعملهم حسابات» for the picked plumbers (D163).</summary>
+public sealed class CreatePlumberAccountsRequest
+{
+    /// <summary>Most plumbers one request takes; hashing their first passwords is slow on purpose.</summary>
+    public const int MaxPlumbers = 500;
+
+    [Required(ErrorMessage = "Common.Required")]
+    [MinLength(1, ErrorMessage = "Common.Required")]
+    [MaxLength(MaxPlumbers, ErrorMessage = "Plumber.TooManyAccounts")]
+    public List<int> Ids { get; set; } = [];
+}
+
+/// <summary>What happened to one picked plumber.</summary>
+/// <param name="Name">Null when there is no such plumber.</param>
+/// <param name="Succeeded">They have a login now, made by this request.</param>
+/// <param name="Code">The error code when it wasn't made (D22).</param>
+/// <param name="Message">Why, in the reader's language.</param>
+public sealed record PlumberAccountResultDto(int Id, string? Name, bool Succeeded, string? Code, string? Message);
+
 /// <summary>The plumber who already has a phone number.</summary>
 public sealed record PlumberPhoneOwnerDto(string Name, int PlumberId);
 

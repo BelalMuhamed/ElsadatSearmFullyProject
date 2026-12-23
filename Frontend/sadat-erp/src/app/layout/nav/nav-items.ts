@@ -89,7 +89,7 @@ export const navGroups: readonly NavGroup[] = [
       { path: 'inspections', label: $localize`:@@nav.loyalty.inspections:المعاينات` },
       { path: 'point-requests', label: $localize`:@@nav.loyalty.pointRequests:طلبات تحويل النقاط` },
       { path: 'point-transfers', label: $localize`:@@nav.loyalty.pointTransfers:تحويل نقاط بين العملاء` },
-      { path: 'plumbers', label: $localize`:@@nav.loyalty.plumbers:السبّاكين` },
+      { path: 'plumbers', label: $localize`:@@nav.loyalty.plumbers:السبّاكين`, permission: 'Loyalty.Plumbers.View' },
       { path: 'gifts', label: $localize`:@@nav.loyalty.gifts:مخزون الهدايا` },
       { path: 'gift-settlement', label: $localize`:@@nav.loyalty.settlement:تسوية الهدايا والنجوم` },
       { path: 'warranty', label: $localize`:@@nav.loyalty.warranty:شهادات الضمان` },

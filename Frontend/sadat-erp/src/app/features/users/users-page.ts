@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { catchError, of } from 'rxjs';
 import { UserType } from '../../core/auth/auth.models';
 import { AuthService } from '../../core/auth/auth.service';
 import { LanguageService } from '../../core/i18n/language.service';
-import { AdminPermissions } from '../../core/permissions/permission-codes';
+import { AdminPermissions, LoyaltyPermissions, SalesPermissions } from '../../core/permissions/permission-codes';
 import { ExportButton } from '../../shared/export';
 import { createListQuery } from '../../shared/list/list-query';
 import { SrNumberPipe, SrWhenPipe, formatNumber } from '../../shared/pipes/format.pipes';
@@ -75,6 +75,7 @@ export class UsersPage {
   private readonly auth = inject(AuthService);
   private readonly language = inject(LanguageService);
   private readonly actions = inject(UserActions);
+  private readonly router = inject(Router);
 
   protected readonly list = createListQuery<UserListItem, UserListPage>({
     path: 'users',
@@ -142,12 +143,22 @@ export class UsersPage {
   protected readonly rows = computed<readonly UserRow[]>(() => this.list.items().map((user) => this.toRow(user)));
 
   /** D67: a new account comes from its module's form; each opens when its module is built. */
-  protected readonly newUserItems: readonly MenuItem[] = [
-    { id: 'Employee', label: userTypeLabels.Employee, disabledReason: $localize`:@@users.newEmployeeLater:هيشتغل مع شاشة الموظفين` },
-    { id: 'Representative', label: userTypeLabels.Representative, disabledReason: $localize`:@@users.newRepLater:هيشتغل مع شاشة المناديب` },
-    { id: 'Customer', label: userTypeLabels.Customer, disabledReason: $localize`:@@users.newCustomerLater:هيشتغل مع شاشة العملاء` },
-    { id: 'Plumber', label: userTypeLabels.Plumber, disabledReason: $localize`:@@users.newPlumberLater:هيشتغل مع شاشة السبّاكين` },
-  ];
+  protected readonly newUserItems = computed<readonly MenuItem<UserType>[]>(() => {
+    const lock = (view: string, create: string) =>
+      this.auth.can(view) && this.auth.can(create) ? '' : $localize`:@@users.newNotAllowed:مش معاك صلاحية تضيفه`;
+    return [
+      { id: 'Employee', label: userTypeLabels.Employee, disabledReason: $localize`:@@users.newEmployeeLater:هيشتغل مع شاشة الموظفين` },
+      { id: 'Representative', label: userTypeLabels.Representative, disabledReason: $localize`:@@users.newRepLater:هيشتغل مع شاشة المناديب` },
+      { id: 'Customer', label: userTypeLabels.Customer, disabledReason: lock(SalesPermissions.customersView, SalesPermissions.customersCreate) },
+      { id: 'Plumber', label: userTypeLabels.Plumber, disabledReason: lock(LoyaltyPermissions.plumbersView, LoyaltyPermissions.plumbersCreate) },
+    ];
+  });
+
+  /** The type's own list, with its form open. */
+  protected addUser(type: UserType): void {
+    const list = type === 'Customer' ? '/sales/customers' : '/loyalty/plumbers';
+    void this.router.navigate([list], { queryParams: { new: 1 } });
+  }
 
   protected openTab(tab: UserTab | null): void {
     void this.list.setFilter('type', tab === 'all' ? null : tab);

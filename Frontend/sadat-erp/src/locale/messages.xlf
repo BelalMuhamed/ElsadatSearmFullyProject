@@ -3,7 +3,7 @@
   <file id="ngi18n" original="ng.template">
     <unit id="route.login">
       <notes>
-        <note category="location">src/app/app.routes.ts:105</note>
+        <note category="location">src/app/app.routes.ts:108</note>
       </notes>
       <segment>
         <source>تسجيل الدخول</source>
@@ -11,7 +11,7 @@
     </unit>
     <unit id="route.forgotPassword">
       <notes>
-        <note category="location">src/app/app.routes.ts:111</note>
+        <note category="location">src/app/app.routes.ts:114</note>
       </notes>
       <segment>
         <source>نسيت كلمة المرور</source>
@@ -19,7 +19,7 @@
     </unit>
     <unit id="route.changePassword">
       <notes>
-        <note category="location">src/app/app.routes.ts:117</note>
+        <note category="location">src/app/app.routes.ts:120</note>
       </notes>
       <segment>
         <source>تغيير كلمة المرور</source>
@@ -27,7 +27,7 @@
     </unit>
     <unit id="route.userPermissions">
       <notes>
-        <note category="location">src/app/app.routes.ts:129</note>
+        <note category="location">src/app/app.routes.ts:132</note>
       </notes>
       <segment>
         <source>صلاحيات مستخدم</source>
@@ -35,7 +35,7 @@
     </unit>
     <unit id="route.newCategory">
       <notes>
-        <note category="location">src/app/app.routes.ts:130</note>
+        <note category="location">src/app/app.routes.ts:133</note>
         <note category="location">src/app/features/categories/new-category-page.ts:68</note>
       </notes>
       <segment>
@@ -44,7 +44,7 @@
     </unit>
     <unit id="route.regionsImport">
       <notes>
-        <note category="location">src/app/app.routes.ts:131</note>
+        <note category="location">src/app/app.routes.ts:134</note>
       </notes>
       <segment>
         <source>استيراد مدن</source>
@@ -52,7 +52,7 @@
     </unit>
     <unit id="route.newJournalEntry">
       <notes>
-        <note category="location">src/app/app.routes.ts:132</note>
+        <note category="location">src/app/app.routes.ts:135</note>
       </notes>
       <segment>
         <source>قيد يدوي جديد</source>
@@ -60,7 +60,7 @@
     </unit>
     <unit id="route.journalEntry">
       <notes>
-        <note category="location">src/app/app.routes.ts:133</note>
+        <note category="location">src/app/app.routes.ts:136</note>
       </notes>
       <segment>
         <source>قيد يومية</source>
@@ -68,7 +68,7 @@
     </unit>
     <unit id="route.accountStatement">
       <notes>
-        <note category="location">src/app/app.routes.ts:134</note>
+        <note category="location">src/app/app.routes.ts:137</note>
         <note category="location">src/app/features/accounts/statement-page.ts:113</note>
         <note category="location">src/app/features/accounts/statement-page.ts:118</note>
         <note category="location">src/app/features/customers/customer-file-page.ts:109</note>
@@ -80,7 +80,7 @@
     </unit>
     <unit id="route.customersImport">
       <notes>
-        <note category="location">src/app/app.routes.ts:135</note>
+        <note category="location">src/app/app.routes.ts:138</note>
       </notes>
       <segment>
         <source>استيراد عملاء</source>
@@ -88,7 +88,7 @@
     </unit>
     <unit id="openingBalances.title">
       <notes>
-        <note category="location">src/app/app.routes.ts:136</note>
+        <note category="location">src/app/app.routes.ts:139</note>
         <note category="location">src/app/features/customers/opening-balances-page.ts:59</note>
       </notes>
       <segment>
@@ -97,7 +97,7 @@
     </unit>
     <unit id="route.customerFile">
       <notes>
-        <note category="location">src/app/app.routes.ts:137</note>
+        <note category="location">src/app/app.routes.ts:140</note>
         <note category="location">src/app/features/customers/customer-file-page.ts:105</note>
       </notes>
       <segment>
@@ -106,7 +106,7 @@
     </unit>
     <unit id="route.suppliersImport">
       <notes>
-        <note category="location">src/app/app.routes.ts:138</note>
+        <note category="location">src/app/app.routes.ts:141</note>
       </notes>
       <segment>
         <source>استيراد موردين</source>
@@ -114,7 +114,7 @@
     </unit>
     <unit id="supplierBalances.title">
       <notes>
-        <note category="location">src/app/app.routes.ts:139</note>
+        <note category="location">src/app/app.routes.ts:142</note>
         <note category="location">src/app/features/suppliers/supplier-balances-page.ts:58</note>
       </notes>
       <segment>
@@ -123,16 +123,34 @@
     </unit>
     <unit id="route.supplierFile">
       <notes>
-        <note category="location">src/app/app.routes.ts:140</note>
+        <note category="location">src/app/app.routes.ts:143</note>
         <note category="location">src/app/features/suppliers/supplier-file-page.ts:79</note>
       </notes>
       <segment>
         <source>ملف المورد</source>
       </segment>
     </unit>
+    <unit id="plumbersImport.title">
+      <notes>
+        <note category="location">src/app/app.routes.ts:144</note>
+        <note category="location">src/app/features/plumbers/plumbers-import-page.ts:35</note>
+      </notes>
+      <segment>
+        <source>استيراد سبّاكين من Excel</source>
+      </segment>
+    </unit>
+    <unit id="route.plumberFile">
+      <notes>
+        <note category="location">src/app/app.routes.ts:145</note>
+        <note category="location">src/app/features/plumbers/plumber-file-page.ts:64</note>
+      </notes>
+      <segment>
+        <source>ملف السبّاك</source>
+      </segment>
+    </unit>
     <unit id="route.productsImport">
       <notes>
-        <note category="location">src/app/app.routes.ts:141</note>
+        <note category="location">src/app/app.routes.ts:146</note>
       </notes>
       <segment>
         <source>استيراد منتجات</source>
@@ -140,7 +158,7 @@
     </unit>
     <unit id="route.productFile">
       <notes>
-        <note category="location">src/app/app.routes.ts:142</note>
+        <note category="location">src/app/app.routes.ts:147</note>
         <note category="location">src/app/features/products/product-file-page.ts:71</note>
       </notes>
       <segment>
@@ -149,7 +167,7 @@
     </unit>
     <unit id="route.openingStock">
       <notes>
-        <note category="location">src/app/app.routes.ts:143</note>
+        <note category="location">src/app/app.routes.ts:148</note>
         <note category="location">src/app/features/warehouses/opening-stock-page.ts:63</note>
       </notes>
       <segment>
@@ -158,7 +176,7 @@
     </unit>
     <unit id="route.newTransfer">
       <notes>
-        <note category="location">src/app/app.routes.ts:144</note>
+        <note category="location">src/app/app.routes.ts:149</note>
         <note category="location">src/app/features/stock/stock-matrix-page.html:6,10</note>
         <note category="location">src/app/features/transfers/transfer-page.html:2,3</note>
       </notes>
@@ -168,7 +186,7 @@
     </unit>
     <unit id="route.transfer">
       <notes>
-        <note category="location">src/app/app.routes.ts:145</note>
+        <note category="location">src/app/app.routes.ts:150</note>
         <note category="location">src/app/features/transfers/transfer-details-page.ts:78</note>
         <note category="location">src/app/features/transfers/transfer-details-page.ts:83</note>
       </notes>
@@ -178,7 +196,7 @@
     </unit>
     <unit id="route.stockCount">
       <notes>
-        <note category="location">src/app/app.routes.ts:146</note>
+        <note category="location">src/app/app.routes.ts:151</note>
         <note category="location">src/app/features/stock-counts/stock-count-import-page.ts:58</note>
         <note category="location">src/app/features/stock-counts/stock-count-page.ts:126</note>
         <note category="location">src/app/features/stock-counts/stock-count-page.ts:131</note>
@@ -189,7 +207,7 @@
     </unit>
     <unit id="stockCount.import">
       <notes>
-        <note category="location">src/app/app.routes.ts:147</note>
+        <note category="location">src/app/app.routes.ts:152</note>
         <note category="location">src/app/features/stock-counts/stock-count-import-page.ts:54</note>
         <note category="location">src/app/features/stock-counts/stock-count-page.html:5,7</note>
       </notes>
@@ -199,7 +217,7 @@
     </unit>
     <unit id="route.approvals">
       <notes>
-        <note category="location">src/app/app.routes.ts:148</note>
+        <note category="location">src/app/app.routes.ts:153</note>
         <note category="location">src/app/features/approvals/approvals-page.ts:119</note>
       </notes>
       <segment>
@@ -208,7 +226,7 @@
     </unit>
     <unit id="route.notifications">
       <notes>
-        <note category="location">src/app/app.routes.ts:149</note>
+        <note category="location">src/app/app.routes.ts:154</note>
       </notes>
       <segment>
         <source>الإشعارات</source>
@@ -216,7 +234,7 @@
     </unit>
     <unit id="route.forbidden">
       <notes>
-        <note category="location">src/app/app.routes.ts:152</note>
+        <note category="location">src/app/app.routes.ts:157</note>
       </notes>
       <segment>
         <source>مش معاك صلاحية</source>
@@ -224,7 +242,7 @@
     </unit>
     <unit id="route.notFound">
       <notes>
-        <note category="location">src/app/app.routes.ts:157</note>
+        <note category="location">src/app/app.routes.ts:162</note>
       </notes>
       <segment>
         <source>الصفحة مش موجودة</source>
@@ -1234,6 +1252,7 @@
     <unit id="approvals.unpick">
       <notes>
         <note category="location">src/app/features/approvals/approvals-page.html:50,51</note>
+        <note category="location">src/app/features/plumbers/plumbers-page.html:92,93</note>
       </notes>
       <segment>
         <source>شيل التعليم</source>
@@ -1361,7 +1380,7 @@
     <unit id="filter.all">
       <notes>
         <note category="location">src/app/features/approvals/approvals-page.ts:152</note>
-        <note category="location">src/app/features/users/users-page.ts:109</note>
+        <note category="location">src/app/features/users/users-page.ts:110</note>
         <note category="location">src/app/shared/ui/filters/filters.ts:197</note>
       </notes>
       <segment>
@@ -2153,7 +2172,7 @@
         <note category="location">src/app/features/regions/regions-import-page.ts:35</note>
         <note category="location">src/app/features/regions/regions-page.ts:76</note>
         <note category="location">src/app/features/users/user-permissions-page.ts:118</note>
-        <note category="location">src/app/features/users/users-page.ts:85</note>
+        <note category="location">src/app/features/users/users-page.ts:86</note>
         <note category="location">src/app/layout/nav/nav-items.ts:150</note>
       </notes>
       <segment>
@@ -3144,6 +3163,7 @@
     <unit id="users.suspendHint">
       <notes>
         <note category="location">src/app/features/customers/customer-actions.ts:40</note>
+        <note category="location">src/app/features/plumbers/plumber-actions.ts:82</note>
         <note category="location">src/app/features/users/user-actions.ts:32</note>
       </notes>
       <segment>
@@ -3154,7 +3174,7 @@
       <notes>
         <note category="location">src/app/features/customers/customer-actions.ts:42</note>
         <note category="location">src/app/features/customers/customer-file-page.html:45,47</note>
-        <note category="location">src/app/features/customers/customers-page.ts:146</note>
+        <note category="location">src/app/features/customers/customers-page.ts:147</note>
       </notes>
       <segment>
         <source>أوقف العميل</source>
@@ -3188,7 +3208,7 @@
       <notes>
         <note category="location">src/app/features/customers/customer-actions.ts:52</note>
         <note category="location">src/app/features/customers/customer-file-page.html:47,50</note>
-        <note category="location">src/app/features/customers/customers-page.ts:147</note>
+        <note category="location">src/app/features/customers/customers-page.ts:148</note>
       </notes>
       <segment>
         <source>رجّع العميل</source>
@@ -3205,7 +3225,7 @@
     <unit id="customers.zero">
       <notes>
         <note category="location">src/app/features/customers/customer-balance.ts:21</note>
-        <note category="location">src/app/features/customers/customers-page.ts:82</note>
+        <note category="location">src/app/features/customers/customers-page.ts:83</note>
         <note category="location">src/app/features/suppliers/supplier-balance.ts:21</note>
       </notes>
       <segment>
@@ -3231,7 +3251,8 @@
     <unit id="customers.name">
       <notes>
         <note category="location">src/app/features/customers/customer-drawer.html:14,15</note>
-        <note category="location">src/app/features/customers/customers-page.ts:114</note>
+        <note category="location">src/app/features/customers/customers-page.ts:115</note>
+        <note category="location">src/app/features/plumbers/plumber-drawer.html:14,15</note>
         <note category="location">src/app/features/suppliers/supplier-drawer.html:14,15</note>
       </notes>
       <segment>
@@ -3241,6 +3262,7 @@
     <unit id="customer.nameHint">
       <notes>
         <note category="location">src/app/features/customers/customer-drawer.html:16,17</note>
+        <note category="location">src/app/features/plumbers/plumber-drawer.html:16,17</note>
         <note category="location">src/app/features/suppliers/supplier-drawer.html:16,17</note>
       </notes>
       <segment>
@@ -3251,7 +3273,10 @@
       <notes>
         <note category="location">src/app/features/customers/customer-drawer.html:25,27</note>
         <note category="location">src/app/features/customers/customer-file-page.html:79,80</note>
-        <note category="location">src/app/features/customers/customers-page.ts:116</note>
+        <note category="location">src/app/features/customers/customers-page.ts:117</note>
+        <note category="location">src/app/features/plumbers/plumber-drawer.html:25,27</note>
+        <note category="location">src/app/features/plumbers/plumber-file-page.html:67,68</note>
+        <note category="location">src/app/features/plumbers/plumbers-page.ts:121</note>
         <note category="location">src/app/features/suppliers/supplier-drawer.html:25,27</note>
         <note category="location">src/app/features/suppliers/supplier-file-page.html:64,65</note>
         <note category="location">src/app/features/suppliers/suppliers-page.ts:119</note>
@@ -3271,6 +3296,7 @@
     <unit id="customer.openOwner">
       <notes>
         <note category="location">src/app/features/customers/customer-drawer.html:34,38</note>
+        <note category="location">src/app/features/plumbers/plumber-drawer.html:32,36</note>
         <note category="location">src/app/features/suppliers/supplier-drawer.html:34,38</note>
       </notes>
       <segment>
@@ -3283,7 +3309,7 @@
         <note category="location">src/app/features/customers/customer-drawer.html:40</note>
         <note category="location">src/app/features/customers/customer-file-page.html:77,78</note>
         <note category="location">src/app/features/customers/customers-page.html:23,24</note>
-        <note category="location">src/app/features/customers/customers-page.ts:115</note>
+        <note category="location">src/app/features/customers/customers-page.ts:116</note>
       </notes>
       <segment>
         <source>النوع</source>
@@ -3294,7 +3320,11 @@
         <note category="location">src/app/features/customers/customer-drawer.html:47,48</note>
         <note category="location">src/app/features/customers/customer-file-page.html:81,82</note>
         <note category="location">src/app/features/customers/customers-page.html:30,32</note>
-        <note category="location">src/app/features/customers/customers-page.ts:128</note>
+        <note category="location">src/app/features/customers/customers-page.ts:129</note>
+        <note category="location">src/app/features/plumbers/plumber-drawer.html:37,38</note>
+        <note category="location">src/app/features/plumbers/plumber-file-page.html:73,74</note>
+        <note category="location">src/app/features/plumbers/plumbers-page.html:23,25</note>
+        <note category="location">src/app/features/plumbers/plumbers-page.ts:133</note>
         <note category="location">src/app/features/suppliers/supplier-drawer.html:39,40</note>
         <note category="location">src/app/features/suppliers/supplier-file-page.html:66,67</note>
         <note category="location">src/app/features/suppliers/suppliers-page.html:23,25</note>
@@ -3308,6 +3338,8 @@
       <notes>
         <note category="location">src/app/features/customers/customer-drawer.html:49,50</note>
         <note category="location">src/app/features/customers/customer-drawer.html:57,58</note>
+        <note category="location">src/app/features/plumbers/plumber-drawer.html:39,40</note>
+        <note category="location">src/app/features/plumbers/plumber-drawer.html:47,48</note>
         <note category="location">src/app/features/products/product-drawer.html:58,59</note>
         <note category="location">src/app/features/suppliers/supplier-drawer.html:41,42</note>
         <note category="location">src/app/features/suppliers/supplier-drawer.html:49,50</note>
@@ -3321,7 +3353,11 @@
         <note category="location">src/app/features/customers/customer-drawer.html:55</note>
         <note category="location">src/app/features/customers/customer-file-page.html:83,84</note>
         <note category="location">src/app/features/customers/customers-page.html:40,41</note>
-        <note category="location">src/app/features/customers/customers-page.ts:117</note>
+        <note category="location">src/app/features/customers/customers-page.ts:118</note>
+        <note category="location">src/app/features/plumbers/plumber-drawer.html:45</note>
+        <note category="location">src/app/features/plumbers/plumber-file-page.html:75,76</note>
+        <note category="location">src/app/features/plumbers/plumbers-page.html:33,34</note>
+        <note category="location">src/app/features/plumbers/plumbers-page.ts:123</note>
         <note category="location">src/app/features/suppliers/supplier-drawer.html:47</note>
         <note category="location">src/app/features/suppliers/supplier-file-page.html:68,69</note>
         <note category="location">src/app/features/suppliers/suppliers-page.html:33,34</note>
@@ -3335,7 +3371,10 @@
       <notes>
         <note category="location">src/app/features/customers/customer-drawer.html:65</note>
         <note category="location">src/app/features/customers/customer-file-page.html:85,86</note>
-        <note category="location">src/app/features/customers/customers-page.ts:130</note>
+        <note category="location">src/app/features/customers/customers-page.ts:131</note>
+        <note category="location">src/app/features/plumbers/plumber-drawer.html:55</note>
+        <note category="location">src/app/features/plumbers/plumber-file-page.html:77,78</note>
+        <note category="location">src/app/features/plumbers/plumbers-page.ts:135</note>
         <note category="location">src/app/features/suppliers/supplier-drawer.html:57</note>
         <note category="location">src/app/features/suppliers/supplier-file-page.html:70,71</note>
         <note category="location">src/app/features/suppliers/suppliers-page.ts:132</note>
@@ -3397,6 +3436,7 @@
         <note category="location">src/app/features/customers/customer-drawer.html:87,89</note>
         <note category="location">src/app/features/departments/departments-page.html:88,89</note>
         <note category="location">src/app/features/leave-types/leave-types-page.html:129,130</note>
+        <note category="location">src/app/features/plumbers/plumber-drawer.html:70,72</note>
         <note category="location">src/app/features/products/product-categories.html:86,87</note>
         <note category="location">src/app/features/products/product-drawer.html:110,112</note>
         <note category="location">src/app/features/regions/regions-page.html:133,134</note>
@@ -3441,6 +3481,7 @@
     <unit id="product.leaveTitle">
       <notes>
         <note category="location">src/app/features/customers/customer-drawer.ts:110</note>
+        <note category="location">src/app/features/plumbers/plumber-drawer.ts:95</note>
         <note category="location">src/app/features/products/product-drawer.ts:133</note>
         <note category="location">src/app/features/suppliers/supplier-drawer.ts:95</note>
       </notes>
@@ -3459,6 +3500,7 @@
     <unit id="product.leaveConfirm">
       <notes>
         <note category="location">src/app/features/customers/customer-drawer.ts:112</note>
+        <note category="location">src/app/features/plumbers/plumber-drawer.ts:97</note>
         <note category="location">src/app/features/products/product-drawer.ts:135</note>
         <note category="location">src/app/features/suppliers/supplier-drawer.ts:97</note>
       </notes>
@@ -3469,6 +3511,7 @@
     <unit id="unsaved.stay">
       <notes>
         <note category="location">src/app/features/customers/customer-drawer.ts:113</note>
+        <note category="location">src/app/features/plumbers/plumber-drawer.ts:98</note>
         <note category="location">src/app/features/products/product-drawer.ts:136</note>
         <note category="location">src/app/features/suppliers/supplier-drawer.ts:98</note>
         <note category="location">src/app/shared/forms/unsaved-changes.ts:23</note>
@@ -3480,6 +3523,7 @@
     <unit id="customer.phoneTaken">
       <notes>
         <note category="location">src/app/features/customers/customer-drawer.ts:145</note>
+        <note category="location">src/app/features/plumbers/plumber-drawer.ts:129</note>
         <note category="location">src/app/features/suppliers/supplier-drawer.ts:129</note>
       </notes>
       <segment>
@@ -3538,7 +3582,10 @@
       <notes>
         <note category="location">src/app/features/customers/customer-file-page.html:14,17</note>
         <note category="location">src/app/features/customers/customers-page.html:104,108</note>
-        <note category="location">src/app/features/customers/customers-page.ts:77</note>
+        <note category="location">src/app/features/customers/customers-page.ts:78</note>
+        <note category="location">src/app/features/plumbers/plumber-file-page.html:19,22</note>
+        <note category="location">src/app/features/plumbers/plumbers-page.html:120,124</note>
+        <note category="location">src/app/features/plumbers/plumbers-page.ts:86</note>
         <note category="location">src/app/features/products/product-file-page.html:14,17</note>
         <note category="location">src/app/features/products/products-page.html:88,90</note>
         <note category="location">src/app/features/products/products-page.ts:116</note>
@@ -3548,7 +3595,7 @@
         <note category="location">src/app/features/suppliers/suppliers-page.ts:86</note>
         <note category="location">src/app/features/transfers/transfer-page.ts:163</note>
         <note category="location">src/app/features/users/users-page.html:89,90</note>
-        <note category="location">src/app/features/users/users-page.ts:124</note>
+        <note category="location">src/app/features/users/users-page.ts:125</note>
         <note category="location">src/app/features/warehouses/warehouses-page.html:36,37</note>
       </notes>
       <segment>
@@ -3559,7 +3606,7 @@
       <notes>
         <note category="location">src/app/features/customers/customer-file-page.html:30,31</note>
         <note category="location">src/app/features/customers/customers-page.html:55,57</note>
-        <note category="location">src/app/features/customers/customers-page.ts:111</note>
+        <note category="location">src/app/features/customers/customers-page.ts:112</note>
         <note category="location">src/app/features/suppliers/supplier-file-page.html:31,33</note>
         <note category="location">src/app/features/suppliers/suppliers-page.ts:115</note>
       </notes>
@@ -3579,8 +3626,10 @@
     <unit id="products.points">
       <notes>
         <note category="location">src/app/features/customers/customer-file-page.html:35,36</note>
-        <note category="location">src/app/features/customers/customers-page.ts:119</note>
+        <note category="location">src/app/features/customers/customers-page.ts:120</note>
         <note category="location">src/app/features/loyalty/points-history.ts:144</note>
+        <note category="location">src/app/features/plumbers/plumber-file-page.html:33,34</note>
+        <note category="location">src/app/features/plumbers/plumbers-page.ts:124</note>
         <note category="location">src/app/features/products/products-page.ts:126</note>
       </notes>
       <segment>
@@ -3590,6 +3639,7 @@
     <unit id="customerFile.edit">
       <notes>
         <note category="location">src/app/features/customers/customer-file-page.html:41,43</note>
+        <note category="location">src/app/features/plumbers/plumber-file-page.html:42,44</note>
         <note category="location">src/app/features/suppliers/supplier-file-page.html:39,41</note>
       </notes>
       <segment>
@@ -3639,6 +3689,7 @@
     <unit id="customerFile.added">
       <notes>
         <note category="location">src/app/features/customers/customer-file-page.html:103,105</note>
+        <note category="location">src/app/features/plumbers/plumber-file-page.html:79,81</note>
         <note category="location">src/app/features/suppliers/supplier-file-page.html:72,74</note>
       </notes>
       <segment>
@@ -3673,7 +3724,7 @@
       <notes>
         <note category="location">src/app/features/customers/customer-file-page.ts:103</note>
         <note category="location">src/app/features/customers/customers-import-page.ts:37</note>
-        <note category="location">src/app/features/customers/customers-page.ts:59</note>
+        <note category="location">src/app/features/customers/customers-page.ts:60</note>
         <note category="location">src/app/features/customers/opening-balances-page.ts:61</note>
         <note category="location">src/app/layout/nav/nav-items.ts:51</note>
       </notes>
@@ -3685,7 +3736,7 @@
       <notes>
         <note category="location">src/app/features/customers/customer-file-page.ts:104</note>
         <note category="location">src/app/features/customers/customers-import-page.ts:38</note>
-        <note category="location">src/app/features/customers/customers-page.ts:58</note>
+        <note category="location">src/app/features/customers/customers-page.ts:59</note>
         <note category="location">src/app/features/customers/opening-balances-page.ts:62</note>
         <note category="location">src/app/layout/nav/nav-items.ts:57</note>
       </notes>
@@ -3697,6 +3748,7 @@
       <notes>
         <note category="location">src/app/features/customers/customer-file-page.ts:110</note>
         <note category="location">src/app/features/loyalty/points-history.ts:41,42</note>
+        <note category="location">src/app/features/plumbers/plumber-file-page.ts:69</note>
       </notes>
       <segment>
         <source>حركة النقاط</source>
@@ -3705,6 +3757,7 @@
     <unit id="customerFile.details">
       <notes>
         <note category="location">src/app/features/customers/customer-file-page.ts:111</note>
+        <note category="location">src/app/features/plumbers/plumber-file-page.ts:68</note>
         <note category="location">src/app/features/suppliers/supplier-file-page.ts:84</note>
       </notes>
       <segment>
@@ -3755,6 +3808,10 @@
       <notes>
         <note category="location">src/app/features/customers/customer-form.ts:71</note>
         <note category="location">src/app/features/customers/customer-form.ts:86</note>
+        <note category="location">src/app/features/plumbers/plumber-form.ts:53</note>
+        <note category="location">src/app/features/plumbers/plumber-form.ts:65</note>
+        <note category="location">src/app/features/plumbers/plumber-form.ts:66</note>
+        <note category="location">src/app/features/plumbers/plumber-form.ts:67</note>
         <note category="location">src/app/features/suppliers/supplier-form.ts:45</note>
         <note category="location">src/app/features/suppliers/supplier-form.ts:57</note>
         <note category="location">src/app/shared/forms/names.ts:34</note>
@@ -3766,6 +3823,7 @@
     <unit id="customer.phoneInvalid">
       <notes>
         <note category="location">src/app/features/customers/customer-form.ts:76</note>
+        <note category="location">src/app/features/plumbers/plumber-form.ts:58</note>
       </notes>
       <segment>
         <source>الموبايل لازم ١١ رقم ويبدأ بـ 010 أو 011 أو 012 أو 015.</source>
@@ -3782,6 +3840,7 @@
     <unit id="customer.cityRequired">
       <notes>
         <note category="location">src/app/features/customers/customer-form.ts:83</note>
+        <note category="location">src/app/features/plumbers/plumber-form.ts:62</note>
         <note category="location">src/app/features/suppliers/supplier-form.ts:54</note>
       </notes>
       <segment>
@@ -3823,6 +3882,7 @@
     <unit id="regionsImport.crumb">
       <notes>
         <note category="location">src/app/features/customers/customers-import-page.ts:39</note>
+        <note category="location">src/app/features/plumbers/plumbers-import-page.ts:39</note>
         <note category="location">src/app/features/products/products-import-page.ts:37</note>
         <note category="location">src/app/features/regions/regions-import-page.ts:37</note>
         <note category="location">src/app/features/suppliers/suppliers-import-page.ts:39</note>
@@ -3869,13 +3929,15 @@
     <unit id="users.status">
       <notes>
         <note category="location">src/app/features/customers/customers-page.html:48,49</note>
-        <note category="location">src/app/features/customers/customers-page.ts:120</note>
+        <note category="location">src/app/features/customers/customers-page.ts:121</note>
+        <note category="location">src/app/features/plumbers/plumbers-page.html:48,49</note>
+        <note category="location">src/app/features/plumbers/plumbers-page.ts:126</note>
         <note category="location">src/app/features/products/products-page.html:42</note>
         <note category="location">src/app/features/products/products-page.ts:128</note>
         <note category="location">src/app/features/suppliers/suppliers-page.html:41,42</note>
         <note category="location">src/app/features/suppliers/suppliers-page.ts:122</note>
         <note category="location">src/app/features/users/users-page.html:32</note>
-        <note category="location">src/app/features/users/users-page.ts:131</note>
+        <note category="location">src/app/features/users/users-page.ts:132</note>
       </notes>
       <segment>
         <source>الحالة</source>
@@ -3908,13 +3970,15 @@
     <unit id="users.active">
       <notes>
         <note category="location">src/app/features/customers/customers-page.html:102,104</note>
-        <note category="location">src/app/features/customers/customers-page.ts:76</note>
+        <note category="location">src/app/features/customers/customers-page.ts:77</note>
+        <note category="location">src/app/features/plumbers/plumbers-page.html:118,120</note>
+        <note category="location">src/app/features/plumbers/plumbers-page.ts:85</note>
         <note category="location">src/app/features/products/products-page.html:86,87</note>
         <note category="location">src/app/features/products/products-page.ts:115</note>
         <note category="location">src/app/features/suppliers/suppliers-page.html:90,92</note>
         <note category="location">src/app/features/suppliers/suppliers-page.ts:85</note>
         <note category="location">src/app/features/users/users-page.html:86,88</note>
-        <note category="location">src/app/features/users/users-page.ts:123</note>
+        <note category="location">src/app/features/users/users-page.ts:124</note>
       </notes>
       <segment>
         <source>نشط</source>
@@ -3923,6 +3987,7 @@
     <unit id="products.more">
       <notes>
         <note category="location">src/app/features/customers/customers-page.html:111</note>
+        <note category="location">src/app/features/plumbers/plumbers-page.html:127</note>
         <note category="location">src/app/features/products/products-page.html:94</note>
         <note category="location">src/app/features/suppliers/suppliers-page.html:99</note>
       </notes>
@@ -3932,7 +3997,7 @@
     </unit>
     <unit id="customers.filterOwes">
       <notes>
-        <note category="location">src/app/features/customers/customers-page.ts:80</note>
+        <note category="location">src/app/features/customers/customers-page.ts:81</note>
       </notes>
       <segment>
         <source>عليه</source>
@@ -3940,7 +4005,7 @@
     </unit>
     <unit id="customers.filterCredit">
       <notes>
-        <note category="location">src/app/features/customers/customers-page.ts:81</note>
+        <note category="location">src/app/features/customers/customers-page.ts:82</note>
       </notes>
       <segment>
         <source>ليه</source>
@@ -3948,11 +4013,12 @@
     </unit>
     <unit id="users.actions">
       <notes>
-        <note category="location">src/app/features/customers/customers-page.ts:121</note>
+        <note category="location">src/app/features/customers/customers-page.ts:122</note>
+        <note category="location">src/app/features/plumbers/plumbers-page.ts:127</note>
         <note category="location">src/app/features/products/products-page.ts:129</note>
         <note category="location">src/app/features/suppliers/suppliers-page.ts:123</note>
         <note category="location">src/app/features/transfers/my-requests.ts:91</note>
-        <note category="location">src/app/features/users/users-page.ts:133</note>
+        <note category="location">src/app/features/users/users-page.ts:134</note>
       </notes>
       <segment>
         <source>إجراءات</source>
@@ -3960,7 +4026,7 @@
     </unit>
     <unit id="customers.importFile">
       <notes>
-        <note category="location">src/app/features/customers/customers-page.ts:136</note>
+        <note category="location">src/app/features/customers/customers-page.ts:137</note>
       </notes>
       <segment>
         <source>ارفع ملف عملاء</source>
@@ -3968,7 +4034,7 @@
     </unit>
     <unit id="customers.importBalances">
       <notes>
-        <note category="location">src/app/features/customers/customers-page.ts:138</note>
+        <note category="location">src/app/features/customers/customers-page.ts:139</note>
       </notes>
       <segment>
         <source>أرصدة ونقاط أول التشغيل</source>
@@ -3976,9 +4042,10 @@
     </unit>
     <unit id="regions.edit">
       <notes>
-        <note category="location">src/app/features/customers/customers-page.ts:149</note>
+        <note category="location">src/app/features/customers/customers-page.ts:150</note>
         <note category="location">src/app/features/departments/departments-page.html:91,93</note>
         <note category="location">src/app/features/leave-types/leave-types-page.html:132,134</note>
+        <note category="location">src/app/features/plumbers/plumbers-page.ts:145</note>
         <note category="location">src/app/features/products/product-categories.html:89,90</note>
         <note category="location">src/app/features/products/products-page.ts:148</note>
         <note category="location">src/app/features/regions/regions-page.html:136,137</note>
@@ -6571,6 +6638,427 @@
       </notes>
       <segment>
         <source>الشاشة دي لسه بتتبني.</source>
+      </segment>
+    </unit>
+    <unit id="plumbers.firstPassword">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-actions.ts:16</note>
+      </notes>
+      <segment>
+        <source>الدخول بالموبايل، وكلمة المرور الأولى الموبايل وبعده أول حرف من الاسم، ولازم تتغير أول مرة.</source>
+      </segment>
+    </unit>
+    <unit id="plumbers.accountTitle">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-actions.ts:46</note>
+      </notes>
+      <segment>
+        <source>تعمل حساب للسبّاك «<ph id="0" equiv="name" disp="name"/>»؟</source>
+      </segment>
+    </unit>
+    <unit id="plumbers.createAccount">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-actions.ts:48</note>
+        <note category="location">src/app/features/plumbers/plumber-file-page.html:40,42</note>
+        <note category="location">src/app/features/plumbers/plumbers-page.ts:147</note>
+      </notes>
+      <segment>
+        <source>اعمله حساب</source>
+      </segment>
+    </unit>
+    <unit id="plumbers.accountCreated">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-actions.ts:50</note>
+      </notes>
+      <segment>
+        <source>السبّاك «<ph id="0" equiv="name" disp="name"/>» بقى ليه حساب.</source>
+      </segment>
+    </unit>
+    <unit id="plumbers.accountsTitle">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-actions.ts:57</note>
+      </notes>
+      <segment>
+        <source>تعمل حسابات للمتحددين (<ph id="0" equiv="count" disp="count"/>)؟</source>
+      </segment>
+    </unit>
+    <unit id="plumbers.accountsSkipped">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-actions.ts:59</note>
+      </notes>
+      <segment>
+        <source>اللي ليه حساب أو موقوف أو رقمه عليه حساب تاني مش هيتعمله، والباقي هيكمّل.</source>
+      </segment>
+    </unit>
+    <unit id="plumbers.createAccounts">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-actions.ts:60</note>
+        <note category="location">src/app/features/plumbers/plumbers-page.html:94,97</note>
+      </notes>
+      <segment>
+        <source>اعملهم حسابات</source>
+      </segment>
+    </unit>
+    <unit id="plumbers.deactivateTitle">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-actions.ts:75</note>
+      </notes>
+      <segment>
+        <source>توقف السبّاك «<ph id="0" equiv="name" disp="name"/>»؟</source>
+      </segment>
+    </unit>
+    <unit id="plumbers.deactivate">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-actions.ts:76</note>
+        <note category="location">src/app/features/plumbers/plumber-file-page.html:46,48</note>
+        <note category="location">src/app/features/plumbers/plumbers-page.ts:142</note>
+      </notes>
+      <segment>
+        <source>أوقف السبّاك</source>
+      </segment>
+    </unit>
+    <unit id="plumbers.deactivateLoginText">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-actions.ts:81</note>
+      </notes>
+      <segment>
+        <source>مش هيظهر في معاينة جديدة، وهيطلع من التطبيق ومش هيقدر يدخل. نقاطه بتفضل.</source>
+      </segment>
+    </unit>
+    <unit id="plumbers.deactivateText">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-actions.ts:93</note>
+      </notes>
+      <segment>
+        <source>مش هيظهر في معاينة جديدة. نقاطه بتفضل.</source>
+      </segment>
+    </unit>
+    <unit id="plumbers.deactivated">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-actions.ts:100</note>
+      </notes>
+      <segment>
+        <source>السبّاك «<ph id="0" equiv="name" disp="name"/>» اتوقف.</source>
+      </segment>
+    </unit>
+    <unit id="plumbers.activateTitle">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-actions.ts:105</note>
+      </notes>
+      <segment>
+        <source>ترجّع السبّاك «<ph id="0" equiv="name" disp="name"/>»؟</source>
+      </segment>
+    </unit>
+    <unit id="plumbers.activateLoginText">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-actions.ts:107</note>
+      </notes>
+      <segment>
+        <source>هيظهر في المعاينات الجديدة، ويقدر يدخل التطبيق بنفس كلمة المرور.</source>
+      </segment>
+    </unit>
+    <unit id="plumbers.activateText">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-actions.ts:108</note>
+      </notes>
+      <segment>
+        <source>هيظهر في المعاينات الجديدة.</source>
+      </segment>
+    </unit>
+    <unit id="plumbers.activate">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-actions.ts:109</note>
+        <note category="location">src/app/features/plumbers/plumber-file-page.html:48,51</note>
+        <note category="location">src/app/features/plumbers/plumbers-page.ts:143</note>
+      </notes>
+      <segment>
+        <source>رجّع السبّاك</source>
+      </segment>
+    </unit>
+    <unit id="plumbers.activated">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-actions.ts:111</note>
+      </notes>
+      <segment>
+        <source>السبّاك «<ph id="0" equiv="name" disp="name"/>» رجع.</source>
+      </segment>
+    </unit>
+    <unit id="plumber.specialty">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-drawer.html:60</note>
+        <note category="location">src/app/features/plumbers/plumber-file-page.html:69,70</note>
+        <note category="location">src/app/features/plumbers/plumbers-page.ts:122</note>
+      </notes>
+      <segment>
+        <source>التخصص</source>
+      </segment>
+    </unit>
+    <unit id="plumber.license">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-drawer.html:63</note>
+        <note category="location">src/app/features/plumbers/plumber-file-page.html:71,72</note>
+        <note category="location">src/app/features/plumbers/plumbers-page.ts:132</note>
+      </notes>
+      <segment>
+        <source>رقم الرخصة</source>
+      </segment>
+    </unit>
+    <unit id="plumber.save">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-drawer.html:69,70</note>
+      </notes>
+      <segment>
+        <source>احفظ السبّاك</source>
+      </segment>
+    </unit>
+    <unit id="plumber.editTitle">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-drawer.ts:46</note>
+      </notes>
+      <segment>
+        <source>تعديل السبّاك</source>
+      </segment>
+    </unit>
+    <unit id="plumber.newTitle">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-drawer.ts:46</note>
+      </notes>
+      <segment>
+        <source>سبّاك جديد</source>
+      </segment>
+    </unit>
+    <unit id="plumber.leaveText">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-drawer.ts:96</note>
+      </notes>
+      <segment>
+        <source>اللي كتبته في السبّاك ده هيروح.</source>
+      </segment>
+    </unit>
+    <unit id="plumber.saved">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-drawer.ts:146</note>
+      </notes>
+      <segment>
+        <source>اتحفظ السبّاك.</source>
+      </segment>
+    </unit>
+    <unit id="plumber.created">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-drawer.ts:146</note>
+      </notes>
+      <segment>
+        <source>اتضاف السبّاك من غير حساب. «اعمله حساب» في ملفه.</source>
+      </segment>
+    </unit>
+    <unit id="plumberFile.loadFailed">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-file-page.html:4</note>
+      </notes>
+      <segment>
+        <source>مقدرناش نفتح ملف السبّاك</source>
+      </segment>
+    </unit>
+    <unit id="plumberFile.back">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-file-page.html:5,7</note>
+      </notes>
+      <segment>
+        <source>كل السبّاكين</source>
+      </segment>
+    </unit>
+    <unit id="plumberFile.hasAccount">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-file-page.html:14,16</note>
+      </notes>
+      <segment>
+        <source>ليه حساب على التطبيق</source>
+      </segment>
+    </unit>
+    <unit id="plumbers.noAccount">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-file-page.html:16,18</note>
+        <note category="location">src/app/features/plumbers/plumbers-page.html:112,114</note>
+        <note category="location">src/app/features/plumbers/plumbers-page.ts:91</note>
+      </notes>
+      <segment>
+        <source>من غير حساب</source>
+      </segment>
+    </unit>
+    <unit id="plumberFile.inactiveNote">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-file-page.html:56,60</note>
+      </notes>
+      <segment>
+        <source>السبّاك موقوف: مش هيظهر في معاينة جديدة، ولو ليه حساب مش بيدخل التطبيق. نقاطه زي ما هي.</source>
+      </segment>
+    </unit>
+    <unit id="plumberFile.notFound">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-file-page.ts:54</note>
+      </notes>
+      <segment>
+        <source>السبّاك ده مش موجود.</source>
+      </segment>
+    </unit>
+    <unit id="nav.loyalty">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-file-page.ts:62</note>
+        <note category="location">src/app/features/plumbers/plumbers-import-page.ts:37</note>
+        <note category="location">src/app/features/plumbers/plumbers-page.ts:68</note>
+        <note category="location">src/app/layout/nav/nav-items.ts:86</note>
+      </notes>
+      <segment>
+        <source>المعاينات والولاء</source>
+      </segment>
+    </unit>
+    <unit id="nav.loyalty.plumbers">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-file-page.ts:63</note>
+        <note category="location">src/app/features/plumbers/plumbers-import-page.ts:38</note>
+        <note category="location">src/app/features/plumbers/plumbers-page.ts:67</note>
+        <note category="location">src/app/layout/nav/nav-items.ts:92</note>
+      </notes>
+      <segment>
+        <source>السبّاكين</source>
+      </segment>
+    </unit>
+    <unit id="plumber.nameRequired">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumber-form.ts:50</note>
+      </notes>
+      <segment>
+        <source>اكتب اسم السبّاك.</source>
+      </segment>
+    </unit>
+    <unit id="plumbersImport.sub">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumbers-import-page.ts:17,19</note>
+      </notes>
+      <segment>
+        <source>السبّاكين بيتضافوا من غير حسابات. بعدها حددهم من القايمة ودوس «اعملهم حسابات».</source>
+      </segment>
+    </unit>
+    <unit id="plumbersImport.note">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumbers-import-page.ts:19,20</note>
+      </notes>
+      <segment>
+        <source>المدينة لازم تكون موجودة في شاشة المناطق، والموبايل أو رقم الرخصة المتسجل لسبّاك قبل كده صفه بيبقى غلط.</source>
+      </segment>
+    </unit>
+    <unit id="plumbers.import">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumbers-page.html:6,8</note>
+      </notes>
+      <segment>
+        <source>استيراد من Excel</source>
+      </segment>
+    </unit>
+    <unit id="plumbers.new">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumbers-page.html:9,11</note>
+      </notes>
+      <segment>
+        <source>+ سبّاك جديد</source>
+      </segment>
+    </unit>
+    <unit id="plumbers.filters">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumbers-page.html:13,15</note>
+      </notes>
+      <segment>
+        <source>فلاتر السبّاكين</source>
+      </segment>
+    </unit>
+    <unit id="plumbers.search">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumbers-page.html:16,17</note>
+      </notes>
+      <segment>
+        <source>اسم السبّاك أو الموبايل</source>
+      </segment>
+    </unit>
+    <unit id="plumbers.account">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumbers-page.html:41</note>
+        <note category="location">src/app/features/plumbers/plumbers-page.ts:125</note>
+      </notes>
+      <segment>
+        <source>الحساب</source>
+      </segment>
+    </unit>
+    <unit id="plumbers.accountsFailed">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumbers-page.html:56,58</note>
+      </notes>
+      <segment>
+        <source>دول متعملهمش حسابات:</source>
+      </segment>
+    </unit>
+    <unit id="plumbers.loadFailed">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumbers-page.html:73,74</note>
+      </notes>
+      <segment>
+        <source>مقدرناش نجيب السبّاكين</source>
+      </segment>
+    </unit>
+    <unit id="plumbers.empty">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumbers-page.html:75,76</note>
+      </notes>
+      <segment>
+        <source>مفيش سبّاكين</source>
+      </segment>
+    </unit>
+    <unit id="plumbers.emptyHint">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumbers-page.html:77,79</note>
+      </notes>
+      <segment>
+        <source>ضيف سبّاك جديد أو استورد من Excel، أو غيّر البحث والفلاتر.</source>
+      </segment>
+    </unit>
+    <unit id="plumbers.hasAccount">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumbers-page.html:110,112</note>
+        <note category="location">src/app/features/plumbers/plumbers-page.ts:90</note>
+      </notes>
+      <segment>
+        <source>ليه حساب</source>
+      </segment>
+    </unit>
+    <unit id="plumbers.name">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumbers-page.ts:120</note>
+      </notes>
+      <segment>
+        <source>السبّاك</source>
+      </segment>
+    </unit>
+    <unit id="plumbers.picked">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumbers-page.ts:186</note>
+      </notes>
+      <segment>
+        <source>متحدد <ph id="0" equiv="count" disp="countPlumbers(this.language.intlLocale(), this.picked().length)"/></source>
+      </segment>
+    </unit>
+    <unit id="plumbers.tooMany">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumbers-page.ts:190</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="max" disp="formatNumber(this.language.intlLocale(), MAX_ACCOUNTS, 0)"/> سبّاك بالكتير في المرة</source>
+      </segment>
+    </unit>
+    <unit id="plumbers.accountsCreated">
+      <notes>
+        <note category="location">src/app/features/plumbers/plumbers-page.ts:209</note>
+      </notes>
+      <segment>
+        <source>اتعملت حسابات لـ <ph id="0" equiv="count" disp="countPlumbers(this.language.intlLocale(), created)"/>.</source>
       </segment>
     </unit>
     <unit id="products.stopTitle">
@@ -9905,7 +10393,7 @@
     <unit id="users.suspend">
       <notes>
         <note category="location">src/app/features/users/user-actions.ts:34</note>
-        <note category="location">src/app/features/users/users-page.ts:191</note>
+        <note category="location">src/app/features/users/users-page.ts:202</note>
       </notes>
       <segment>
         <source>أوقف الحساب</source>
@@ -9971,7 +10459,7 @@
     <unit id="users.signOut">
       <notes>
         <note category="location">src/app/features/users/user-actions.ts:55</note>
-        <note category="location">src/app/features/users/users-page.ts:188</note>
+        <note category="location">src/app/features/users/users-page.ts:199</note>
       </notes>
       <segment>
         <source>خروج من كل الأجهزة</source>
@@ -10086,7 +10574,7 @@
         <note category="location">src/app/features/users/user-permissions-page.html:30</note>
         <note category="location">src/app/features/users/user-permissions-page.html:41,42</note>
         <note category="location">src/app/features/users/users-page.html:24</note>
-        <note category="location">src/app/features/users/users-page.ts:130</note>
+        <note category="location">src/app/features/users/users-page.ts:131</note>
       </notes>
       <segment>
         <source>الفئة</source>
@@ -10258,7 +10746,7 @@
     <unit id="nav.admin.users">
       <notes>
         <note category="location">src/app/features/users/user-permissions-page.ts:119</note>
-        <note category="location">src/app/features/users/users-page.ts:84</note>
+        <note category="location">src/app/features/users/users-page.ts:85</note>
         <note category="location">src/app/layout/nav/nav-items.ts:153</note>
       </notes>
       <segment>
@@ -10276,7 +10764,7 @@
     <unit id="users.adminOnly">
       <notes>
         <note category="location">src/app/features/users/user-permissions-page.ts:132</note>
-        <note category="location">src/app/features/users/users-page.ts:177</note>
+        <note category="location">src/app/features/users/users-page.ts:188</note>
       </notes>
       <segment>
         <source>حساب مسؤول النظام بيتعدّل من مسؤول نظام بس</source>
@@ -10382,7 +10870,7 @@
     <unit id="users.type">
       <notes>
         <note category="location">src/app/features/users/users-page.html:10</note>
-        <note category="location">src/app/features/users/users-page.ts:129</note>
+        <note category="location">src/app/features/users/users-page.ts:130</note>
       </notes>
       <segment>
         <source>النوع</source>
@@ -10478,7 +10966,7 @@
     </unit>
     <unit id="users.sub">
       <notes>
-        <note category="location">src/app/features/users/users-page.ts:96</note>
+        <note category="location">src/app/features/users/users-page.ts:97</note>
       </notes>
       <segment>
         <source>كل واحد واخد فئة، وممكن يكون ليه استثناءات</source>
@@ -10486,7 +10974,7 @@
     </unit>
     <unit id="users.subCount">
       <notes>
-        <note category="location">src/app/features/users/users-page.ts:98</note>
+        <note category="location">src/app/features/users/users-page.ts:99</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="count" disp="this.number(all)"/> حساب · <ph id="1" equiv="text" disp="text"/></source>
@@ -10494,7 +10982,7 @@
     </unit>
     <unit id="users.employees">
       <notes>
-        <note category="location">src/app/features/users/users-page.ts:110</note>
+        <note category="location">src/app/features/users/users-page.ts:111</note>
       </notes>
       <segment>
         <source>موظفين</source>
@@ -10502,7 +10990,7 @@
     </unit>
     <unit id="users.reps">
       <notes>
-        <note category="location">src/app/features/users/users-page.ts:111</note>
+        <note category="location">src/app/features/users/users-page.ts:112</note>
       </notes>
       <segment>
         <source>مناديب</source>
@@ -10510,7 +10998,7 @@
     </unit>
     <unit id="users.customers">
       <notes>
-        <note category="location">src/app/features/users/users-page.ts:112</note>
+        <note category="location">src/app/features/users/users-page.ts:113</note>
       </notes>
       <segment>
         <source>عملاء</source>
@@ -10518,7 +11006,7 @@
     </unit>
     <unit id="users.plumbers">
       <notes>
-        <note category="location">src/app/features/users/users-page.ts:113</note>
+        <note category="location">src/app/features/users/users-page.ts:114</note>
       </notes>
       <segment>
         <source>سبّاكين</source>
@@ -10526,7 +11014,7 @@
     </unit>
     <unit id="users.name">
       <notes>
-        <note category="location">src/app/features/users/users-page.ts:128</note>
+        <note category="location">src/app/features/users/users-page.ts:129</note>
       </notes>
       <segment>
         <source>الاسم</source>
@@ -10534,7 +11022,7 @@
     </unit>
     <unit id="users.lastLogin">
       <notes>
-        <note category="location">src/app/features/users/users-page.ts:132</note>
+        <note category="location">src/app/features/users/users-page.ts:133</note>
       </notes>
       <segment>
         <source>آخر دخول</source>
@@ -10542,15 +11030,23 @@
     </unit>
     <unit id="users.login">
       <notes>
-        <note category="location">src/app/features/users/users-page.ts:138</note>
+        <note category="location">src/app/features/users/users-page.ts:139</note>
       </notes>
       <segment>
         <source>اسم الدخول</source>
       </segment>
     </unit>
+    <unit id="users.newNotAllowed">
+      <notes>
+        <note category="location">src/app/features/users/users-page.ts:148</note>
+      </notes>
+      <segment>
+        <source>مش معاك صلاحية تضيفه</source>
+      </segment>
+    </unit>
     <unit id="users.newEmployeeLater">
       <notes>
-        <note category="location">src/app/features/users/users-page.ts:146</note>
+        <note category="location">src/app/features/users/users-page.ts:150</note>
       </notes>
       <segment>
         <source>هيشتغل مع شاشة الموظفين</source>
@@ -10558,31 +11054,15 @@
     </unit>
     <unit id="users.newRepLater">
       <notes>
-        <note category="location">src/app/features/users/users-page.ts:147</note>
+        <note category="location">src/app/features/users/users-page.ts:151</note>
       </notes>
       <segment>
         <source>هيشتغل مع شاشة المناديب</source>
       </segment>
     </unit>
-    <unit id="users.newCustomerLater">
-      <notes>
-        <note category="location">src/app/features/users/users-page.ts:148</note>
-      </notes>
-      <segment>
-        <source>هيشتغل مع شاشة العملاء</source>
-      </segment>
-    </unit>
-    <unit id="users.newPlumberLater">
-      <notes>
-        <note category="location">src/app/features/users/users-page.ts:149</note>
-      </notes>
-      <segment>
-        <source>هيشتغل مع شاشة السبّاكين</source>
-      </segment>
-    </unit>
     <unit id="users.tempPassword">
       <notes>
-        <note category="location">src/app/features/users/users-page.ts:182</note>
+        <note category="location">src/app/features/users/users-page.ts:193</note>
       </notes>
       <segment>
         <source>كلمة مرور مؤقتة</source>
@@ -10590,7 +11070,7 @@
     </unit>
     <unit id="users.ownPassword">
       <notes>
-        <note category="location">src/app/features/users/users-page.ts:183</note>
+        <note category="location">src/app/features/users/users-page.ts:194</note>
       </notes>
       <segment>
         <source>كلمة مرورك بتتغير من «ملفي وتفضيلاتي»</source>
@@ -10598,7 +11078,7 @@
     </unit>
     <unit id="users.ownSuspend">
       <notes>
-        <note category="location">src/app/features/users/users-page.ts:193</note>
+        <note category="location">src/app/features/users/users-page.ts:204</note>
       </notes>
       <segment>
         <source>مينفعش توقف حسابك</source>
@@ -10606,7 +11086,7 @@
     </unit>
     <unit id="users.deletedElsewhere">
       <notes>
-        <note category="location">src/app/features/users/users-page.ts:201</note>
+        <note category="location">src/app/features/users/users-page.ts:212</note>
       </notes>
       <segment>
         <source>اتمسح من شاشته</source>
@@ -11163,14 +11643,6 @@
         <source>مرتجعات الشراء</source>
       </segment>
     </unit>
-    <unit id="nav.loyalty">
-      <notes>
-        <note category="location">src/app/layout/nav/nav-items.ts:86</note>
-      </notes>
-      <segment>
-        <source>المعاينات والولاء</source>
-      </segment>
-    </unit>
     <unit id="nav.loyalty.inspections">
       <notes>
         <note category="location">src/app/layout/nav/nav-items.ts:89</note>
@@ -11193,14 +11665,6 @@
       </notes>
       <segment>
         <source>تحويل نقاط بين العملاء</source>
-      </segment>
-    </unit>
-    <unit id="nav.loyalty.plumbers">
-      <notes>
-        <note category="location">src/app/layout/nav/nav-items.ts:92</note>
-      </notes>
-      <segment>
-        <source>السبّاكين</source>
       </segment>
     </unit>
     <unit id="nav.loyalty.gifts">
@@ -12470,9 +12934,49 @@
         <source><ph id="0" equiv="count" disp="n"/> مورد</source>
       </segment>
     </unit>
-    <unit id="count.items.zero">
+    <unit id="count.plumbers.zero">
       <notes>
         <note category="location">src/app/shared/text/counts.ts:111</note>
+      </notes>
+      <segment>
+        <source>مفيش سبّاكين</source>
+      </segment>
+    </unit>
+    <unit id="count.plumbers.one">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:112</note>
+      </notes>
+      <segment>
+        <source>سبّاك واحد</source>
+      </segment>
+    </unit>
+    <unit id="count.plumbers.two">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:113</note>
+      </notes>
+      <segment>
+        <source>سبّاكين اتنين</source>
+      </segment>
+    </unit>
+    <unit id="count.plumbers.few">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:114</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="count" disp="n"/> سبّاكين</source>
+      </segment>
+    </unit>
+    <unit id="count.plumbers.other">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:115</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="count" disp="n"/> سبّاك</source>
+      </segment>
+    </unit>
+    <unit id="count.items.zero">
+      <notes>
+        <note category="location">src/app/shared/text/counts.ts:122</note>
       </notes>
       <segment>
         <source>مفيش أصناف</source>
@@ -12480,7 +12984,7 @@
     </unit>
     <unit id="count.items.one">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:112</note>
+        <note category="location">src/app/shared/text/counts.ts:123</note>
       </notes>
       <segment>
         <source>صنف واحد</source>
@@ -12488,7 +12992,7 @@
     </unit>
     <unit id="count.items.two">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:113</note>
+        <note category="location">src/app/shared/text/counts.ts:124</note>
       </notes>
       <segment>
         <source>صنفين</source>
@@ -12496,7 +13000,7 @@
     </unit>
     <unit id="count.items.few">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:114</note>
+        <note category="location">src/app/shared/text/counts.ts:125</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="count" disp="n"/> أصناف</source>
@@ -12504,7 +13008,7 @@
     </unit>
     <unit id="count.items.other">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:115</note>
+        <note category="location">src/app/shared/text/counts.ts:126</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="count" disp="n"/> صنف</source>
@@ -12512,7 +13016,7 @@
     </unit>
     <unit id="count.units.zero">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:122</note>
+        <note category="location">src/app/shared/text/counts.ts:133</note>
       </notes>
       <segment>
         <source>ولا قطعة</source>
@@ -12520,7 +13024,7 @@
     </unit>
     <unit id="count.units.one">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:123</note>
+        <note category="location">src/app/shared/text/counts.ts:134</note>
       </notes>
       <segment>
         <source>قطعة واحدة</source>
@@ -12528,7 +13032,7 @@
     </unit>
     <unit id="count.units.two">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:124</note>
+        <note category="location">src/app/shared/text/counts.ts:135</note>
       </notes>
       <segment>
         <source>قطعتين</source>
@@ -12536,7 +13040,7 @@
     </unit>
     <unit id="count.units.few">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:125</note>
+        <note category="location">src/app/shared/text/counts.ts:136</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="count" disp="n"/> قطع</source>
@@ -12544,7 +13048,7 @@
     </unit>
     <unit id="count.units.other">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:126</note>
+        <note category="location">src/app/shared/text/counts.ts:137</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="count" disp="n"/> قطعة</source>
@@ -12552,7 +13056,7 @@
     </unit>
     <unit id="count.warehouses.zero">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:133</note>
+        <note category="location">src/app/shared/text/counts.ts:144</note>
       </notes>
       <segment>
         <source>مفيش مخازن</source>
@@ -12560,7 +13064,7 @@
     </unit>
     <unit id="count.warehouses.one">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:134</note>
+        <note category="location">src/app/shared/text/counts.ts:145</note>
       </notes>
       <segment>
         <source>مخزن واحد</source>
@@ -12568,7 +13072,7 @@
     </unit>
     <unit id="count.warehouses.two">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:135</note>
+        <note category="location">src/app/shared/text/counts.ts:146</note>
       </notes>
       <segment>
         <source>مخزنين</source>
@@ -12576,7 +13080,7 @@
     </unit>
     <unit id="count.warehouses.few">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:136</note>
+        <note category="location">src/app/shared/text/counts.ts:147</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="count" disp="n"/> مخازن</source>
@@ -12584,7 +13088,7 @@
     </unit>
     <unit id="count.warehouses.other">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:137</note>
+        <note category="location">src/app/shared/text/counts.ts:148</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="count" disp="n"/> مخزن</source>
@@ -12592,7 +13096,7 @@
     </unit>
     <unit id="count.days.zero">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:144</note>
+        <note category="location">src/app/shared/text/counts.ts:155</note>
       </notes>
       <segment>
         <source>ولا يوم</source>
@@ -12600,7 +13104,7 @@
     </unit>
     <unit id="count.days.one">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:145</note>
+        <note category="location">src/app/shared/text/counts.ts:156</note>
       </notes>
       <segment>
         <source>يوم واحد</source>
@@ -12608,7 +13112,7 @@
     </unit>
     <unit id="count.days.two">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:146</note>
+        <note category="location">src/app/shared/text/counts.ts:157</note>
       </notes>
       <segment>
         <source>يومين</source>
@@ -12616,7 +13120,7 @@
     </unit>
     <unit id="count.days.few">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:147</note>
+        <note category="location">src/app/shared/text/counts.ts:158</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="count" disp="n"/> أيام</source>
@@ -12624,7 +13128,7 @@
     </unit>
     <unit id="count.days.other">
       <notes>
-        <note category="location">src/app/shared/text/counts.ts:148</note>
+        <note category="location">src/app/shared/text/counts.ts:159</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="count" disp="n"/> يوم</source>

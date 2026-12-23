@@ -150,6 +150,19 @@ describe('UsersPage (screen 10)', () => {
     expect(root().querySelector('sr-export-button')).toBeNull();
   });
 
+  it('«+ مستخدم جديد» goes to the type’s own form, and says why the others are locked', async () => {
+    held.add('Loyalty.Plumbers.View');
+    held.add('Loyalty.Plumbers.Create');
+    await open([employee]);
+    button('+ مستخدم جديد')!.click();
+    await settle();
+    const [, , customer, plumber] = menuItems();
+    expect(customer.textContent).toContain('مش معاك صلاحية تضيفه');
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    plumber.click();
+    expect(navigate).toHaveBeenCalledWith(['/loyalty/plumbers'], { queryParams: { new: 1 } });
+  });
+
   it('suspends with a reason and reads the list again', async () => {
     await open([employee]);
     confirm.askReason.mockResolvedValue('إجازة طويلة');

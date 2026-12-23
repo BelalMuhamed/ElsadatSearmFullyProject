@@ -1,0 +1,50 @@
+// The plumbers list.
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.name {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    color: var(--sr-gold);
+    text-decoration: underline;
+  }
+
+  // An inactive plumber stays in the list, faded.
+  &.off {
+    opacity: 0.6;
+  }
+}
+
+.failures ul {
+  max-block-size: 220px;
+  margin: 4px 0 0;
+  padding-inline-start: 18px;
+  overflow-y: auto;
+  line-height: 1.8;
+}
+
+.bulk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-block-size: 52px;
+  padding: 9px 20px;
+  border-block-end: 1px solid var(--sr-line);
+  color: var(--sr-text-soft);
+  font-size: 13px;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

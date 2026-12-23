@@ -1,15 +1,15 @@
 # Sadat Searm ERP — Project Context
-_Last updated: 2026-12-22 (M5-S5 closed, M5-S6 explained and waiting for approval) · Read this first in any new session · Update it with `/handoff` at the end of every session._
+_Last updated: 2026-12-23 (M5-S6 coded, waiting for Belal to test) · Read this first in any new session · Update it with `/handoff` at the end of every session._
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
-- **Step:** M5-S6 (frontend: plumbers list, basic part of file 46, plumbers import) — explained to Belal, no code yet.
-- **Done in this step:** nothing yet. M5-S5 is closed (Belal tested it, 2026-12-22): frontend 413/413, backend last 557/557.
-- **In progress / next part:** wait for Belal's OK and D162, D163, then the 5 parts in README › M5-S6, starting with the list in `features/plumbers` (model: `features/suppliers`). The backend is ready (`PlumbersController`).
+- **Step:** M5-S6 (plumbers list, basic part of file 46, import, bulk logins) — all parts coded; Belal tests in the browser.
+- **Done in this step:** `POST /api/plumbers/accounts` (D163) · `features/plumbers` (list, drawer, file, import) · links, permissions, «+ مستخدم جديد» for customer and plumber (`shared/list/open-new.ts`). Backend 561/561, frontend 425/425, lint, build ar+en.
+- **In progress / next part:** fix what Belal finds, then close M5-S6 and M5 (tracker, README, session log) and explain M6's first session before any code.
 - **Demo data on the dev DB (D139):** products `NL-200` (min 20) and `SF-110` (min 10), warehouses مخزن السادات and مخزن القاهرة, opening stock `JE-0002`, transfer `TR-0001`, plus what Belal added while testing.
 - **Uncommitted changes:** none, except Belal's `Frontend/sadat-erp/angular.json` (`analytics: false`) — never commit it.
-- **Decisions taken in this step:** none yet.
+- **Decisions taken in this step:** D162 a, D163 b (2026-12-22).
 - **Gotcha:** run the frontend test suite alone: next to `dotnet test` its specs hit the 5 s timeout and dozens fail. An API on 5036 locks the Debug `bin`: build/test with `--artifacts-path <scratchpad>/artifacts`; `dotnet test` on the `.slnx` does not build `AlSadat-Seram.Api`, so run `dotnet build` too. Migrations with `--configuration Release`. `dotnet run` without a launch profile is Production → old DB; use `--launch-profile http`. Frontend: `npx ng serve --port 4400 --host 127.0.0.1`. Dev DB = `SadatSearmErp` on `.\SQLEXPRESS` (Windows login; `sqlcmd -I` for writes, filtered indexes). `Category.*` message keys belong to permission categories — product categories use `ProductCategory.*`. A DB check without a harness: a temporary xunit test on the dev DB inside a rolled-back transaction (fake `ICurrentUserService`/`ILocalizationService`), deleted after.
-- **Open questions:** **D162** a new plumber's login: button in the file (recommended) or a switch in the add drawer. **D163** logins for many plumbers at once: later with the plumber app (recommended) or now. Sales-invoice confirm/cancel points were never run on a database (the old flow stops at the posted-entry guard, D112) — test in M7. Hosting: Huawei Cloud Egypt instead of Azure — not decided, revisit at the deploy session. `TaxCard` = "14" stays on purpose (D102). Draft vs confirm numbering for invoices — decide in M6/M7. The design writes account codes without dots (`1101`); we keep D9 (dotted).
+- **Open questions:** Sales-invoice confirm/cancel points were never run on a database (the old flow stops at the posted-entry guard, D112) — test in M7. Hosting: Huawei Cloud Egypt instead of Azure — not decided, revisit at the deploy session. `TaxCard` = "14" stays on purpose (D102). Draft vs confirm numbering for invoices — decide in M6/M7. The design writes account codes without dots (`1101`); we keep D9 (dotted).
 
 ## Overview
 ERP for Sadat Searm (sanitary-ware / plumbing products manufacturer & distributor): sales/purchase invoices, stock & warehouses,
@@ -223,6 +223,8 @@ Plan: `Docs/docs/refactor/PLAN.md` (online original: https://claude.ai/artifact/
 | 2026-12-19 | **D159** (M5-S2) all M5 Excel imports (customers, suppliers, plumbers, opening balances) are built in M5-S3 (b) | M5-S2 is shorter, so the customer screens can start sooner | customers/suppliers imports in M5-S2 |
 | 2026-12-22 | **D160** (M5-S4) first passwords on import keep the full-strength hash (b) | stronger if the DB leaks; big files are split | a lighter hash for first passwords |
 | 2026-12-22 | **D161** (M5-S5) suppliers imports ship with the suppliers screens (a) | statements are tested with real balances | in M5-S6 with the plumbers |
+| 2026-12-22 | **D162** (M5-S6) a new plumber's login is made from their file (a) | nobody gets a login by mistake | also a switch in the add form |
+| 2026-12-22 | **D163** (M5-S6) logins for the picked plumbers from the list (b) | imported plumbers come without logins | one by one until the plumber app |
 
 ## Pending decisions (decide when their module comes)
 D6 BackgroundService jobs · D12 HR questions · D13 loyalty cash expense account · D14 warranty duration · D15 purchases before sales.

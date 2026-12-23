@@ -105,6 +105,17 @@ export function countSuppliers(locale: string, count: number): string {
   });
 }
 
+/** «١٩٥ سبّاك». */
+export function countPlumbers(locale: string, count: number): string {
+  return counted(locale, count, {
+    zero: $localize`:@@count.plumbers.zero:مفيش سبّاكين`,
+    one: $localize`:@@count.plumbers.one:سبّاك واحد`,
+    two: $localize`:@@count.plumbers.two:سبّاكين اتنين`,
+    few: (n) => $localize`:@@count.plumbers.few:${n}:count: سبّاكين`,
+    other: (n) => $localize`:@@count.plumbers.other:${n}:count: سبّاك`,
+  });
+}
+
 /** «٣ أصناف». */
 export function countItems(locale: string, count: number): string {
   return counted(locale, count, {
