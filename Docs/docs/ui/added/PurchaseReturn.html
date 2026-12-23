@@ -1,0 +1,245 @@
+<!doctype html>
+<!-- M6 (D171-D173): purchase return, replaces the layout of screens/PurchaseReturn.dc.html. Prototype with sample data; the app builds it on shared/ui. -->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مرتجع شراء</title>
+<style>/* copy of ../sr-tokens.css, inline so the file opens alone */
+/* Sadat Searm — shared tokens & components (dark / ليل) */
+.sr{min-height:900px;display:flex;flex-wrap:wrap;font-family:'IBM Plex Sans Arabic',sans-serif;color:#F6F1E7;background:radial-gradient(1000px 560px at 70% -10%,rgba(224,180,58,.08),transparent 60%),linear-gradient(160deg,#17130D 0%,#0E0B08 100%);position:relative;overflow:hidden}
+.sr.board{display:block;box-sizing:border-box;padding:36px 40px 48px}
+.sr-side{flex:1 1 264px;display:flex;background:#100D09}
+.sr-col{flex:999 1 560px;min-width:0;display:flex;flex-direction:column}
+.sr-main{padding:24px 28px 40px;display:flex;flex-direction:column;gap:18px}
+.crumb{font-size:12.5px;color:#978C78}
+.h1{margin:0;font-size:22px;font-weight:700;line-height:1.4}
+.h2{margin:0;font-size:15px;font-weight:700}
+.sub{margin:0;font-size:13px;color:#BDB29E;line-height:1.7}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.stack{display:flex;flex-direction:column;gap:4px}
+.stack.g8{gap:8px}.stack.g12{gap:12px}.stack.g16{gap:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.between{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.split{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.grow{flex:999 1 600px;min-width:0}
+.aside{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.spacer{flex:1}
+.card{border-radius:20px;background:linear-gradient(127deg,rgba(42,35,25,.9) 0%,rgba(22,19,14,.85) 100%);border:1px solid rgba(255,232,190,.08)}
+.card.hi{background:linear-gradient(127deg,rgba(48,40,28,.96),rgba(24,20,14,.92));border-color:rgba(240,200,80,.22)}
+.card.clip{overflow:hidden}
+.pad{padding:18px 20px}
+.pad-h{padding:16px 20px 6px}
+.muted{color:#978C78}.dim{color:#BDB29E}.soft{color:#CFC5B2}.faint{color:#6E6556}
+.ok{color:#5FD9A2}.warn{color:#F5A862}.bad{color:#F28683}.info{color:#7DBBF4}.pts{color:#5ED3D0}.gold{color:#F0C850}
+.fs12{font-size:12px}.fs13{font-size:13px}.fs14{font-size:14px}.b{font-weight:700}.sb{font-weight:600}
+.btn{height:40px;padding:0 16px;border-radius:12px;font:600 13px 'IBM Plex Sans Arabic',sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;text-decoration:none;border:1px solid rgba(255,232,190,.14);background:rgba(255,240,210,.05);color:#EDE5D6;box-sizing:border-box;white-space:nowrap}
+.btn:hover{border-color:rgba(255,232,190,.26)}
+.btn.p{border:0;background:linear-gradient(135deg,#F3D35A,#E0B43A 45%,#C8961C);color:#1A1408;font-weight:700;box-shadow:0 6px 18px rgba(224,180,58,.2)}
+.btn.d{border-color:rgba(239,100,97,.5);background:rgba(239,100,97,.12);color:#F28683;font-weight:700}
+.btn.gl{border-color:rgba(240,200,80,.45);background:rgba(224,180,58,.12);color:#F0C850;font-weight:700}
+.btn.g{background:transparent}
+.btn.t{background:transparent;border-color:transparent;color:#F0C850;padding:0 8px}
+.btn.sm{height:32px;padding:0 12px;border-radius:10px;font-size:12.5px}
+.btn.lg{height:50px;font-size:15px;border-radius:14px}
+.btn.w{width:100%}
+.btn:disabled,.btn[aria-disabled=true]{border:1px dashed rgba(240,200,80,.3);background:rgba(224,180,58,.04);color:#8F7F55;box-shadow:none;cursor:not-allowed}
+.btn.g:disabled{border-color:rgba(255,232,190,.12);background:transparent;color:#6E6556}
+.ibtn{width:36px;height:36px;border-radius:10px;border:1px solid rgba(255,232,190,.12);background:transparent;color:#BDB29E;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 auto}
+.chip{height:24px;padding:0 10px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;white-space:nowrap;border:1px solid;box-sizing:border-box}
+.c-ok{background:rgba(60,201,138,.12);border-color:rgba(60,201,138,.35);color:#5FD9A2}
+.c-warn{background:rgba(242,153,74,.12);border-color:rgba(242,153,74,.4);color:#F5A862}
+.c-bad{background:rgba(239,100,97,.10);border-color:rgba(239,100,97,.35);color:#F28683}
+.c-info{background:rgba(90,169,240,.12);border-color:rgba(90,169,240,.38);color:#7DBBF4}
+.c-neu{background:rgba(200,190,170,.08);border-color:rgba(200,190,170,.25);color:#CFC5B2}
+.c-pts{background:rgba(57,195,192,.12);border-color:rgba(57,195,192,.38);color:#5ED3D0}
+.c-gold{background:rgba(224,180,58,.12);border-color:rgba(240,200,80,.4);color:#F0C850}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:0 0 8px}
+.filter{height:36px;padding:0 12px;border-radius:10px;border:1px solid rgba(255,232,190,.14);background:transparent;color:#CFC5B2;font:600 12.5px 'IBM Plex Sans Arabic',sans-serif;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.filter.on{border-color:rgba(240,200,80,.4);background:rgba(224,180,58,.08);color:#F0C850}
+.search{height:40px;box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:12px;background:rgba(255,240,210,.04);border:1px solid rgba(255,232,190,.12);color:#BDB29E;min-width:220px}
+.search input{flex:1;min-width:0;border:0;background:transparent;outline:none;color:#F6F1E7;font:500 13px 'IBM Plex Sans Arabic',sans-serif}
+.tbl-wrap{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px;min-width:760px}
+.tbl th{font-weight:600;text-align:right;color:#978C78;font-size:12px;padding:14px 8px 10px}
+.tbl td{padding:12px 8px;border-top:1px solid rgba(255,232,190,.07);vertical-align:middle}
+.tbl th:first-child,.tbl td:first-child{padding-right:20px}
+.tbl th:last-child,.tbl td:last-child{padding-left:20px}
+.tbl tr.sel td{background:rgba(224,180,58,.05)}
+.tbl tr.err td{background:rgba(239,100,97,.05)}
+.tbl tr.grp td{background:rgba(255,240,210,.035);font-weight:700}
+.tbl tfoot td{border-top:1px solid rgba(255,232,190,.14);background:rgba(255,240,210,.03);font-weight:700}
+.num{text-align:left!important}
+.mono{font-family:'IBM Plex Mono',monospace;font-size:12.5px}
+.tfoot{padding:12px 20px 14px;border-top:1px solid rgba(255,232,190,.07);font-size:12.5px;color:#978C78;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.lbl{font-size:12.5px;font-weight:600;color:#CFC5B2}
+.req{color:#F28683}
+.inp{height:42px;box-sizing:border-box;border-radius:12px;border:1px solid rgba(255,232,190,.14);background:rgba(255,240,210,.04);color:#F6F1E7;font:500 13.5px 'IBM Plex Sans Arabic',sans-serif;padding:0 12px;width:100%}
+select.inp{background:#1C1812}
+textarea.inp{height:auto;padding:10px 12px;resize:vertical;line-height:1.7}
+.inp.focus{border-color:#E0B43A;box-shadow:0 0 0 3px rgba(224,180,58,.18)}
+.inp.err{border-color:#EF6461;background:rgba(239,100,97,.06)}
+.inp.ro{border-style:dashed;background:transparent;color:#978C78}
+.inp.ltr{direction:ltr;text-align:right;font-family:'IBM Plex Mono',monospace}
+.hint{font-size:11.5px;color:#978C78;line-height:1.6}
+.errt{font-size:12px;color:#F28683}
+.chk{width:17px;height:17px;accent-color:#E0B43A;margin:0;flex:0 0 auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.kpi{padding:14px 16px;border-radius:16px;background:linear-gradient(127deg,rgba(42,35,25,.9),rgba(22,19,14,.85));border:1px solid rgba(255,232,190,.08);display:flex;flex-direction:column;gap:3px;text-decoration:none;color:inherit}
+.kpi>span{font-size:12px;color:#BDB29E;font-weight:600}
+.kpi>b{font-size:21px;line-height:1.35}
+.kpi>small{font-size:12px;color:#978C78}
+.kpi.gold{background:rgba(224,180,58,.08);border-color:rgba(240,200,80,.3)}
+.tabs{display:flex;gap:4px;padding:0 16px;border-bottom:1px solid rgba(255,232,190,.08);flex-wrap:wrap}
+.tab{height:46px;padding:0 12px;border:0;border-bottom:2px solid transparent;background:transparent;color:#BDB29E;font:600 13.5px 'IBM Plex Sans Arabic',sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.tab[aria-selected=true]{border-bottom-color:#F0C850;color:#F6F1E7;font-weight:700}
+.seg{display:flex;padding:3px;border-radius:12px;background:rgba(255,240,210,.05);border:1px solid rgba(255,232,190,.12)}
+.seg button{height:34px;padding:0 14px;border:0;border-radius:9px;background:transparent;color:#BDB29E;font:600 13px 'IBM Plex Sans Arabic',sans-serif;flex:1;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed=true],.seg button[aria-checked=true],.seg button[aria-selected=true]{background:#F6F1E7;color:#1A1408;font-weight:700}
+.note{display:flex;gap:10px;padding:12px 14px;border-radius:14px;font-size:12.5px;line-height:1.75}
+.note b{color:#F6F1E7}
+.note.warn{background:rgba(242,153,74,.08);border:1px solid rgba(242,153,74,.3);color:#F7DCC2}
+.note.bad{background:rgba(239,100,97,.08);border:1px solid rgba(239,100,97,.32);color:#F6D6D5}
+.note.info{background:rgba(90,169,240,.08);border:1px solid rgba(90,169,240,.3);color:#D6E8FB}
+.note.ok{background:rgba(60,201,138,.08);border:1px solid rgba(60,201,138,.3);color:#D2F3E3}
+.note.neu{background:rgba(255,240,210,.04);border:1px solid rgba(255,232,190,.08);color:#CFC5B2}
+.li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid rgba(255,232,190,.07);font-size:13px}
+.avatar{width:36px;height:36px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;background:rgba(224,180,58,.16);color:#F0C850;flex:0 0 auto}
+.avatar.lg{width:56px;height:56px;border-radius:16px;font-size:19px}
+.avatar.blue{background:rgba(90,169,240,.16);color:#7DBBF4}
+.avatar.teal{background:rgba(57,195,192,.16);color:#5ED3D0}
+.avatar.gold{background:linear-gradient(135deg,#F3D35A,#B8870F);color:#1A1408}
+.bar{height:6px;border-radius:999px;background:rgba(255,240,210,.06);overflow:hidden;display:flex}
+.bar>i{display:block;height:100%}
+.overlay{position:absolute;inset:0;background:rgba(8,6,4,.62);z-index:5}
+.drawer{position:absolute;top:0;bottom:0;left:0;width:460px;max-width:100%;box-sizing:border-box;background:linear-gradient(180deg,#1D1912,#14110C);border-right:1px solid rgba(255,232,190,.12);box-shadow:30px 0 80px rgba(0,0,0,.5);display:flex;flex-direction:column;z-index:6}
+.drawer-h{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid rgba(255,232,190,.08)}
+.drawer-b{flex:1;overflow-y:auto;padding:20px 24px;display:flex;flex-direction:column;gap:16px}
+.drawer-f{display:flex;gap:10px;padding:16px 24px;border-top:1px solid rgba(255,232,190,.08)}
+.modal{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:500px;max-width:calc(100% - 32px);box-sizing:border-box;border-radius:22px;background:linear-gradient(180deg,#241F17,#17130D);border:1px solid rgba(255,232,190,.14);box-shadow:0 30px 80px rgba(0,0,0,.55);padding:24px;display:flex;flex-direction:column;gap:14px;z-index:6}
+.pop{border-radius:20px;background:linear-gradient(180deg,#221D15,#17130D);border:1px solid rgba(255,232,190,.12);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.gauto{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.span2{grid-column:span 2}
+.steps{list-style:none;margin:0;padding:0;display:flex;gap:8px;align-items:center;font-size:13px;flex-wrap:wrap}
+.steps li{display:flex;align-items:center;gap:6px}
+.steps .n{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;border:1px solid rgba(255,232,190,.2);color:#978C78}
+.steps .done .n{background:rgba(60,201,138,.16);border-color:transparent;color:#5FD9A2}
+.steps .now .n{background:#E0B43A;border-color:transparent;color:#1A1408}
+.steps .now{font-weight:700}
+.steps .ln{width:28px;height:2px;background:rgba(255,232,190,.12)}
+.steps .ln.done{background:rgba(60,201,138,.4)}
+.thumb{width:36px;height:36px;border-radius:10px;flex:0 0 36px;background:linear-gradient(135deg,#F2EEE6,#CFC8BA)}
+.mobile{min-height:844px;max-width:520px;margin:0 auto;font-family:'IBM Plex Sans Arabic',sans-serif;color:#F6F1E7;background:radial-gradient(420px 300px at 70% -5%,rgba(224,180,58,.12),transparent 65%),linear-gradient(170deg,#17130D 0%,#0E0B08 100%);display:flex;flex-direction:column}
+.m-head{display:flex;align-items:center;gap:10px;padding:14px 16px}
+.m-main{padding:4px 16px 24px;display:flex;flex-direction:column;gap:14px}
+.mbtn{width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,232,190,.12);background:rgba(255,240,210,.04);color:#EDE5D6;display:flex;align-items:center;justify-content:center;text-decoration:none;flex:0 0 44px}
+.switch{width:40px;height:22px;border-radius:999px;background:rgba(255,240,210,.12);position:relative;flex:0 0 40px;display:inline-block}
+.switch::after{content:"";position:absolute;top:3px;right:3px;width:16px;height:16px;border-radius:50%;background:#978C78}
+.switch.on{background:#E0B43A}
+.switch.on::after{right:auto;left:3px;background:#1A1408}
+.switch.lock{background:rgba(224,180,58,.35)}
+.map{position:relative;background:#1E1A14;overflow:hidden}
+.pin{position:absolute;width:14px;height:14px;border-radius:50%;background:#3CC98A;box-shadow:0 0 0 5px rgba(60,201,138,.2)}
+.pin.o{background:#F2994A;box-shadow:0 0 0 5px rgba(242,153,74,.2)}
+.pin.b{background:#5AA9F0;box-shadow:0 0 0 5px rgba(90,169,240,.2)}
+.pin.g{background:#978C78;box-shadow:0 0 0 5px rgba(151,140,120,.2)}
+:focus-visible{outline:3px solid #F3D35A;outline-offset:2px}
+</style>
+<style>
+body{margin:0;background:#0F0C08}
+[hidden]{display:none!important}
+.sr{align-content:flex-start}
+.sr-main{max-width:1180px;margin:auto;box-sizing:border-box;width:100%}
+.role{display:flex;align-items:center;gap:12px;justify-content:center;padding:10px;background:#1C1812;color:#BDB29E;font:500 12.5px 'IBM Plex Sans Arabic',sans-serif}
+.role .seg button{height:30px}
+:focus-visible{outline:2px solid #F0C850;outline-offset:2px}
+.items{list-style:none;margin:0;padding:0}
+.item{display:grid;grid-template-columns:minmax(0,1fr) 96px 110px;gap:4px 16px;align-items:center;padding:14px 20px;border-top:1px solid rgba(255,232,190,.07)}
+.item.on{background:rgba(224,180,58,.05)}
+.item b{font-size:14px;font-weight:600}
+.q{height:44px;text-align:center;font-weight:700;font-size:16px}
+.val{text-align:left;font-weight:700;font-size:14px}
+.from{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12.5px;color:#CFC5B2;min-height:24px}
+.lnk{border:0;background:none;color:#F0C850;font:600 12.5px 'IBM Plex Sans Arabic',sans-serif;cursor:pointer;padding:6px 8px}
+.wh{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;padding:12px;border-radius:14px;background:rgba(255,240,210,.035)}
+.wh label{display:flex;align-items:center;gap:10px;font-size:12.5px;color:#CFC5B2}
+.wh .q{width:76px;height:38px;font-size:14px}
+.off b,.off .hint{color:#978C78}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.total b{font-size:24px}
+details summary{cursor:pointer;font-size:12.5px;font-weight:600;color:#BDB29E;padding:4px 0}
+.je{display:grid;grid-template-columns:1fr auto auto;gap:8px 14px;font-size:13px;padding-top:8px}
+@media(max-width:560px){.item{grid-template-columns:minmax(0,1fr) 88px;padding:14px}.val{grid-column:1/-1;text-align:right}.sr-main{padding:18px 14px 32px}}
+</style>
+</head>
+<body>
+<div class="role">بتتفرج عليها كـ
+  <div class="seg" role="group" aria-label="الدور"><button aria-pressed="true" data-role="acc">المحاسب</button><button aria-pressed="false" data-role="mgr">المدير</button></div>
+</div>
+<div class="sr"><main class="sr-main">
+  <div class="stack">
+    <nav class="crumb" aria-label="المسار">المشتريات › فواتير الشراء › <bdi dir="ltr" class="mono">PUR-0216</bdi> › مرتجع</nav>
+    <h1 class="h1">مرتجع لمصنع الشرق للخلاطات</h1>
+    <p class="sub">اكتب الكمية اللي هترجع، والمخزن بيتحدد لوحده من المتاح.</p>
+  </div>
+  <div class="split">
+    <section class="card clip grow" aria-labelledby="t"><div class="pad-h"><h2 id="t" class="h2">هترجّع إيه؟</h2></div><ul class="items" id="items"></ul></section>
+    <aside class="aside">
+      <div class="field"><label for="why" class="lbl">السبب <span class="req">*</span></label><textarea id="why" class="inp" rows="2" placeholder="مثلًا: ٦ سيفون وصلوا الكبّاس فيهم مكسور"></textarea></div>
+      <section class="card hi pad stack g8">
+        <div class="total"><span class="sb">هيتخصم من المورد</span><b><span id="sum">٠</span> <small class="fs12 muted">ج.م</small></b></div>
+        <span class="hint" id="parts"></span>
+        <details id="jd"><summary>شوف القيد</summary><div class="je" id="je"></div></details>
+      </section>
+      <button class="btn p lg w" id="go"></button>
+      <button class="btn w" id="draft">احفظ مسودة</button>
+      <span class="hint" id="next" role="status"></span>
+    </aside>
+  </div>
+</main></div>
+<script>
+const items=[
+ {n:'سيفون مدفون «سلِم»',bought:40,price:620,avg:614,wh:[['القاهرة',18],['السادات',5]]},
+ {n:'شطّاف «أكوا»',bought:300,price:82,avg:82,wh:[['القاهرة',210],['السادات',40]]},
+ {n:'خلاط حوض كروم «نايل»',bought:60,price:350,avg:352,wh:[]}].map(i=>({...i,split:i.wh.map(()=>0),open:false,typed:''}));
+const ar=(x,d=0)=>x.toLocaleString('ar-EG',{minimumFractionDigits:d,maximumFractionDigits:2});
+const num=t=>{const v=Number(String(t).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[٬,]/g,'').replace('٫','.'));return t!==''&&v>=0?v:0};
+const held=i=>i.wh.reduce((a,w)=>a+w[1],0), max=i=>Math.min(i.bought,held(i)), qty=i=>i.split.reduce((a,b)=>a+b,0);
+let role='acc';
+const share=(i,q)=>{let left=q;i.split=i.wh.map(w=>{const t=Math.min(left,w[1]);left-=t;return t})};
+const wrong=i=>num(i.typed)>max(i)?`ينفع يرجع ${ar(max(i))} بس`:i.split.some((s,k)=>s>i.wh[k][1])?'أكتر من المتاح في المخزن':'';
+function render(){
+  const keep=document.activeElement?.dataset?.k;
+  const ul=document.getElementById('items');ul.innerHTML='';
+  items.forEach((i,x)=>{
+    const li=document.createElement('li'),q=qty(i),bad=wrong(i),off=!i.wh.length;
+    li.className='item'+(q?' on':'')+(off?' off':'');
+    li.innerHTML=`<div class="stack"><b>${i.n}</b><span class="hint">${off?'مفيش منه في أي مخزن دلوقتي':`اتشرى ${ar(i.bought)} بسعر ${ar(i.price)} · متاح ${ar(held(i))}`}</span></div>`+
+     (off?'<span></span><span></span>':`<input class="inp q ${bad?'err':''}" inputmode="decimal" placeholder="٠" aria-label="هترجّع من ${i.n}" data-k="m${x}" value="${i.typed}"><span class="val">${q?ar(q*i.price):''}</span>`+
+     (bad?`<div class="from"><span class="errt" role="alert">${bad}</span></div>`:q?`<div class="from"><span>هتطلع: ${i.split.map((s,k)=>s?`<b class="fs12">${ar(s)} من ${i.wh[k][0]}</b>`:'').filter(Boolean).join(' + ')}</span>${i.wh.length>1?`<button class="lnk" aria-expanded="${i.open}" data-t="${x}" data-k="t${x}">${i.open?'اقفل':'غيّر المخزن'}</button>`:''}</div>`:'')+
+     (i.open&&(q||bad)?`<div class="wh">${i.wh.map((w,k)=>`<label>${w[0]}<input class="inp q ${i.split[k]>w[1]?'err':''}" inputmode="decimal" data-w="${x},${k}" data-k="w${x}-${k}" value="${i.split[k]?ar(i.split[k]):''}" placeholder="٠"><span class="hint">من ${ar(w[1])}</span></label>`).join('')}</div>`:''));
+    ul.append(li)});
+  const net=items.reduce((a,i)=>a+qty(i)*i.price,0),tax=Math.round(net*14)/100,cost=items.reduce((a,i)=>a+qty(i)*i.avg,0),diff=net-cost;
+  sum.textContent=ar(net+tax);parts.textContent=net?`البضاعة ${ar(net)} + ضريبة ${ar(tax)}`:'اكتب كمية لصنف واحد على الأقل';jd.hidden=!net;
+  const r=(a,d,c)=>`<span>${a}</span><b>${d?ar(d):'—'}</b><b>${c?ar(c):'—'}</b>`;
+  je.innerHTML='<span class="muted">الحساب</span><span class="muted">مدين</span><span class="muted">دائن</span>'+r('مصنع الشرق للخلاطات',net+tax)+r('المخزون',0,cost)+r('ضريبة المشتريات',0,tax)+(diff?r('فروقات مرتجعات الشراء',diff<0?-diff:0,diff>0?diff:0):'');
+  const why_=why.value.trim(),bad=items.some(wrong),ok=net&&why_&&!bad;
+  go.textContent=role==='mgr'?'أكّد المرتجع واطبع الإذن':'احفظ وابعت للتأكيد';go.disabled=!ok;draft.hidden=role!=='mgr';draft.disabled=!net||bad;
+  next.textContent=bad?'صلّح الكمية المكتوبة بالأحمر الأول.':!net?'':!why_?'فاضل تكتب السبب.':role==='mgr'?'البضاعة هتخرج من المخزون، وأمين كل مخزن هيوصله إذن الصرف بتاعه.':'المدير هيوصله إشعار. المخزون والحساب مش هيتغيروا غير لما يأكد.';
+  if(keep){const e=document.querySelector(`[data-k="${keep}"]`);if(e){e.focus();if(e.setSelectionRange)e.setSelectionRange(e.value.length,e.value.length)}}
+}
+document.addEventListener('input',e=>{const d=e.target.dataset;
+  if(d.w){const[x,k]=d.w.split(',').map(Number);items[x].split[k]=num(e.target.value);items[x].typed=qty(items[x])?ar(qty(items[x])):''}
+  else if(d.k){const i=items[+d.k.slice(1)];i.typed=e.target.value;share(i,Math.min(num(i.typed),max(i)))}
+  render()});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.t){items[b.dataset.t].open=!items[b.dataset.t].open;render()}
+  if(b.dataset.role){role=b.dataset.role;document.querySelectorAll('[data-role]').forEach(o=>o.setAttribute('aria-pressed',o===b));render()}});
+render();
+</script>
+</body></html>

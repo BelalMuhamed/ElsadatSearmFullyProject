@@ -13,6 +13,7 @@ ERP for a sanitary-ware manufacturer: sales/purchases, multi-warehouse inventory
 | **Change log** (explanation of every change) | `Docs/docs/refactor/README.md` — one section per session code |
 | UI contract (text) | `Docs/docs/ui/README.md`, `Docs/docs/ui/SCREENS.md`, `Docs/docs/ui/screens/<Name>.dc.html` |
 | UI contract (visual) | `Docs/design/screenshots/<Name>.png` (you can view these), `Docs/design/preview/index.html` (open in a browser) |
+| Screens designed after the handoff | `Docs/docs/ui/added/*.html` (they win over the original screen) |
 | Design tokens | `Docs/docs/ui/sr-tokens.css` (same as `Docs/design/sr.css`) |
 | Requirements | `Docs/docs/requirements/` and `Docs/docs/inputs/` (customer stories PDF, `BACKEND_MODULE_ANALYSIS.md` — older analysis, the plan supersedes it) |
 | **Frontend** (`FRONTEND`) | `Frontend/sadat-erp/` (new Angular app, D47) |
@@ -140,6 +141,7 @@ Secrets (JWT key, connection string `ConnectionStrings:con`, seed password) come
 - **D162–D163 (M5-S6)** A new plumber gets a login from «اعمله حساب» in their file, not from the add form; «+ مستخدم جديد ← سبّاك» opens the file after adding (D162 a). Logins for many plumbers at once: pick them in the list, `POST /api/plumbers/accounts` (up to 500, one transaction, a result per plumber) (D163 b).
 - **D15, D164–D167 (M6-S1)** Purchases before sales (D15 a). A purchase invoice takes its `PUR-` number only when confirmed; a draft has none and is really deleted; the same rule for `INV-` in M7 (D164 b). The difference between the purchase price and the average cost, on a return or a cancellation, goes to a new system account «فروقات مرتجعات الشراء»; stock still leaves at the average (D165 a). Confirming an invoice or a return is a sensitive permission no category starts with (D166 a). M6-S3 is split: confirm/cancel/details, then returns/printing (D167 a).
 - **D168–D169 (M6-S1)** The supplier's invoice number is optional; a repeated one for the same supplier warns, never blocks (D168). An invoice may be received into several warehouses, each line split over them, and what is allocated must equal the line's quantity: a short delivery means editing the draft before confirming (D169).
+- **D170–D173 (M6-S1)** M6 contract approved: entries are dated the confirmation day, the same product may repeat in an invoice with a warning, a keeper opens their warehouse's slip without prices or any permission (D170 a). A confirmed purchase return can be cancelled through an approval; the goods come back at the cost they left at (D171 b). A return may take goods from several warehouses: the user types one quantity and the system suggests the split, the warehouse boxes stay folded (D172 b, prototype `Docs/docs/ui/added/PurchaseReturn.html`). The accountant prepares a return draft and a `Purchases.Returns.Confirm`▲ holder confirms it (D173 b).
 - **Hosting** Azure (Azure Managed Redis in prod). Dev: API + Redis on the same machine (Redis in Docker/WSL).
 
 ## Mandatory coding rules (every touched method complies — no grandfathering)

@@ -1,13 +1,13 @@
 # Sadat Searm ERP — Project Context
-_Last updated: 2026-12-23 (M6-S1: contract written, waiting for Belal's review) · Read this first in any new session · Update it with `/handoff` at the end of every session._
+_Last updated: 2026-12-23 (M6-S1 closed, M6-S2 explained) · Read this first in any new session · Update it with `/handoff` at the end of every session._
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
-- **Step:** M6-S1 (purchases contract) — `Docs/docs/contracts/M6.md` written, no code.
-- **Done in this step:** decisions D15, D164–D169 recorded; M6 re-planned as 7 sessions (S2–S4 backend, S5–S7 frontend); `CLAUDE.md` rule: after any code, list every change and why for Belal's review.
-- **In progress / next part:** Belal answers the 6 review points in M6.md §4 → fix the contract, mark it approved, close M6-S1, then explain M6-S2 (tables + draft) before coding.
+- **Step:** M6-S2 (purchase tables and draft, backend) — explained, not started; the contract `Docs/docs/contracts/M6.md` is approved.
+- **Done in this step:** nothing yet.
+- **In progress / next part:** wait for Belal's OK on M6-S2 (README › M6-S2 lists its 6 parts), then part 1: entities + migration + permissions. Stop the API on 5036 first. After coding, list every changed file and why (CLAUDE.md rule).
 - **Demo data on the dev DB (D139):** products `NL-200` (min 20) and `SF-110` (min 10), warehouses مخزن السادات and مخزن القاهرة, opening stock `JE-0002`, transfer `TR-0001`, plus what Belal added while testing.
 - **Uncommitted changes:** none, except Belal's `Frontend/sadat-erp/angular.json` (`analytics: false`) — never commit it.
-- **Decisions taken in this step:** D15 a, D164 b, D165 a, D166 a, D167 a, D168, D169 (2026-12-23).
+- **Decisions taken in this step:** none yet (M6-S1: D15, D164–D173).
 - **Gotcha:** run the frontend test suite alone: next to `dotnet test` its specs hit the 5 s timeout and dozens fail. An API on 5036 locks the Debug `bin`: build/test with `--artifacts-path <scratchpad>/artifacts`; `dotnet test` on the `.slnx` does not build `AlSadat-Seram.Api`, so run `dotnet build` too. Migrations with `--configuration Release`. `dotnet run` without a launch profile is Production → old DB; use `--launch-profile http`. Frontend: `npx ng serve --port 4400 --host 127.0.0.1`. Dev DB = `SadatSearmErp` on `.\SQLEXPRESS` (Windows login; `sqlcmd -I` for writes, filtered indexes). `Category.*` message keys belong to permission categories — product categories use `ProductCategory.*`. A DB check without a harness: a temporary xunit test on the dev DB inside a rolled-back transaction (fake `ICurrentUserService`/`ILocalizationService`), deleted after.
 - **Open questions:** Sales-invoice confirm/cancel points were never run on a database (the old flow stops at the posted-entry guard, D112) — test in M7. Hosting: Huawei Cloud Egypt instead of Azure — not decided, revisit at the deploy session. `TaxCard` = "14" stays on purpose (D102). The design writes account codes without dots (`1101`); we keep D9 (dotted).
 
@@ -232,6 +232,10 @@ Plan: `Docs/docs/refactor/PLAN.md` (online original: https://claude.ai/artifact/
 | 2026-12-23 | **D167** (M6-S1) M6-S3 split in two (a) | each money/stock part reviewed alone | one big session |
 | 2026-12-23 | **D168** (M6-S1) supplier invoice number optional, repeated = warning | not every supplier numbers his papers | required and unique |
 | 2026-12-23 | **D169** (M6-S1) one invoice into several warehouses, fully allocated | goods go where they are needed; a short delivery is fixed in the draft | one warehouse per invoice |
+| 2026-12-23 | **D170** (M6-S1) contract review points 1, 2, 6 as proposed (a) | entry on the confirmation day, repeated product allowed, keeper slip without prices | see M6.md §4 |
+| 2026-12-23 | **D171** (M6-S1) a confirmed purchase return is cancelled through an approval (b) | a wrong return needs a clean undo | no cancel, buy the goods again |
+| 2026-12-23 | **D172** (M6-S1) a return takes goods from several warehouses, split suggested (b) | goods may be spread; the screen stays one box per product | one warehouse per return |
+| 2026-12-23 | **D173** (M6-S1) the accountant drafts a return, the manager confirms (b) | managers don't have time to type returns | only the confirmer makes it |
 
 ## Pending decisions (decide when their module comes)
 D6 BackgroundService jobs · D12 HR questions · D13 loyalty cash expense account · D14 warranty duration · D15 purchases before sales.
@@ -385,3 +389,4 @@ Order: F0 → F1 → F2+F3 → F4+F5+F6 → F7+F8 → (F9 in M1; F10–F15 wired
 - 2026-12-22 (Claude Code) — M5-S4 done and confirmed by Belal: customers list, file, imports; swapped Arabic letters accepted and governorate/city lists in the import templates (`features/customers`, `ImportList.cs`, `PartyRegions.cs`). Backend 557/557, frontend 398/398. Next: M5-S5.
 - 2026-12-22 (Claude Code) — M5-S5 closed and confirmed by Belal: screens 28 and 29, suppliers and balances imports (`features/suppliers`). Frontend 413/413, backend unchanged. Commit `dee96a8`. Next: M5-S6.
 - 2026-12-23 (Claude Code) — M5-S6 closed and confirmed by Belal, and M5 with it: plumbers list, file, import, bulk logins (`features/plumbers`, `POST /api/plumbers/accounts`), «+ مستخدم جديد» for customer and plumber. Backend 561/561, frontend 425/425. Commit `da8b361`. Next: M6-S1.
+- 2026-12-23 (Claude Code) — M6-S1 closed: purchases contract approved (`Docs/docs/contracts/M6.md`, D15, D164–D173), M6 in 7 sessions, return-screen prototype (`Docs/docs/ui/added/PurchaseReturn.html`). No code. Next: M6-S2.
