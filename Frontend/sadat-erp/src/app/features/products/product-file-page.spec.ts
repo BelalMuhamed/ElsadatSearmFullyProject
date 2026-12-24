@@ -131,6 +131,35 @@ describe('ProductFilePage (screen 32)', () => {
     expect(text(root())).not.toContain('عدّل المنتج');
   });
 
+  describe('a purchase on the card', () => {
+    const bought = () => {
+      const answer = card();
+      const [first, ...rest] = answer.lines.items;
+      return ok({ ...answer, lines: { ...answer.lines, items: [{ ...first, document: { kind: 'PurchaseInvoice', id: 40 } }, ...rest] } });
+    };
+    const links = () => all('tbody a').map((link) => link.getAttribute('href'));
+
+    it('opens the invoice for who may view it', async () => {
+      held.add('Purchases.Invoices.View');
+      await open('/stores/products/12');
+      cardCall(1).flush(bought());
+      await settle();
+      expect(links()).toEqual(['/purchases/invoices/40']);
+    });
+
+    it.each([
+      [true, ['/purchases/invoices/40/receipts/1']],
+      [false, []],
+    ])('without that permission: keeper of the warehouse = %s', async (isMine, expected) => {
+      await open('/stores/products/12');
+      cardCall(1).flush(bought());
+      await settle();
+      backend.expectOne((request) => request.url === '/api/lookups/warehouses').flush(ok([{ id: 1, name: 'السادات', isMine }]));
+      await settle();
+      expect(links()).toEqual(expected);
+    });
+  });
+
   it('picking another warehouse reads its card for the same days', async () => {
     await open('/stores/products/12?from=2026-10-01&to=2026-10-19');
     cardCall(1).flush(ok(card()));

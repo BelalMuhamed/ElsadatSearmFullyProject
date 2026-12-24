@@ -120,6 +120,13 @@ describe('ApprovalsPage (screen 9)', () => {
     await settle();
   }
 
+  it('a cancel request opens its invoice, for who may view it', async () => {
+    const cancel = request(3, { type: approvalType.purchaseInvoiceCancel, link: { kind: 'PurchaseInvoice', id: '40', name: 'PUR-0012' } });
+    held.add('Purchases.Invoices.View');
+    await open([cancel]);
+    expect(rows()[0].querySelector('a.title')!.getAttribute('href')).toBe('/purchases/invoices/40');
+  });
+
   it('lists what waits for me: who, why, since when, and the tabs with something in them', async () => {
     await open([request(1, { isSensitive: true }), forgotten], '', summary(2, 1));
     expect(all('[role=tab]').map(clean)).toEqual(['الكل ٢', 'صلاحيات وكلمات مرور ٢']);

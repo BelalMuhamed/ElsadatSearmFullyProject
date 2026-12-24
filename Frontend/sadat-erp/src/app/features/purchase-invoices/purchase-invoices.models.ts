@@ -20,7 +20,8 @@ export interface PurchaseInvoiceRow {
   readonly supplierInvoiceNumber: string | null;
   /** The date on the supplier's paper, or the day it was entered. */
   readonly date: IsoDay;
-  readonly totalAmount: number;
+  /** Null without the prices permission (D174). */
+  readonly totalAmount: number | null;
   /** The warehouses that received it; empty for a draft. */
   readonly warehouses: readonly string[];
   readonly status: PurchaseInvoiceStatus;
@@ -31,8 +32,9 @@ export interface PurchaseInvoiceRow {
 
 /** The tiles: they follow the supplier, warehouse and period, not the status or the search. */
 export interface PurchaseInvoiceSummary {
-  readonly draft: { readonly count: number; readonly total: number };
-  readonly confirmed: { readonly count: number; readonly total: number };
+  /** `total` is null without the prices permission (D174). */
+  readonly draft: { readonly count: number; readonly total: number | null };
+  readonly confirmed: { readonly count: number; readonly total: number | null };
   readonly cancelPending: { readonly count: number };
   readonly cancelled: { readonly count: number };
 }
@@ -42,7 +44,7 @@ export interface PurchaseInvoiceList {
   readonly summary: PurchaseInvoiceSummary;
 }
 
-/** A line of `GET /api/purchase-invoices/{id}`, what the form reads of it. */
+/** A line of `GET /api/purchase-invoices/{id}`. Every amount is null without the prices permission (D174). */
 export interface PurchaseInvoiceLine {
   readonly id: number;
   readonly productId: number;
@@ -50,12 +52,34 @@ export interface PurchaseInvoiceLine {
   readonly productName: string;
   readonly productIsActive: boolean;
   readonly quantity: number;
-  readonly unitPrice: number;
+  readonly unitPrice: number | null;
   readonly discountType: DiscountType | null;
   readonly discountValue: number | null;
+  readonly discountAmount: number | null;
+  /** After the line's discount, before the invoice's. */
+  readonly lineTotal: number | null;
+  /** Where it was received; empty for a draft. */
+  readonly receipts: readonly { readonly warehouseId: number; readonly warehouseName: string; readonly quantity: number }[];
 }
 
-/** `GET /api/purchase-invoices/{id}`, what the form reads of it; the details page adds the rest (M6-S6). */
+/** What happened to an invoice, in the timeline. */
+export type PurchaseEvent = 'Created' | 'Edited' | 'Confirmed' | 'CancelRequested' | 'CancelRejected' | 'Cancelled';
+
+/** What I may do now, and why not; the reason is already in my language. */
+export interface PurchaseInvoiceActions {
+  readonly canEdit: boolean;
+  readonly editBlockedReason: string | null;
+  readonly canDelete: boolean;
+  readonly deleteBlockedReason: string | null;
+  readonly canConfirm: boolean;
+  readonly confirmBlockedReason: string | null;
+  readonly canCancel: boolean;
+  readonly cancelBlockedReason: string | null;
+  readonly canRequestCancel: boolean;
+  readonly requestCancelBlockedReason: string | null;
+}
+
+/** `GET /api/purchase-invoices/{id}` (contract M6 §2.4). Every amount is null without the prices permission (D174). */
 export interface PurchaseInvoiceDetails {
   readonly id: number;
   readonly number: string | null;
@@ -67,9 +91,23 @@ export interface PurchaseInvoiceDetails {
   readonly discountType: DiscountType | null;
   readonly discountValue: number | null;
   readonly vatRate: number;
+  readonly linesTotal: number | null;
+  readonly discountAmount: number | null;
+  readonly vatAmount: number | null;
+  readonly totalAmount: number | null;
   readonly note: string | null;
+  readonly cancelReason: string | null;
+  /** The cancel request that waits for an answer. */
+  readonly cancelPending: { readonly reason: string; readonly requestedBy: string | null; readonly requestedAt: string } | null;
   readonly lines: readonly PurchaseInvoiceLine[];
-  readonly actions: { readonly canEdit: boolean; readonly editBlockedReason: string | null; readonly canDelete: boolean };
+  readonly entries: readonly {
+    readonly number: string;
+    readonly date: IsoDay;
+    readonly description: string;
+    readonly link: { readonly kind: string; readonly id: string };
+  }[];
+  readonly timeline: readonly { readonly event: PurchaseEvent; readonly at: string; readonly by: string | null; readonly note: string | null }[];
+  readonly actions: PurchaseInvoiceActions;
   readonly rowVersion: string;
 }
 
@@ -91,6 +129,66 @@ export interface SavePurchaseLine {
   readonly unitPrice: number | null;
   readonly discountType: DiscountType | null;
   readonly discountValue: number | null;
+}
+
+// ---- Receiving (screen 24, contract M6 §2.3) -----------------------------------------------------
+
+/** How much of a line a warehouse receives. */
+export interface PurchaseReceipt {
+  readonly lineId: number;
+  readonly warehouseId: number;
+  readonly quantity: number;
+}
+
+/** A product in a warehouse before and after the receipt. */
+export interface PurchaseStockChange {
+  readonly productId: number;
+  readonly incoming: number;
+  readonly quantityBefore: number;
+  readonly quantityAfter: number;
+  readonly avgCostBefore: number;
+  readonly avgCostAfter: number;
+}
+
+/** What confirming with this split would do. Nothing is written. */
+export interface PurchaseConfirmPreview {
+  readonly isComplete: boolean;
+  readonly warehouses: readonly {
+    readonly warehouseId: number;
+    readonly warehouseName: string;
+    readonly keepers: readonly string[];
+    /** Deactivated, or under a count. */
+    readonly blockedReason: string | null;
+    readonly products: readonly PurchaseStockChange[];
+  }[];
+  /** Only once every line has its warehouses. */
+  readonly entry: {
+    readonly lines: readonly { readonly accountName: string; readonly note: string | null; readonly debit: number | null; readonly credit: number | null }[];
+    readonly totalDebit: number;
+    readonly totalCredit: number;
+  } | null;
+  readonly duplicateOf: SupplierNumberUse | null;
+}
+
+export interface ConfirmedPurchase {
+  readonly id: number;
+  readonly number: string;
+  readonly journalEntryNumber: string;
+}
+
+/** A warehouse's receipt slip, without prices (`GET …/{id}/receipts/{warehouseId}`); a product is on one row. */
+export interface PurchaseReceiptSlip {
+  readonly invoiceId: number;
+  readonly number: string;
+  readonly warehouseId: number;
+  readonly warehouseName: string;
+  readonly supplierName: string;
+  readonly supplierInvoiceNumber: string | null;
+  readonly confirmedAt: string;
+  readonly confirmedBy: string | null;
+  readonly isCancelled: boolean;
+  readonly totalQuantity: number;
+  readonly lines: readonly { readonly productId: number; readonly productCode: string; readonly productName: string; readonly quantity: number }[];
 }
 
 /** A supplier to pick (`GET /api/lookups/suppliers`). */
@@ -143,6 +241,7 @@ export interface PurchaseLinesPreview extends ImportPreview {
 export const MAX_PURCHASE_LINES = 500;
 export const SUPPLIER_NUMBER_MAX = 50;
 export const PURCHASE_NOTE_MAX = 500;
+export const CANCEL_REASON_MAX = 500;
 
 /** The draft was confirmed, or deleted, by someone else. */
 export const PurchaseErrors = { notDraft: 'Purchase.NotDraft', notFound: 'Purchase.NotFound' } as const;

@@ -1,0 +1,132 @@
+// One purchase invoice (M6-S6): not in the design; the layout of screen 23, read-only.
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-inline-size: 0;
+}
+
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 16px;
+  align-items: start;
+}
+
+.main,
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-inline-size: 0;
+}
+
+.link {
+  color: var(--sr-gold);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.code {
+  font-family: var(--sr-font-mono);
+  white-space: nowrap;
+}
+
+.dim {
+  color: var(--sr-text-dim);
+  font-size: 12.5px;
+}
+
+.said {
+  margin: 0;
+  color: var(--sr-text-soft);
+  font-size: 12.5px;
+  overflow-wrap: anywhere;
+}
+
+.pairs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+
+  div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  dt {
+    color: var(--sr-text-dim);
+  }
+
+  dd {
+    margin: 0;
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+
+  .net {
+    padding-block-start: 10px;
+    border-block-start: 1px solid var(--sr-line);
+
+    dt {
+      color: var(--sr-text);
+      font-weight: 700;
+    }
+
+    dd {
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    small {
+      color: var(--sr-text-muted);
+      font-size: 12px;
+      font-weight: 400;
+    }
+  }
+}
+
+.rows,
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rows li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.rows small {
+  display: block;
+  color: var(--sr-text-muted);
+  font-size: 12px;
+}
+
+.timeline li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-inline-start: 14px;
+  border-inline-start: 2px solid var(--sr-line-strong);
+}
+
+@media (max-width: 1100px) {
+  .body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

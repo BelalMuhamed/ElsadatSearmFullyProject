@@ -35,6 +35,7 @@ const openers: Readonly<Record<string, Opener>> = {
   Warehouse: { permission: InventoryPermissions.warehousesView, target: () => ({ commands: ['/stores/warehouses'], queryParams: { inactive: 'true' } }) },
   Customer: { permission: SalesPermissions.customersView, target: (id) => ({ commands: ['/sales/customers', id] }) },
   Supplier: { permission: PurchasesPermissions.suppliersView, target: (id) => ({ commands: ['/purchases/suppliers', id] }) },
+  PurchaseInvoice: { permission: PurchasesPermissions.invoicesView, target: (id) => ({ commands: ['/purchases/invoices', id] }) },
   Plumber: { permission: LoyaltyPermissions.plumbersView, target: (id) => ({ commands: ['/loyalty/plumbers', id] }) },
   ApprovalRequest: { permission: null, target: () => ({ commands: ['/approvals'] }) },
 };

@@ -29,7 +29,8 @@
     <span i18n="@@purchase.lockedNote">الفاتورة دي مبقتش مسودة، فمينفعش تتعدل.</span>
     {{ invoice()?.actions?.editBlockedReason }}
   </sr-note>
-  <div>
+  <div class="links">
+    <a srButton variant="primary" [routerLink]="['/purchases/invoices', invoice()?.id]" i18n="@@purchase.open">افتح الفاتورة</a>
     <a srButton routerLink="/purchases/invoices" i18n="@@purchase.back">كل فواتير الشراء</a>
   </div>
 } @else if (!ready()) {
@@ -337,9 +338,21 @@
           >
         }
 
+        @if (canConfirm()) {
+          <button
+            srButton
+            variant="primary"
+            size="lg"
+            block
+            type="button"
+            [loading]="busy() === 'confirm'"
+            (click)="save('confirm')"
+            i18n="@@purchase.saveAndConfirm"
+          >احفظ وأكّد</button>
+        }
         <button
           srButton
-          variant="primary"
+          [variant]="canConfirm() ? 'secondary' : 'primary'"
           size="lg"
           block
           type="button"

@@ -85,6 +85,11 @@ export class ProfilePreferences {
       hint: $localize`:@@preferences.transferHint:بضاعة اتحوّلت لمخزن إنت أمينه`,
     },
     {
+      type: NotificationType.purchaseReceived,
+      label: $localize`:@@preferences.purchase:بضاعة مشتريات وصلت مخزنك`,
+      hint: $localize`:@@preferences.purchaseHint:فاتورة شراء اتأكدت على مخزن إنت أمينه`,
+    },
+    {
       type: NotificationType.stockCountReady,
       label: $localize`:@@preferences.count:جرد مستني الاعتماد`,
       hint: $localize`:@@preferences.countHint:كل أصناف الجرد اتعدّت`,

@@ -15376,11 +15376,11 @@
     </unit>
     <unit id="purchase.listNote">
       <notes>
-        <note category="location">src/app/features/purchase-invoices/purchase-invoices-page.html:126,128</note>
+        <note category="location">src/app/features/purchase-invoices/purchase-invoices-page.html:130,132</note>
       </notes>
       <segment>
-        <source>التعديل والمسح للمسودة بس. المؤكدة رقمها ثابت ومبتتعدلش.</source>
-        <target>Only drafts can be edited or deleted. A confirmed invoice keeps its number and never changes.</target>
+        <source>التعديل والمسح للمسودة بس. المؤكدة بتتلغي من صفحتها.</source>
+        <target>Only drafts are edited or deleted. A confirmed invoice is cancelled from its page.</target>
       </segment>
     </unit>
     <unit id="purchase.confirmed">
@@ -15430,11 +15430,12 @@
     </unit>
     <unit id="purchase.draftOf">
       <notes>
-        <note category="location">src/app/features/purchase-invoices/purchase-invoices-page.ts:167</note>
+        <note category="location">src/app/features/purchase-invoices/purchase-details-page.ts:80</note>
+        <note category="location">src/app/features/purchase-invoices/purchase-invoices-page.ts:163</note>
       </notes>
       <segment>
-        <source>مسودة <ph id="0" equiv="supplier" disp="row.supplierName"/></source>
-        <target>Draft for <ph id="0" equiv="supplier" disp="row.supplierName"/></target>
+        <source>مسودة <ph id="0" equiv="supplier" disp="invoice.supplier.name"/></source>
+        <target>Draft for <ph id="0" equiv="supplier" disp="invoice.supplier.name"/></target>
       </segment>
     </unit>
     <unit id="purchase.supplierPaper">
@@ -15507,6 +15508,675 @@
       <segment>
         <source><ph id="0" equiv="count" disp="n"/> سطر</source>
         <target><ph id="0" equiv="count" disp="n"/> lines</target>
+      </segment>
+    </unit>
+    <unit id="route.purchaseConfirm">
+      <notes>
+        <note category="location">src/app/app.routes.ts:150</note>
+      </notes>
+      <segment>
+        <source>تأكيد واستلام فاتورة شراء</source>
+        <target>Confirm and receive a purchase invoice</target>
+      </segment>
+    </unit>
+    <unit id="route.purchaseReceipt">
+      <notes>
+        <note category="location">src/app/app.routes.ts:152</note>
+        <note category="location">src/app/features/purchase-invoices/purchase-receipt-page.ts:81</note>
+        <note category="location">src/app/features/purchase-invoices/purchase-receipt-page.ts:84</note>
+      </notes>
+      <segment>
+        <source>إذن استلام</source>
+        <target>Receipt slip</target>
+      </segment>
+    </unit>
+    <unit id="route.purchase">
+      <notes>
+        <note category="location">src/app/app.routes.ts:153</note>
+        <note category="location">src/app/features/purchase-invoices/purchase-details-page.ts:76</note>
+      </notes>
+      <segment>
+        <source>فاتورة شراء</source>
+        <target>Purchase invoice</target>
+      </segment>
+    </unit>
+    <unit id="preferences.purchase">
+      <notes>
+        <note category="location">src/app/features/me/profile-preferences.ts:89</note>
+      </notes>
+      <segment>
+        <source>بضاعة مشتريات وصلت مخزنك</source>
+        <target>Purchased goods for your warehouse</target>
+      </segment>
+    </unit>
+    <unit id="preferences.purchaseHint">
+      <notes>
+        <note category="location">src/app/features/me/profile-preferences.ts:90</note>
+      </notes>
+      <segment>
+        <source>فاتورة شراء اتأكدت على مخزن إنت أمينه</source>
+        <target>A purchase invoice was confirmed into a warehouse you keep</target>
+      </segment>
+    </unit>
+    <unit id="purchase.cancelTitle">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-cancel.ts:18</note>
+      </notes>
+      <segment>
+        <source>تلغي الفاتورة <ph id="0" equiv="number" disp="number"/>؟</source>
+        <target>Cancel invoice <ph id="0" equiv="number" disp="number"/>?</target>
+      </segment>
+    </unit>
+    <unit id="purchase.cancelStock">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-cancel.ts:20</note>
+      </notes>
+      <segment>
+        <source>البضاعة هتخرج من <ph id="0" equiv="warehouses" disp="warehouses"/>.</source>
+        <target>The goods leave <ph id="0" equiv="warehouses" disp="warehouses"/>.</target>
+      </segment>
+    </unit>
+    <unit id="purchase.cancelEntry">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-cancel.ts:21</note>
+      </notes>
+      <segment>
+        <source>هيتسجل قيد عكسي بتاريخ النهارده، والقيد الأصلي هيفضل زي ما هو.</source>
+        <target>A reversing entry is posted today; the original entry stays as it is.</target>
+      </segment>
+    </unit>
+    <unit id="purchase.cancelFinal">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-cancel.ts:22</note>
+      </notes>
+      <segment>
+        <source>الفاتورة الملغاة مبترجعش مؤكدة تاني.</source>
+        <target>A cancelled invoice can’t be confirmed again.</target>
+      </segment>
+    </unit>
+    <unit id="purchase.cancelButton">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-cancel.ts:24</note>
+        <note category="location">src/app/features/purchase-invoices/purchase-details-page.html:34,35</note>
+      </notes>
+      <segment>
+        <source>إلغاء الفاتورة</source>
+        <target>Cancel the invoice</target>
+      </segment>
+    </unit>
+    <unit id="purchase.cancelDone">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-cancel.ts:33</note>
+      </notes>
+      <segment>
+        <source>الفاتورة <ph id="0" equiv="number" disp="number"/> اتلغت، والقيد العكسي <ph id="1" equiv="entry" disp="reversalNumber"/>.</source>
+        <target>Invoice <ph id="0" equiv="number" disp="number"/> was cancelled, with reversing entry <ph id="1" equiv="entry" disp="reversalNumber"/>.</target>
+      </segment>
+    </unit>
+    <unit id="purchase.requestTitle">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-cancel.ts:40</note>
+      </notes>
+      <segment>
+        <source>تطلب إلغاء الفاتورة <ph id="0" equiv="number" disp="number"/>؟</source>
+        <target>Ask to cancel invoice <ph id="0" equiv="number" disp="number"/>?</target>
+      </segment>
+    </unit>
+    <unit id="purchase.requestText">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-cancel.ts:41</note>
+      </notes>
+      <segment>
+        <source>الطلب هيروح لمركز الموافقات. المخزون والحسابات مش هيتغير فيهم حاجة لحد ما يتوافق عليه.</source>
+        <target>The request goes to the approvals center. Stock and accounts don’t change until it is approved.</target>
+      </segment>
+    </unit>
+    <unit id="purchase.requestButton">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-cancel.ts:42</note>
+        <note category="location">src/app/features/purchase-invoices/purchase-details-page.html:44,48</note>
+      </notes>
+      <segment>
+        <source>اطلب إلغاء</source>
+        <target>Ask to cancel</target>
+      </segment>
+    </unit>
+    <unit id="purchase.requestDone">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-cancel.ts:51</note>
+      </notes>
+      <segment>
+        <source>طلب إلغاء الفاتورة <ph id="0" equiv="number" disp="number"/> اتبعت.</source>
+        <target>The request to cancel invoice <ph id="0" equiv="number" disp="number"/> was sent.</target>
+      </segment>
+    </unit>
+    <unit id="purchase.confirmHeading">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-confirm-page.html:1,2</note>
+      </notes>
+      <segment>
+        <source>أكّد واستلم فاتورة الشراء</source>
+        <target>Confirm and receive the purchase invoice</target>
+      </segment>
+    </unit>
+    <unit id="purchase.backToDraft">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-confirm-page.html:3,7</note>
+      </notes>
+      <segment>
+        <source>رجوع للمسودة</source>
+        <target>Back to the draft</target>
+      </segment>
+    </unit>
+    <unit id="purchase.alreadyConfirmed">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-confirm-page.html:19,21</note>
+      </notes>
+      <segment>
+        <source>الفاتورة دي مبقتش مسودة، فمفيش حاجة تتأكد.</source>
+        <target>This invoice is no longer a draft, so there is nothing to confirm.</target>
+      </segment>
+    </unit>
+    <unit id="purchase.open">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-confirm-page.html:21,23</note>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.html:33,34</note>
+        <note category="location">src/app/features/purchase-invoices/purchase-receipt-page.ts:31,33</note>
+      </notes>
+      <segment>
+        <source>افتح الفاتورة</source>
+        <target>Open the invoice</target>
+      </segment>
+    </unit>
+    <unit id="purchase.splitTitle">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-confirm-page.html:31,32</note>
+        <note category="location">src/app/features/purchase-invoices/purchase-confirm-page.html:34,36</note>
+      </notes>
+      <segment>
+        <source>كل مخزن هياخد قد إيه؟</source>
+        <target>How much goes to each warehouse?</target>
+      </segment>
+    </unit>
+    <unit id="purchase.closeSplit">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-confirm-page.html:32,34</note>
+      </notes>
+      <segment>
+        <source>رجوع لمخزن واحد</source>
+        <target>Back to one warehouse</target>
+      </segment>
+    </unit>
+    <unit id="purchase.underCount">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-confirm-page.html:44,46</note>
+        <note category="location">src/app/features/purchase-invoices/purchase-confirm-page.html:100,102</note>
+      </notes>
+      <segment>
+        <source>عليه جرد دلوقتي</source>
+        <target>Being counted now</target>
+      </segment>
+    </unit>
+    <unit id="purchase.left">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-confirm-page.html:48,49</note>
+      </notes>
+      <segment>
+        <source>الفاضل</source>
+        <target>Left</target>
+      </segment>
+    </unit>
+    <unit id="purchase.whereTo">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-confirm-page.html:85,86</note>
+      </notes>
+      <segment>
+        <source>البضاعة هتتسكّن في أنهي مخزن؟</source>
+        <target>Which warehouse do the goods go to?</target>
+      </segment>
+    </unit>
+    <unit id="purchase.noWarehouses">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-confirm-page.html:105,108</note>
+      </notes>
+      <segment>
+        <source>مفيش مخزن شغال. ضيف مخزن أو فعّل واحد الأول.</source>
+        <target>There is no active warehouse. Add one or activate one first.</target>
+      </segment>
+    </unit>
+    <unit id="purchase.openSplit">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-confirm-page.html:109,111</note>
+      </notes>
+      <segment>
+        <source>وزّع على أكتر من مخزن</source>
+        <target>Split over several warehouses</target>
+      </segment>
+    </unit>
+    <unit id="purchase.previewFailed">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-confirm-page.html:117</note>
+      </notes>
+      <segment>
+        <source>مقدرناش نحسب المخزون قبل وبعد</source>
+        <target>We couldn’t work out the stock before and after</target>
+      </segment>
+    </unit>
+    <unit id="purchase.beforeAfter">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-confirm-page.html:121,123</note>
+        <note category="location">src/app/features/purchase-invoices/purchase-confirm-page.html:128,129</note>
+      </notes>
+      <segment>
+        <source>المخزون قبل وبعد</source>
+        <target>Stock before and after</target>
+      </segment>
+    </unit>
+    <unit id="purchase.pickToSee">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-confirm-page.html:143,146</note>
+      </notes>
+      <segment>
+        <source>اختار المخزن عشان تشوف الكمية ومتوسط التكلفة قبل وبعد.</source>
+        <target>Pick a warehouse to see the quantity and average cost before and after.</target>
+      </segment>
+    </unit>
+    <unit id="purchase.entryPreview">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-confirm-page.html:150,151</note>
+      </notes>
+      <segment>
+        <source>القيد اللي هيتسجل</source>
+        <target>The entry to be posted</target>
+      </segment>
+    </unit>
+    <unit id="purchase.irreversible">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-confirm-page.html:186,187</note>
+      </notes>
+      <segment>
+        <source>الاستلام ما بيترجعش غير بقيد عكسي. اتأكد إن المخزن صح قبل ما تكمّل.</source>
+        <target>A receipt is only undone by a reversing entry. Check the warehouse before you go on.</target>
+      </segment>
+    </unit>
+    <unit id="purchase.shortDelivery">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-confirm-page.html:196,200</note>
+      </notes>
+      <segment>
+        <source>البضاعة ناقصة؟ عدّل المسودة</source>
+        <target>Goods missing? Edit the draft</target>
+      </segment>
+    </unit>
+    <unit id="purchase.confirmCrumb">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-confirm-page.ts:70</note>
+      </notes>
+      <segment>
+        <source>تأكيد</source>
+        <target>Confirm</target>
+      </segment>
+    </unit>
+    <unit id="purchase.paperOf">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-confirm-page.ts:80</note>
+        <note category="location">src/app/features/purchase-invoices/purchase-receipt-page.ts:102</note>
+      </notes>
+      <segment>
+        <source>ورقة المورد <ph id="0" equiv="number" disp="invoice.supplierInvoiceNumber"/></source>
+        <target>supplier’s paper <ph id="0" equiv="number" disp="invoice.supplierInvoiceNumber"/></target>
+      </segment>
+    </unit>
+    <unit id="purchase.boxLabel">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-confirm-page.ts:131</note>
+      </notes>
+      <segment>
+        <source>كمية <ph id="0" equiv="product" disp="product"/> في <ph id="1" equiv="warehouse" disp="warehouse"/></source>
+        <target>Quantity of <ph id="0" equiv="product" disp="product"/> in <ph id="1" equiv="warehouse" disp="warehouse"/></target>
+      </segment>
+    </unit>
+    <unit id="purchase.allPlaced">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-confirm-page.ts:151</note>
+      </notes>
+      <segment>
+        <source>اتوزّع كله</source>
+        <target>All placed</target>
+      </segment>
+    </unit>
+    <unit id="purchase.leftOver">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-confirm-page.ts:153</note>
+      </notes>
+      <segment>
+        <source>فاضل <ph id="0" equiv="quantity" disp="quantity"/></source>
+        <target><ph id="0" equiv="quantity" disp="quantity"/> left</target>
+      </segment>
+    </unit>
+    <unit id="purchase.tooMuch">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-confirm-page.ts:153</note>
+      </notes>
+      <segment>
+        <source>زيادة <ph id="0" equiv="quantity" disp="quantity"/></source>
+        <target><ph id="0" equiv="quantity" disp="quantity"/> too many</target>
+      </segment>
+    </unit>
+    <unit id="purchase.splitInvalid">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-confirm-page.ts:161</note>
+      </notes>
+      <segment>
+        <source>فيه كمية مكتوبة غلط.</source>
+        <target>One of the quantities isn’t written correctly.</target>
+      </segment>
+    </unit>
+    <unit id="purchase.splitOver">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-confirm-page.ts:163</note>
+      </notes>
+      <segment>
+        <source>فيه منتج موزّع منه أكتر من كميته في الفاتورة.</source>
+        <target>More of a product is placed than the invoice has.</target>
+      </segment>
+    </unit>
+    <unit id="purchase.incoming">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-confirm-page.ts:204</note>
+      </notes>
+      <segment>
+        <source>جاي</source>
+        <target>Coming in</target>
+      </segment>
+    </unit>
+    <unit id="purchase.avgCost">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-confirm-page.ts:206</note>
+      </notes>
+      <segment>
+        <source>متوسط التكلفة</source>
+        <target>Average cost</target>
+      </segment>
+    </unit>
+    <unit id="purchase.keepersNote">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-confirm-page.ts:214</note>
+      </notes>
+      <segment>
+        <source>هيوصل إشعار بإذن الاستلام لـ <ph id="0" equiv="names" disp="joined(this.language.intlLocale(), names)"/> عشان يطابق البضاعة.</source>
+        <target>A receipt slip notification goes to <ph id="0" equiv="names" disp="joined(this.language.intlLocale(), names)"/> to check the goods.</target>
+      </segment>
+    </unit>
+    <unit id="purchase.pickWarehouse">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-confirm-page.ts:241</note>
+      </notes>
+      <segment>
+        <source>اختار المخزن الأول.</source>
+        <target>Pick the warehouse first.</target>
+      </segment>
+    </unit>
+    <unit id="purchase.notAllPlaced">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-confirm-page.ts:244</note>
+      </notes>
+      <segment>
+        <source>لسه فيه كميات من غير مخزن.</source>
+        <target>Some quantities have no warehouse yet.</target>
+      </segment>
+    </unit>
+    <unit id="purchase.noPreview">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-confirm-page.ts:247</note>
+      </notes>
+      <segment>
+        <source>مقدرناش نحسب اللي هيحصل، فمينفعش تأكّد.</source>
+        <target>We couldn’t work out what will happen, so you can’t confirm.</target>
+      </segment>
+    </unit>
+    <unit id="purchase.computing">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-confirm-page.ts:250</note>
+      </notes>
+      <segment>
+        <source>بنحسب…</source>
+        <target>Working it out…</target>
+      </segment>
+    </unit>
+    <unit id="purchase.confirmReceipt">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-confirm-page.ts:257</note>
+      </notes>
+      <segment>
+        <source>أكّد الاستلام</source>
+        <target>Confirm the receipt</target>
+      </segment>
+    </unit>
+    <unit id="purchase.confirmReceiptIn">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-confirm-page.ts:260</note>
+      </notes>
+      <segment>
+        <source>أكّد الاستلام في <ph id="0" equiv="warehouse" disp="where"/></source>
+        <target>Confirm the receipt in <ph id="0" equiv="warehouse" disp="where"/></target>
+      </segment>
+    </unit>
+    <unit id="purchase.confirmDone">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-confirm-page.ts:274</note>
+      </notes>
+      <segment>
+        <source>الفاتورة <ph id="0" equiv="number" disp="done.number"/> اتأكدت، والقيد <ph id="1" equiv="entry" disp="done.journalEntryNumber"/> اتسجل.</source>
+        <target>Invoice <ph id="0" equiv="number" disp="done.number"/> was confirmed, and entry <ph id="1" equiv="entry" disp="done.journalEntryNumber"/> was posted.</target>
+      </segment>
+    </unit>
+    <unit id="purchase.changedMeanwhile">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-confirm-page.ts:281</note>
+      </notes>
+      <segment>
+        <source>المسودة اتغيّرت بعد ما فتحتها، فحمّلنا النسخة الجديدة. راجعها واختار المخزن تاني.</source>
+        <target>The draft changed after you opened it, so we loaded the new version. Check it and pick the warehouse again.</target>
+      </segment>
+    </unit>
+    <unit id="purchase.print">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-details-page.html:5,7</note>
+      </notes>
+      <segment>
+        <source>اطبع الفاتورة</source>
+        <target>Print the invoice</target>
+      </segment>
+    </unit>
+    <unit id="purchase.confirmButton">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-details-page.html:21,24</note>
+        <note category="location">src/app/features/purchase-invoices/purchase-invoices-page.html:118,119</note>
+      </notes>
+      <segment>
+        <source>أكّد واستلم</source>
+        <target>Confirm and receive</target>
+      </segment>
+    </unit>
+    <unit id="purchase.pendingNote">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-details-page.html:64,65</note>
+      </notes>
+      <segment>
+        <source>طلب إلغاء مستني الرد: «<ph id="0" equiv="INTERPOLATION" disp="{{ request.reason }}"/>»</source>
+        <target>A cancellation request is waiting: “<ph id="0" equiv="INTERPOLATION" disp="{{ request.reason }}"/>”</target>
+      </segment>
+    </unit>
+    <unit id="purchase.cancelledNote">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-details-page.html:69,72</note>
+      </notes>
+      <segment>
+        <source>الفاتورة اتلغت: «<ph id="0" equiv="INTERPOLATION" disp="{{ shown.cancelReason }}"/>»</source>
+        <target>The invoice was cancelled: “<ph id="0" equiv="INTERPOLATION" disp="{{ shown.cancelReason }}"/>”</target>
+      </segment>
+    </unit>
+    <unit id="purchase.timeline">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-details-page.html:88,89</note>
+      </notes>
+      <segment>
+        <source>مين عمل إيه وإمتى</source>
+        <target>Who did what, and when</target>
+      </segment>
+    </unit>
+    <unit id="purchase.vatRateAmount">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-details-page.html:123,124</note>
+      </notes>
+      <segment>
+        <source>الضريبة <ph id="0" equiv="INTERPOLATION" disp="{{ shown.vatRate | srNumber }}"/>٪</source>
+        <target>VAT <ph id="0" equiv="INTERPOLATION" disp="{{ shown.vatRate | srNumber }}"/>%</target>
+      </segment>
+    </unit>
+    <unit id="purchase.paperNumber">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-details-page.html:147,149</note>
+      </notes>
+      <segment>
+        <source>رقم الورقة</source>
+        <target>Paper number</target>
+      </segment>
+    </unit>
+    <unit id="purchase.paperDate">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-details-page.html:153,154</note>
+      </notes>
+      <segment>
+        <source>تاريخها</source>
+        <target>Its date</target>
+      </segment>
+    </unit>
+    <unit id="purchase.slipLink">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-details-page.html:170,172</note>
+      </notes>
+      <segment>
+        <source>إذن الاستلام</source>
+        <target>Receipt slip</target>
+      </segment>
+    </unit>
+    <unit id="purchase.entries">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-details-page.html:179,180</note>
+      </notes>
+      <segment>
+        <source>القيود</source>
+        <target>Entries</target>
+      </segment>
+    </unit>
+    <unit id="purchase.event.created">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-details-page.ts:23</note>
+      </notes>
+      <segment>
+        <source>المسودة اتعملت</source>
+        <target>Draft created</target>
+      </segment>
+    </unit>
+    <unit id="purchase.event.edited">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-details-page.ts:24</note>
+      </notes>
+      <segment>
+        <source>المسودة اتعدّلت</source>
+        <target>Draft edited</target>
+      </segment>
+    </unit>
+    <unit id="purchase.event.confirmed">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-details-page.ts:25</note>
+      </notes>
+      <segment>
+        <source>اتأكدت والبضاعة اتسكّنت</source>
+        <target>Confirmed and received</target>
+      </segment>
+    </unit>
+    <unit id="purchase.event.requested">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-details-page.ts:26</note>
+      </notes>
+      <segment>
+        <source>اتطلب إلغاؤها</source>
+        <target>Cancellation requested</target>
+      </segment>
+    </unit>
+    <unit id="purchase.event.rejected">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-details-page.ts:27</note>
+      </notes>
+      <segment>
+        <source>طلب الإلغاء اترفض</source>
+        <target>Cancellation request rejected</target>
+      </segment>
+    </unit>
+    <unit id="purchase.event.cancelled">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-details-page.ts:28</note>
+      </notes>
+      <segment>
+        <source>اتلغت</source>
+        <target>Cancelled</target>
+      </segment>
+    </unit>
+    <unit id="purchase.numbered">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-details-page.ts:79</note>
+      </notes>
+      <segment>
+        <source>فاتورة شراء <ph id="0" equiv="number" disp="invoice.number"/></source>
+        <target>Purchase invoice <ph id="0" equiv="number" disp="invoice.number"/></target>
+      </segment>
+    </unit>
+    <unit id="purchase.saveAndConfirm">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-form-page.html:351,354</note>
+      </notes>
+      <segment>
+        <source>احفظ وأكّد</source>
+        <target>Save and confirm</target>
+      </segment>
+    </unit>
+    <unit id="purchase.details">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-invoices-page.html:122,124</note>
+      </notes>
+      <segment>
+        <source>التفاصيل</source>
+        <target>Details</target>
+      </segment>
+    </unit>
+    <unit id="purchase.slipFailed">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-receipt-page.ts:38</note>
+      </notes>
+      <segment>
+        <source>مقدرناش نفتح إذن الاستلام</source>
+        <target>We couldn’t open the receipt slip</target>
+      </segment>
+    </unit>
+    <unit id="purchase.slipCancelled">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-receipt-page.ts:41,43</note>
+      </notes>
+      <segment>
+        <source>الفاتورة دي اتلغت، والبضاعة خرجت من المخزن تاني.</source>
+        <target>This invoice was cancelled, and the goods left the warehouse again.</target>
+      </segment>
+    </unit>
+    <unit id="purchase.slipHeading">
+      <notes>
+        <note category="location">src/app/features/purchase-invoices/purchase-receipt-page.ts:81</note>
+      </notes>
+      <segment>
+        <source>إذن استلام <ph id="0" equiv="number" disp="slip.number"/> · <ph id="1" equiv="warehouse" disp="slip.warehouseName"/></source>
+        <target>Receipt slip <ph id="0" equiv="number" disp="slip.number"/> · <ph id="1" equiv="warehouse" disp="slip.warehouseName"/></target>
       </segment>
     </unit>
   </file>

@@ -85,7 +85,7 @@ const LIST = '/purchases/invoices';
 /**
  * Screen 23 — a purchase invoice's draft (M6-S5, contract M6 §2.2). `/purchases/invoices/new` writes
  * a new one, `/purchases/invoices/{id}/edit` changes a saved one. A draft moves no stock and posts no
- * entry; confirming it into warehouses is screen 24 (M6-S6).
+ * entry; «احفظ وأكّد» saves it and opens screen 24, for who may confirm.
  *
  * The amounts are computed while typing with the server's own rules. Three things warn and never
  * block: a price above the last purchase, the supplier's number used before (D168), and a product on
@@ -138,6 +138,7 @@ export class PurchaseFormPage implements HasUnsavedChanges {
     const id = Number(this.id());
     return Number.isInteger(id) && id > 0 ? id : null;
   });
+  protected readonly canConfirm = computed(() => this.auth.can(PurchasesPermissions.invoicesConfirm));
   protected readonly canDelete = computed(() => !this.isNew() && this.auth.can(PurchasesPermissions.invoicesDelete));
 
   // ---- What is on the server -----------------------------------------------------------------
@@ -160,7 +161,7 @@ export class PurchaseFormPage implements HasUnsavedChanges {
     }
     return resourceError(this.isNew() ? this.defaultVat.error() : this.loaded.error());
   });
-  /** Confirmed or cancelled: it opens read-only on its details page (M6-S6). */
+  /** Confirmed or cancelled: read on its details page. */
   protected readonly locked = computed(() => {
     const invoice = this.invoice();
     return invoice !== null && invoice.status !== 'Draft';
@@ -190,7 +191,7 @@ export class PurchaseFormPage implements HasUnsavedChanges {
   protected readonly dirty = computed(() => this.ready() && !samePurchase(this.model(), this.baseline()));
 
   protected readonly error = signal<ApiError | null>(null);
-  protected readonly busy = signal<'save' | 'delete' | null>(null);
+  protected readonly busy = signal<'save' | 'confirm' | 'delete' | null>(null);
 
   protected readonly totals = computed(() => liveTotals(this.model()));
 
@@ -418,14 +419,20 @@ export class PurchaseFormPage implements HasUnsavedChanges {
     }
   }
 
-  protected async save(): Promise<void> {
+  /** `confirm` = «احفظ وأكّد»: saves, then opens the page that picks the warehouses (screen 24). */
+  protected async save(then: 'save' | 'confirm' = 'save'): Promise<void> {
     if (this.busy()) {
       return;
     }
-    this.busy.set('save');
+    const saved = this.invoice();
+    if (then === 'confirm' && saved && !this.dirty()) {
+      void this.router.navigate([LIST, saved.id, 'confirm']);
+      return;
+    }
+    this.busy.set(then);
     try {
       await submit(this.form, {
-        action: () => this.send(),
+        action: () => this.send(then),
         // The wrong box may be far down a long invoice.
         onInvalid: () => this.form().errorSummary()[0]?.fieldTree().focusBoundControl(),
       });
@@ -434,12 +441,17 @@ export class PurchaseFormPage implements HasUnsavedChanges {
     }
   }
 
-  private async send(): Promise<TreeValidationResult> {
+  private async send(then: 'save' | 'confirm'): Promise<TreeValidationResult> {
     const body = toPurchaseRequest(this.model());
     const invoice = this.invoice();
+    let id = invoice?.id;
     this.error.set(null);
     try {
-      await firstValueFrom(invoice ? this.invoices.update(invoice.id, body, invoice.rowVersion) : this.invoices.add(body));
+      if (invoice) {
+        await firstValueFrom(this.invoices.update(invoice.id, body, invoice.rowVersion));
+      } else {
+        id = (await firstValueFrom(this.invoices.add(body))).id;
+      }
     } catch (failure: unknown) {
       if (!(failure instanceof ApiError)) {
         throw failure;
@@ -447,7 +459,7 @@ export class PurchaseFormPage implements HasUnsavedChanges {
       return this.failed(failure);
     }
     this.toast.success($localize`:@@purchase.saved:المسودة اتحفظت. المخزون والحسابات متغيّروش لحد ما تتأكد.`);
-    this.leave();
+    this.leave(then === 'confirm' && id ? [LIST, id, 'confirm'] : [LIST]);
     return undefined;
   }
 
@@ -508,9 +520,9 @@ export class PurchaseFormPage implements HasUnsavedChanges {
   }
 
   /** Nothing is left to lose, so the guard doesn't ask. */
-  private leave(): void {
+  private leave(to: readonly (string | number)[] = [LIST]): void {
     this.baseline.set(this.model());
-    void this.router.navigate([LIST]);
+    void this.router.navigate(to);
   }
 
   protected money(value: number): string {

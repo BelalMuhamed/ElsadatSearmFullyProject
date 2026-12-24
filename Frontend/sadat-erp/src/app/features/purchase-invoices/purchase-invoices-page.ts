@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { map, of } from 'rxjs';
 import { AuthService } from '../../core/auth/auth.service';
 import { LanguageService } from '../../core/i18n/language.service';
-import { PurchasesPermissions } from '../../core/permissions/permission-codes';
+import { PurchasesPermissions, purchasePriceCodes } from '../../core/permissions/permission-codes';
 import { ExportButton } from '../../shared/export';
 import { createListQuery } from '../../shared/list/list-query';
 import { SrWhenPipe, formatMoney, formatNumber } from '../../shared/pipes/format.pipes';
@@ -28,7 +28,6 @@ import {
   Search,
   Table,
   TableColumn,
-  Tone,
   formatDay,
   today,
 } from '../../shared/ui';
@@ -36,6 +35,7 @@ import { WarehousesService } from '../warehouses/warehouses.service';
 import { PurchaseDraftActions } from './purchase-draft-actions';
 import { PurchaseInvoiceFilter, PurchaseInvoiceList, PurchaseInvoiceRow } from './purchase-invoices.models';
 import { PURCHASE_INVOICES_PATH, PurchaseInvoicesService } from './purchase-invoices.service';
+import { purchaseLook, purchaseStatusLooks } from './purchase-status';
 
 /** A tile above the list: how many invoices are in a status, and their total. */
 interface Tile {
@@ -46,18 +46,11 @@ interface Tile {
   readonly sub: string;
 }
 
-const statusLooks: Readonly<Record<PurchaseInvoiceFilter, { readonly label: string; readonly tone: Tone }>> = {
-  Draft: { label: $localize`:@@journal.draft:مسودة`, tone: 'neu' },
-  Confirmed: { label: $localize`:@@purchase.confirmed:مؤكدة`, tone: 'ok' },
-  CancelPending: { label: $localize`:@@approvals.type.cancel:طلب إلغاء`, tone: 'warn' },
-  Cancelled: { label: $localize`:@@purchase.cancelled:ملغاة`, tone: 'bad' },
-};
-
 /**
  * Screen 22 — the purchase invoices (M6-S5). The tiles filter by status; the search, filters and page
  * live in the URL (D58) and it opens without a period, so old drafts stay in sight. A draft has no
- * number yet (D164) and is the only one edited or deleted. Confirming, the receipt slip and the
- * return come with their screens (M6-S6, M6-S7; D155).
+ * number yet (D164) and is the only one edited, deleted or confirmed. Every row opens its details;
+ * the amounts are there for who sees purchase prices only (D174). Returns come in M6-S7 (D155).
  */
 @Component({
   selector: 'sr-purchase-invoices-page',
@@ -88,6 +81,7 @@ export class PurchaseInvoicesPage {
   private readonly invoices = inject(PurchaseInvoicesService);
   private readonly warehousesService = inject(WarehousesService);
   private readonly drafts = inject(PurchaseDraftActions);
+  private readonly router = inject(Router);
 
   protected readonly path = PURCHASE_INVOICES_PATH;
   protected readonly list = createListQuery<PurchaseInvoiceRow, PurchaseInvoiceList>({
@@ -104,23 +98,25 @@ export class PurchaseInvoicesPage {
   protected readonly canExport = computed(() => this.auth.can(PurchasesPermissions.invoicesExport));
   protected readonly canUpdate = computed(() => this.auth.can(PurchasesPermissions.invoicesUpdate));
   protected readonly canDelete = computed(() => this.auth.can(PurchasesPermissions.invoicesDelete));
+  protected readonly canConfirm = computed(() => this.auth.can(PurchasesPermissions.invoicesConfirm));
+  private readonly showsPrices = computed(() => purchasePriceCodes.some((code) => this.auth.can(code)));
 
   // ---- The tiles -----------------------------------------------------------------------------
 
   protected readonly tiles = computed<readonly Tile[]>(() => {
     const summary = this.list.result()?.summary;
-    const tile = (status: PurchaseInvoiceFilter, label: string, tone: Tile['tone'], of?: { count: number; total?: number }): Tile => ({
+    const tile = (status: PurchaseInvoiceFilter, label: string, tone: Tile['tone'], of?: { count: number; total?: number | null }): Tile => ({
       status,
       label,
       tone,
       count: of ? this.number(of.count) : '—',
-      sub: of?.total === undefined ? '' : $localize`:@@purchase.pounds:${this.money(of.total)}:amount: ج.م`,
+      sub: of?.total == null ? '' : $localize`:@@purchase.pounds:${this.money(of.total)}:amount: ج.م`,
     });
     return [
       tile('Draft', $localize`:@@purchase.tileDraft:مسودة · لسه متسكّنتش`, '', summary?.draft),
       tile('Confirmed', $localize`:@@purchase.tileConfirmed:مؤكدة ومتسكّنة`, 'ok', summary?.confirmed),
-      tile('CancelPending', statusLooks.CancelPending.label, 'warn', summary?.cancelPending),
-      tile('Cancelled', statusLooks.Cancelled.label, 'bad', summary?.cancelled),
+      tile('CancelPending', purchaseStatusLooks.CancelPending.label, 'warn', summary?.cancelPending),
+      tile('Cancelled', purchaseStatusLooks.Cancelled.label, 'bad', summary?.cancelled),
     ];
   });
 
@@ -131,7 +127,7 @@ export class PurchaseInvoicesPage {
 
   // ---- Filters -------------------------------------------------------------------------------
 
-  protected readonly statuses: readonly FilterOption[] = Object.entries(statusLooks).map(([value, { label }]) => ({ value, label }));
+  protected readonly statuses: readonly FilterOption[] = Object.entries(purchaseStatusLooks).map(([value, { label }]) => ({ value, label }));
 
   // Without the names the filter isn't shown; the list works the same.
   private readonly warehouses = rxResource({ stream: () => this.warehousesService.lookup() });
@@ -167,7 +163,7 @@ export class PurchaseInvoicesPage {
   protected readonly rowName = (row: PurchaseInvoiceRow) => row.number ?? $localize`:@@purchase.draftOf:مسودة ${row.supplierName}:supplier:`;
 
   /** The keys are the export's column names too. */
-  protected readonly columns: readonly TableColumn<PurchaseInvoiceRow>[] = [
+  protected readonly columns = computed<readonly TableColumn<PurchaseInvoiceRow>[]>(() => [
     { key: 'number', header: $localize`:@@journal.col.number:الرقم`, width: '92px' },
     { key: 'supplier', header: $localize`:@@suppliers.name:المورد`, value: (row) => row.supplierName },
     {
@@ -178,15 +174,17 @@ export class PurchaseInvoicesPage {
       width: '108px',
     },
     { key: 'date', header: $localize`:@@journal.date:التاريخ`, width: '112px' },
-    { key: 'total', header: $localize`:@@purchase.net:الصافي`, kind: 'money', value: (row) => row.totalAmount, width: '104px' },
+    ...(this.showsPrices()
+      ? [{ key: 'total', header: $localize`:@@purchase.net:الصافي`, kind: 'money', value: (row) => row.totalAmount, width: '104px' } as TableColumn<PurchaseInvoiceRow>]
+      : []),
     { key: 'warehouses', header: $localize`:@@purchase.receivedIn:اتسكّنت في`, width: '140px' },
     { key: 'status', header: $localize`:@@journal.col.status:الحالة`, width: '92px' },
     { key: 'lastChange', header: $localize`:@@purchase.lastChange:آخر تعديل`, width: '140px' },
-    { key: 'actions', header: $localize`:@@users.actions:إجراءات`, hideHeader: true, exportable: false, width: '112px' },
-  ];
+    { key: 'actions', header: $localize`:@@users.actions:إجراءات`, hideHeader: true, exportable: false, width: '176px' },
+  ]);
 
-  protected look(row: PurchaseInvoiceRow): (typeof statusLooks)[PurchaseInvoiceFilter] {
-    return statusLooks[row.cancelPending ? 'CancelPending' : row.status];
+  protected look(row: PurchaseInvoiceRow): ReturnType<typeof purchaseLook> {
+    return purchaseLook(row.status, row.cancelPending);
   }
 
   protected day(value: string): string {
@@ -198,11 +196,21 @@ export class PurchaseInvoicesPage {
     return names.length > 1 ? `${names[0]} +${this.number(names.length - 1)}` : (names[0] ?? '—');
   }
 
-  protected readonly draftActions: readonly MenuItem<'delete'>[] = [
-    { id: 'delete', label: $localize`:@@journal.deleteConfirm:امسح المسودة`, danger: true },
-  ];
+  /** What a draft's «⋯» holds; the row's own button already does the first thing the user may do. */
+  protected readonly draftActions = computed<readonly MenuItem<'edit' | 'delete'>[]>(() => [
+    ...(this.canConfirm() && this.canUpdate() ? [{ id: 'edit', label: $localize`:@@regions.edit:تعديل` } as const] : []),
+    ...(this.canDelete() ? [{ id: 'delete', label: $localize`:@@journal.deleteConfirm:امسح المسودة`, danger: true } as const] : []),
+  ]);
 
-  protected async remove(row: PurchaseInvoiceRow): Promise<void> {
+  protected run(action: 'edit' | 'delete', row: PurchaseInvoiceRow): void {
+    if (action === 'edit') {
+      void this.router.navigate(['/purchases/invoices', row.id, 'edit']);
+    } else {
+      void this.remove(row);
+    }
+  }
+
+  private async remove(row: PurchaseInvoiceRow): Promise<void> {
     if (await this.drafts.remove(row.id, row.supplierName)) {
       this.picked.update((keys) => keys.filter((key) => key !== row.id));
       this.list.reload();

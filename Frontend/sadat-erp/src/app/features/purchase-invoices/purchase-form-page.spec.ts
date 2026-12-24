@@ -10,7 +10,7 @@ import { AuthService } from '../../core/auth/auth.service';
 import { ConfirmService } from '../../shared/ui/dialog/confirm';
 import { ModalService } from '../../shared/ui/dialog/dialog.service';
 import { PurchaseFormPage } from './purchase-form-page';
-import { PurchaseInvoiceDetails } from './purchase-invoices.models';
+import { purchaseDraft, purchaseLine } from './purchase-testing';
 
 const ok = (data: unknown) => ({ isSuccess: true, statusCode: 200, data });
 const refusal = (statusCode: number, code: string, message: string, errors: Record<string, string[]> | null = null) =>
@@ -21,24 +21,10 @@ const products = [
   { id: 11, code: 'MX-1', name: 'خلاط حوض' },
   { id: 12, code: 'MX-2', name: 'خلاط دش' },
 ];
-const draft: PurchaseInvoiceDetails = {
-  id: 40,
-  number: null,
-  supplier: { id: 3, name: 'مصنع الشرق', phone: '0223456789', isActive: true },
+const draft = purchaseDraft({
   supplierInvoiceNumber: null,
-  supplierInvoiceDate: '2026-12-10',
-  date: '2026-12-10',
-  status: 'Draft',
-  discountType: null,
-  discountValue: null,
-  vatRate: 14,
-  note: null,
-  lines: [
-    { id: 1, productId: 11, productCode: 'MX-1', productName: 'خلاط حوض', productIsActive: true, quantity: 10, unitPrice: 310, discountType: 'Percent', discountValue: 5 },
-  ],
-  actions: { canEdit: true, editBlockedReason: null, canDelete: true },
-  rowVersion: 'AAAA',
-};
+  lines: [purchaseLine(1, 11, 10, { productCode: 'MX-1', productName: 'خلاط حوض', discountType: 'Percent', discountValue: 5 })],
+});
 
 describe('PurchaseFormPage (screen 23)', () => {
   let backend: HttpTestingController;
@@ -182,6 +168,26 @@ describe('PurchaseFormPage (screen 23)', () => {
     call.flush(ok({ id: 41 }));
     await settle();
     expect(TestBed.inject(Router).url).toBe('/purchases/invoices');
+  });
+
+  it('«احفظ وأكّد» saves the draft, then opens the page of the warehouses', async () => {
+    await openDraft();
+    type(cell(0, 0), '12');
+    await settle();
+    button('احفظ وأكّد').click();
+    await settle();
+    const call = backend.expectOne('/api/purchase-invoices/40');
+    expect(call.request.method).toBe('PUT');
+    call.flush(ok({ id: 40 }));
+    await settle();
+    expect(TestBed.inject(Router).url).toBe('/purchases/invoices/40/confirm');
+  });
+
+  it('«احفظ وأكّد» on an unchanged draft saves nothing', async () => {
+    await openDraft();
+    button('احفظ وأكّد').click();
+    await settle();
+    expect(TestBed.inject(Router).url).toBe('/purchases/invoices/40/confirm');
   });
 
   it('says what is missing instead of saving', async () => {

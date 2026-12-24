@@ -1,0 +1,202 @@
+<sr-page-header [crumbs]="crumbs()" i18n-heading="@@purchase.confirmHeading" heading="أكّد واستلم فاتورة الشراء" [sub]="sub()">
+  @if (invoice()?.actions?.canEdit) {
+    <a srButton [routerLink]="['/purchases/invoices', id(), 'edit']" i18n="@@purchase.backToDraft">رجوع للمسودة</a>
+  }
+</sr-page-header>
+
+@if (loadError(); as failure) {
+  <sr-state
+    kind="error"
+    i18n-heading="@@purchase.loadFailed"
+    heading="مقدرناش نفتح الفاتورة"
+    [error]="failure"
+    [retryable]="failure.status !== 404"
+    (retry)="reload()"
+  >
+    <a srButton routerLink="/purchases/invoices" i18n="@@purchase.back">كل فواتير الشراء</a>
+  </sr-state>
+} @else if (invoice()?.status !== 'Draft' && invoice()) {
+  <sr-note tone="warn" role="alert" i18n="@@purchase.alreadyConfirmed">الفاتورة دي مبقتش مسودة، فمفيش حاجة تتأكد.</sr-note>
+  <div>
+    <a srButton variant="primary" [routerLink]="['/purchases/invoices', id()]" i18n="@@purchase.open">افتح الفاتورة</a>
+  </div>
+} @else if (invoice() && warehouses()) {
+  @if (duplicate(); as warning) {
+    <sr-note tone="warn" role="status">{{ warning }}</sr-note>
+  }
+
+  @if (splitting()) {
+    <sr-card flush>
+      <div class="split-head">
+        <h2 class="title" i18n="@@purchase.splitTitle">كل مخزن هياخد قد إيه؟</h2>
+        <button srButton size="sm" type="button" (click)="closeSplit()" i18n="@@purchase.closeSplit">رجوع لمخزن واحد</button>
+      </div>
+      <div class="scroll" role="region" tabindex="0" i18n-aria-label="@@purchase.splitTitle" aria-label="كل مخزن هياخد قد إيه؟">
+        <table class="split">
+          <thead>
+            <tr>
+              <th scope="col" i18n="@@purchase.product">المنتج</th>
+              <th scope="col" i18n="@@transfer.quantity">الكمية</th>
+              @for (warehouse of warehouses(); track warehouse.id) {
+                <th scope="col">
+                  {{ warehouse.name }}
+                  @if (warehouse.status === 'Counting') {
+                    <small i18n="@@purchase.underCount">عليه جرد دلوقتي</small>
+                  }
+                </th>
+              }
+              <th scope="col"><span class="sr-only" i18n="@@purchase.left">الفاضل</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (line of invoice()!.lines; track line.id) {
+              <tr>
+                <th scope="row">
+                  {{ line.productName }}
+                  <div class="code"><bdi>{{ line.productCode }}</bdi></div>
+                </th>
+                <td>{{ line.quantity | srNumber: 3 }}</td>
+                @for (warehouse of warehouses(); track warehouse.id) {
+                  <td>
+                    <input
+                      srInput
+                      ltr
+                      type="text"
+                      inputmode="decimal"
+                      autocomplete="off"
+                      placeholder="0"
+                      [disabled]="warehouse.status !== 'Active'"
+                      [invalid]="isWrong(line.id, warehouse.id) || left(line.id) < 0"
+                      [value]="boxText(line.id, warehouse.id)"
+                      (input)="typed(line.id, warehouse.id, $event)"
+                      [attr.aria-label]="boxLabel(line.productName, warehouse.name)"
+                    />
+                  </td>
+                }
+                <td class="left" [class.ok]="left(line.id) === 0" [class.bad]="left(line.id) < 0">{{ leftText(line.id) }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </sr-card>
+  } @else {
+    <fieldset class="where">
+      <legend i18n="@@purchase.whereTo">البضاعة هتتسكّن في أنهي مخزن؟</legend>
+      <div class="cards">
+        @for (warehouse of warehouses(); track warehouse.id) {
+          <label class="card" [class.on]="chosen() === warehouse.id" [class.off]="warehouse.status !== 'Active'">
+            <input
+              type="radio"
+              name="warehouse"
+              [value]="warehouse.id"
+              [checked]="chosen() === warehouse.id"
+              [disabled]="warehouse.status !== 'Active'"
+              (change)="choose(warehouse.id)"
+            />
+            <span>
+              {{ warehouse.name }}
+              @if (warehouse.status === 'Counting') {
+                <small i18n="@@purchase.underCount">عليه جرد دلوقتي</small>
+              }
+            </span>
+          </label>
+        } @empty {
+          <p class="none" i18n="@@purchase.noWarehouses">مفيش مخزن شغال. ضيف مخزن أو فعّل واحد الأول.</p>
+        }
+      </div>
+      @if (warehouses()!.length > 1) {
+        <button srButton variant="text" size="sm" type="button" (click)="openSplit()" i18n="@@purchase.openSplit">وزّع على أكتر من مخزن</button>
+      }
+    </fieldset>
+  }
+
+  <div class="body">
+    <div class="main">
+      @if (previewError(); as failure) {
+        <sr-state kind="error" i18n-heading="@@purchase.previewFailed" heading="مقدرناش نحسب المخزون قبل وبعد" [error]="failure" (retry)="retryPreview()" />
+      } @else if (changes().length) {
+        <sr-table
+          i18n-caption="@@purchase.beforeAfter"
+          caption="المخزون قبل وبعد"
+          [columns]="columns()"
+          [rows]="changes()"
+          [rowKey]="changeKey"
+          [loading]="previewing()"
+          minWidth="620px"
+        >
+          <h2 srTableHead class="title padded" i18n="@@purchase.beforeAfter">المخزون قبل وبعد</h2>
+          <ng-template srCell="name" [srCellOf]="changes()" let-row>
+            {{ row.name }}
+            <div class="code"><bdi>{{ row.code }}</bdi></div>
+          </ng-template>
+          <ng-template srCell="incoming" [srCellOf]="changes()" let-row>{{ row.incoming | srNumber: 3 }}</ng-template>
+          <ng-template srCell="quantity" [srCellOf]="changes()" let-row>
+            <span class="was">{{ row.quantityBefore | srNumber: 3 }}</span> {{ arrow }} <b>{{ row.quantityAfter | srNumber: 3 }}</b>
+          </ng-template>
+          <ng-template srCell="cost" [srCellOf]="changes()" let-row>
+            <span class="was">{{ row.avgCostBefore | srNumber }}</span> {{ arrow }} <b>{{ row.avgCostAfter | srNumber }}</b>
+          </ng-template>
+        </sr-table>
+      } @else {
+        <sr-card>
+          <p class="none" i18n="@@purchase.pickToSee">اختار المخزن عشان تشوف الكمية ومتوسط التكلفة قبل وبعد.</p>
+        </sr-card>
+      }
+    </div>
+
+    <aside class="side">
+      @if (preview()?.entry; as entry) {
+        <sr-card i18n-heading="@@purchase.entryPreview" heading="القيد اللي هيتسجل">
+          <table class="entry" [class.dimmed]="previewing()">
+            <thead>
+              <tr>
+                <th scope="col" i18n="@@journal.account">الحساب</th>
+                <th scope="col" i18n="@@journal.debit">مدين</th>
+                <th scope="col" i18n="@@journal.credit">دائن</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (line of entry.lines; track $index) {
+                <tr>
+                  <td>
+                    {{ line.accountName }}
+                    @if (line.note) {
+                      · {{ line.note }}
+                    }
+                  </td>
+                  <td>{{ line.debit ? (line.debit | srMoney) : '—' }}</td>
+                  <td>{{ line.credit ? (line.credit | srMoney) : '—' }}</td>
+                </tr>
+              }
+            </tbody>
+            <tfoot>
+              <tr>
+                <th scope="row" i18n="@@journal.total">الإجمالي</th>
+                <td>{{ entry.totalDebit | srMoney }}</td>
+                <td>{{ entry.totalCredit | srMoney }}</td>
+              </tr>
+            </tfoot>
+          </table>
+        </sr-card>
+      }
+      @if (keepers(); as note) {
+        <sr-note>{{ note }}</sr-note>
+      }
+      <sr-note tone="warn" i18n="@@purchase.irreversible">الاستلام ما بيترجعش غير بقيد عكسي. اتأكد إن المخزن صح قبل ما تكمّل.</sr-note>
+      @if (error(); as failure) {
+        <sr-note tone="bad" role="alert">{{ failure.message }}</sr-note>
+      }
+      <div class="go">
+        <button srButton variant="primary" size="lg" block type="button" [loading]="busy()" [disabledReason]="blockedReason()" (click)="confirm()">
+          {{ confirmLabel() }}
+        </button>
+      </div>
+      @if (invoice()!.actions.canEdit) {
+        <a class="short" [routerLink]="['/purchases/invoices', id(), 'edit']" i18n="@@purchase.shortDelivery">البضاعة ناقصة؟ عدّل المسودة</a>
+      }
+    </aside>
+  </div>
+} @else {
+  <sr-skeleton height="320px" />
+}

@@ -11,6 +11,7 @@ export const approvalType = {
   permissionRequest: 7,
   passwordReset: 8,
   stockTransfer: 9,
+  purchaseReturnCancel: 10,
 } as const;
 
 /** The server's `ApprovalStatus`, those a list shows. */
@@ -42,6 +43,7 @@ const cancelInvoice: ApprovalTypeLook = { label: $localize`:@@approvals.type.can
 export const approvalTypeLooks: Readonly<Record<number, ApprovalTypeLook>> = {
   [approvalType.salesInvoiceCancel]: cancelInvoice,
   [approvalType.purchaseInvoiceCancel]: cancelInvoice,
+  [approvalType.purchaseReturnCancel]: cancelInvoice,
   [approvalType.pointsToPlumber]: { label: $localize`:@@approvals.type.points:تحويل نقاط`, tone: 'pts', approve },
   [approvalType.treasuryConfirmation]: {
     label: $localize`:@@approvals.type.treasury:تأكيد خزنة`,

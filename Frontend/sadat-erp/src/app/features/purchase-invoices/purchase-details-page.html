@@ -1,0 +1,201 @@
+<sr-page-header [crumbs]="crumbs()" [heading]="heading()" [sub]="sub()">
+  @if (invoice(); as shown) {
+    <sr-chip [tone]="look()!.tone">{{ look()!.label }}</sr-chip>
+    @if (showsPrices()) {
+      <button srButton type="button" [loading]="busy() === 'print'" (click)="print()" i18n="@@purchase.print">اطبع الفاتورة</button>
+    }
+    @if (shown.status === 'Draft') {
+      @if (canDelete()) {
+        <button srButton variant="text" type="button" [loading]="busy() === 'delete'" (click)="remove()" i18n="@@journal.deleteConfirm">امسح المسودة</button>
+      }
+      @if (canEdit()) {
+        <a srButton [routerLink]="['/purchases/invoices', shown.id, 'edit']" i18n="@@regions.edit">تعديل</a>
+      }
+      @if (canConfirm()) {
+        <a
+          srButton
+          variant="primary"
+          [routerLink]="['/purchases/invoices', shown.id, 'confirm']"
+          [disabledReason]="shown.actions.confirmBlockedReason"
+          i18n="@@purchase.confirmButton"
+          >أكّد واستلم</a
+        >
+      }
+    } @else if (shown.status === 'Confirmed') {
+      @if (canCancel()) {
+        <button
+          srButton
+          variant="danger"
+          type="button"
+          [loading]="busy() === 'cancel'"
+          [disabledReason]="shown.actions.cancelBlockedReason"
+          (click)="cancel()"
+          i18n="@@purchase.cancelButton"
+        >إلغاء الفاتورة</button>
+      } @else if (canEdit()) {
+        <button
+          srButton
+          variant="danger"
+          type="button"
+          [loading]="busy() === 'cancel'"
+          [disabledReason]="shown.actions.requestCancelBlockedReason"
+          (click)="cancel()"
+          i18n="@@purchase.requestButton"
+        >اطلب إلغاء</button>
+      }
+    }
+  }
+</sr-page-header>
+
+@if (error(); as failure) {
+  <sr-state
+    kind="error"
+    i18n-heading="@@purchase.loadFailed"
+    heading="مقدرناش نفتح الفاتورة"
+    [error]="failure"
+    [retryable]="failure.status !== 404"
+    (retry)="reload()"
+  >
+    <a srButton routerLink="/purchases/invoices" i18n="@@purchase.back">كل فواتير الشراء</a>
+  </sr-state>
+} @else if (invoice(); as shown) {
+  @if (shown.cancelPending; as request) {
+    <sr-note tone="warn">
+      <ng-container i18n="@@purchase.pendingNote">طلب إلغاء مستني الرد: «{{ request.reason }}»</ng-container>
+      · {{ request.requestedBy }} · {{ request.requestedAt | srWhen }}
+    </sr-note>
+  }
+  @if (shown.cancelReason) {
+    <sr-note tone="bad" i18n="@@purchase.cancelledNote">الفاتورة اتلغت: «{{ shown.cancelReason }}»</sr-note>
+  }
+
+  <div class="body">
+    <div class="main">
+      <sr-table i18n-caption="@@purchase.products" caption="المنتجات" [columns]="columns()" [rows]="shown.lines" [minWidth]="showsPrices() ? '720px' : '420px'">
+        <ng-template srCell="product" [srCellOf]="shown.lines" let-row>
+          @if (canOpenProduct()) {
+            <a class="link" [routerLink]="['/stores/products', row.productId]">{{ row.productName }}</a>
+          } @else {
+            {{ row.productName }}
+          }
+          @if (!row.productIsActive) {
+            <sr-chip i18n="@@users.suspendedStatus">موقوف</sr-chip>
+          }
+        </ng-template>
+        <ng-template srCell="quantity" [srCellOf]="shown.lines" let-row>{{ row.quantity | srNumber: 3 }}</ng-template>
+      </sr-table>
+
+      <sr-card i18n-heading="@@purchase.timeline" heading="مين عمل إيه وإمتى">
+        <ol class="timeline">
+          @for (item of shown.timeline; track $index) {
+            <li>
+              <b>{{ eventLabel(item.event) }}</b>
+              <span class="dim"
+                >@if (item.by) {
+                  {{ item.by }} ·
+                }
+                {{ item.at | srWhen }}</span
+              >
+              @if (item.note) {
+                <span class="said">«{{ item.note }}»</span>
+              }
+            </li>
+          }
+        </ol>
+      </sr-card>
+    </div>
+
+    <aside class="side">
+      @if (showsPrices()) {
+        <sr-card highlight i18n-heading="@@purchase.account" heading="الحساب">
+          <dl class="pairs">
+            <div>
+              <dt i18n="@@purchase.linesTotal">إجمالي السطور</dt>
+              <dd>{{ shown.linesTotal | srMoney }}</dd>
+            </div>
+            @if (shown.discountAmount) {
+              <div>
+                <dt i18n="@@purchase.discountAmount">الخصم</dt>
+                <dd>{{ -shown.discountAmount | srMoney }}</dd>
+              </div>
+            }
+            <div>
+              <dt i18n="@@purchase.vatRateAmount">الضريبة {{ shown.vatRate | srNumber }}٪</dt>
+              <dd>{{ shown.vatAmount | srMoney }}</dd>
+            </div>
+            <div class="net">
+              <dt i18n="@@purchase.net">الصافي</dt>
+              <dd>{{ shown.totalAmount | srMoney }} <small i18n="@@customerFile.currency">ج.م</small></dd>
+            </div>
+          </dl>
+        </sr-card>
+      }
+
+      <sr-card i18n-heading="@@purchase.supplierCard" heading="المورد وفاتورته الورقية">
+        <dl class="pairs">
+          <div>
+            <dt i18n="@@suppliers.name">المورد</dt>
+            <dd>
+              @if (canOpenSupplier()) {
+                <a class="link" [routerLink]="['/purchases/suppliers', shown.supplier.id]">{{ shown.supplier.name }}</a>
+              } @else {
+                {{ shown.supplier.name }}
+              }
+            </dd>
+          </div>
+          <div>
+            <dt i18n="@@purchase.paperNumber">رقم الورقة</dt>
+            <dd>
+              <bdi>{{ shown.supplierInvoiceNumber ?? '—' }}</bdi>
+            </dd>
+          </div>
+          <div>
+            <dt i18n="@@purchase.paperDate">تاريخها</dt>
+            <dd>{{ shown.supplierInvoiceDate ? day(shown.supplierInvoiceDate) : '—' }}</dd>
+          </div>
+        </dl>
+        @if (shown.note) {
+          <p class="said">{{ shown.note }}</p>
+        }
+      </sr-card>
+
+      @if (warehouses().length) {
+        <sr-card i18n-heading="@@purchase.receivedIn" heading="اتسكّنت في">
+          <ul class="rows">
+            @for (warehouse of warehouses(); track warehouse.id) {
+              <li>
+                <span
+                  >{{ warehouse.name }}<small>{{ warehouse.units }}</small></span
+                >
+                <a class="link" [routerLink]="['/purchases/invoices', shown.id, 'receipts', warehouse.id]" i18n="@@purchase.slipLink">إذن الاستلام</a>
+              </li>
+            }
+          </ul>
+        </sr-card>
+      }
+
+      @if (shown.entries.length) {
+        <sr-card i18n-heading="@@purchase.entries" heading="القيود">
+          <ul class="rows">
+            @for (entry of shown.entries; track entry.number) {
+              <li>
+                <span
+                  >{{ entry.description }}<small>{{ day(entry.date) }}</small></span
+                >
+                @if (canOpenEntry()) {
+                  <a class="link code" [routerLink]="['/accounts/journal', entry.link.id]"
+                    ><bdi>{{ entry.number }}</bdi></a
+                  >
+                } @else {
+                  <bdi class="code">{{ entry.number }}</bdi>
+                }
+              </li>
+            }
+          </ul>
+        </sr-card>
+      }
+    </aside>
+  </div>
+} @else {
+  <sr-skeleton height="320px" />
+}

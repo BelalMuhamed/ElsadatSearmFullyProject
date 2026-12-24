@@ -1,6 +1,6 @@
 <sr-page-header [crumbs]="crumbs" [heading]="title">
   @if (canExport()) {
-    <sr-export-button [title]="title" [path]="path + '/export'" fileNamePrefix="purchase-invoices" [columns]="columns" [list]="list" [selection]="picked()" />
+    <sr-export-button [title]="title" [path]="path + '/export'" fileNamePrefix="purchase-invoices" [columns]="columns()" [list]="list" [selection]="picked()" />
   }
   @if (canCreate()) {
     <a srButton variant="primary" routerLink="/purchases/invoices/new" i18n="@@purchase.newButton">+ فاتورة شراء جديدة</a>
@@ -62,7 +62,7 @@
 
 <sr-table
   [caption]="title"
-  [columns]="columns"
+  [columns]="columns()"
   [rows]="list.items()"
   [loading]="list.loading()"
   [error]="list.error()"
@@ -81,14 +81,16 @@
   [selectable]="canExport()"
   [(selection)]="picked"
   [rowName]="rowName"
-  minWidth="1080px"
+  minWidth="1110px"
 >
   <ng-template srCell="number" [srCellOf]="list.items()" let-row>
-    @if (row.number) {
-      <bdi class="number">{{ row.number }}</bdi>
-    } @else {
-      <span class="none" i18n="@@journal.draft">مسودة</span>
-    }
+    <a class="number" [class.draft]="!row.number" [routerLink]="['/purchases/invoices', row.id]">
+      @if (row.number) {
+        <bdi>{{ row.number }}</bdi>
+      } @else {
+        <ng-container i18n="@@journal.draft">مسودة</ng-container>
+      }
+    </a>
   </ng-template>
 
   <ng-template srCell="date" [srCellOf]="list.items()" let-row>{{ day(row.date) }}</ng-template>
@@ -111,17 +113,19 @@
   </ng-template>
 
   <ng-template srCell="actions" [srCellOf]="list.items()" let-row>
-    @if (row.status === 'Draft') {
-      <div class="actions">
-        @if (canUpdate()) {
-          <a srButton size="sm" [routerLink]="['/purchases/invoices', row.id, 'edit']" i18n="@@regions.edit">تعديل</a>
-        }
-        @if (canDelete()) {
-          <sr-menu-button compact i18n-label="@@products.more" label="إجراءات على {{ rowName(row) }}" [items]="draftActions" (picked)="remove(row)" />
-        }
-      </div>
-    }
+    <div class="actions">
+      @if (row.status === 'Draft' && canConfirm()) {
+        <a srButton size="sm" variant="primary" [routerLink]="['/purchases/invoices', row.id, 'confirm']" i18n="@@purchase.confirmButton">أكّد واستلم</a>
+      } @else if (row.status === 'Draft' && canUpdate()) {
+        <a srButton size="sm" [routerLink]="['/purchases/invoices', row.id, 'edit']" i18n="@@regions.edit">تعديل</a>
+      } @else {
+        <a srButton size="sm" [routerLink]="['/purchases/invoices', row.id]" i18n="@@purchase.details">التفاصيل</a>
+      }
+      @if (row.status === 'Draft' && draftActions().length) {
+        <sr-menu-button compact i18n-label="@@products.more" label="إجراءات على {{ rowName(row) }}" [items]="draftActions()" (picked)="run($event, row)" />
+      }
+    </div>
   </ng-template>
 
-  <span srTableNote i18n="@@purchase.listNote">التعديل والمسح للمسودة بس. المؤكدة رقمها ثابت ومبتتعدلش.</span>
+  <span srTableNote i18n="@@purchase.listNote">التعديل والمسح للمسودة بس. المؤكدة بتتلغي من صفحتها.</span>
 </sr-table>

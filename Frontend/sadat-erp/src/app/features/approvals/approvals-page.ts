@@ -6,7 +6,7 @@ import { firstValueFrom } from 'rxjs';
 import { ApiError } from '../../core/api/api.models';
 import { AuthService } from '../../core/auth/auth.service';
 import { LanguageService } from '../../core/i18n/language.service';
-import { AdminPermissions } from '../../core/permissions/permission-codes';
+import { AdminPermissions, PurchasesPermissions } from '../../core/permissions/permission-codes';
 import { TopCounts } from '../../layout/topbar/top-counts.service';
 import { errorOf } from '../../shared/forms/forms';
 import { createListQuery } from '../../shared/list/list-query';
@@ -390,10 +390,18 @@ export class ApprovalsPage {
       ...item,
       look: approvalTypeLooks[item.type] ?? { label: '', tone: 'neu', approve: '' },
       about: [item.details, why].filter(Boolean).join(' · '),
-      page: item.link?.kind === 'User' && this.auth.can(AdminPermissions.userPermissionsView) ? ['/admin/users', item.link.id] : null,
+      page: this.pageOf(item.link),
       isPasswordReset,
       bulkLock: isPasswordReset ? $localize`:@@approvals.noBulk:ده ملوش موافقة، بيتعمل له كلمة مرور مؤقتة` : (item.blockedReason ?? ''),
     };
+  }
+
+  /** The page a request's title opens (D78), or null: no page yet, or not allowed. */
+  private pageOf(link: ApprovalItem['link']): ApprovalRow['page'] {
+    if (link?.kind === 'User' && this.auth.can(AdminPermissions.userPermissionsView)) {
+      return ['/admin/users', link.id];
+    }
+    return link?.kind === 'PurchaseInvoice' && this.auth.can(PurchasesPermissions.invoicesView) ? ['/purchases/invoices', link.id] : null;
   }
 
   private requests(count: number): string {

@@ -113,13 +113,39 @@ export const PurchasesPermissions = {
   suppliersExport: 'Purchases.Suppliers.Export',
   /** Sensitive (▲): deactivating and activating. */
   suppliersDeactivate: 'Purchases.Suppliers.Deactivate',
+  /** The list and the details, without any price (D174). */
   invoicesView: 'Purchases.Invoices.View',
+  /** Every purchase amount; whoever writes, confirms or approves sees them anyway (`purchasePriceCodes`). */
+  invoicesViewPrices: 'Purchases.Invoices.ViewPrices',
   invoicesCreate: 'Purchases.Invoices.Create',
   invoicesUpdate: 'Purchases.Invoices.Update',
   /** Drafts only. */
   invoicesDelete: 'Purchases.Invoices.Delete',
   invoicesExport: 'Purchases.Invoices.Export',
+  /** Sensitive (▲): receiving the goods into the warehouses and posting the entry (D166). */
+  invoicesConfirm: 'Purchases.Invoices.Confirm',
+  /** Sensitive (▲): cancelling a confirmed invoice at once, and answering the cancel requests. */
+  invoicesApprove: 'Purchases.Invoices.Approve',
+  returnsCreate: 'Purchases.Returns.Create',
+  returnsUpdate: 'Purchases.Returns.Update',
+  /** Sensitive (▲). */
+  returnsConfirm: 'Purchases.Returns.Confirm',
+  /** Sensitive (▲). */
+  returnsApprove: 'Purchases.Returns.Approve',
 } as const;
+
+/** Any of these shows purchase prices (D174, the server's `PurchasePricesCodes`); without them the server sends null. */
+export const purchasePriceCodes: readonly string[] = [
+  PurchasesPermissions.invoicesViewPrices,
+  PurchasesPermissions.invoicesCreate,
+  PurchasesPermissions.invoicesUpdate,
+  PurchasesPermissions.invoicesConfirm,
+  PurchasesPermissions.invoicesApprove,
+  PurchasesPermissions.returnsCreate,
+  PurchasesPermissions.returnsUpdate,
+  PurchasesPermissions.returnsConfirm,
+  PurchasesPermissions.returnsApprove,
+];
 
 /** Loyalty codes the screens built so far ask about (`Domain/Common/LoyaltyPermissions.cs`, D156). */
 export const LoyaltyPermissions = {

@@ -2,11 +2,12 @@ import { DOCUMENT } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { rxResource, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Params, Router, RouterLink } from '@angular/router';
+import { map } from 'rxjs';
 import { ApiError } from '../../core/api/api.models';
 import { resourceError } from '../../core/api/resource-error';
 import { AuthService } from '../../core/auth/auth.service';
 import { LanguageService } from '../../core/i18n/language.service';
-import { AccountingPermissions, InventoryPermissions } from '../../core/permissions/permission-codes';
+import { AccountingPermissions, InventoryPermissions, PurchasesPermissions } from '../../core/permissions/permission-codes';
 import { ExportDialog, ExportRequest } from '../../shared/export';
 import { openPdf } from '../../shared/export/open-pdf';
 import { SrNumberPipe, formatDate } from '../../shared/pipes/format.pipes';
@@ -26,6 +27,7 @@ import {
   formatDay,
   today,
 } from '../../shared/ui';
+import { WarehousesService } from '../warehouses/warehouses.service';
 import { StockCardDocument, StockCardLine } from './products.models';
 import { ProductsService } from './products.service';
 
@@ -35,11 +37,14 @@ const OPENING_ROW = 0;
 /** A movement, or the opening balance above the first page's movements. */
 type CardRow = Pick<StockCardLine, 'id' | 'typeLabel' | 'balance'> & Partial<StockCardLine>;
 
+const PURCHASE = 'PurchaseInvoice';
+
 /** The page of each document a line opens, and who may open it. A module adds its own with its screen. */
 const documentPages: Readonly<Record<string, { readonly permission: string; readonly path: string }>> = {
   JournalEntry: { permission: AccountingPermissions.journalView, path: '/accounts/journal' },
   StockTransfer: { permission: InventoryPermissions.transfersView, path: '/stores/transfers' },
   StockCount: { permission: InventoryPermissions.stockCountsView, path: '/stores/count' },
+  PurchaseInvoice: { permission: PurchasesPermissions.invoicesView, path: '/purchases/invoices' },
 };
 
 /**
@@ -62,6 +67,7 @@ export class StockCardTable {
   private readonly modal = inject(ModalService);
   private readonly toast = inject(ToastService);
   private readonly document = inject(DOCUMENT);
+  private readonly warehouses = inject(WarehousesService);
   private readonly query = toSignal(inject(ActivatedRoute).queryParamMap, { requireSync: true });
 
   readonly productId = input.required<number>();
@@ -96,6 +102,13 @@ export class StockCardTable {
     const opening: CardRow = { id: OPENING_ROW, typeLabel: $localize`:@@stockCard.opening:رصيد أول المدة`, balance: card.openingBalance };
     return card.lines.page === 1 ? [opening, ...card.lines.items] : card.lines.items;
   });
+  /** Asked only when there is a purchase the user can't open: the warehouse's keeper opens its slip instead (D170). */
+  private readonly keeps = rxResource({
+    params: () =>
+      !this.auth.can(PurchasesPermissions.invoicesView) && this.rows().some((row) => row.document?.kind === PURCHASE) ? this.warehouseId() : undefined,
+    stream: ({ params: id }) => this.warehouses.lookup().pipe(map((all) => all.some((warehouse) => warehouse.id === id && warehouse.isMine))),
+  });
+
   protected readonly rowTone = (row: CardRow): RowTone => (row.id === OPENING_ROW ? 'grp' : '');
 
   protected readonly canExport = computed(() => this.auth.can(InventoryPermissions.stockExport));
@@ -127,7 +140,15 @@ export class StockCardTable {
   /** The document's route, or null: not built yet, or not allowed. */
   protected route(document: StockCardDocument | null | undefined): readonly (string | number)[] | null {
     const page = document ? documentPages[document.kind] : undefined;
-    return document && page && this.auth.can(page.permission) ? [page.path, document.id] : null;
+    if (!document || !page) {
+      return null;
+    }
+    if (this.auth.can(page.permission)) {
+      return [page.path, document.id];
+    }
+    return document.kind === PURCHASE && this.keeps.hasValue() && this.keeps.value()
+      ? [page.path, document.id, 'receipts', this.warehouseId()]
+      : null;
   }
 
   protected reload(): void {

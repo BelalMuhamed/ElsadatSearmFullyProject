@@ -11,8 +11,19 @@
 }
 
 .number {
+  color: var(--sr-gold);
   font-family: var(--sr-font-mono);
   font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &.draft {
+    color: var(--sr-text-dim);
+    font-family: inherit;
+  }
 }
 
 .none {

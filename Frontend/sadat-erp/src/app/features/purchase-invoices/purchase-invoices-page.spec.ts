@@ -41,7 +41,7 @@ describe('PurchaseInvoicesPage (screen 22)', () => {
 
   beforeEach(() => {
     held.clear();
-    ['View', 'Create', 'Update', 'Delete', 'Export'].forEach((action) => held.add(`Purchases.Invoices.${action}`));
+    ['View', 'Create', 'Update', 'Delete', 'Export', 'Confirm'].forEach((action) => held.add(`Purchases.Invoices.${action}`));
     confirm.ask.mockReset();
     TestBed.configureTestingModule({
       providers: [
@@ -73,19 +73,19 @@ describe('PurchaseInvoicesPage (screen 22)', () => {
     }
   }
 
-  async function answerList(): Promise<URLSearchParams> {
+  async function answerList(data: unknown = answer): Promise<URLSearchParams> {
     const call = backend.expectOne((request) => request.url === '/api/purchase-invoices');
-    call.flush(ok(answer));
+    call.flush(ok(data));
     await settle();
     return new URLSearchParams(call.request.params.toString());
   }
 
-  async function open(url = '/purchases/invoices'): Promise<URLSearchParams> {
+  async function open(url = '/purchases/invoices', data: unknown = answer): Promise<URLSearchParams> {
     harness = await RouterTestingHarness.create();
     await harness.navigateByUrl(url);
     await settle();
     backend.expectOne((request) => request.url === '/api/lookups/warehouses').flush(ok([{ id: 1, name: 'مخزن السادات' }]));
-    return answerList();
+    return answerList(data);
   }
 
   it('shows a draft without a number, and the warehouses of a confirmed one', async () => {
@@ -97,18 +97,32 @@ describe('PurchaseInvoicesPage (screen 22)', () => {
     expect(text(rows()[2])).toContain('طلب إلغاء');
   });
 
-  it('edits and deletes drafts only', async () => {
+  it('confirms, edits and deletes drafts only; every row opens its details', async () => {
     await open();
-    expect(rows()[0].querySelector('a[href="/purchases/invoices/1/edit"]')).not.toBeNull();
+    expect(rows()[0].querySelector('a[href="/purchases/invoices/1/confirm"]')).not.toBeNull();
     expect(rows()[0].querySelector('sr-menu-button')).not.toBeNull();
-    expect(rows()[1].querySelector('a, sr-menu-button')).toBeNull();
+    expect(rows()[1].querySelector('sr-menu-button, a[href$="confirm"]')).toBeNull();
+    expect(rows().map((item) => item.querySelector('a.number')!.getAttribute('href'))).toEqual([1, 2, 3].map((id) => `/purchases/invoices/${id}`));
   });
 
-  it('hides what the user may not do', async () => {
+  it('who may not confirm edits a draft from its button', async () => {
+    held.delete('Purchases.Invoices.Confirm');
+    await open();
+    expect(rows()[0].querySelector('a[href="/purchases/invoices/1/edit"]')).not.toBeNull();
+    expect(rows()[0].querySelector('a[href$="confirm"]')).toBeNull();
+  });
+
+  it('gives a viewer the details without any amount (D174)', async () => {
     held.clear();
     held.add('Purchases.Invoices.View');
-    await open();
-    expect(root().querySelector('a[href="/purchases/invoices/new"], sr-export-button, sr-menu-button, tbody a')).toBeNull();
+    await open('/purchases/invoices', {
+      invoices: { ...answer.invoices, items: answer.invoices.items.map((item) => ({ ...item, totalAmount: null })) },
+      summary: { ...answer.summary, draft: { count: 1, total: null }, confirmed: { count: 9, total: null } },
+    });
+    expect(root().querySelector('a[href="/purchases/invoices/new"], sr-export-button, sr-menu-button, a[href$="edit"], a[href$="confirm"]')).toBeNull();
+    expect(text(rows()[0])).toContain('التفاصيل');
+    expect([...root().querySelectorAll('thead th')].map(text)).not.toContain('الصافي');
+    expect(root().querySelector('sr-kpi small')).toBeNull();
   });
 
   it('a tile turns the status filter on, and off again', async () => {
@@ -143,7 +157,7 @@ describe('PurchaseInvoicesPage (screen 22)', () => {
     confirm.ask.mockResolvedValue(true);
     rows()[0].querySelector<HTMLButtonElement>('sr-menu-button button')!.click();
     await settle();
-    document.querySelector<HTMLElement>('[role=menuitem]')!.click();
+    document.querySelector<HTMLElement>('[role=menuitem].danger')!.click();
     await settle();
     const call = backend.expectOne('/api/purchase-invoices/1');
     expect(call.request.method).toBe('DELETE');
