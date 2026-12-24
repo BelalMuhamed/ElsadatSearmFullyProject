@@ -1,10 +1,10 @@
 # Sadat Searm ERP — Project Context
-_Last updated: 2026-12-23 (M6-S5 coded, waiting for Belal's test) · Read this first in any new session · Update it with `/handoff` at the end of every session._
+_Last updated: 2026-12-24 (M6-S6 coded, waiting for Belal's test) · Read this first in any new session · Update it with `/handoff` at the end of every session._
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
-- **Step:** M6-S6 (invoice details, screen 24 confirm, cancel, receipt slip) — in progress since 2026-12-24.
-- **Done in this step:** (1) backend prices (D174): `Purchases.Invoices.ViewPrices`, `PurchasePrices.CanSee`, null amounts in the invoices list/tiles/details, returns, supplier year total; the total column leaves exports; printing needs `Policy.PurchasePrices`; contract §1.9; 725 tests.
-- **In progress / next part:** frontend, in order: (2) details page `/purchases/invoices/{id}`, not in the design, opened from every row, and hide amounts in the list when they are null; (3) cancel / cancel request; (4) screen 24 as contract §2.3 (one warehouse by default, folded split); (5) receipt slip page and the links of the approvals/notifications.
+- **Step:** M6-S6 (invoice details, screen 24 confirm, cancel, receipt slip) — coded and pushed 2026-12-24, waiting for Belal's test in the browser.
+- **Done in this step:** (1) backend prices D174 (`1364a93`, 725 tests); (2) frontend (`2cf4475`, 482 tests, lint, ar+en build): details page `/purchases/invoices/:id`, cancel / cancel request, screen 24 `/:id/confirm` with the split, receipt slip `/:id/receipts/:warehouseId`, links from approvals, change log and stock card.
+- **In progress / next part:** fix what Belal finds; when he says it is fine, mark M6-S6 «خلص» in the tracker. Then M6-S7 (returns screen 25, returns list, supplier file purchases, preference rows for return notifications 13 and 14): explain and wait for OK first. Next free decision: D175. Not checked by Claude: the live API with a View-only user (needs a login).
 - **Demo data on the dev DB (D139):** products `NL-200` (min 20) and `SF-110` (min 10), warehouses مخزن السادات and مخزن القاهرة, opening stock `JE-0002`, transfer `TR-0001`, plus what Belal added while testing.
 - **Uncommitted changes:** none, except Belal's `Frontend/sadat-erp/angular.json` (`analytics: false`) — never commit it.
 - **Decisions taken in this step:** D174 (a, 2026-12-24): purchase prices need `Purchases.Invoices.ViewPrices`, or any create/update/confirm/approve code of invoices or returns.
