@@ -50,5 +50,8 @@ public enum PermissionAction : byte
     Deactivate = 14,
 
     /// <summary>عرض الرصيد: a party's balance and statement (contract M5 §1.9).</summary>
-    ViewBalance = 15
+    ViewBalance = 15,
+
+    /// <summary>عرض الأسعار: what we buy at (contract M6 §1.9, D174).</summary>
+    ViewPrices = 16
 }

@@ -1,5 +1,6 @@
 using Application.Common;
 using Application.DTOs.Purchases;
+using Application.Services.contract.CurrentUserService;
 using Application.Services.contract.LocalizationService;
 using Application.Services.contract.Purchases;
 using Domain.Common;
@@ -13,7 +14,7 @@ namespace Infrastructure.Services.Purchases;
 
 /// <inheritdoc cref="ISupplierPurchasesService" />
 public sealed class SupplierPurchasesService(
-    AppDbContext context, ILocalizationService localization, TimeProvider timeProvider) : ISupplierPurchasesService
+    AppDbContext context, ICurrentUserService currentUser, ILocalizationService localization, TimeProvider timeProvider) : ISupplierPurchasesService
 {
     private const int MaxTopProducts = 5;
     private const int MaxSupplies = 3;
@@ -34,7 +35,7 @@ public sealed class SupplierPurchasesService(
         var top = await TopProducts(context, supplierId).ToListAsync(cancellationToken);
 
         return Result<SupplierPurchasesSummaryDto>.Success(new SupplierPurchasesSummaryDto(
-            bought - returned,
+            PurchasePrices.CanSee(currentUser) ? bought - returned : null,
             first is { } at ? DateOnly.FromDateTime(CompanyClock.ToLocal(at)) : null,
             top.ConvertAll(p => new SupplierTopProductDto(LocalizedNames.Pick(p.NameAr, p.NameEn, localization.CurrentLanguage), p.Quantity))));
     }

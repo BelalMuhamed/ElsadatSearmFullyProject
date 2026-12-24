@@ -86,15 +86,15 @@ public sealed record PurchaseInvoiceListItemDto(
     string SupplierName,
     string? SupplierInvoiceNumber,
     DateOnly Date,
-    decimal TotalAmount,
+    decimal? TotalAmount,
     IReadOnlyList<string> Warehouses,
     string Status,
     bool CancelPending,
     string? LastChangeBy,
     DateTime LastChangeAt);
 
-/// <summary>How many invoices, and their total.</summary>
-public sealed record PurchaseCountTotalDto(int Count, decimal Total);
+/// <summary>How many invoices, and their total; the total is null for a reader who may not see prices (D174).</summary>
+public sealed record PurchaseCountTotalDto(int Count, decimal? Total);
 
 /// <summary>How many invoices.</summary>
 public sealed record PurchaseCountDto(int Count);

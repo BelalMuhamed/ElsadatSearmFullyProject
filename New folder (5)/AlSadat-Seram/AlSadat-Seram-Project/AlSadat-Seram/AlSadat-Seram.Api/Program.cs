@@ -198,6 +198,8 @@ internal class Program
                 policy.Requirements.Add(new Infrastructure.Authorization.PermissionRequirement(Domain.Common.PermissionPolicies.PurchaseInvoiceWriteCodes)));
             options.AddPolicy(Domain.Common.PermissionPolicies.PurchaseReturnWrite, policy =>
                 policy.Requirements.Add(new Infrastructure.Authorization.PermissionRequirement(Domain.Common.PermissionPolicies.PurchaseReturnWriteCodes)));
+            options.AddPolicy(Domain.Common.PermissionPolicies.PurchasePrices, policy =>
+                policy.Requirements.Add(new Infrastructure.Authorization.PermissionRequirement(Domain.Common.PermissionPolicies.PurchasePricesCodes)));
             options.AddPolicy(Domain.Common.PermissionPolicies.SupplierLookup, policy =>
                 policy.Requirements.Add(new Infrastructure.Authorization.PermissionRequirement(Domain.Common.PermissionPolicies.SupplierLookupCodes)));
         });

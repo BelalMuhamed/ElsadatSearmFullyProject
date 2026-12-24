@@ -2,7 +2,10 @@ using Application.DTOs.FinanceDtos;
 
 namespace Application.DTOs.Purchases;
 
-/// <summary>An invoice with everything its page and its edit form show (contract M6 §2.4).</summary>
+/// <summary>
+/// An invoice with everything its page and its edit form show (contract M6 §2.4). Every amount and discount is null for a
+/// reader who may not see prices (D174).
+/// </summary>
 /// <param name="Number">Null while it is a draft (D164).</param>
 /// <param name="Date">As in the list.</param>
 /// <param name="Status"><c>Draft</c>, <c>Confirmed</c> or <c>Cancelled</c>.</param>
@@ -21,11 +24,11 @@ public sealed record PurchaseInvoiceDetailsDto(
     string? DiscountType,
     decimal? DiscountValue,
     decimal VatRate,
-    decimal LinesTotal,
-    decimal DiscountAmount,
-    decimal NetAmount,
-    decimal VatAmount,
-    decimal TotalAmount,
+    decimal? LinesTotal,
+    decimal? DiscountAmount,
+    decimal? NetAmount,
+    decimal? VatAmount,
+    decimal? TotalAmount,
     string? Note,
     string? CancelReason,
     PurchaseCancelPendingDto? CancelPending,
@@ -42,7 +45,7 @@ public sealed record PurchaseSupplierDto(int Id, string Name, string Phone, bool
 /// <summary>A cancellation request that waits.</summary>
 public sealed record PurchaseCancelPendingDto(int RequestId, string Reason, string? RequestedBy, DateTime RequestedAt);
 
-/// <summary>One line; <paramref name="Receipts"/> is empty for a draft.</summary>
+/// <summary>One line; <paramref name="Receipts"/> is empty for a draft, and the amounts are null without prices (D174).</summary>
 /// <param name="UnitCost">What each unit costs the stock.</param>
 public sealed record PurchaseInvoiceLineDto(
     int Id,
@@ -51,13 +54,13 @@ public sealed record PurchaseInvoiceLineDto(
     string ProductName,
     bool ProductIsActive,
     decimal Quantity,
-    decimal UnitPrice,
+    decimal? UnitPrice,
     string? DiscountType,
     decimal? DiscountValue,
-    decimal DiscountAmount,
-    decimal LineTotal,
-    decimal NetAmount,
-    decimal UnitCost,
+    decimal? DiscountAmount,
+    decimal? LineTotal,
+    decimal? NetAmount,
+    decimal? UnitCost,
     IReadOnlyList<PurchaseLineReceiptDto> Receipts);
 
 /// <summary>How much of the line a warehouse received.</summary>
@@ -66,7 +69,8 @@ public sealed record PurchaseLineReceiptDto(int WarehouseId, string WarehouseNam
 /// <summary>A return of the invoice.</summary>
 /// <param name="Number">Null while it is a draft.</param>
 /// <param name="Status"><c>Draft</c>, <c>Confirmed</c> or <c>Cancelled</c>.</param>
-public sealed record PurchaseInvoiceReturnDto(int Id, string? Number, DateOnly Date, string Status, decimal TotalAmount);
+/// <param name="TotalAmount">Null for a reader who may not see prices (D174).</param>
+public sealed record PurchaseInvoiceReturnDto(int Id, string? Number, DateOnly Date, string Status, decimal? TotalAmount);
 
 /// <summary>A journal entry of the invoice or the return.</summary>
 public sealed record PurchaseEntryRefDto(string Number, DateOnly Date, string Description, JournalLinkDto Link);

@@ -183,14 +183,14 @@ public class PermissionCatalogTests
     }
 
     [Theory] // contract M6 §1.9, D166
-    [InlineData(PurchasesPermissions.InvoicesScreen, PurchasesPermissions.InvoicesConfirm, PurchasesPermissions.InvoicesApprove)]
-    [InlineData(PurchasesPermissions.ReturnsScreen, PurchasesPermissions.ReturnsConfirm, PurchasesPermissions.ReturnsApprove)]
-    public void Confirming_and_cancelling_purchases_and_returns_start_in_no_category(string screen, string confirm, string approve)
+    [InlineData(PurchasesPermissions.InvoicesScreen, PurchasesPermissions.InvoicesConfirm, PurchasesPermissions.InvoicesApprove, 8)] // with ViewPrices, D174
+    [InlineData(PurchasesPermissions.ReturnsScreen, PurchasesPermissions.ReturnsConfirm, PurchasesPermissions.ReturnsApprove, 7)]
+    public void Confirming_and_cancelling_purchases_and_returns_start_in_no_category(string screen, string confirm, string approve, int count)
     {
         var codes = Catalog.AllPermissions.Where(p => p.ScreenCode == screen).ToList();
         string[] sensitive = [confirm, approve];
 
-        Assert.Equal(7, codes.Count);
+        Assert.Equal(count, codes.Count);
         Assert.Equal(sensitive, codes.Where(p => p.Definition.IsSensitive).Select(p => p.Code));
         Assert.Equal(sensitive, codes.Where(p => p.Definition.SeedCategories is null).Select(p => p.Code));
         Assert.All(codes.Where(p => p.Definition.SeedCategories is not null),

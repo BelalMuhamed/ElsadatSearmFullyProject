@@ -39,6 +39,7 @@ public sealed class PurchaseInvoiceDetailsService(
         var history = await PurchaseHistory.LoadAsync(
             context, id, PurchaseStamps.Of(invoice), ApprovalType.PurchaseInvoiceCancel, JournalSourceType.PurchaseInvoice, cancellationToken);
 
+        var showPrices = PurchasePrices.CanSee(currentUser);
         return Result<PurchaseInvoiceDetailsDto>.Success(new PurchaseInvoiceDetailsDto(
             invoice.Id,
             invoice.Number,
@@ -47,20 +48,20 @@ public sealed class PurchaseInvoiceDetailsService(
             invoice.SupplierInvoiceDate,
             invoice.SupplierInvoiceDate ?? DateOnly.FromDateTime(CompanyClock.ToLocal(invoice.CreatedAt)),
             invoice.Status.ToString(),
-            invoice.DiscountType?.ToString(),
-            invoice.DiscountValue,
+            showPrices ? invoice.DiscountType?.ToString() : null,
+            showPrices ? invoice.DiscountValue : null,
             invoice.VatRate,
-            invoice.LinesTotal,
-            invoice.DiscountAmount,
-            invoice.NetAmount,
-            invoice.VatAmount,
-            invoice.TotalAmount,
+            showPrices ? invoice.LinesTotal : null,
+            showPrices ? invoice.DiscountAmount : null,
+            showPrices ? invoice.NetAmount : null,
+            showPrices ? invoice.VatAmount : null,
+            showPrices ? invoice.TotalAmount : null,
             invoice.Note,
             invoice.CancelReason,
             history.CancelPending,
-            invoice.Lines.OrderBy(l => l.Id).Select(LineDto).ToList(),
+            invoice.Lines.OrderBy(l => l.Id).Select(l => LineDto(l, showPrices)).ToList(),
             history.Entries,
-            await ReturnsAsync(id, cancellationToken),
+            await ReturnsAsync(id, showPrices, cancellationToken),
             history.Timeline,
             await ActionsAsync(invoice, history.CancelPending is not null, cancellationToken),
             RowVersions.ToText(invoice.RowVersion)));
@@ -110,20 +111,20 @@ public sealed class PurchaseInvoiceDetailsService(
             head.Status == PurchaseInvoiceStatus.Cancelled, lines.Sum(l => l.Quantity), lines));
     }
 
-    private PurchaseInvoiceLineDto LineDto(PurchaseInvoiceLine line) => new(
+    private PurchaseInvoiceLineDto LineDto(PurchaseInvoiceLine line, bool showPrices) => new(
         line.Id,
         line.ProductId,
         line.Product.Code,
         LocalizedNames.Pick(line.Product.NameAr, line.Product.NameEn, localization.CurrentLanguage),
         line.Product.IsActive,
         line.Quantity,
-        line.UnitPrice,
-        line.DiscountType?.ToString(),
-        line.DiscountValue,
-        line.DiscountAmount,
-        line.LineTotal,
-        line.NetAmount,
-        PurchaseTotals.UnitCost(line.NetAmount, line.Quantity),
+        showPrices ? line.UnitPrice : null,
+        showPrices ? line.DiscountType?.ToString() : null,
+        showPrices ? line.DiscountValue : null,
+        showPrices ? line.DiscountAmount : null,
+        showPrices ? line.LineTotal : null,
+        showPrices ? line.NetAmount : null,
+        showPrices ? PurchaseTotals.UnitCost(line.NetAmount, line.Quantity) : null,
         line.Receipts
             .OrderBy(r => r.WarehouseId)
             .Select(r => new PurchaseLineReceiptDto(
@@ -131,7 +132,7 @@ public sealed class PurchaseInvoiceDetailsService(
             .ToList());
 
     /// <summary>Its returns, newest first; empty for a reader who may not see returns.</summary>
-    private async Task<IReadOnlyList<PurchaseInvoiceReturnDto>> ReturnsAsync(int id, CancellationToken cancellationToken)
+    private async Task<IReadOnlyList<PurchaseInvoiceReturnDto>> ReturnsAsync(int id, bool showPrices, CancellationToken cancellationToken)
     {
         if (!currentUser.HasPermission(PurchasesPermissions.ReturnsView))
             return [];
@@ -142,7 +143,7 @@ public sealed class PurchaseInvoiceDetailsService(
             .Select(r => new { r.Id, r.Number, At = r.ConfirmedAt ?? r.CreatedAt, r.Status, r.TotalAmount })
             .ToListAsync(cancellationToken);
         return rows.ConvertAll(r => new PurchaseInvoiceReturnDto(
-            r.Id, r.Number, DateOnly.FromDateTime(CompanyClock.ToLocal(r.At)), r.Status.ToString(), r.TotalAmount));
+            r.Id, r.Number, DateOnly.FromDateTime(CompanyClock.ToLocal(r.At)), r.Status.ToString(), showPrices ? r.TotalAmount : null));
     }
 
     /// <summary>Why nothing of it can go back, whatever the stock holds; null when something can.</summary>

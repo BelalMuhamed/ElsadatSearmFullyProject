@@ -52,6 +52,22 @@ public static class PermissionPolicies
     public static readonly string[] PurchaseReturnWriteCodes =
         [PurchasesPermissions.ReturnsCreate, PurchasesPermissions.ReturnsUpdate, PurchasesPermissions.ReturnsConfirm];
 
+    /// <summary>Printing a purchase with its prices (contract M6 §1.9, D174).</summary>
+    public const string PurchasePrices = "Policy.PurchasePrices";
+
+    /// <summary>
+    /// The codes behind <see cref="PurchasePrices"/>, and whoever holds one reads the amounts: the prices permission
+    /// itself, or any work on a purchase that can't be done without them.
+    /// </summary>
+    public static readonly string[] PurchasePricesCodes =
+    [
+        PurchasesPermissions.InvoicesViewPrices,
+        PurchasesPermissions.InvoicesCreate, PurchasesPermissions.InvoicesUpdate,
+        PurchasesPermissions.InvoicesConfirm, PurchasesPermissions.InvoicesApprove,
+        PurchasesPermissions.ReturnsCreate, PurchasesPermissions.ReturnsUpdate,
+        PurchasesPermissions.ReturnsConfirm, PurchasesPermissions.ReturnsApprove
+    ];
+
     /// <summary><c>GET /api/lookups/suppliers</c>: the purchase form and the supplier filters (contract M6 §2.9).</summary>
     public const string SupplierLookup = "Policy.Suppliers.Lookup";
 

@@ -82,6 +82,7 @@ public sealed class PurchaseReturnsController(
     /// <summary>The return as an A4 PDF, with prices.</summary>
     [HttpGet("{id:int}/print")]
     [Authorize(Policy = PurchasesPermissions.ReturnsView)]
+    [Authorize(Policy = PermissionPolicies.PurchasePrices)]
     public async Task<IActionResult> Print(int id, CancellationToken cancellationToken)
         => HandleFile(await prints.ReturnAsync(id, cancellationToken));
 

@@ -26,6 +26,7 @@ public sealed class PurchasePrintService(
         if (!found.IsSuccess)
             return Result<FileDownload>.FailureFrom(found);
 
+        // The endpoint needs the prices policy, the same codes the details read their amounts by (D174).
         var invoice = found.Data!;
         return await PrintAsync(PrintTemplate.PurchaseInvoice, DocumentType.PurchaseInvoice, id, invoice.Number, print =>
         {
@@ -38,22 +39,22 @@ public sealed class PurchasePrintService(
             if (invoice.SupplierInvoiceNumber is { } paperNumber)
                 fields.Add(new PaperField(Label("SupplierNumber"), print.Ltr(paperNumber)));
             if (invoice.DiscountAmount == 0)
-                return Priced(fields, invoice.Lines, [new PaperTotal(Label("Net"), invoice.NetAmount)]);
+                return Priced(fields, invoice.Lines, [new PaperTotal(Label("Net"), invoice.NetAmount!.Value)]);
             return Priced(fields, invoice.Lines,
             [
-                new PaperTotal(Label("LinesTotal"), invoice.LinesTotal),
-                new PaperTotal(Label("Discount"), invoice.DiscountAmount),
-                new PaperTotal(Label("Net"), invoice.NetAmount)
+                new PaperTotal(Label("LinesTotal"), invoice.LinesTotal!.Value),
+                new PaperTotal(Label("Discount"), invoice.DiscountAmount!.Value),
+                new PaperTotal(Label("Net"), invoice.NetAmount!.Value)
             ]);
 
             PricedPurchaseDocument Priced(List<PaperField> head, IReadOnlyList<PurchaseInvoiceLineDto> lines, List<PaperTotal> totals)
             {
-                totals.Add(new PaperTotal(VatLabel(print, invoice.VatRate), invoice.VatAmount));
-                totals.Add(new PaperTotal(Label("Total"), invoice.TotalAmount, IsMain: true));
+                totals.Add(new PaperTotal(VatLabel(print, invoice.VatRate), invoice.VatAmount!.Value));
+                totals.Add(new PaperTotal(Label("Total"), invoice.TotalAmount!.Value, IsMain: true));
                 return new PricedPurchaseDocument(print, new PricedPaper(
                     Mark(invoice.Status, "Purchases"), head,
                     new PricedPaperLabels(Label("Code"), Label("Product"), Label("Quantity"), Label("UnitPrice"), Label("LineDiscount"), Label("Amount")),
-                    lines.Select(l => new PricedPaperLine(l.ProductCode, l.ProductName, l.Quantity, l.UnitPrice, l.DiscountAmount, l.LineTotal)).ToList(),
+                    lines.Select(l => new PricedPaperLine(l.ProductCode, l.ProductName, l.Quantity, l.UnitPrice!.Value, l.DiscountAmount, l.LineTotal!.Value)).ToList(),
                     totals,
                     string.IsNullOrWhiteSpace(invoice.Note) ? [] : [new PaperField(Label("Note"), invoice.Note)]));
             }
@@ -90,6 +91,7 @@ public sealed class PurchasePrintService(
         if (!found.IsSuccess)
             return Result<FileDownload>.FailureFrom(found);
 
+        // Like the invoice: the endpoint needs the prices policy (D174).
         var item = found.Data!;
         return await PrintAsync(PrintTemplate.PurchaseReturn, DocumentType.PurchaseReturn, id, item.Number, print =>
             new PricedPurchaseDocument(print, new PricedPaper(
@@ -101,11 +103,11 @@ public sealed class PurchasePrintService(
                     new PaperField(Label("Invoice"), print.Ltr(item.InvoiceNumber))
                 ],
                 new PricedPaperLabels(Label("Code"), Label("Product"), Label("Quantity"), Label("NetPrice"), null, Label("Amount")),
-                item.Lines.Select(l => new PricedPaperLine(l.ProductCode, l.ProductName, l.Quantity, l.UnitPrice, null, l.NetAmount)).ToList(),
+                item.Lines.Select(l => new PricedPaperLine(l.ProductCode, l.ProductName, l.Quantity, l.UnitPrice!.Value, null, l.NetAmount!.Value)).ToList(),
                 [
-                    new PaperTotal(Label("Net"), item.NetAmount),
-                    new PaperTotal(Label("Vat"), item.VatAmount),
-                    new PaperTotal(Label("Total"), item.TotalAmount, IsMain: true)
+                    new PaperTotal(Label("Net"), item.NetAmount!.Value),
+                    new PaperTotal(Label("Vat"), item.VatAmount!.Value),
+                    new PaperTotal(Label("Total"), item.TotalAmount!.Value, IsMain: true)
                 ],
                 [new PaperField(Label("Reason"), item.Reason)])), cancellationToken);
     }

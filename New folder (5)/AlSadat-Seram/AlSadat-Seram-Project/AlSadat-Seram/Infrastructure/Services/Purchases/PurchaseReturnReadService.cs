@@ -41,10 +41,11 @@ public sealed class PurchaseReturnReadService(
         var page = await PurchaseReturnQueries.Rows(context, PurchaseReturnQueries.Filtered(context, filters))
             .ToPagedResultAsync(query, cancellationToken);
         var warehouses = await WarehousesAsync(page.Items, cancellationToken);
+        var showPrices = PurchasePrices.CanSee(currentUser);
         var items = page.Items
             .Select(r => new PurchaseReturnListItemDto(
                 r.Id, r.Number, r.Date, r.InvoiceId, r.InvoiceNumber, r.SupplierName, warehouses[r.Id].ToList(),
-                r.TotalAmount, r.Reason, r.Status.ToString(), r.CancelPending, r.CreatedBy))
+                showPrices ? r.TotalAmount : null, r.Reason, r.Status.ToString(), r.CancelPending, r.CreatedBy))
             .ToList();
         return Result<PagedResult<PurchaseReturnListItemDto>>.Success(
             new PagedResult<PurchaseReturnListItemDto>(items, page.TotalCount, page.Page, page.PageSize));
@@ -59,6 +60,8 @@ public sealed class PurchaseReturnReadService(
         var keys = PartyQueries.Columns(query, PurchaseReturnExportColumns.All, out var unknown);
         if (unknown is not null)
             return Result<FileDownload>.FailureKey("Export.UnknownColumn", HttpStatusCode.BadRequest, unknown);
+        if (!PurchasePrices.CanSee(currentUser))
+            keys.Remove(PurchaseReturnExportColumns.Total);
 
         var ids = PartyQueries.Ids(query);
         var returns = PurchaseReturnQueries.Filtered(context, filters);
@@ -96,6 +99,7 @@ public sealed class PurchaseReturnReadService(
         var history = await PurchaseHistory.LoadAsync(
             context, id, PurchaseStamps.Of(found), ApprovalType.PurchaseReturnCancel, JournalSourceType.PurchaseReturn, cancellationToken);
         var showCost = PurchaseReturnService.CanSeeCost(currentUser);
+        var showPrices = PurchasePrices.CanSee(currentUser);
         var supplier = found.PurchaseInvoice.Supplier;
         return Result<PurchaseReturnDetailsDto>.Success(new PurchaseReturnDetailsDto(
             id,
@@ -106,13 +110,13 @@ public sealed class PurchaseReturnReadService(
             DateOnly.FromDateTime(CompanyClock.ToLocal(found.ConfirmedAt ?? found.CreatedAt)),
             found.Status.ToString(),
             found.Reason,
-            found.NetAmount,
-            found.VatAmount,
-            found.TotalAmount,
+            showPrices ? found.NetAmount : null,
+            showPrices ? found.VatAmount : null,
+            showPrices ? found.TotalAmount : null,
             showCost ? found.CostDifference : null,
             found.CancelReason,
             history.CancelPending,
-            LineDtos(found, showCost),
+            LineDtos(found, showCost, showPrices),
             history.Entries,
             history.Timeline,
             await ActionsAsync(found, history.CancelPending is not null, cancellationToken),
@@ -164,7 +168,7 @@ public sealed class PurchaseReturnReadService(
             head.Status == PurchaseReturnStatus.Cancelled, lines.Sum(l => l.Quantity), lines));
     }
 
-    private List<PurchaseReturnLineDto> LineDtos(PurchaseReturn found, bool showCost)
+    private List<PurchaseReturnLineDto> LineDtos(PurchaseReturn found, bool showCost, bool showPrices)
     {
         var language = localization.CurrentLanguage;
         return found.Lines
@@ -175,7 +179,8 @@ public sealed class PurchaseReturnReadService(
                 var line = g.First().InvoiceLine;
                 return new PurchaseReturnLineDto(
                     line.Id, line.ProductId, line.Product.Code, LocalizedNames.Pick(line.Product.NameAr, line.Product.NameEn, language),
-                    g.Sum(l => l.Quantity), PurchaseTotals.UnitCost(line.NetAmount, line.Quantity), g.Sum(l => l.NetAmount),
+                    g.Sum(l => l.Quantity), showPrices ? PurchaseTotals.UnitCost(line.NetAmount, line.Quantity) : null,
+                    showPrices ? g.Sum(l => l.NetAmount) : null,
                     g.OrderBy(l => l.WarehouseId)
                         .Select(l => new PurchaseReturnShareDto(
                             l.WarehouseId, LocalizedNames.Pick(l.Warehouse.NameAr, l.Warehouse.NameEn, language), l.Quantity, showCost ? l.UnitCost : null))

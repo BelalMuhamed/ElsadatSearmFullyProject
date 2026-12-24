@@ -6,6 +6,7 @@ using Application.DTOs.Export;
 using Application.DTOs.Files;
 using Application.DTOs.Purchases;
 using Application.Services.contract.AuditTrail;
+using Application.Services.contract.CurrentUserService;
 using Application.Services.contract.Export;
 using Application.Services.contract.Import;
 using Application.Services.contract.LocalizationService;
@@ -29,6 +30,7 @@ public sealed class PurchaseInvoiceService(
     IExportService export,
     IImportService import,
     IAuditTrail auditTrail,
+    ICurrentUserService currentUser,
     ILocalizationService localization,
     TimeProvider timeProvider) : IPurchaseInvoiceService
 {
@@ -49,16 +51,17 @@ public sealed class PurchaseInvoiceService(
         var page = await PurchaseInvoiceQueries.Rows(context, PurchaseInvoiceQueries.Filtered(context, filters))
             .ToPagedResultAsync(query, cancellationToken);
         var warehouses = await WarehousesAsync(page.Items, cancellationToken);
+        var showPrices = PurchasePrices.CanSee(currentUser);
         var items = page.Items
             .Select(r => new PurchaseInvoiceListItemDto(
-                r.Id, r.Number, r.SupplierId, r.SupplierName, r.SupplierInvoiceNumber, r.Date, r.TotalAmount,
+                r.Id, r.Number, r.SupplierId, r.SupplierName, r.SupplierInvoiceNumber, r.Date, showPrices ? r.TotalAmount : null,
                 warehouses[r.Id].ToList(), r.Status.ToString(), r.CancelPending, r.LastChangeBy,
                 DateTime.SpecifyKind(r.LastChangeAt, DateTimeKind.Utc)))
             .ToList();
 
         return Result<PurchaseInvoiceListDto>.Success(new PurchaseInvoiceListDto(
             new PagedResult<PurchaseInvoiceListItemDto>(items, page.TotalCount, page.Page, page.PageSize),
-            await SummaryAsync(filters, cancellationToken)));
+            await SummaryAsync(filters, showPrices, cancellationToken)));
     }
 
     /// <inheritdoc />
@@ -70,6 +73,8 @@ public sealed class PurchaseInvoiceService(
         var keys = PartyQueries.Columns(query, PurchaseInvoiceExportColumns.All, out var unknown);
         if (unknown is not null)
             return Result<FileDownload>.FailureKey("Export.UnknownColumn", HttpStatusCode.BadRequest, unknown);
+        if (!PurchasePrices.CanSee(currentUser))
+            keys.Remove(PurchaseInvoiceExportColumns.Total);
 
         var ids = PartyQueries.Ids(query);
         var invoices = PurchaseInvoiceQueries.Filtered(context, filters);
@@ -287,7 +292,7 @@ public sealed class PurchaseInvoiceService(
     }
 
     /// <summary>The tiles; the total of the confirmed ones leaves out those waiting for a cancellation, like their count.</summary>
-    private async Task<PurchaseInvoiceSummaryDto> SummaryAsync(PurchaseInvoiceFilters filters, CancellationToken cancellationToken)
+    private async Task<PurchaseInvoiceSummaryDto> SummaryAsync(PurchaseInvoiceFilters filters, bool showPrices, CancellationToken cancellationToken)
     {
         var invoices = PurchaseInvoiceQueries.Filtered(context, filters with { Search = null, Status = null });
         var byStatus = await invoices
@@ -301,8 +306,8 @@ public sealed class PurchaseInvoiceService(
         var draft = byStatus.GetValueOrDefault(PurchaseInvoiceStatus.Draft);
         var confirmed = byStatus.GetValueOrDefault(PurchaseInvoiceStatus.Confirmed);
         return new PurchaseInvoiceSummaryDto(
-            new PurchaseCountTotalDto(draft.Count, draft.Total),
-            new PurchaseCountTotalDto(confirmed.Count - pending.Count, confirmed.Total - pending.Sum()),
+            new PurchaseCountTotalDto(draft.Count, showPrices ? draft.Total : null),
+            new PurchaseCountTotalDto(confirmed.Count - pending.Count, showPrices ? confirmed.Total - pending.Sum() : null),
             new PurchaseCountDto(pending.Count),
             new PurchaseCountDto(byStatus.GetValueOrDefault(PurchaseInvoiceStatus.Cancelled).Count));
     }

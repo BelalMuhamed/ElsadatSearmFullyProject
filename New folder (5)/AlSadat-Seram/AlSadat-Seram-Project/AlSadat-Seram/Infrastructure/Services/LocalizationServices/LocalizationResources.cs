@@ -78,6 +78,7 @@ namespace Infrastructure.Services.LocalizationServices
             ["PermissionAction.Manage"] = ("إدارة", "Manage"),
             ["PermissionAction.Deactivate"] = ("إيقاف وتشغيل", "Deactivate"),
             ["PermissionAction.ViewBalance"] = ("عرض الرصيد", "View balance"),
+            ["PermissionAction.ViewPrices"] = ("عرض الأسعار", "View prices"),
             ["User.NotFound"] = ("المستخدم ده مش موجود", "User not found"),
             ["User.CannotEditSelf"] = ("مينفعش تغيّر صلاحياتك أو فئتك أو كلمة مرورك المؤقتة بنفسك", "You can't change your own permissions, category or temporary password"),
             ["User.CategoryRequired"] = ("لازم تختار فئة", "Choose a category"),

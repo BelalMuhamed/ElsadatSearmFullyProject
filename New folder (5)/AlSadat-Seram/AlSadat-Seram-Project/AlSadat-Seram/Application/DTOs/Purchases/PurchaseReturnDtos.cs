@@ -75,6 +75,7 @@ public sealed class PurchaseReturnExportQuery : ListExportQuery
 /// <param name="Number">Null while it is a draft.</param>
 /// <param name="Date">The day it was confirmed, or the day a draft was prepared.</param>
 /// <param name="Status"><c>Draft</c>, <c>Confirmed</c> or <c>Cancelled</c>.</param>
+/// <param name="TotalAmount">Null for a reader who may not see prices (D174).</param>
 /// <param name="CancelPending">A cancellation request is waiting.</param>
 public sealed record PurchaseReturnListItemDto(
     int Id,
@@ -84,7 +85,7 @@ public sealed record PurchaseReturnListItemDto(
     string InvoiceNumber,
     string SupplierName,
     IReadOnlyList<string> Warehouses,
-    decimal TotalAmount,
+    decimal? TotalAmount,
     string Reason,
     string Status,
     bool CancelPending,
@@ -198,7 +199,7 @@ public sealed record ReturnableWarehouseDto(int Id, string Name, decimal Availab
 public sealed record PurchaseReturnPreviewDto(
     decimal NetAmount, decimal VatAmount, decimal TotalAmount, decimal? CostDifference, PurchaseEntryPreviewDto? Entry);
 
-/// <summary>A return with everything its page and its edit form show.</summary>
+/// <summary>A return with everything its page and its edit form show; the amounts are null for a reader who may not see prices (D174).</summary>
 /// <param name="CostDifference">Above zero is a gain. Null for a draft, and for a reader who may not see costs.</param>
 /// <param name="Entries">The confirmation's entry and its reversal.</param>
 public sealed record PurchaseReturnDetailsDto(
@@ -210,9 +211,9 @@ public sealed record PurchaseReturnDetailsDto(
     DateOnly Date,
     string Status,
     string Reason,
-    decimal NetAmount,
-    decimal VatAmount,
-    decimal TotalAmount,
+    decimal? NetAmount,
+    decimal? VatAmount,
+    decimal? TotalAmount,
     decimal? CostDifference,
     string? CancelReason,
     PurchaseCancelPendingDto? CancelPending,
@@ -229,8 +230,8 @@ public sealed record PurchaseReturnLineDto(
     string ProductCode,
     string ProductName,
     decimal Quantity,
-    decimal UnitPrice,
-    decimal NetAmount,
+    decimal? UnitPrice,
+    decimal? NetAmount,
     IReadOnlyList<PurchaseReturnShareDto> Warehouses);
 
 /// <summary>What leaves one warehouse.</summary>

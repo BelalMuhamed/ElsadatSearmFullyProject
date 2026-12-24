@@ -93,6 +93,7 @@ public sealed class PurchaseInvoicesController(
     /// <summary>The invoice as an A4 PDF, with prices.</summary>
     [HttpGet("{id:int}/print")]
     [Authorize(Policy = PurchasesPermissions.InvoicesView)]
+    [Authorize(Policy = PermissionPolicies.PurchasePrices)]
     public async Task<IActionResult> Print(int id, CancellationToken cancellationToken)
         => HandleFile(await prints.InvoiceAsync(id, cancellationToken));
 

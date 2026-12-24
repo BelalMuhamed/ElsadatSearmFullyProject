@@ -2,14 +2,14 @@
 _Last updated: 2026-12-23 (M6-S5 coded, waiting for Belal's test) · Read this first in any new session · Update it with `/handoff` at the end of every session._
 
 ## Checkpoint (overwrite after every small part — see "Checkpoints" in CLAUDE.md)
-- **Step:** M6-S6 (invoice details, screen 24 confirm, cancel, receipt slip) — explained in the reply page 2026-12-24, no code yet. M6-S5 is done, confirmed by Belal.
-- **Done in this step:** nothing yet.
-- **In progress / next part:** wait for Belal's choice on D174 and his OK, then in order: (1) backend: hide purchase prices per D174 in the invoices list/summary, details, export and print, the returns, and the supplier's purchases summary, updating `Docs/docs/contracts/M6.md` §1.9 first; (2) details page `/purchases/invoices/{id}`, not in the design, opened from every row; (3) cancel / cancel request; (4) screen 24 as contract §2.3 (one warehouse by default, folded split); (5) receipt slip page, and the frontend maps for notification types 12–14, approval types 9–10 and the link kinds `PurchaseInvoice`, `PurchaseReturn`, `PurchaseReceipt`, `PurchaseReturnSlip` (`LinkId` of a slip = `{id}-{warehouseId}`).
+- **Step:** M6-S6 (invoice details, screen 24 confirm, cancel, receipt slip) — in progress since 2026-12-24.
+- **Done in this step:** (1) backend prices (D174): `Purchases.Invoices.ViewPrices`, `PurchasePrices.CanSee`, null amounts in the invoices list/tiles/details, returns, supplier year total; the total column leaves exports; printing needs `Policy.PurchasePrices`; contract §1.9; 725 tests.
+- **In progress / next part:** frontend, in order: (2) details page `/purchases/invoices/{id}`, not in the design, opened from every row, and hide amounts in the list when they are null; (3) cancel / cancel request; (4) screen 24 as contract §2.3 (one warehouse by default, folded split); (5) receipt slip page and the links of the approvals/notifications.
 - **Demo data on the dev DB (D139):** products `NL-200` (min 20) and `SF-110` (min 10), warehouses مخزن السادات and مخزن القاهرة, opening stock `JE-0002`, transfer `TR-0001`, plus what Belal added while testing.
 - **Uncommitted changes:** none, except Belal's `Frontend/sadat-erp/angular.json` (`analytics: false`) — never commit it.
-- **Decisions taken in this step:** none.
+- **Decisions taken in this step:** D174 (a, 2026-12-24): purchase prices need `Purchases.Invoices.ViewPrices`, or any create/update/confirm/approve code of invoices or returns.
 - **Gotcha:** run the frontend test suite alone: next to `dotnet test` its specs hit the 5 s timeout and dozens fail. An API on 5036 locks the Debug `bin`: build/test with `--artifacts-path <scratchpad>/artifacts`; `dotnet test` on the `.slnx` does not build `AlSadat-Seram.Api`, so run `dotnet build` too. Migrations with `--configuration Release`. `dotnet run` without a launch profile is Production → old DB; use `--launch-profile http`. Frontend: `npx ng serve --port 4400 --host 127.0.0.1`. Dev DB = `SadatSearmErp` on `.\SQLEXPRESS` (Windows login; `sqlcmd -I` for writes, filtered indexes). `Category.*` message keys belong to permission categories — product categories use `ProductCategory.*`. A DB check without a harness: a temporary xunit test on the dev DB inside a rolled-back transaction (fake `ICurrentUserService`/`ILocalizationService`), deleted after. A service that opens its own transaction is checked with real commits on a temporary copy of the dev DB (`BACKUP … COPY_ONLY` + `RESTORE` under another name, dropped after).
-- **Open questions:** D174: how a user with `Purchases.Invoices.View` only sees a purchase without prices — (a) a new `ViewPrices` permission (recommended), (b) prices only for whoever writes/confirms/approves, (c) prices for every viewer as contract §1.9 says today.
+- **Open questions:** none.
 
 ## Overview
 ERP for Sadat Searm (sanitary-ware / plumbing products manufacturer & distributor): sales/purchase invoices, stock & warehouses,
@@ -236,6 +236,7 @@ Plan: `Docs/docs/refactor/PLAN.md` (online original: https://claude.ai/artifact/
 | 2026-12-23 | **D171** (M6-S1) a confirmed purchase return is cancelled through an approval (b) | a wrong return needs a clean undo | no cancel, buy the goods again |
 | 2026-12-23 | **D172** (M6-S1) a return takes goods from several warehouses, split suggested (b) | goods may be spread; the screen stays one box per product | one warehouse per return |
 | 2026-12-23 | **D173** (M6-S1) the accountant drafts a return, the manager confirms (b) | managers don't have time to type returns | only the confirmer makes it |
+| 2026-12-24 | **D174** (M6-S6) purchase prices need a new `Purchases.Invoices.ViewPrices` (a) | a viewer must see a draft's products, not what we pay | only writers see prices; every viewer sees them |
 
 ## Pending decisions (decide when their module comes)
 D6 BackgroundService jobs · D12 HR questions · D13 loyalty cash expense account · D14 warranty duration · D15 purchases before sales.

@@ -1,10 +1,10 @@
 namespace Application.DTOs.Purchases;
 
 /// <summary>What we buy from a supplier, for their file (screen 29, contract M6 §2.9).</summary>
-/// <param name="YearTotal">Confirmed invoices less confirmed returns since the first of January, with VAT.</param>
+/// <param name="YearTotal">Confirmed invoices less confirmed returns since the first of January, with VAT. Null for a reader who may not see prices (D174).</param>
 /// <param name="FirstPurchaseAt">The day of their first confirmed invoice; null when there is none.</param>
 /// <param name="TopProducts">The most bought, less what went back, over all time.</param>
-public sealed record SupplierPurchasesSummaryDto(decimal YearTotal, DateOnly? FirstPurchaseAt, IReadOnlyList<SupplierTopProductDto> TopProducts);
+public sealed record SupplierPurchasesSummaryDto(decimal? YearTotal, DateOnly? FirstPurchaseAt, IReadOnlyList<SupplierTopProductDto> TopProducts);
 
 /// <summary>A product we buy from them.</summary>
 public sealed record SupplierTopProductDto(string Name, decimal Quantity);

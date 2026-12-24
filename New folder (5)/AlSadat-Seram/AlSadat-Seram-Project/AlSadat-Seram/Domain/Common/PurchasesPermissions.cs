@@ -34,8 +34,14 @@ public static class PurchasesPermissions
 
     public const string InvoicesScreen = "Purchases.Invoices";
 
-    /// <summary>The purchase invoices with their prices, and printing them.</summary>
+    /// <summary>The purchase invoices: supplier, products and quantities, without any amount (D174).</summary>
     public const string InvoicesView = "Purchases.Invoices.View";
+
+    /// <summary>
+    /// The purchase prices and totals wherever they are read, returns included, and printing them (D174). Whoever
+    /// writes, confirms or decides on a purchase sees them without it: <see cref="PermissionPolicies.PurchasePricesCodes"/>.
+    /// </summary>
+    public const string InvoicesViewPrices = "Purchases.Invoices.ViewPrices";
 
     /// <summary>Save a new draft.</summary>
     public const string InvoicesCreate = "Purchases.Invoices.Create";
@@ -57,7 +63,7 @@ public static class PurchasesPermissions
 
     public const string ReturnsScreen = "Purchases.Returns";
 
-    /// <summary>The purchase returns with their prices, and printing them.</summary>
+    /// <summary>The purchase returns, without any amount (<see cref="InvoicesViewPrices"/>).</summary>
     public const string ReturnsView = "Purchases.Returns.View";
 
     /// <summary>Prepare a new return.</summary>
@@ -101,6 +107,7 @@ public static class PurchasesPermissions
             new(InvoicesScreen, "فواتير الشراء", "Purchase invoices", 20,
             [
                 new(PermissionAction.View, SeedCategories: Accountant),
+                new(PermissionAction.ViewPrices, SeedCategories: Accountant),
                 new(PermissionAction.Create, SeedCategories: Accountant),
                 new(PermissionAction.Update, SeedCategories: Accountant),
                 new(PermissionAction.Delete, SeedCategories: Accountant),
