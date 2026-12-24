@@ -4,6 +4,7 @@ using Application.DTOs.Import;
 using Domain.Entities.Purchases;
 using Domain.Enums;
 using System.ComponentModel.DataAnnotations;
+using System.Text.Json.Serialization;
 
 namespace Application.DTOs.Purchases;
 
@@ -137,6 +138,7 @@ public sealed class PurchaseLineRequest
     public decimal? UnitPrice { get; set; }
 
     [EnumDataType(typeof(DiscountType), ErrorMessage = "Common.InvalidValue")]
+    [JsonConverter(typeof(JsonStringEnumConverter<DiscountType>))]
     public DiscountType? DiscountType { get; set; }
 
     public decimal? DiscountValue { get; set; }
@@ -156,6 +158,7 @@ public class SavePurchaseInvoiceRequest
     public DateOnly? SupplierInvoiceDate { get; set; }
 
     [EnumDataType(typeof(DiscountType), ErrorMessage = "Common.InvalidValue")]
+    [JsonConverter(typeof(JsonStringEnumConverter<DiscountType>))]
     public DiscountType? DiscountType { get; set; }
 
     public decimal? DiscountValue { get; set; }

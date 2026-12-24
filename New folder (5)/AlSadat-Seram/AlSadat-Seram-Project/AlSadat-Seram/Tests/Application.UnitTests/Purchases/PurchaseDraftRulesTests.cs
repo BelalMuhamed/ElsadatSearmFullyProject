@@ -1,6 +1,7 @@
 using Application.Common;
 using Application.DTOs.Purchases;
 using Domain.Enums;
+using System.Text.Json;
 using Xunit;
 
 namespace Application.UnitTests.Purchases;
@@ -32,6 +33,32 @@ public class PurchaseDraftRulesTests
         var draft = Draft(Line(2.125, 0), Line(1, 9.99, DiscountType.Percent, 100), Line(1, 5, DiscountType.Amount, 5));
         draft.SupplierInvoiceDate = Today;
         Assert.Null(PurchaseDraftRules.Errors(draft, Today));
+    }
+
+    /// <summary>The screen sends the discount type by its name, on a line and on the invoice (contract M6 §2.2).</summary>
+    [Theory]
+    [InlineData("Percent", DiscountType.Percent)]
+    [InlineData("Amount", DiscountType.Amount)]
+    public void The_discount_type_is_read_by_its_name(string sent, DiscountType expected)
+    {
+        var json = $$"""
+            { "supplierId": 1, "vatRate": 14, "discountType": "{{sent}}", "discountValue": 5, "rowVersion": "AAAAAAAAB9E=",
+              "lines": [{ "productId": 1, "quantity": 2, "unitPrice": 100, "discountType": "{{sent}}", "discountValue": 10 }] }
+            """;
+
+        SavePurchaseInvoiceRequest[] drafts =
+        [
+            JsonSerializer.Deserialize<SavePurchaseInvoiceRequest>(json, JsonSerializerOptions.Web)!,
+            JsonSerializer.Deserialize<UpdatePurchaseInvoiceRequest>(json, JsonSerializerOptions.Web)!
+        ];
+
+        Assert.All(drafts, draft =>
+        {
+            Assert.Equal((expected, 5m), (draft.DiscountType, draft.DiscountValue));
+            var line = Assert.Single(draft.Lines);
+            Assert.Equal((expected, 10m), (line.DiscountType, line.DiscountValue));
+            Assert.Null(PurchaseDraftRules.Errors(draft, Today));
+        });
     }
 
     [Theory]
